@@ -11,7 +11,7 @@ cd /opt/trino
   -Dnode.environment=build -Dnode.id=build -Dnode.data-dir=/tmp/trino-build -Dconfig=/tmp/etc-build/config.properties \
   -Dlog.levels-file=/tmp/etc-build/log.properties -cp '/opt/trino/lib/*' io.trino.server.TrinoServer > /tmp/trino-build.log 2>&1 &
 PID=$!
-CLI="/opt/jre/bin/java --enable-native-access=ALL-UNNAMED -jar /opt/trino-cli.jar --server http://localhost:8080 --user build"
+CLI="/opt/jre/bin/java --enable-native-access=ALL-UNNAMED -jar /opt/trino-cli.jar --server http://localhost:8081 --user build"
 for i in $(seq 1 90); do
   if $CLI --execute "SELECT 1" >/dev/null 2>&1; then break; fi
   sleep 2

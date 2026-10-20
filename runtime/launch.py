@@ -1,0 +1,150 @@
+"""Container entrypoint (PID 1).
+
+Runs Trino (internal port 8081) behind Caddy (public port, default 8080). JupyterLab is started under /jupyter only when
+DEBUG=true AND JUPYTER_PASSWORD is a strong value; otherwise only Trino is served and the container still starts.
+Settings come from the environment first and then from a .env file, if one is present (local runs).
+"""
+import os
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+TRINO_PORT = 8081
+JUPYTER_PORT = 8888
+BASE_URL = "/jupyter"
+MIN_PASSWORD_LEN = 12
+TRUE_VALUES = {"1", "true", "yes", "on"}
+WORK = Path(os.environ.get("HOME", "/home/app")) / "work"
+DOTENV_PATHS = (Path("/app/.env"), Path(".env"))
+
+
+def read_dotenv(paths=DOTENV_PATHS):
+    values = {}
+    for p in paths:
+        if p.is_file():
+            for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    k, v = line.split("=", 1)
+                    values.setdefault(k.strip(), v.strip().strip("\"'"))
+    return values
+
+
+def setting(name, environ=None, dotenv=None):
+    environ = os.environ if environ is None else environ
+    if environ.get(name) not in (None, ""):
+        return environ[name]
+    return (read_dotenv() if dotenv is None else dotenv).get(name, "")
+
+
+def jupyter_decision(debug, password):
+    """Returns (enabled, reason). A weak password disables Jupyter instead of exposing code execution."""
+    if str(debug).strip().lower() not in TRUE_VALUES:
+        return False, "DEBUG is not true"
+    if not password:
+        return False, "JUPYTER_PASSWORD is not set"
+    if len(password) < MIN_PASSWORD_LEN:
+        return False, "JUPYTER_PASSWORD is shorter than %d characters" % MIN_PASSWORD_LEN
+    if "password" in password.lower() or "12345" in password:
+        return False, "JUPYTER_PASSWORD is too guessable"
+    return True, "enabled"
+
+
+def caddyfile(port, jupyter):
+    jup = "\thandle %s* {\n\t\treverse_proxy 127.0.0.1:%d\n\t}\n" % (BASE_URL, JUPYTER_PORT) if jupyter else ""
+    return ("{\n\tadmin off\n\tauto_https off\n\tpersist_config off\n\tservers {\n\t\ttrusted_proxies static private_ranges\n\t}\n}\n"
+            ":%s {\n%s\thandle {\n\t\treverse_proxy 127.0.0.1:%d\n\t}\n}\n" % (port, jup, TRINO_PORT))
+
+
+def jupyter_config(password_hash):
+    return (
+        "from jupyter_server.auth.identity import PasswordIdentityProvider\n"
+        "c.ServerApp.identity_provider_class = PasswordIdentityProvider\n"
+        "c.PasswordIdentityProvider.hashed_password = %r\n"
+        "c.PasswordIdentityProvider.password_required = True\n"
+        "c.IdentityProvider.token = ''\n"
+        "c.ServerApp.base_url = %r\n"
+        "c.ServerApp.ip = '127.0.0.1'\n"
+        "c.ServerApp.port = %d\n"
+        "c.ServerApp.open_browser = False\n"
+        "c.ServerApp.allow_root = False\n"
+        "c.ServerApp.allow_remote_access = True\n"
+        "c.ServerApp.terminals_enabled = False\n"
+        "c.ServerApp.trust_xheaders = True\n"
+        "c.ServerApp.root_dir = %r\n" % (password_hash, BASE_URL, JUPYTER_PORT, str(WORK))
+    )
+
+
+def trino_command():
+    opts = os.environ.get("TRINO_JAVA_OPTS", "-Xms128m -Xmx768m -XX:MaxDirectMemorySize=256m -XX:MaxMetaspaceSize=256m").split()
+    return (["/opt/jre/bin/java", "-server"] + opts + [
+        "--add-modules=jdk.incubator.vector", "--enable-native-access=ALL-UNNAMED", "-XX:+ExitOnOutOfMemoryError",
+        "-XX:-OmitStackTraceInFastThrow", "-XX:ReservedCodeCacheSize=128M", "-Djdk.attach.allowAttachSelf=true",
+        "-Dnode.environment=awsathena", "-Dnode.id=trino-lite", "-Dnode.data-dir=/tmp/trino",
+        "-Dconfig=/etc/trino/config.properties", "-Dlog.levels-file=/etc/trino/log.properties",
+        "-cp", "/opt/trino/lib/*", "io.trino.server.TrinoServer"])
+
+
+def start_jupyter(password):
+    from jupyter_server.auth import passwd
+
+    WORK.mkdir(parents=True, exist_ok=True)
+    for nb in Path("/opt/notebooks").glob("*.ipynb"):
+        if not (WORK / nb.name).exists():
+            (WORK / nb.name).write_bytes(nb.read_bytes())
+    cfg = Path.home() / ".jupyter"
+    cfg.mkdir(parents=True, exist_ok=True)
+    (cfg / "jupyter_server_config.py").write_text(jupyter_config(passwd(password)), encoding="utf-8")
+    env = {k: v for k, v in os.environ.items() if k != "JUPYTER_PASSWORD"}  # kernels must not see the password
+    env.update(TRINO_HOST="127.0.0.1", TRINO_PORT=str(TRINO_PORT), TRINO_SCHEME="http")
+    return subprocess.Popen(["jupyter", "lab"], env=env, cwd=str(WORK))
+
+
+def main():
+    password = setting("JUPYTER_PASSWORD")
+    enabled, reason = jupyter_decision(setting("DEBUG"), password)
+    print("[launch] jupyter: %s (%s)" % ("ON at %s" % BASE_URL if enabled else "OFF", reason), flush=True)
+    public_port = os.environ.get("PORT") or "8080"
+    procs = {"trino": subprocess.Popen(trino_command())}
+    if enabled:
+        try:
+            procs["jupyter"] = start_jupyter(password)
+        except Exception as exc:  # Trino must keep serving even if Jupyter cannot start
+            print("[launch] jupyter failed to start: %s" % type(exc).__name__, flush=True)
+            enabled = False
+    Path("/tmp/Caddyfile").write_text(caddyfile(public_port, enabled), encoding="utf-8")
+    env = dict(os.environ, XDG_DATA_HOME="/tmp/caddy-data", XDG_CONFIG_HOME="/tmp/caddy-config")
+    procs["caddy"] = subprocess.Popen(["caddy", "run", "--config", "/tmp/Caddyfile", "--adapter", "caddyfile"], env=env)
+
+    def stop(*_):
+        for p in procs.values():
+            if p.poll() is None:
+                p.terminate()
+        deadline = time.time() + 10
+        for p in procs.values():
+            try:
+                p.wait(max(0.1, deadline - time.time()))
+            except subprocess.TimeoutExpired:
+                p.kill()
+
+    signal.signal(signal.SIGTERM, lambda *a: (stop(), sys.exit(0)))
+    signal.signal(signal.SIGINT, lambda *a: (stop(), sys.exit(0)))
+    while True:
+        for name, p in list(procs.items()):
+            rc = p.poll()
+            if rc is None:
+                continue
+            if name == "jupyter":
+                print("[launch] jupyter exited (%s); Trino keeps running" % rc, flush=True)
+                del procs["jupyter"]
+            else:
+                print("[launch] %s exited (%s); stopping container" % (name, rc), flush=True)
+                stop()
+                sys.exit(rc or 1)
+        time.sleep(1)
+
+
+if __name__ == "__main__":
+    main()

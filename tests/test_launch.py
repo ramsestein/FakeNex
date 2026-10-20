@@ -1,0 +1,59 @@
+import importlib.util
+import tempfile
+import unittest
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("launch", Path(__file__).resolve().parents[1] / "runtime" / "launch.py")
+launch = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(launch)
+
+
+class LaunchTests(unittest.TestCase):
+    def test_jupyter_needs_debug_and_strong_password(self):
+        strong = "BuMi3AIsT55IpaU0qy5ay1Zi"
+        self.assertTrue(launch.jupyter_decision("true", strong)[0])
+        self.assertTrue(launch.jupyter_decision("TRUE", strong)[0])
+        self.assertFalse(launch.jupyter_decision("false", strong)[0])
+        self.assertFalse(launch.jupyter_decision("", strong)[0])
+        self.assertFalse(launch.jupyter_decision("true", "")[0])
+
+    def test_weak_passwords_disable_jupyter(self):
+        for weak in ("password", "short1", "MyPassword12345!", "abcdefgh12345678"):
+            enabled, reason = launch.jupyter_decision("true", weak)
+            self.assertFalse(enabled, weak)
+            self.assertTrue(reason)
+
+    def test_setting_prefers_environment_then_dotenv(self):
+        self.assertEqual(launch.setting("X", {"X": "env"}, {"X": "file"}), "env")
+        self.assertEqual(launch.setting("X", {}, {"X": "file"}), "file")
+        self.assertEqual(launch.setting("X", {"X": ""}, {"X": "file"}), "file")
+        self.assertEqual(launch.setting("X", {}, {}), "")
+
+    def test_read_dotenv_parses_quotes_and_comments(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / ".env"
+            p.write_text('# c\nDEBUG=true\nJUPYTER_PASSWORD="abc def"\nEMPTY=\n', encoding="utf-8")
+            v = launch.read_dotenv([p])
+            self.assertEqual(v["DEBUG"], "true")
+            self.assertEqual(v["JUPYTER_PASSWORD"], "abc def")
+
+    def test_caddyfile_routes_jupyter_only_when_enabled(self):
+        on, off = launch.caddyfile("8080", True), launch.caddyfile("8080", False)
+        self.assertIn("handle /jupyter*", on)
+        self.assertIn("127.0.0.1:8888", on)
+        self.assertNotIn("/jupyter", off)
+        for cfg in (on, off):
+            self.assertIn("127.0.0.1:8081", cfg)
+            self.assertIn("trusted_proxies static private_ranges", cfg)  # keep X-Forwarded-Proto from the platform proxy
+
+    def test_jupyter_config_is_valid_python_with_base_url(self):
+        cfg = launch.jupyter_config("argon2:$hash")
+        compile(cfg, "jupyter_server_config.py", "exec")
+        self.assertIn("base_url = '/jupyter'", cfg)
+        self.assertIn("allow_remote_access = True", cfg)
+        self.assertIn("terminals_enabled = False", cfg)
+        self.assertNotIn("BuMi3", cfg)
+
+
+if __name__ == "__main__":
+    unittest.main()

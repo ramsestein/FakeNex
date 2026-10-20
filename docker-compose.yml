@@ -5,21 +5,9 @@ services:
     container_name: datanex-trino-lite
     ports:
       - "8080:8080"
-    mem_limit: 2g
-
-  # optional: JupyterLab for practice (docker compose --profile jupyter up -d --build; needs JUPYTER_PASSWORD, 12+ chars)
-  jupyter:
-    profiles: ["jupyter"]
-    build:
-      context: .
-      dockerfile: jupyter/Dockerfile
-    image: datanex-jupyter
-    container_name: datanex-jupyter
+    # Compose reads these from the local .env (only these two reach the container, not the API keys).
+    # DEBUG=true + a strong JUPYTER_PASSWORD (12+ chars) opens JupyterLab at http://localhost:8080/jupyter
     environment:
-      JUPYTER_PASSWORD: ${JUPYTER_PASSWORD:?set JUPYTER_PASSWORD}
-      TRINO_HOST: trino
-    ports:
-      - "8888:8888"
-    mem_limit: 1g
-    depends_on:
-      - trino
+      DEBUG: ${DEBUG:-false}
+      JUPYTER_PASSWORD: ${JUPYTER_PASSWORD:-}
+    mem_limit: 3g

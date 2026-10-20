@@ -4,8 +4,8 @@ import os
 import pandas as pd
 import trino
 
-TRINO_HOST = os.environ.get("TRINO_HOST", "fakenex.internal")
-TRINO_PORT = int(os.environ.get("TRINO_PORT", "8080"))
+TRINO_HOST = os.environ.get("TRINO_HOST", "127.0.0.1")
+TRINO_PORT = int(os.environ.get("TRINO_PORT", "8081"))
 TRINO_SCHEME = os.environ.get("TRINO_SCHEME", "http")
 CATALOG, SCHEMA = "awsdatacatalog", "datascope_gestor_prod"
 

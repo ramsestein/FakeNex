@@ -28,16 +28,25 @@ COPY --from=gen /gen/trino/warehouse /data/warehouse
 COPY --from=gen /gen/trino/ddl.sql /tmp/ddl.sql
 RUN bash /tmp/build-metastore.sh
 
-# ---------------------------------------------------------------- 3. runtime
-FROM gcr.io/distroless/base-debian13
+# ---------------------------------------------------------------- 3. runtime: Caddy (public) -> Trino (/) and JupyterLab (/jupyter, only if DEBUG=true)
+# Python base on Debian 13 (glibc is new enough for the jlinked JRE, which was built on a newer distro than bookworm).
+FROM python:3.11-slim-trixie
+ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONUNBUFFERED=1
+RUN pip install "jupyterlab>=4.2,<5" "trino[sqlalchemy]>=0.330" "sqlalchemy>=2,<3" "pandas>=2.1" "matplotlib>=3.8" "jupysql>=0.10"
+RUN jupyter labextension disable "@jupyterlab/apputils-extension:announcements" || true
+RUN useradd -m -u 65532 -s /usr/sbin/nologin app && mkdir -p /home/app/work /home/app/.ipython/profile_default/startup && chown -R 65532:65532 /home/app
+COPY --from=caddy:2 /usr/bin/caddy /usr/local/bin/caddy
 COPY --from=build /opt/jre /opt/jre
 COPY --from=build /opt/trino /opt/trino
 COPY --from=build /opt/trino-cli.jar /opt/trino-cli.jar
 COPY --from=build /tmp/etc /etc/trino
 COPY --from=build /tmp/etc/resource-groups.properties /opt/trino/etc/resource-groups.properties
 COPY --from=build /data /data
+COPY runtime/launch.py /opt/launch.py
+COPY --chown=65532:65532 jupyter/startup.py /home/app/.ipython/profile_default/startup/00-datanex.py
+COPY jupyter/notebooks/ /opt/notebooks/
 WORKDIR /opt/trino
 USER 65532:65532
+ENV HOME=/home/app TRINO_JAVA_OPTS="-Xms128m -Xmx768m -XX:MaxDirectMemorySize=256m -XX:MaxMetaspaceSize=256m"
 EXPOSE 8080
-ENV JAVA_TOOL_OPTIONS="-Xms128m -Xmx768m -XX:MaxDirectMemorySize=256m -XX:MaxMetaspaceSize=256m"
-ENTRYPOINT ["/opt/jre/bin/java", "-server", "--add-modules=jdk.incubator.vector", "--enable-native-access=ALL-UNNAMED", "-XX:+ExitOnOutOfMemoryError", "-XX:-OmitStackTraceInFastThrow", "-XX:ReservedCodeCacheSize=128M", "-Djdk.attach.allowAttachSelf=true", "-Dnode.environment=awsathena", "-Dnode.id=trino-lite", "-Dnode.data-dir=/tmp/trino", "-Dconfig=/etc/trino/config.properties", "-Dlog.levels-file=/etc/trino/log.properties", "-cp", "/opt/trino/lib/*", "io.trino.server.TrinoServer"]
+ENTRYPOINT ["python", "/opt/launch.py"]

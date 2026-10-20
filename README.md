@@ -133,31 +133,30 @@ Sliplane despliega desde GitHub usando el `Dockerfile` (no soporta docker-compos
 2. **Expose Service**: activado, protocolo **TCP/HTTP**, puerto `8080` (se detecta por el `EXPOSE`; si hiciera falta, `PORT=8080`).
 3. **Health check**: ruta `/v1/info` (devuelve 200 sin autenticación; la raíz `/` redirige).
 4. Sin volúmenes: los datos van dentro de la imagen (redeploy = datos nuevos, sin riesgo de corrupción). Sin variables de entorno obligatorias.
-5. Servidor con **≥ 2 GB de RAM** (el contenedor usa ~1 GB; se ajusta con `JAVA_TOOL_OPTIONS`, por defecto `-Xmx768m`).
+5. Servidor con **≥ 2 GB de RAM** sin Jupyter (Trino usa ~1 GB; se ajusta con `TRINO_JAVA_OPTS`, por defecto `-Xmx768m`) y **≥ 4 GB** si activas Jupyter.
 
-Los clientes se conectan por HTTPS al dominio de Sliplane: `jdbc:trino://<servicio>.sliplane.app:443/awsdatacatalog/datascope_gestor_prod?SSL=true`
-(Trino interpreta las cabeceras `X-Forwarded-*` del proxy: `http-server.process-forwarded=true`). El build en Sliplane descarga
-`trinodb/trino:483` (~1 GB, solo como fuente de jars) y tarda varios minutos.
+Los clientes se conectan por HTTPS al dominio de Sliplane (guía en [docs/CONECTAR.md](docs/CONECTAR.md)). Un proxy Caddy escucha en
+el puerto 8080 y reenvía a Trino (puerto interno 8081) y, si está activado, a Jupyter (`/jupyter`); Trino interpreta las cabeceras
+`X-Forwarded-*` (`http-server.process-forwarded=true`). El build en Sliplane descarga `trinodb/trino:483` (~1 GB, solo como fuente
+de jars) y tarda varios minutos.
 
-### Jupyter para practicar (`jupyter/`)
+### Jupyter en el mismo servicio (`DEBUG=true`)
 
-JupyterLab como **segundo servicio** (Sliplane solo permite un puerto público por servicio): mismo repo, otro Dockerfile.
-Trae el cliente de Trino, pandas, matplotlib y jupysql, ya conectado a `awsdatacatalog.datascope_gestor_prod`, y el notebook
-`00_empezar.ipynb` (consultas de ejemplo, incluido el `UNNEST` de `clinical_reports_gestor`). Dentro de cualquier notebook:
-`q("SELECT ...")` devuelve un DataFrame y `%%sql` funciona si jupysql está disponible.
+No es un servicio aparte: va en la misma imagen y en el mismo puerto público, en `https://<servicio>.sliplane.app/jupyter`.
+**Solo arranca si `DEBUG=true` y `JUPYTER_PASSWORD` es fuerte** (12+ caracteres, sin `password` ni `12345`); si no, `/jupyter`
+devuelve 404, Trino sigue funcionando y el motivo queda en el log (`[launch] jupyter: OFF (...)`). Trae el cliente de Trino, pandas,
+matplotlib y jupysql, ya conectado a `awsdatacatalog.datascope_gestor_prod`, y el notebook `00_empezar.ipynb`. Dentro de cualquier
+notebook: `q("SELECT ...")` devuelve un DataFrame y `%%sql` funciona si jupysql está disponible.
 
-En Sliplane (**Deploy Service → GitHub**, mismo repo):
-1. Dockerfile `/jupyter/Dockerfile`, contexto `/`. **Expose Service** activado, TCP/HTTP, puerto `8888`.
-2. Variable de entorno **`JUPYTER_PASSWORD`** (secreta, 12+ caracteres): sin ella el contenedor **se niega a arrancar**.
-3. `TRINO_HOST=fakenex.internal` (valor por defecto; el nombre interno del servicio de Trino; ambos deben estar en el mismo servidor).
-4. Health check: `/login`. Sin volúmenes (los cambios de cada alumno se pierden al redesplegar).
-5. En el servicio de **Trino**, en *Deploy rules → Ignore paths*, añade `jupyter/**` para que un cambio del notebook no lo reconstruya (y viceversa, `Dockerfile`, `datanex_fake/**`, `trino/**`, `data/**` en el de Jupyter).
-
-**Seguridad:** Jupyter ejecuta código arbitrario, así que todo el que tenga la contraseña puede usar el servidor (salida a internet
-incluida; no se limita desde el repo). Hay una única contraseña compartida y sin límite de intentos: usa una larga y aleatoria, y
-rótala si se filtra. Los terminales están desactivados, el usuario no es root y Trino sigue siendo de solo lectura.
-Local (opcional): `$env:JUPYTER_PASSWORD='una-clave-larga-12+'; docker compose --profile jupyter up -d --build` → http://localhost:8888.
-**Estado:** construido y comprobado solo en lo que no requiere Docker (compila, notebook válido, sus 7 consultas funcionan en producción).
+- **Dónde se definen:** el contenedor lee las variables de entorno y, si no están, un `.env` (si existe). En **Sliplane**
+  defínelas en las variables del servicio (la contraseña como *secret*): el `.env` no se sube ni entra en la imagen. En local,
+  `docker compose` las toma del `.env` de la raíz (solo esas dos llegan al contenedor).
+- **Seguridad:** Jupyter ejecuta código arbitrario; todo el que tenga la contraseña puede usar el servidor (salida a internet
+  incluida). Es una única contraseña compartida y sin límite de intentos. Los terminales están desactivados y el proceso no es root.
+  No dejes `DEBUG=true` en producción si no lo necesitas.
+- **Estado:** el lanzador tiene tests unitarios (`tests/test_launch.py`); el build de la imagen con Python, Caddy y Jupyter no he
+  podido probarlo en local (Docker no respondía), se comprueba en producción.
+- Cómo conectar tu propio Jupyter o VSCode a la API: [docs/CONECTAR.md](docs/CONECTAR.md).
 
 ### Publicar en GitHub: qué entra y qué no
 
