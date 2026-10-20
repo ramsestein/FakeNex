@@ -1,0 +1,15 @@
+{
+  "catalogs": [
+    {"catalog": "awsdatacatalog", "allow": "read-only"},
+    {"catalog": "system", "allow": "read-only"}
+  ],
+  "schemas": [
+    {"owner": false}
+  ],
+  "queries": [
+    {"allow": ["execute"]}
+  ],
+  "system_information": [
+    {"allow": []}
+  ]
+}

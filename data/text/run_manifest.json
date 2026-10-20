@@ -1,0 +1,118 @@
+{
+  "run_utc": "2026-10-20T06:59:19+00:00",
+  "backend": "deepseek",
+  "model": "deepseek-flash",
+  "prompt_version": "2026-10-v3",
+  "template_hash": "45e280d52236027e",
+  "data_dir": "out",
+  "params": {
+    "per_patient": 5,
+    "patients": 5000,
+    "max_course": 1,
+    "allow_short": false,
+    "limit": 5,
+    "seed": 1
+  },
+  "seed_docs": {
+    "n": 15,
+    "ids": [
+      "4fbb0d8caee58d64",
+      "93b259cca4d97d75",
+      "c5ee2dd4c120f179",
+      "0809077cd20d8ccf",
+      "2429d04defe5de67",
+      "2c478fcfc0b4d61e",
+      "938a9537afd87431",
+      "3ba78d4fcbf7cdc1",
+      "c502698a93a7205d",
+      "d192b765e675a239",
+      "57a21469bbfb1e17",
+      "9d0d67f3dcfa1967",
+      "606ab94b5ffdd918",
+      "522cc5bffb1223b6",
+      "0d81dac179e7fa2c"
+    ],
+    "k_threshold": 5,
+    "usage": "style statistics (k-thresholded) sent to LLM; text itself used only locally for leak audit; never transmitted"
+  },
+  "style_profile_hash": "f544a06af0df51a6",
+  "style_profile": {
+    "n_docs": 15,
+    "k_threshold": 5,
+    "doc_ids": [
+      "4fbb0d8caee58d64",
+      "93b259cca4d97d75",
+      "c5ee2dd4c120f179",
+      "0809077cd20d8ccf",
+      "2429d04defe5de67",
+      "2c478fcfc0b4d61e",
+      "938a9537afd87431",
+      "3ba78d4fcbf7cdc1",
+      "c502698a93a7205d",
+      "d192b765e675a239",
+      "57a21469bbfb1e17",
+      "9d0d67f3dcfa1967",
+      "606ab94b5ffdd918",
+      "522cc5bffb1223b6",
+      "0d81dac179e7fa2c"
+    ],
+    "words": {
+      "p10": 168,
+      "p50": 260,
+      "p90": 687
+    },
+    "avg_sentence_words": 11.4,
+    "headings": [
+      "CURSO CLÍNICO"
+    ],
+    "abbreviations": [
+      "AAS",
+      "ALTA",
+      "BREAK",
+      "CLÍNIC",
+      "CURSO",
+      "DE",
+      "ECG",
+      "NIHSS",
+      "NRL",
+      "PAD",
+      "PAGE",
+      "PAS",
+      "TC"
+    ],
+    "note": "aggregate statistics only; no seed text is included"
+  },
+  "status_counts": {
+    "accepted": 7910
+  },
+  "coverage": {
+    "patients_with_reports": 1582,
+    "docs_per_patient": {
+      "5": 1582
+    },
+    "docs_by_type": {
+      "IA_ALTA": 1170,
+      "IR_IMAGE": 1362,
+      "IA_VAL_INI": 1186,
+      "NOTA_CLIN": 1036,
+      "IA_INTR": 2725,
+      "IQ": 431
+    },
+    "max_NOTA_CLIN_per_patient": 1
+  },
+  "audit_rules": {
+    "pii_patterns": [
+      "dni_nie",
+      "email",
+      "long_number",
+      "person_title",
+      "phone",
+      "postcode_addr",
+      "real_centre",
+      "signature",
+      "url"
+    ],
+    "seed_ngram_size": 6,
+    "seed_overlap_fail_at": 3
+  }
+}

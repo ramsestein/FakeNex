@@ -1,0 +1,8 @@
+services:
+  trino:
+    build: .
+    image: datanex-trino-lite
+    container_name: datanex-trino-lite
+    ports:
+      - "8080:8080"
+    mem_limit: 2g

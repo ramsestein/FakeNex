@@ -1,0 +1,19 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# real (anonymised) seed documents: keep out of the repo
+docs_seed/*
+!docs_seed/.gitkeep
+
+# local generated artefacts (the image regenerates the tabular data at build time)
+out/
+out_*/
+trino/data/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/

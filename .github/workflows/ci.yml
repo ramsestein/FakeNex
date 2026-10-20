@@ -1,0 +1,36 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      # FULL=1 also checks that the default dataset still reproduces data/expected_row_counts.json
+      # and that the versioned text in data/text matches it
+      - run: python -m unittest discover -s tests -v
+        env:
+          FULL: "1"
+
+  image:
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t datanex-trino-lite .
+      - run: docker run -d --name t -p 8080:8080 datanex-trino-lite
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: wait for Trino and run the Athena-dialect checks
+        run: |
+          for i in $(seq 1 60); do curl -fs http://localhost:8080/v1/info | grep -q '"starting":false' && break; sleep 2; done
+          python -m datanex_fake.trino_check

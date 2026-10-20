@@ -1,0 +1,13 @@
+# Secrets and local data must never reach the image or the repo
+.env
+.env.*
+.git
+.github
+docs_seed
+out
+out_*
+trino/data
+tests
+**/__pycache__
+*.pyc
+README.md

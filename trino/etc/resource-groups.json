@@ -1,0 +1,13 @@
+{
+  "rootGroups": [
+    {
+      "name": "global",
+      "softMemoryLimit": "80%",
+      "hardConcurrencyLimit": 4,
+      "maxQueued": 30
+    }
+  ],
+  "selectors": [
+    {"group": "global"}
+  ]
+}
