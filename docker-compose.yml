@@ -6,3 +6,20 @@ services:
     ports:
       - "8080:8080"
     mem_limit: 2g
+
+  # optional: JupyterLab for practice (docker compose --profile jupyter up -d --build; needs JUPYTER_PASSWORD, 12+ chars)
+  jupyter:
+    profiles: ["jupyter"]
+    build:
+      context: .
+      dockerfile: jupyter/Dockerfile
+    image: datanex-jupyter
+    container_name: datanex-jupyter
+    environment:
+      JUPYTER_PASSWORD: ${JUPYTER_PASSWORD:?set JUPYTER_PASSWORD}
+      TRINO_HOST: trino
+    ports:
+      - "8888:8888"
+    mem_limit: 1g
+    depends_on:
+      - trino

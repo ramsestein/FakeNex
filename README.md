@@ -139,6 +139,26 @@ Los clientes se conectan por HTTPS al dominio de Sliplane: `jdbc:trino://<servic
 (Trino interpreta las cabeceras `X-Forwarded-*` del proxy: `http-server.process-forwarded=true`). El build en Sliplane descarga
 `trinodb/trino:483` (~1 GB, solo como fuente de jars) y tarda varios minutos.
 
+### Jupyter para practicar (`jupyter/`)
+
+JupyterLab como **segundo servicio** (Sliplane solo permite un puerto público por servicio): mismo repo, otro Dockerfile.
+Trae el cliente de Trino, pandas, matplotlib y jupysql, ya conectado a `awsdatacatalog.datascope_gestor_prod`, y el notebook
+`00_empezar.ipynb` (consultas de ejemplo, incluido el `UNNEST` de `clinical_reports_gestor`). Dentro de cualquier notebook:
+`q("SELECT ...")` devuelve un DataFrame y `%%sql` funciona si jupysql está disponible.
+
+En Sliplane (**Deploy Service → GitHub**, mismo repo):
+1. Dockerfile `/jupyter/Dockerfile`, contexto `/`. **Expose Service** activado, TCP/HTTP, puerto `8888`.
+2. Variable de entorno **`JUPYTER_PASSWORD`** (secreta, 12+ caracteres): sin ella el contenedor **se niega a arrancar**.
+3. `TRINO_HOST=fakenex.internal` (valor por defecto; el nombre interno del servicio de Trino; ambos deben estar en el mismo servidor).
+4. Health check: `/login`. Sin volúmenes (los cambios de cada alumno se pierden al redesplegar).
+5. En el servicio de **Trino**, en *Deploy rules → Ignore paths*, añade `jupyter/**` para que un cambio del notebook no lo reconstruya (y viceversa, `Dockerfile`, `datanex_fake/**`, `trino/**`, `data/**` en el de Jupyter).
+
+**Seguridad:** Jupyter ejecuta código arbitrario, así que todo el que tenga la contraseña puede usar el servidor (salida a internet
+incluida; no se limita desde el repo). Hay una única contraseña compartida y sin límite de intentos: usa una larga y aleatoria, y
+rótala si se filtra. Los terminales están desactivados, el usuario no es root y Trino sigue siendo de solo lectura.
+Local (opcional): `$env:JUPYTER_PASSWORD='una-clave-larga-12+'; docker compose --profile jupyter up -d --build` → http://localhost:8888.
+**Estado:** construido y comprobado solo en lo que no requiere Docker (compila, notebook válido, sus 7 consultas funcionan en producción).
+
 ### Publicar en GitHub: qué entra y qué no
 
 - **Fuera** (`.gitignore`/`.dockerignore`): `.env` (claves de API), `docs_seed/` (documentos clínicos reales anonimizados), `out*/`.
