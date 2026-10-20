@@ -47,6 +47,20 @@ BATTERY = [
      "SELECT count(*) FROM datascope_gestor_prod.lab_microbiologia WHERE micro_descr LIKE '%Eritr\u00f2cits%'", lambda r: r[0][0] == 0),
     ("trim(replace(newline)) on provisions", "SELECT trim(replace(prov_descr, chr(10), ' ')) d, count(*) FROM datascope_gestor_prod.provisions GROUP BY 1 LIMIT 5",
      lambda r: len(r) > 0),
+    ("context pattern: UNNEST(cr.sections) AS u(sec) (L150-154 of the context)",
+     "SELECT sec.section_id, count(*) FROM datascope_gestor_prod.clinical_reports_gestor cr CROSS JOIN UNNEST(cr.sections) AS u(sec) "
+     "WHERE sec.section_id IN ('MOTIV_CONS', 'MOTIV_CON2') AND regexp_like(lower(coalesce(sec.section_text, '')), 'neumon|insuficiencia') GROUP BY 1",
+     lambda r: len(r) > 0),
+    ("context pattern: WITH ORDINALITY AS u(sec, section_pos) (L272)",
+     "SELECT sec.section_id, section_pos FROM datascope_gestor_prod.clinical_reports_gestor cr "
+     "CROSS JOIN UNNEST(cr.sections) WITH ORDINALITY AS u(sec, section_pos) WHERE cr.id = (SELECT min(id) FROM datascope_gestor_prod.clinical_reports_gestor) "
+     "ORDER BY section_pos", lambda r: [x[1] for x in r] == list(range(1, len(r) + 1)) and len(r) > 0),
+    ("context pattern: bare section_id/section_text after UNNEST (L404)",
+     "SELECT cr.id, MAX(CASE WHEN section_id IN ('MOTIV_CONS', 'MOTIV_CON2') AND regexp_like(lower(coalesce(section_text, '')), 'neumon') THEN 1 ELSE 0 END) c1 "
+     "FROM datascope_gestor_prod.clinical_reports_gestor cr CROSS JOIN UNNEST(cr.sections) AS u(sec) GROUP BY cr.id HAVING MAX(CASE WHEN section_id IN "
+     "('MOTIV_CONS', 'MOTIV_CON2') AND regexp_like(lower(coalesce(section_text, '')), 'neumon') THEN 1 ELSE 0 END) = 1 LIMIT 5", lambda r: len(r) > 0),
+    ("UNNEST in a string literal is not rewritten",
+     "SELECT 'CROSS JOIN UNNEST(cr.sections) AS u(sec)'", lambda r: r[0][0] == "CROSS JOIN UNNEST(cr.sections) AS u(sec)"),
     ("UNNEST sections, alias form AS sec",
      "SELECT cr.id, sec.section_id, substr(sec.section_text, 1, 80) FROM datascope_gestor_prod.clinical_reports_gestor cr "
      "CROSS JOIN UNNEST(cr.sections) AS sec WHERE regexp_like(lower(coalesce(sec.section_text, '')), 'insuficiencia|neumon') LIMIT 5",
@@ -113,11 +127,6 @@ def main(argv=None):
             bad += 1
         except Exception as e:
             print("  OK  ", name, "->", str(e)[:90])
-    try:
-        run("SELECT sec.section_id FROM datascope_gestor_prod.clinical_reports_gestor cr CROSS JOIN UNNEST(cr.sections) AS u(sec) LIMIT 1", a.url)
-        print("  NOTE the context's 'AS u(sec)' UNNEST pattern runs")
-    except Exception as e:
-        print("  NOTE the context's 'AS u(sec)' UNNEST pattern fails on Trino (%s); use 'AS sec' or explicit columns" % str(e)[:70])
     print("RESULT:", "ALL GOOD" if not bad else "%d problems" % bad)
     return 1 if bad else 0
 

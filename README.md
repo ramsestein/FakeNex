@@ -158,7 +158,7 @@ notebook: `q("SELECT ...")` devuelve un DataFrame y `%%sql` funciona si jupysql 
   podido probarlo en local (Docker no respondía), se comprueba en producción.
 - Cómo conectar tu propio Jupyter, VSCode o un agente LLM (Claude Code, Codex...) a la API: [docs/CONECTAR.md](docs/CONECTAR.md).
 - **Endpoints públicos sin autenticación** (texto plano, servidos por Caddy desde la imagen): `/tool` (cliente `tools/fakenex_query.py`),
-  `/context` (el documento de contexto **completo**, con una nota de entorno delante que corrige el `UNNEST`) y `/guide`
+  `/context` (el documento de contexto **completo**, con una nota de entorno delante) y `/guide`
   (`docs/CONECTAR.md`). Así un LLM solo necesita la URL del servicio. **`/context` publica el documento original**, que procede del
   hospital (volúmenes y notas operativas): es una decisión del propietario; para retirarlo, quita su entrada de `PUBLIC_ROUTES` en
   `runtime/launch.py`. Ojo: cualquier cambio en `docs/`, `tools/` o `runtime/context_header.txt` reconstruye y redespliega el servicio.
@@ -173,7 +173,21 @@ notebook: `q("SELECT ...")` devuelve un DataFrame y `%%sql` funciona si jupysql 
 - Si cambias el generador o la semilla, regenera `data/text/` (`python -m datanex_fake.text ...`) y `data/expected_row_counts.json`.
 
 Diferencias con Athena real: sin workgroups, sin límite de bytes escaneados, sin Glue (metastore en fichero), sin `OPTIMIZE`/`MSCK`,
-y la versión exacta de Trino de Athena no es pública. **Aviso sobre el contexto:** el patrón `UNNEST(cr.sections) AS u(sec)` (y
-`WITH ORDINALITY AS u(sec, section_pos)`) del contexto falla en Trino 483 (un `UNNEST` de `array(row)` expande cada campo a una
-columna); funcionan `AS sec` o `AS u(section_id, section_index, section_text)`.
+y la versión exacta de Trino de Athena no es pública.
+
+### Alineación con el documento de contexto (capa de compatibilidad SQL)
+
+El documento de contexto es la fuente de verdad: sus patrones SQL deben funcionar tal cual. Trino 483 por sí solo rechaza
+`UNNEST(cr.sections) AS u(sec)` y `WITH ORDINALITY AS u(sec, section_pos)` (un `UNNEST` de `array(row)` devuelve una columna por
+campo), así que `runtime/sqlshim.py` reescribe **solo esas formas** antes de que lleguen a Trino:
+`UNNEST(X) AS u(sec)` → `UNNEST(transform(X, e -> ROW(e, e.section_id, e.section_index, e.section_text))) AS u(sec, section_id, section_index, section_text)`.
+Así valen `sec.section_id`, `sec.section_text` y también `section_id`/`section_text` a secas (línea 404 del documento). Las demás
+formas (`AS sec`, la lista con los tres campos) pasan sin tocar, y no se toca nada dentro de literales, identificadores entre
+comillas ni comentarios. Caddy envía a esa capa únicamente `POST /v1/statement` (el resto va directo a Trino).
+
+- **Alcance:** cualquier cliente que use la API HTTP (el cliente de Python, JDBC, `trino-cli`...) y el Jupyter integrado.
+- **Se aparta de Trino a propósito:** FakeNex acepta una sintaxis que Trino puro no acepta. Si Athena real la rechazara, los
+  alumnos aprenderían algo que allí no vale; es una decisión tomada por tratarse el documento de la fuente de verdad.
+- **Comprobado:** 13 tests de la reescritura y del proxy, y los patrones del documento (líneas 150, 265, 272, 392-402 y 404)
+  ejecutados contra el Trino de producción tras la reescritura; `trino_check` los incluye como pruebas obligatorias.
 

@@ -50,6 +50,7 @@ COPY --from=build /tmp/etc/resource-groups.properties /opt/trino/etc/resource-gr
 COPY --from=build /data /data
 COPY --from=gen /gen/public /opt/public
 COPY runtime/launch.py /opt/launch.py
+COPY runtime/sqlshim.py /opt/sqlshim.py
 COPY --chown=65532:65532 jupyter/startup.py /home/app/.ipython/profile_default/startup/00-datanex.py
 COPY jupyter/notebooks/ /opt/notebooks/
 WORKDIR /opt/trino

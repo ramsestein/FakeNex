@@ -1,14 +1,15 @@
 === NOTA DE ENTORNO FAKENEX (añadida al servir este documento; lo que viene después es el documento original, sin cambios) ===
 
 Estás consultando FakeNex: un Trino 483 con datos SINTÉTICOS (no son pacientes reales) y el mismo esquema que describe este
-documento (31 tablas en awsdatacatalog.datascope_gestor_prod). Diferencias con lo que dice el documento:
+documento (31 tablas en awsdatacatalog.datascope_gestor_prod). Los patrones SQL de este documento funcionan tal cual están
+escritos. Diferencias con lo que dice el documento:
 
-1. UNNEST: los patrones `CROSS JOIN UNNEST(cr.sections) AS u(sec)` y `WITH ORDINALITY AS u(sec, section_pos)` que aparecen
-   abajo FALLAN en este Trino ("Column alias list has 1 entries but 'u' has 3 columns available"), porque un UNNEST de
-   array(row(...)) devuelve una columna por campo. Usa en su lugar:
-     CROSS JOIN UNNEST(cr.sections) AS sec                     -- y luego sec.section_id, sec.section_text
-     CROSS JOIN UNNEST(cr.sections) AS u(section_id, section_index, section_text)
-     CROSS JOIN UNNEST(cr.sections) WITH ORDINALITY AS u(section_id, section_index, section_text, section_pos)
+1. UNNEST de clinical_reports_gestor.sections: los patrones del documento
+     CROSS JOIN UNNEST(cr.sections) AS u(sec)
+     CROSS JOIN UNNEST(cr.sections) WITH ORDINALITY AS u(sec, section_pos)
+   se ejecutan tal cual, y se puede usar tanto sec.section_id / sec.section_text como section_id / section_text a secas. (Trino
+   por sí solo rechazaría esa lista de un solo alias; FakeNex la adapta internamente antes de ejecutar la consulta y deja sin
+   tocar las demás formas, como AS sec o la lista con los tres campos.)
 2. Volúmenes y cobertura: los recuentos, rangos de fechas y porcentajes que cita el documento describen el hospital real. En
    FakeNex hay unos 2.100 pacientes, episodios de 2018 a 2025 e informes de texto solo para unos 1.580 pacientes. No uses las
    cifras del documento como valores esperados.

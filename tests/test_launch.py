@@ -51,6 +51,15 @@ class LaunchTests(unittest.TestCase):
             self.assertIn("127.0.0.1:8081", cfg)
             self.assertIn("trusted_proxies static private_ranges", cfg)  # keep X-Forwarded-Proto from the platform proxy
 
+    def test_statement_posts_go_through_the_sql_shim(self):
+        for jupyter in (True, False):
+            cfg = launch.caddyfile("8080", jupyter)
+            self.assertIn("method POST", cfg)
+            self.assertIn("path /v1/statement", cfg)
+            self.assertIn("reverse_proxy 127.0.0.1:8082", cfg)
+            self.assertIn("request_buffers 1MB", cfg)  # chunked request bodies get a Content-Length before reaching the shim
+            self.assertLess(cfg.index("@statement"), cfg.index("127.0.0.1:8081"))  # matched before the catch-all to Trino
+
     def test_public_routes_exist_in_both_modes(self):
         for jupyter in (True, False):
             cfg = launch.caddyfile("8080", jupyter)

@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 
 TRINO_PORT = 8081
+SHIM_PORT = 8082
 JUPYTER_PORT = 8888
 BASE_URL = "/jupyter"
 MIN_PASSWORD_LEN = 12
@@ -75,12 +76,15 @@ def public_routes(public_dir=PUBLIC_DIR):
 
 
 def caddyfile(port, jupyter, public_dir=PUBLIC_DIR):
+    # POST /v1/statement goes through the SQL compatibility shim (sqlshim.py); every other request goes straight to Trino
+    statement = ("\t@statement {\n\t\tmethod POST\n\t\tpath /v1/statement\n\t}\n\thandle @statement {\n"
+                 "\t\treverse_proxy 127.0.0.1:%d {\n\t\t\trequest_buffers 1MB\n\t\t}\n\t}\n" % SHIM_PORT)
     if jupyter:
         root = "\thandle / {\n\t\tredir * %s/ 302\n\t}\n\thandle %s* {\n\t\treverse_proxy 127.0.0.1:%d\n\t}\n" % (BASE_URL, BASE_URL, JUPYTER_PORT)
     else:  # the Trino web UI is disabled, so give the root a useful page instead of "Web Interface is Disabled"
         root = "\thandle / {\n\t\theader Content-Type \"text/html; charset=utf-8\"\n\t\trespond `%s` 200\n\t}\n" % LANDING
     return ("{\n\tadmin off\n\tauto_https off\n\tpersist_config off\n\tservers {\n\t\ttrusted_proxies static private_ranges\n\t}\n}\n"
-            ":%s {\n%s%s\thandle {\n\t\treverse_proxy 127.0.0.1:%d\n\t}\n}\n" % (port, public_routes(public_dir), root, TRINO_PORT))
+            ":%s {\n%s%s%s\thandle {\n\t\treverse_proxy 127.0.0.1:%d\n\t}\n}\n" % (port, statement, public_routes(public_dir), root, TRINO_PORT))
 
 
 def jupyter_config(password_hash):
@@ -112,7 +116,7 @@ def trino_command():
         "-cp", "/opt/trino/lib/*", "io.trino.server.TrinoServer"])
 
 
-def start_jupyter(password):
+def start_jupyter(password, public_port):
     from jupyter_server.auth import passwd
 
     WORK.mkdir(parents=True, exist_ok=True)
@@ -123,19 +127,24 @@ def start_jupyter(password):
     cfg.mkdir(parents=True, exist_ok=True)
     (cfg / "jupyter_server_config.py").write_text(jupyter_config(passwd(password)), encoding="utf-8")
     env = {k: v for k, v in os.environ.items() if k != "JUPYTER_PASSWORD"}  # kernels must not see the password
-    env.update(TRINO_HOST="127.0.0.1", TRINO_PORT=str(TRINO_PORT), TRINO_SCHEME="http")
+    # notebooks query through the proxy (not Trino directly) so they get the same SQL compatibility as external clients
+    env.update(TRINO_HOST="127.0.0.1", TRINO_PORT=str(public_port), TRINO_SCHEME="http")
     return subprocess.Popen(["jupyter", "lab"], env=env, cwd=str(WORK))
 
 
 def main():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import sqlshim
+
     password = setting("JUPYTER_PASSWORD")
     enabled, reason = jupyter_decision(setting("DEBUG"), password)
     print("[launch] jupyter: %s (%s)" % ("ON at %s" % BASE_URL if enabled else "OFF", reason), flush=True)
     public_port = os.environ.get("PORT") or "8080"
+    sqlshim.start(SHIM_PORT, ("127.0.0.1", TRINO_PORT))
     procs = {"trino": subprocess.Popen(trino_command())}
     if enabled:
         try:
-            procs["jupyter"] = start_jupyter(password)
+            procs["jupyter"] = start_jupyter(password, public_port)
         except Exception as exc:  # Trino must keep serving even if Jupyter cannot start
             print("[launch] jupyter failed to start: %s" % type(exc).__name__, flush=True)
             enabled = False
