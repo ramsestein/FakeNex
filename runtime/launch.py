@@ -63,7 +63,7 @@ LANDING = ("<!doctype html><meta charset=utf-8><title>FakeNex</title>"
 
 def caddyfile(port, jupyter):
     if jupyter:
-        root = "\thandle / {\n\t\tredir %s/ 302\n\t}\n\thandle %s* {\n\t\treverse_proxy 127.0.0.1:%d\n\t}\n" % (BASE_URL, BASE_URL, JUPYTER_PORT)
+        root = "\thandle / {\n\t\tredir * %s/ 302\n\t}\n\thandle %s* {\n\t\treverse_proxy 127.0.0.1:%d\n\t}\n" % (BASE_URL, BASE_URL, JUPYTER_PORT)
     else:  # the Trino web UI is disabled, so give the root a useful page instead of "Web Interface is Disabled"
         root = "\thandle / {\n\t\theader Content-Type \"text/html; charset=utf-8\"\n\t\trespond `%s` 200\n\t}\n" % LANDING
     return ("{\n\tadmin off\n\tauto_https off\n\tpersist_config off\n\tservers {\n\t\ttrusted_proxies static private_ranges\n\t}\n}\n"

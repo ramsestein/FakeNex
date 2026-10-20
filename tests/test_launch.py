@@ -41,7 +41,8 @@ class LaunchTests(unittest.TestCase):
         on, off = launch.caddyfile("8080", True), launch.caddyfile("8080", False)
         self.assertIn("handle /jupyter*", on)
         self.assertIn("127.0.0.1:8888", on)
-        self.assertIn("redir /jupyter/ 302", on)  # root opens the notebook
+        # explicit "*" matcher: without it Caddy reads a first argument starting with "/" as a path matcher, not as the target
+        self.assertIn("redir * /jupyter/ 302", on)  # root opens the notebook
         self.assertNotIn("/jupyter", off)
         self.assertNotIn("8888", off)
         self.assertIn("respond `", off)  # root shows the landing page instead of Trino's "disabled" page
