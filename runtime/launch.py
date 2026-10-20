@@ -52,10 +52,22 @@ def jupyter_decision(debug, password):
     return True, "enabled"
 
 
+LANDING = ("<!doctype html><meta charset=utf-8><title>FakeNex</title>"
+           "<body style='font-family:sans-serif;max-width:42em;margin:3em auto;line-height:1.5'>"
+           "<h1>FakeNex</h1><p>Trino con el dialecto de Athena sobre datos cl&iacute;nicos <b>sint&eacute;ticos</b> (solo lectura).</p>"
+           "<ul><li>API: <code>POST /v1/statement</code> (cat&aacute;logo <code>awsdatacatalog</code>, esquema <code>datascope_gestor_prod</code>)</li>"
+           "<li>Host <code>fakenex.sliplane.app</code>, puerto 443, https, cualquier usuario, sin contrase&ntilde;a</li>"
+           "<li>Gu&iacute;a de conexi&oacute;n: <code>docs/CONECTAR.md</code> del repositorio</li></ul>"
+           "<p>El Jupyter integrado est&aacute; desactivado en este despliegue (requiere <code>DEBUG=true</code> y una contrase&ntilde;a fuerte).</p>")
+
+
 def caddyfile(port, jupyter):
-    jup = "\thandle %s* {\n\t\treverse_proxy 127.0.0.1:%d\n\t}\n" % (BASE_URL, JUPYTER_PORT) if jupyter else ""
+    if jupyter:
+        root = "\thandle / {\n\t\tredir %s/ 302\n\t}\n\thandle %s* {\n\t\treverse_proxy 127.0.0.1:%d\n\t}\n" % (BASE_URL, BASE_URL, JUPYTER_PORT)
+    else:  # the Trino web UI is disabled, so give the root a useful page instead of "Web Interface is Disabled"
+        root = "\thandle / {\n\t\theader Content-Type \"text/html; charset=utf-8\"\n\t\trespond `%s` 200\n\t}\n" % LANDING
     return ("{\n\tadmin off\n\tauto_https off\n\tpersist_config off\n\tservers {\n\t\ttrusted_proxies static private_ranges\n\t}\n}\n"
-            ":%s {\n%s\thandle {\n\t\treverse_proxy 127.0.0.1:%d\n\t}\n}\n" % (port, jup, TRINO_PORT))
+            ":%s {\n%s\thandle {\n\t\treverse_proxy 127.0.0.1:%d\n\t}\n}\n" % (port, root, TRINO_PORT))
 
 
 def jupyter_config(password_hash):

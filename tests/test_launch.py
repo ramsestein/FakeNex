@@ -41,7 +41,11 @@ class LaunchTests(unittest.TestCase):
         on, off = launch.caddyfile("8080", True), launch.caddyfile("8080", False)
         self.assertIn("handle /jupyter*", on)
         self.assertIn("127.0.0.1:8888", on)
+        self.assertIn("redir /jupyter/ 302", on)  # root opens the notebook
         self.assertNotIn("/jupyter", off)
+        self.assertNotIn("8888", off)
+        self.assertIn("respond `", off)  # root shows the landing page instead of Trino's "disabled" page
+        self.assertNotIn("`", launch.LANDING)
         for cfg in (on, off):
             self.assertIn("127.0.0.1:8081", cfg)
             self.assertIn("trusted_proxies static private_ranges", cfg)  # keep X-Forwarded-Proto from the platform proxy
