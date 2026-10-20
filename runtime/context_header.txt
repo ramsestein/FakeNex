@@ -1,0 +1,23 @@
+=== NOTA DE ENTORNO FAKENEX (añadida al servir este documento; lo que viene después es el documento original, sin cambios) ===
+
+Estás consultando FakeNex: un Trino 483 con datos SINTÉTICOS (no son pacientes reales) y el mismo esquema que describe este
+documento (31 tablas en awsdatacatalog.datascope_gestor_prod). Diferencias con lo que dice el documento:
+
+1. UNNEST: los patrones `CROSS JOIN UNNEST(cr.sections) AS u(sec)` y `WITH ORDINALITY AS u(sec, section_pos)` que aparecen
+   abajo FALLAN en este Trino ("Column alias list has 1 entries but 'u' has 3 columns available"), porque un UNNEST de
+   array(row(...)) devuelve una columna por campo. Usa en su lugar:
+     CROSS JOIN UNNEST(cr.sections) AS sec                     -- y luego sec.section_id, sec.section_text
+     CROSS JOIN UNNEST(cr.sections) AS u(section_id, section_index, section_text)
+     CROSS JOIN UNNEST(cr.sections) WITH ORDINALITY AS u(section_id, section_index, section_text, section_pos)
+2. Volúmenes y cobertura: los recuentos, rangos de fechas y porcentajes que cita el documento describen el hospital real. En
+   FakeNex hay unos 2.100 pacientes, episodios de 2018 a 2025 e informes de texto solo para unos 1.580 pacientes. No uses las
+   cifras del documento como valores esperados.
+3. Solo lectura: DROP, INSERT, CREATE, etc. dan "Access Denied". Límites: 384 MB por consulta, 10 min, 4 consultas a la vez.
+4. Cómo consultar: POST https://fakenex.sliplane.app/v1/statement con la cabecera X-Trino-User (cualquier valor) y el SQL en el
+   cuerpo, siguiendo los nextUri; o descarga el cliente con GET https://fakenex.sliplane.app/tool (un solo fichero Python, sin
+   dependencias) y úsalo: python fakenex_query.py "SELECT ...". La guía completa está en GET /guide.
+5. Usa siempre el prefijo datascope_gestor_prod.<tabla>, añade LIMIT o agrega para no devolver miles de filas, y descubre el
+   esquema con SHOW TABLES / DESCRIBE datascope_gestor_prod.<tabla> en lugar de suponer columnas.
+
+=== FIN DE LA NOTA DE ENTORNO ===
+

@@ -1,4 +1,4 @@
-# Secrets and local data must never reach the image or the repo
+﻿# Secrets and local data must never reach the image or the repo
 .env
 .env.*
 .git
@@ -11,5 +11,4 @@ tests
 **/__pycache__
 *.pyc
 README.md
-docs
 runtime/__pycache__

@@ -156,7 +156,12 @@ notebook: `q("SELECT ...")` devuelve un DataFrame y `%%sql` funciona si jupysql 
   No dejes `DEBUG=true` en producción si no lo necesitas.
 - **Estado:** el lanzador tiene tests unitarios (`tests/test_launch.py`); el build de la imagen con Python, Caddy y Jupyter no he
   podido probarlo en local (Docker no respondía), se comprueba en producción.
-- Cómo conectar tu propio Jupyter o VSCode a la API: [docs/CONECTAR.md](docs/CONECTAR.md).
+- Cómo conectar tu propio Jupyter, VSCode o un agente LLM (Claude Code, Codex...) a la API: [docs/CONECTAR.md](docs/CONECTAR.md).
+- **Endpoints públicos sin autenticación** (texto plano, servidos por Caddy desde la imagen): `/tool` (cliente `tools/fakenex_query.py`),
+  `/context` (el documento de contexto **completo**, con una nota de entorno delante que corrige el `UNNEST`) y `/guide`
+  (`docs/CONECTAR.md`). Así un LLM solo necesita la URL del servicio. **`/context` publica el documento original**, que procede del
+  hospital (volúmenes y notas operativas): es una decisión del propietario; para retirarlo, quita su entrada de `PUBLIC_ROUTES` en
+  `runtime/launch.py`. Ojo: cualquier cambio en `docs/`, `tools/` o `runtime/context_header.txt` reconstruye y redespliega el servicio.
 
 ### Publicar en GitHub: qué entra y qué no
 

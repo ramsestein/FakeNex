@@ -34,3 +34,6 @@ jobs:
         run: |
           for i in $(seq 1 60); do curl -fs http://localhost:8080/v1/info | grep -q '"starting":false' && break; sleep 2; done
           python -m datanex_fake.trino_check
+          for p in tool context guide; do curl -fs "http://localhost:8080/$p" -o "/tmp/$p.txt" && test -s "/tmp/$p.txt"; done
+          head -1 /tmp/context.txt | grep -q "NOTA DE ENTORNO FAKENEX"
+          python /tmp/tool.txt "SELECT count(*) FROM datascope_gestor_prod.episodes" --url http://localhost:8080

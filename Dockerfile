@@ -12,6 +12,12 @@ COPY context_2026-09-09.txt .
 COPY data/text data/text
 RUN python -m datanex_fake --patients 2000 --seed 42 --out /gen/csv
 RUN python -m datanex_fake.trino_export --context context_2026-09-09.txt --data /gen/csv --text data/text --out /gen/trino
+# plain-text files served publicly by the proxy: /tool (query client), /context (data dictionary + environment note), /guide
+COPY runtime/context_header.txt runtime/context_header.txt
+COPY tools/fakenex_query.py tools/fakenex_query.py
+COPY docs/CONECTAR.md docs/CONECTAR.md
+RUN mkdir -p /gen/public && cat runtime/context_header.txt context_2026-09-09.txt > /gen/public/context.txt \
+    && cp tools/fakenex_query.py /gen/public/tool.txt && cp docs/CONECTAR.md /gen/public/guide.txt
 
 # ---------------------------------------------------------------- 2. slim Trino + metastore (official image used only as a jar source)
 FROM trinodb/trino:483 AS build
@@ -42,6 +48,7 @@ COPY --from=build /opt/trino-cli.jar /opt/trino-cli.jar
 COPY --from=build /tmp/etc /etc/trino
 COPY --from=build /tmp/etc/resource-groups.properties /opt/trino/etc/resource-groups.properties
 COPY --from=build /data /data
+COPY --from=gen /gen/public /opt/public
 COPY runtime/launch.py /opt/launch.py
 COPY --chown=65532:65532 jupyter/startup.py /home/app/.ipython/profile_default/startup/00-datanex.py
 COPY jupyter/notebooks/ /opt/notebooks/

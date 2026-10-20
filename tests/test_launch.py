@@ -51,6 +51,16 @@ class LaunchTests(unittest.TestCase):
             self.assertIn("127.0.0.1:8081", cfg)
             self.assertIn("trusted_proxies static private_ranges", cfg)  # keep X-Forwarded-Proto from the platform proxy
 
+    def test_public_routes_exist_in_both_modes(self):
+        for jupyter in (True, False):
+            cfg = launch.caddyfile("8080", jupyter)
+            for route, name in launch.PUBLIC_ROUTES.items():
+                self.assertIn("handle %s {" % route, cfg)
+                self.assertIn("rewrite * /%s" % name, cfg)
+            self.assertIn("root * /opt/public", cfg)
+            self.assertIn("file_server", cfg)
+        self.assertEqual(set(launch.PUBLIC_ROUTES), {"/tool", "/context", "/guide"})
+
     def test_jupyter_config_is_valid_python_with_base_url(self):
         cfg = launch.jupyter_config("argon2:$hash")
         compile(cfg, "jupyter_server_config.py", "exec")
