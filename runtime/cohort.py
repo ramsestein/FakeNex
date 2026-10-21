@@ -32,7 +32,7 @@ except ImportError:  # imported as part of a package
 
 SCHEMA = "datascope_gestor_prod"
 CATALOG = "awsdatacatalog"
-MIN_RESULTS = 5
+MIN_RESULTS = 10
 NEW_CASES = 10
 ID_BASE = grow.ID_BASE
 WAREHOUSE = os.environ.get("FAKENEX_WAREHOUSE", "/data/warehouse/" + SCHEMA)
