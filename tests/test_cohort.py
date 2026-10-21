@@ -123,6 +123,18 @@ class SqlTests(unittest.TestCase):
         self.assertFalse(cohort.hits_encoding_trap([P.Pred("episodes", "episode_type_ref", "eq", "ñ")]))
 
 
+class CaseInsensitiveTests(unittest.TestCase):
+    def test_lower_makes_string_filters_ignore_case(self):
+        preds, _, _ = extract(f"SELECT 1 FROM {D}.diagnostics WHERE lower(diag_descr) LIKE '%dengue%' AND code = 'A90'")
+        like = next(p for p in preds if p.op == "like")
+        eq = next(p for p in preds if p.op == "eq")
+        self.assertTrue(like.ci)
+        self.assertFalse(eq.ci)
+        self.assertTrue(P.satisfies(like, "DENGUE CLASICO", "varchar"))
+        self.assertFalse(P.satisfies(eq, "a90", "varchar"))
+        self.assertIn("lower(", cohort.grow.pred_sql(like))
+
+
 class AugmenterTests(unittest.TestCase):
     def aug(self, probe=None, raises=None):
         a = cohort.Augmenter(("x", 1), log=lambda m: None, now=NOW)

@@ -82,9 +82,13 @@ def pred_sql(p):
     if isinstance(p.value, dt.datetime):
         return None
     q = lambda v: _q(v) if isinstance(v, str) else str(v)
+    if p.ci and p.op in ("eq", "in", "like"):  # lower()/upper() in the query: look for the real values ignoring case
+        c = 'lower("%s")' % p.column
+        q = lambda v: "lower(%s)" % _q(v) if isinstance(v, str) else str(v)
+    rx = "(?i)" if p.ci else ""
     return {"eq": lambda: "%s = %s" % (c, q(p.value)), "ne": lambda: "%s <> %s" % (c, q(p.value)),
-            "in": lambda: "%s IN (%s)" % (c, ", ".join(q(x) for x in p.value)), "like": lambda: "%s LIKE %s" % (c, _q(p.value)),
-            "regex": lambda: "regexp_like(%s, %s)" % (c, _q(p.value)), "ge": lambda: "%s >= %s" % (c, p.value),
+            "in": lambda: "%s IN (%s)" % (c, ", ".join(q(x) for x in p.value)), "like": lambda: "%s LIKE %s" % (c, q(p.value)),
+            "regex": lambda: "regexp_like(%s, %s)" % (c, _q(rx + p.value)), "ge": lambda: "%s >= %s" % (c, p.value),
             "gt": lambda: "%s > %s" % (c, p.value), "le": lambda: "%s <= %s" % (c, p.value), "lt": lambda: "%s < %s" % (c, p.value),
             "isnull": lambda: "%s IS NULL" % c, "notnull": lambda: "%s IS NOT NULL" % c}.get(p.op, lambda: None)()
 

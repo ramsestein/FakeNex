@@ -7,6 +7,7 @@ LIKE, regexp_like, IS [NOT] NULL. Anything else (OR, NOT of other things, column
 be inverted) is ignored: the query still runs, it just gets no help for that condition.
 """
 import datetime as dt
+import dataclasses
 import re
 from dataclasses import dataclass
 
@@ -23,9 +24,11 @@ class Pred:
     column: str
     op: str          # eq ne in nin ge gt le lt like regex isnull notnull
     value: object = None
+    ci: bool = False  # the column was wrapped in lower()/upper(): string comparisons ignore case
 
     def key(self):
-        return "%s.%s %s %r" % (self.table, self.column, self.op, self.value if not isinstance(self.value, (list, tuple)) else tuple(self.value))
+        return "%s.%s %s %r%s" % (self.table, self.column, self.op, self.value if not isinstance(self.value, (list, tuple)) else tuple(self.value),
+                                  " ci" if self.ci else "")
 
 
 class NotConst(Exception):
@@ -209,12 +212,30 @@ def _conjuncts(node):
         yield node
 
 
+def _has_case(node):
+    while isinstance(node, (exp.Paren, exp.Lower, exp.Upper, exp.Trim, exp.Coalesce, exp.Cast)):
+        if isinstance(node, (exp.Lower, exp.Upper)):
+            return True
+        node = node.this
+    return False
+
+
 def _preds_of(node, scope, columns, ctypes, now):
+    state = {"ci": False}
+    out = _preds_raw(node, scope, columns, ctypes, now, state)
+    if state["ci"]:
+        out = [dataclasses.replace(p, ci=True) if p.op in ("eq", "ne", "in", "nin", "like", "regex") else p for p in out]
+    return out
+
+
+def _preds_raw(node, scope, columns, ctypes, now, state):
     def target(expr):
         u = _unwrap(expr)
         if not u:
             return None
         r = _resolve(u[0], scope, columns)
+        if r:
+            state["ci"] = _has_case(expr)
         return (r[0], r[1], u[1], u[2]) if r else None
 
     try:
@@ -338,6 +359,13 @@ def satisfies(pred, value, ctype):
         return value is not None
     if value is None:
         return False
+    if pred.ci and isinstance(value, str):
+        value = value.lower()
+        if isinstance(pv, str) and op in ("eq", "ne", "like"):
+            pv = pv.lower()
+        elif op in ("in", "nin"):
+            pv = tuple(x.lower() if isinstance(x, str) else x for x in pv)
+    flags = re.I if pred.ci else 0
     try:
         if op in ("ge", "gt", "le", "lt", "eq", "ne", "in", "nin") and (ctype == "date" or ctype.startswith("timestamp") or isinstance(pv, dt.datetime)):
             v = _to_dt(value)
@@ -368,7 +396,7 @@ def satisfies(pred, value, ctype):
         if op == "like":
             return bool(_like_regex(pv).match(str(v)))
         if op == "regex":
-            return re.search(pv, str(v)) is not None
+            return re.search(pv, str(v), flags) is not None
     except (NotConst, TypeError, re.error):
         return False
     return False
