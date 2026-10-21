@@ -408,25 +408,36 @@ def extract(tree, columns, ctypes, now):
         for c in conds:
             inner = c.this if isinstance(c, exp.Paren) else c
             if isinstance(inner, exp.Or):
-                branches, dropped = [], False
+                raw = []
                 for b in _or_branches(inner):
                     try:
                         bp = [p for cc in _conjuncts(b) for p in _preds_of(cc, scope, columns, ctypes, now)]
-                        check_plausible(bp, ctypes, now)
                     except Implausible:
-                        dropped = True  # an impossible alternative is just not generated
-                        continue
-                    if bp:
-                        branches.append(tuple(dict.fromkeys(bp)))
-                if branches:
-                    alts.append(tuple(branches))
-                elif dropped:
-                    raise Implausible("every alternative of an OR asks for impossible values")
+                        bp = None  # an impossible alternative (e.g. a date in year 30000)
+                    raw.append(bp)
+                alts.append(raw)
             else:
                 preds += _preds_of(c, scope, columns, ctypes, now)
     preds = list(dict.fromkeys(preds))
     check_plausible(preds, ctypes, now)
-    return preds, tables, list(dict.fromkeys(alts))
+    kept = []
+    for raw in alts:  # a branch is checked together with the common filters: "sex = 1 AND (parto OR neumonia)" keeps only neumonia
+        branches, dropped = [], False
+        for bp in raw:
+            try:
+                if bp is None:
+                    raise Implausible("impossible alternative")
+                check_plausible(preds + bp, ctypes, now)
+            except Implausible:
+                dropped = True
+                continue
+            if bp:
+                branches.append(tuple(dict.fromkeys(bp)))
+        if branches:
+            kept.append(tuple(branches))
+        elif dropped:
+            raise Implausible("every alternative of an OR asks for impossible values")
+    return preds, tables, list(dict.fromkeys(kept))
 
 
 def check_plausible(preds, ctypes, now):
@@ -437,6 +448,9 @@ def check_plausible(preds, ctypes, now):
             days = abs(p.value[3]) * {"minute": 1 / 1440, "hour": 1 / 24, "day": 1, "week": 7, "month": 30, "year": 365}.get(p.value[1], 1)
             if days > 3650:
                 raise Implausible("%s.%s: a span of %s %ss is not a clinical duration" % (p.table, p.column, p.value[3], p.value[1]))
+            op, n = p.value[2], p.value[3]
+            if (op == "lt" and n <= 0) or (op in ("le", "eq") and n < 0):
+                raise Implausible("%s: %s cannot end before %s starts (negative duration)" % (p.table, p.column, p.value[0]))
             continue
         dts = [v for v in (p.value if isinstance(p.value, (tuple, list)) else (p.value,)) if isinstance(v, dt.datetime)]
         if dts and ((p.op in ("ge", "gt", "eq") and dts[0] > now) or (p.op == "in" and all(v > now for v in dts))):
@@ -466,6 +480,141 @@ def check_plausible(preds, ctypes, now):
                 raise Implausible("%s.birth_date: no value implies an age between 0 and %d" % (table, MAX_AGE))
         if lo > hi:
             raise Implausible("%s: the filters imply an age above %d years or a birth date in the future" % (table, MAX_AGE))
+    _check_measures(preds)
+    _check_sex_age(preds, now)
+
+
+# ------------------------------------------------------------------ physiology
+# Absolute limits of what a living (or just deceased) patient can show: much wider than normal ranges, so rare extremes a clinician may
+# legitimately look for (K 9, Na 105, T 33) are accepted, and impossible ones (creatinine < 0, K 50, T 60) are not.
+LAB_LIMITS = {
+    "LAB110": ("urea", 0, 1000), "LAB120": ("creatinina", 0, 40), "LAB130": ("sodio", 80, 220), "LAB131": ("potasio", 0.5, 15),
+    "LAB140": ("glucosa", 0, 3000), "LAB150": ("alanina aminotransferasa (alt)", 0, 50000), "LAB151": ("aspartato aminotransferasa (ast)", 0, 50000),
+    "LAB152": ("bilirrubina total", 0, 80), "LAB153": ("albúmina", 0, 10), "LAB160": ("proteína c reactiva", 0, 1000),
+    "LAB161": ("procalcitonina", 0, 1000), "LAB162": ("lactato", 0, 40), "LAB1200": ("hemoglobina", 0, 30),
+    "LAB1300": ("leucocitos recuento", 0, 1000), "LAB1301": ("plaquetas recuento", 0, 5000), "LAB1100": ("tiempo de protrombina segundos", 0, 300),
+    "LAB1101": ("tiempo de tromboplastina parcial", 0, 500), "LAB1102": ("fibrinogeno", 0, 2000), "LAB1173": ("inr", 0, 30),
+    "LAB1180": ("dímero d", 0, 200000), "LAB170": ("troponina t ultrasensible", 0, 200000), "LAB171": ("nt-probnp", 0, 300000),
+    "LAB180": ("hemoglobina glicosilada (hba1c)", 2, 25), "LAB190": ("ph arterial", 6.3, 8.0), "LAB191": ("pco2 arterial", 5, 250),
+    "LAB192": ("po2 arterial", 0, 800), "LAB193": ("bicarbonato", 0, 80),
+}
+RC_LIMITS = {
+    "FC": ("frecuencia cardíaca", 0, 350), "TAS": ("tensión arterial sistólica", 0, 350), "TAD": ("tensión arterial diastólica", 0, 250),
+    "TEMP": ("temperatura", 10, 47), "PULSIOX": ("saturación de oxígeno (pulsioximetría)", 0, 100), "FR": ("frecuencia respiratoria", 0, 100),
+    "FIO2": ("fracción inspirada de oxígeno", 21, 100), "PESO": ("peso", 0.3, 600),
+}
+MEASURE_TABLES = {"labs": ("lab_sap_ref", "lab_descr", LAB_LIMITS), "rc": ("rc_sap_ref", "rc_descr", RC_LIMITS)}
+
+
+def _feasible(preds, lo, hi):
+    """Is there a value in [lo, hi] that satisfies every numeric predicate?"""
+    for p in preds:
+        vals = p.value if isinstance(p.value, (tuple, list)) else (p.value,)
+        if p.op in ("eq", "in"):
+            if not any(isinstance(v, (int, float)) and lo <= v <= hi for v in vals):
+                return False
+        elif p.op in ("gt", "ge") and isinstance(p.value, (int, float)):
+            if p.value > hi or (p.op == "gt" and p.value == hi):
+                return False
+            lo = max(lo, p.value)
+        elif p.op in ("lt", "le") and isinstance(p.value, (int, float)):
+            if p.value < lo or (p.op == "lt" and p.value == lo):
+                return False
+            hi = min(hi, p.value)
+    return lo <= hi
+
+
+def _check_measures(preds):
+    """Lab results and vital signs: physiologically impossible values (negative creatinine, K 50, T 60 ºC, SBP < 0) are rejected."""
+    groups = {}
+    for p in preds:
+        if p.table in MEASURE_TABLES:
+            groups.setdefault((p.table, p.alias), []).append(p)
+    for (table, _), ps in groups.items():
+        code_col, descr_col, limits = MEASURE_TABLES[table]
+        nums = [p for p in ps if p.column == "result_num"]
+        if not nums:
+            continue
+        ids = [p for p in ps if p.column in (code_col, descr_col)]
+        known = [k for k, (descr, _lo, _hi) in limits.items()
+                 if ids and all(satisfies(p, k if p.column == code_col else descr, "varchar")
+                                or (p.column == descr_col and satisfies(p, descr.capitalize(), "varchar")) for p in ids)]
+        if known:
+            if not any(_feasible(nums, limits[k][1], limits[k][2]) for k in known):
+                names = ", ".join(sorted({limits[k][0] for k in known}))
+                raise Implausible("%s.result_num: impossible value for %s" % (table, names))
+        elif not _feasible(nums, 0, float("inf")):
+            raise Implausible("%s.result_num: lab results and vital signs cannot be negative" % table)
+
+
+# ------------------------------------------------------------------ sex / age vs diagnosis
+# (ICD-10 prefixes, sexes that can have them, (min age, max age) at diagnosis). The data window is about 9 years long (2018 to
+# today), so the age at diagnosis of a patient is at most 9 years below the age today.
+DX_RULES = [
+    (("O", "Z3A", "Z33", "Z34", "Z35", "Z36", "Z37", "Z39"), {2, 3, -1}, (9, 60), "embarazo / parto"),
+    (("C51", "C52", "C53", "C54", "C55", "C56", "C57", "C58", "N70", "N71", "N72", "N73", "N74", "N75", "N76", "N77", "N80", "N81", "N82",
+      "N83", "N84", "N85", "N86", "N87", "N88", "N89", "N90", "N91", "N92", "N93", "N94", "N95", "N96", "N97", "N98", "D25", "D26", "D27"),
+     {2, 3, -1}, (0, MAX_AGE), "patología genital femenina"),
+    (("C60", "C61", "C62", "C63", "N40", "N41", "N42", "N43", "N44", "N45", "N46", "N47", "N48", "N49", "N50", "N51", "N52", "N53", "D29"),
+     {1, 3, -1}, (0, MAX_AGE), "patología genital masculina"),
+    (("C61", "N40"), {1, 3, -1}, (25, MAX_AGE), "próstata"),
+    (("G30",), None, (30, MAX_AGE), "enfermedad de Alzheimer"),
+    (("P", "Z38"), None, (0, 1), "patología perinatal"),
+]
+DATA_YEARS = 9
+
+
+def _code_examples(p, rng):
+    vals = p.value if isinstance(p.value, (tuple, list)) else (p.value,)
+    if p.op in ("eq", "in"):
+        return [str(v).upper() for v in vals]
+    if p.op == "like":
+        head = re.split(r"[%_]", p.value, 1)[0]
+        return [head.upper()] if head else []
+    if p.op == "regex":
+        out = {regex_example(p.value, rng) for _ in range(8)}
+        return [x.upper() for x in out if x]
+    return []
+
+
+def _check_sex_age(preds, now):
+    import random as _random
+    sex = [p for p in preds if p.table == "demographics" and p.column == "sex"]
+    allowed_sex = {s for s in (1, 2, 3, -1) if all(satisfies(p, s, "integer") for p in sex)}
+    births = [p for p in preds if p.column == "birth_date" and isinstance(p.value, dt.datetime)]
+    blo, bhi = _add_months(now, -12 * MAX_AGE), now
+    for p in births:
+        if p.op in ("ge", "gt"):
+            blo = max(blo, p.value)
+        elif p.op in ("le", "lt"):
+            bhi = min(bhi, p.value)
+        elif p.op == "eq":
+            blo, bhi = max(blo, p.value), min(bhi, p.value)
+    age_min, age_max = (now - bhi).days / 365.25, (now - blo).days / 365.25  # age today
+    rng = _random.Random(7)
+    for p in preds:
+        if p.table not in ("diagnostics", "health_issues") or p.column != "code":
+            continue
+        examples = _code_examples(p, rng)
+        if not examples:
+            continue
+        reasons = []
+        for code in examples:
+            why = None
+            for prefixes, sexes, (amin, amax), name in DX_RULES:
+                if not code.startswith(prefixes):
+                    continue
+                if sexes is not None and not (allowed_sex & sexes):
+                    why = "%s en %s" % (name, "hombres" if allowed_sex <= {1} else "mujeres")
+                elif age_max < amin or age_min - DATA_YEARS > amax:
+                    why = "%s con una edad de %d-%d años" % (name, int(age_min), int(age_max))
+                if why:
+                    break
+            if why is None:
+                break  # at least one matching code is possible
+            reasons.append(why)
+        else:
+            raise Implausible("%s.code: %s no es posible" % (p.table, reasons[0]))
 
 
 # ------------------------------------------------------------------ satisfaction and solving

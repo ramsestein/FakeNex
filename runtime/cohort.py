@@ -189,6 +189,9 @@ class Augmenter:
         client = TrinoClient(self.upstream, deadline=time.monotonic() + self.budget)
         columns, ctypes = self._get_schema(client)
         tree = sqlglot.parse_one(sql, read="trino")
+        if any(s.args.get("having") is not None or s.args.get("qualify") is not None for s in tree.find_all(exp.Select)):
+            # "patients with more than 40 admissions": an aggregate condition cannot be built row by row
+            return Result(sql, 0, "aggregate condition (HAVING): not generated")
         import datetime as dt
         now = self.now or dt.datetime.now().replace(microsecond=0)
         try:

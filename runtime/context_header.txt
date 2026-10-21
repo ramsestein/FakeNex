@@ -27,7 +27,9 @@ escritos. Diferencias con lo que dice el documento:
    tablas crecen con el uso. No actúa sin filtros, con filtros por patient_ref/episode_ref concretos ni con filtros con acento sobre
    las columnas doble-codificadas de micro y lab_microbiologia (ahí el cero es el comportamiento real). Los filtros sobre el contenido
    del texto de los informes no se cumplen por construcción. Tampoco se generan pacientes para filtros imposibles (edad de más de 120 años,
-   fechas fuera de 1880-2100, valores numéricos absurdos): ahí la consulta devuelve su resultado real.
+   fechas fuera de 1880-2100, valores numéricos absurdos, pacientes del futuro, combinaciones clínicamente imposibles como un parto en un
+   hombre o Alzheimer en un niño, valores fisiológicamente imposibles como creatinina negativa o temperatura de 60 ºC, duraciones negativas)
+   ni para condiciones sobre agregados (HAVING): ahí la consulta devuelve su resultado real.
 
 === FIN DE LA NOTA DE ENTORNO ===
 

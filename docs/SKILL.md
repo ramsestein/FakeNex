@@ -136,9 +136,14 @@ añade a la base**; después ejecuta tu consulta tal cual, sin modificarla. Así
 - **Valores absurdos, rechazados:** si los filtros piden algo que no puede existir —edad superior a 120 años o fecha de nacimiento futura
   (`date_diff('year', birth_date, current_date) > 30000`), **pacientes del futuro** (fechas posteriores a hoy en un `>=`, `>` o `=`; los generados nunca
   tienen fechas posteriores a hoy), fechas fuera de 1880–2100 o magnitudes no clínicas en valores numéricos
-  (`result_num > 1e12`)— no se genera nada y la consulta devuelve su resultado real (normalmente vacío). Una rama imposible de un `OR` se descarta
+  (`result_num > 1e12`)— no se genera nada y la consulta devuelve su resultado real (normalmente vacío). También se rechazan las
+  **combinaciones clínicamente imposibles**: diagnósticos de embarazo/parto o genitales femeninos en hombres, de próstata o genitales masculinos
+  en mujeres, Alzheimer antes de los 30 años, partos fuera de 9–60 años, patología perinatal (`P*`) en adultos; **valores fisiológicamente
+  imposibles** de laboratorio y constantes (creatinina negativa, potasio > 15, temperatura > 47 ºC, TAS negativa; cualquier resultado negativo) y
+  **duraciones negativas** (`date_diff('day', start_date, end_date) < 0`). Los extremos raros pero reales (potasio 9, sodio 105, cáncer de mama en
+  hombres) sí se generan. Una rama imposible de un `OR` se descarta
   y se generan las demás. Los filtros de edad con `date_diff('year', ...)` o `year(current_date) - year(birth_date)` sí se entienden
-  (se traducen a `birth_date`).
+  (se traducen a `birth_date`). Las condiciones sobre agregados (`HAVING count(*) > 40`) no se generan.
 - **Efectos que debes tener en cuenta:** un vacío casi nunca aparece (cualquier filtro razonable con menos de 5 pacientes obtiene 10, aunque
   el valor no exista en la base real); los recuentos y agregados posteriores incluyen los pacientes generados (`patient_ref ≥ 1000000000`); y la
   consulta que genera tarda más (varios segundos) que las siguientes.

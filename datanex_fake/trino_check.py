@@ -108,6 +108,11 @@ BATTERY = [
     ("cohort completion: ICU stay > 30 days (date_diff over two columns)",
      "SELECT count(DISTINCT patient_ref) FROM datascope_gestor_prod.care_levels WHERE care_level_type_ref = 'ICU' AND date_diff('day', start_date, end_date) > 30",
      lambda r: r[0][0] >= 5),
+    ("cohort completion: male with a delivery diagnosis is not generated",
+     "SELECT count(DISTINCT d.patient_ref) FROM datascope_gestor_prod.diagnostics d JOIN datascope_gestor_prod.demographics p ON p.patient_ref = d.patient_ref "
+     "WHERE p.sex = 1 AND regexp_like(d.code, '^O8[0-4]')", lambda r: r[0][0] == 0),
+    ("cohort completion: negative creatinine is not generated",
+     "SELECT count(*) FROM datascope_gestor_prod.labs WHERE lab_sap_ref = 'LAB120' AND result_num < 0", lambda r: r[0][0] == 0),
     ("cohort completion: accent trap still returns 0",
      "SELECT count(*) FROM datascope_gestor_prod.lab_microbiologia WHERE micro_descr LIKE '%Eritr\u00f2cits%'", lambda r: r[0][0] == 0),
 ]

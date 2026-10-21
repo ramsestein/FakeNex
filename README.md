@@ -216,7 +216,11 @@ reconstruye desde la imagen. Los usuarios siguen sin poder escribir: solo escrib
   pacientes del futuro: los generados terminan siempre antes de hoy), fechas fuera de 1880–2100 y magnitudes no
   clínicas (|valor| > 1e7 en columnas `double`/`real`) lanzan `Implausible` (`predicates.check_plausible`): no se genera nada y la consulta se
   ejecuta tal cual. Los filtros de edad (`date_diff('year', birth_date, ...)`, `year(current_date) - year(birth_date)`) se traducen a
-  filtros sobre `birth_date`; una rama imposible de un `OR` se descarta.
+  filtros sobre `birth_date`; una rama imposible de un `OR` se descarta (se evalúa junto con los filtros comunes).
+- **Coherencia clínica** (`predicates._check_sex_age`, `_check_measures`): `DX_RULES` asocia prefijos CIE-10 a sexo y edad posibles (embarazo y
+  genital femenino solo en mujeres, próstata y genital masculino solo en hombres, Alzheimer ≥ 30, perinatal ≤ 1 año, parto 9–60; la edad en el
+  diagnóstico se acota con la ventana de datos de 9 años); `LAB_LIMITS`/`RC_LIMITS` fijan límites fisiológicos absolutos por código o
+  descripción y cualquier resultado negativo se rechaza; una duración `date_diff` negativa también. Sin `HAVING`/`QUALIFY`: no se genera.
 - **Desactivar:** variable de entorno `FAKENEX_COMPLETE=false` en el servicio.
 - **Decisión tomada (propietario):** se genera siempre que haya menos de 5 resultados, **incluso con 0 y aunque el valor no exista en la
   base real**. Por eso un vacío casi nunca llega al usuario, y un test que espere cero resultados dejará de verlos (salvo en los casos de

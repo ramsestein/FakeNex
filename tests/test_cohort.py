@@ -13,7 +13,7 @@ import sqlglot  # noqa: E402
 COLS = {
     "episodes": ["patient_ref", "episode_ref", "episode_type_ref", "start_date", "end_date", "load_date"],
     "diagnostics": ["patient_ref", "episode_ref", "diag_date", "code", "diag_descr", "class", "poa"],
-    "labs": ["patient_ref", "episode_ref", "extrac_date", "care_level_ref", "lab_descr", "result_num", "units"],
+    "labs": ["patient_ref", "episode_ref", "extrac_date", "care_level_ref", "lab_sap_ref", "lab_descr", "result_num", "units"],
     "exitus": ["patient_ref", "exitus_date"],
     "micro": ["patient_ref", "episode_ref", "method_descr", "micro_descr"],
     "clinical_reports_gestor": ["id", "creation_date", "type", "patient_ref", "episode_ref"],
@@ -156,6 +156,44 @@ class PlausibilityTests(unittest.TestCase):
         for sql in (f"SELECT 1 FROM {D}.episodes WHERE start_date <= timestamp '2041-01-01 00:00:00' AND episode_type_ref = 'HOSP'",
                     f"SELECT 1 FROM {D}.episodes WHERE start_date >= timestamp '2026-09-30 23:59:59'"):
             self.assertTrue(extract(sql)[0], sql)
+
+    def test_clinically_impossible_combinations_are_rejected(self):
+        dem = f"{D}.diagnostics d JOIN {D}.demographics p ON p.patient_ref = d.patient_ref"
+        for sql in (f"SELECT 1 FROM {dem} WHERE p.sex = 1 AND regexp_like(d.code, '^O8[0-4]')",
+                    f"SELECT 1 FROM {dem} WHERE p.sex = 2 AND d.code LIKE 'C61%'",
+                    f"SELECT 1 FROM {dem} WHERE date_diff('year', p.birth_date, current_date) < 5 AND d.code LIKE 'G30%'",
+                    f"SELECT 1 FROM {dem} WHERE date_diff('year', p.birth_date, current_date) > 80 AND regexp_like(d.code, '^O8[0-4]')",
+                    f"SELECT 1 FROM {dem} WHERE date_diff('year', p.birth_date, current_date) > 40 AND d.code LIKE 'P07%'",
+                    f"SELECT 1 FROM {D}.labs WHERE lab_sap_ref = 'LAB120' AND result_num < 0",
+                    f"SELECT 1 FROM {D}.labs WHERE lower(lab_descr) LIKE '%potasio%' AND result_num > 50",
+                    f"SELECT 1 FROM {D}.labs WHERE result_num < -1",
+                    f"SELECT 1 FROM {D}.care_levels c WHERE date_diff('day', c.start_date, c.end_date) < 0",
+                    f"SELECT 1 FROM {dem} WHERE p.sex = 1 AND (regexp_like(d.code, '^O8') OR d.code LIKE 'C56%')"):
+            with self.assertRaises(P.Implausible, msg=sql):
+                extract(sql)
+
+    def test_rare_but_possible_extremes_pass(self):
+        dem = f"{D}.diagnostics d JOIN {D}.demographics p ON p.patient_ref = d.patient_ref"
+        for sql in (f"SELECT 1 FROM {dem} WHERE p.sex = 2 AND regexp_like(d.code, '^O8[0-4]')",
+                    f"SELECT 1 FROM {dem} WHERE p.sex = 1 AND d.code LIKE 'C50%'",  # male breast cancer exists
+                    f"SELECT 1 FROM {dem} WHERE date_diff('year', p.birth_date, current_date) > 85 AND d.code LIKE 'G30%'",
+                    f"SELECT 1 FROM {dem} WHERE date_diff('year', p.birth_date, current_date) < 3 AND d.code LIKE 'P07%'",
+                    f"SELECT 1 FROM {D}.labs WHERE lab_sap_ref = 'LAB131' AND result_num > 9",
+                    f"SELECT 1 FROM {D}.labs WHERE lower(lab_descr) LIKE '%sodio%' AND result_num < 110",
+                    f"SELECT 1 FROM {D}.labs WHERE lab_descr = 'Troponina I' AND result_num > 50000",  # unknown lab: only sign is checked
+                    f"SELECT 1 FROM {D}.care_levels c WHERE date_diff('day', c.start_date, c.end_date) <= 0"):
+            self.assertTrue(extract(sql)[0], sql)
+        preds, _, alts = extract(f"SELECT 1 FROM {dem} WHERE p.sex = 1 AND (regexp_like(d.code, '^O8') OR d.code LIKE 'J18%')")
+        self.assertEqual(len(alts), 1)
+        self.assertEqual([p.value for br in alts[0] for p in br], ["J18%"])
+
+    def test_having_is_not_generated(self):
+        a = cohort.Augmenter(("x", 1), log=lambda m: None, now=NOW)
+        a._schema = (COLS, CT)
+        sql = f"SELECT count(*) FROM (SELECT patient_ref FROM {D}.episodes WHERE episode_type_ref = 'HOSP' GROUP BY 1 HAVING count(*) > 40)"
+        r = a.augment(sql)
+        self.assertEqual((r.sql, r.generated), (sql, 0))
+        self.assertIn("HAVING", r.note)
 
     def test_plausible_values_pass_and_one_impossible_branch_is_dropped(self):
         for sql in (f"SELECT 1 FROM {D}.demographics p WHERE date_diff('year', p.birth_date, current_date) >= 110",
