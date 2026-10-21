@@ -91,7 +91,8 @@ def pred_sql(p):
     rx = "(?i)" if p.ci else ""
     return {"eq": lambda: "%s = %s" % (c, q(p.value)), "ne": lambda: "%s <> %s" % (c, q(p.value)),
             "in": lambda: "%s IN (%s)" % (c, ", ".join(q(x) for x in p.value)), "like": lambda: "%s LIKE %s" % (c, q(p.value)),
-            "regex": lambda: "regexp_like(%s, %s)" % (c, _q(rx + p.value)), "ge": lambda: "%s >= %s" % (c, p.value),
+            "regex": lambda: "regexp_like(%s, %s)" % (c, _q(rx + p.value)),             "nlike": lambda: "%s NOT LIKE %s" % (c, q(p.value)), "nregex": lambda: "NOT regexp_like(%s, %s)" % (c, _q(rx + p.value)),
+            "ge": lambda: "%s >= %s" % (c, p.value),
             "gt": lambda: "%s > %s" % (c, p.value), "le": lambda: "%s <= %s" % (c, p.value), "lt": lambda: "%s < %s" % (c, p.value),
             "isnull": lambda: "%s IS NULL" % c, "notnull": lambda: "%s IS NOT NULL" % c}.get(p.op, lambda: None)()
 
@@ -121,9 +122,31 @@ def tbl(key):
 def group(preds, keyer):
     out = {}
     for p in preds:
-        if p.column not in KEEP_COLUMNS:
+        if p.column not in KEEP_COLUMNS and not p.neg:
             out.setdefault(keyer.key(p), {}).setdefault(SPAN if p.op == "span" else p.column, []).append(p)
     return out
+
+
+def forbid_groups(preds):
+    """{(group, table): [Pred]}: conjunctions of filters that NO row of the generated patient may satisfy (NOT EXISTS / NOT IN / anti-join)."""
+    out = {}
+    for p in preds:
+        if p.neg:
+            out.setdefault((p.neg, p.table), []).append(p)
+    return out
+
+
+UNREMOVABLE = {"episodes", "demographics"}  # a patient cannot lose these rows: if they violate a negation, the patient is not valid
+
+
+def violates(row, preds, ctypes_t):
+    for p in preds:
+        if p.op == "span":
+            if not span_ok(p, row):
+                return False
+        elif not P.satisfies(p, row.get(p.column), ctypes_t.get(p.column, "varchar")):
+            return False
+    return True
 
 
 def case_preds(common, alts, i, keyer):
@@ -131,7 +154,7 @@ def case_preds(common, alts, i, keyer):
     merged = {t: {c: list(ps) for c, ps in cols.items()} for t, cols in common.items()}
     for alt in alts:
         for p in alt[i % len(alt)]:
-            if p.column not in KEEP_COLUMNS:
+            if p.column not in KEEP_COLUMNS and not p.neg:
                 merged.setdefault(keyer.key(p), {}).setdefault(SPAN if p.op == "span" else p.column, []).append(p)
     return merged
 
@@ -457,8 +480,25 @@ class Grower:
             out.append(nd)
         return out
 
+    def enforce(self, new, pid, forbids):
+        """Removes the patient's rows that satisfy a forbidden group (NOT EXISTS / NOT IN / anti-join). False when a row that cannot be
+        removed (an episode, the demographics) violates it: that patient cannot answer the query."""
+        for (_neg, t), ps in forbids.items():
+            if t not in self.columns:
+                continue
+            ct = self.ctypes[t]
+            rows = new.get(t, [])
+            bad = {id(r) for r in rows if r.get("patient_ref") == pid and violates(r, ps, ct)}
+            if not bad:
+                continue
+            if t in UNREMOVABLE:
+                return False
+            new[t] = [r for r in rows if id(r) not in bad]
+        return True
+
     # -- main
-    def build(self, n, common, alts, batch):
+    def build(self, n, common, alts, batch, forbids=None):
+        forbids = forbids or {}
         sim = self.make_sim(batch)
         names = [k for k, m in MODULES.items() if m.get("inc70", 0) > 0 or k.startswith("birth_")] + ["am_visit"]
         out = {}
@@ -491,6 +531,8 @@ class Grower:
             ep = main["episode_ref"] if main else None
             win = (P._to_dt(main["start_date"]), P._to_dt(main.get("end_date") or main["start_date"])) if main and main.get("start_date") else (t0, t0 + D(3))
             self.force(new, p.pid, ep, win, prefs)
+            if forbids and not self.enforce(new, p.pid, forbids):
+                continue
             demo = next((r for r in new.get("demographics", []) if r.get("patient_ref") == p.pid), None)
             if TEXT_TABLE in self.columns:
                 new[TEXT_TABLE] = self.reports(pool, p.pid, ep, win, demo, prefs.get(TEXT_TABLE, {}), used_ids)
@@ -543,8 +585,9 @@ def grow(client, columns, ctypes, preds, alts, n, seed, warehouse, log=print):
     g = Grower(client, columns, ctypes, warehouse, rng, log)
     batch = next_batch(warehouse)
     common = group(preds, g.keyer)
+    forbids = forbid_groups(preds)
     alts = [tuple(tuple(p for p in br if p.column not in KEEP_COLUMNS) for br in alt) for alt in alts]
-    out, made = g.build(n, common, alts, batch)
+    out, made = g.build(n, common, alts, batch, forbids)
     if not made:
         raise GrowError("no patient could be generated")
     g.rekey(out, batch)

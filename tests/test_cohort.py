@@ -235,6 +235,47 @@ class PlausibilityTests(unittest.TestCase):
         self.assertTrue(r.note.startswith("implausible"), r.note)
 
 
+class NegationTests(unittest.TestCase):
+    def test_not_exists_and_not_in_become_forbidden_groups(self):
+        preds, _, _ = extract(f"SELECT 1 FROM {D}.diagnostics d WHERE d.code LIKE 'J18%' AND NOT EXISTS "
+                              f"(SELECT 1 FROM {D}.labs l WHERE l.episode_ref = d.episode_ref AND l.lab_descr = 'Creatinina' AND l.result_num > 3)")
+        pos = [p for p in preds if not p.neg]
+        neg = [p for p in preds if p.neg]
+        self.assertEqual([(p.table, p.column) for p in pos], [("diagnostics", "code")])
+        self.assertEqual(sorted((p.table, p.column, p.op) for p in neg), [("labs", "lab_descr", "eq"), ("labs", "result_num", "gt")])
+        self.assertEqual(len({p.neg for p in neg}), 1)
+        preds, _, _ = extract(f"SELECT 1 FROM {D}.episodes e WHERE e.episode_type_ref = 'HOSP' AND e.patient_ref NOT IN "
+                              f"(SELECT patient_ref FROM {D}.exitus)")
+        self.assertEqual([(p.table, p.op, bool(p.neg)) for p in preds if p.neg], [("exitus", "any", True)])
+
+    def test_anti_join_moves_the_on_filters_to_the_forbidden_group(self):
+        preds, _, _ = extract(f"SELECT 1 FROM {D}.diagnostics d LEFT JOIN {D}.labs l ON l.episode_ref = d.episode_ref AND l.lab_descr = 'Creatinina' "
+                              f"WHERE d.code LIKE 'N17%' AND l.episode_ref IS NULL")
+        self.assertEqual([(p.table, p.column) for p in preds if not p.neg], [("diagnostics", "code")])
+        self.assertEqual([(p.table, p.column, p.op) for p in preds if p.neg], [("labs", "lab_descr", "eq")])
+
+    def test_not_like_and_not_regexp_are_understood(self):
+        preds, _, _ = extract(f"SELECT 1 FROM {D}.diagnostics d WHERE d.code NOT LIKE 'J%' AND NOT regexp_like(d.code, '^N')")
+        self.assertEqual(sorted(p.op for p in preds), ["nlike", "nregex"])
+        like = next(p for p in preds if p.op == "nlike")
+        self.assertTrue(P.satisfies(like, "A41", "varchar"))
+        self.assertFalse(P.satisfies(like, "J18", "varchar"))
+        rx = next(p for p in preds if p.op == "nregex")
+        self.assertFalse(P.satisfies(rx, "N10", "varchar"))
+        self.assertTrue(P.satisfies(rx, "J18", "varchar"))
+
+    def test_negated_filters_are_not_plausibility_checked_and_do_not_skip(self):
+        preds, _, _ = extract(f"SELECT 1 FROM {D}.diagnostics d WHERE d.code LIKE 'J18%' AND NOT EXISTS "
+                              f"(SELECT 1 FROM {D}.labs l WHERE l.episode_ref = d.episode_ref AND l.lab_sap_ref = 'LAB120' AND l.result_num < 0)")
+        self.assertTrue(any(p.neg for p in preds))  # forbidding an impossible value is trivially satisfied: no Implausible
+
+    def test_negated_scope_does_not_make_the_query_look_like_an_identity_filter(self):
+        a = cohort.Augmenter(("x", 1), log=lambda m: None, now=NOW)
+        a._schema = (COLS, CT)
+        sql = f"SELECT count(*) FROM {D}.episodes e WHERE e.episode_type_ref = 'HOSP' AND e.patient_ref NOT IN (SELECT patient_ref FROM {D}.exitus)"
+        self.assertNotIn("filter by patient", a.augment(sql).note)
+
+
 class SelfJoinSpanAndSetTests(unittest.TestCase):
     def test_self_join_gives_two_instances(self):
         preds, _, _ = extract(f"SELECT 1 FROM {D}.diagnostics a JOIN {D}.diagnostics b ON a.patient_ref = b.patient_ref "

@@ -209,6 +209,12 @@ reconstruye desde la imagen. Los usuarios siguen sin poder escribir: solo escrib
   por `patient_ref`/`episode_ref`, sin filtros o con la cohorte ya ≥ 5.
 - **Nunca rompe una consulta:** cualquier fallo interno (tiempo máximo de 150 s, Trino ocupado, SQL no analizable) deja la base como estaba y
   ejecuta la consulta original.
+- **Negaciones** (`Pred.neg`, `predicates._negation`, `grow.forbid_groups` / `Grower.enforce`): los filtros dentro de un `NOT EXISTS`, un `NOT IN
+  (subconsulta)` o el `ON` de una anti-unión (`LEFT JOIN ... WHERE b.col IS NULL`) no son condiciones positivas sino **grupos prohibidos**: tras
+  generar cada paciente se borran las filas suyas que satisfagan todos los filtros de un grupo (en cualquier tabla salvo `episodes` y
+  `demographics`; si ahí se incumple, el paciente se descarta). Un grupo sin filtros (`NOT IN (SELECT patient_ref FROM exitus)`) prohíbe todas las filas
+  de esa tabla (`op = "any"`). `NOT LIKE` / `NOT regexp_like` son los operadores `nlike` / `nregex` (sqlglot parsea `NOT LIKE` como `Like(negate=True)`).
+  Los filtros negados no pasan el control de plausibilidad (prohibir algo imposible se cumple siempre). Una negación sobre una CTE se trata como positiva.
 - **Instancias y duraciones:** cada alias de una misma tabla (autounión, subconsulta, rama de `INTERSECT`) es una instancia con sus propias filas
   (`Pred.alias`, `grow.Keyer`); un filtro `date_diff(unit, col_inicio, col_fin) op N` es un filtro "span" que se fuerza sobre la fila y alarga el
   episodio. La sonda de `INTERSECT`/`UNION` combina los conjuntos de pacientes de cada rama.

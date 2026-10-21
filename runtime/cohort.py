@@ -211,7 +211,7 @@ class Augmenter:
         if not preds and not alts:
             return Result(sql, 0, "no filters")
         every = list(preds) + [p for alt in alts for br in alt for p in br]
-        if any(p.column in P.IDENTITY_COLUMNS for p in every):
+        if any(p.column in P.IDENTITY_COLUMNS and p.op != "any" for p in every):
             return Result(sql, 0, "filter by patient/episode id")
         if hits_encoding_trap(every):
             return Result(sql, 0, "accent filter on a double-encoded column: empty result preserved")

@@ -152,6 +152,24 @@ class GrowTests(unittest.TestCase):
         forced = [a for a in adm if a["patient_ref"] >= grow.ID_BASE and a["drug_descr"] == "vancomicina"]
         self.assertTrue(forced and all(a["atc_ref"] is None for a in forced))  # no ATC code of another drug
 
+    def test_negations_are_respected_when_generating(self):
+        import sqlglot
+        s = "datascope_gestor_prod."
+        sql = (f"SELECT 1 FROM {s}diagnostics d WHERE d.code LIKE 'J18%' AND d.diag_date >= timestamp '2025-02-01 00:00:00' "
+               f"AND NOT EXISTS (SELECT 1 FROM {s}administrations a WHERE a.episode_ref = d.episode_ref AND a.atc_ref LIKE 'J01%') "
+               f"AND d.patient_ref NOT IN (SELECT patient_ref FROM {s}exitus)")
+        preds, _, alts = P.extract(sqlglot.parse_one(sql, read="trino"), self.columns, self.ctypes, dt.datetime.now())
+        before = {r["patient_ref"] for r in self.table("demographics")}
+        grow.grow(self.client, self.columns, self.ctypes, preds, alts, 6, 41, self.wh)
+        mine = {r["patient_ref"] for r in self.table("demographics")} - before  # the warehouse is shared with the other tests
+        new = {r["patient_ref"] for r in self.table("diagnostics") if r["patient_ref"] in mine and r["code"].startswith("J18")
+               and r["diag_date"] >= dt.datetime(2025, 2, 1)}
+        self.assertGreaterEqual(len(new), 4)
+        adm = [a for a in self.table("administrations") if a["patient_ref"] in new]
+        self.assertTrue(adm)  # they still receive other treatments
+        self.assertFalse([a for a in adm if (a["atc_ref"] or "").startswith("J01")])  # but no antibiotic
+        self.assertFalse({x["patient_ref"] for x in self.table("exitus")} & new)  # alive
+
     def test_or_branches_alternate(self):
         alt = ((P.Pred("episodes", "episode_type_ref", "eq", "HAH"),), (P.Pred("episodes", "episode_type_ref", "eq", "HOSP_IQ"),))
         p = (P.Pred("episodes", "start_date", "ge", dt.datetime(2024, 1, 1)), P.Pred("episodes", "start_date", "lt", dt.datetime(2024, 12, 31)))

@@ -85,9 +85,9 @@ BATTERY = [
      "AND r.result_date >= e.start_date AND r.result_date < coalesce(e.end_date, current_timestamp) WHERE e.episode_type_ref = 'HOSP' AND r.rc_sap_ref = 'TEMP'",
      lambda r: r[0][0] > 0),
     # first of the cohort checks: later ones add patients (with random reports) that would also match this filter
-    ("cohort completion: reports with type filter and a 2026 date -> 50 rows",
+    ("cohort completion: reports with type filter and a 2026 date -> at least 50 rows (5 per generated patient)",
      "SELECT count(*) FROM datascope_gestor_prod.clinical_reports_gestor cr WHERE cr.type = 'IA_ALTA' "
-     "AND date(cr.creation_date) >= date '2026-02-01'", lambda r: r[0][0] == 50),
+     "AND date(cr.creation_date) >= date '2026-02-01'", lambda r: r[0][0] >= 50),
     ("cohort completion: invented code + recent date -> exactly 10 new patients",
      "SELECT count(DISTINCT patient_ref), min(patient_ref) >= 1000000000 FROM datascope_gestor_prod.diagnostics "
      "WHERE code = 'ZZZ99.9' AND diag_date >= timestamp '2026-02-01 00:00:00'", lambda r: r[0][0] == 10 and r[0][1] is True),
@@ -113,6 +113,13 @@ BATTERY = [
      "WHERE p.sex = 1 AND regexp_like(d.code, '^O8[0-4]')", lambda r: r[0][0] == 0),
     ("cohort completion: negative creatinine is not generated",
      "SELECT count(*) FROM datascope_gestor_prod.labs WHERE lab_sap_ref = 'LAB120' AND result_num < 0", lambda r: r[0][0] == 0),
+    ("cohort completion: negations (NOT EXISTS + NOT IN) -> pneumonia without any antibiotic, alive",
+     "SELECT count(DISTINCT d.patient_ref) FROM datascope_gestor_prod.diagnostics d WHERE d.code = 'J15.0' AND d.diag_date >= timestamp '2026-03-03 00:00:00' "
+     "AND NOT EXISTS (SELECT 1 FROM datascope_gestor_prod.administrations a WHERE a.episode_ref = d.episode_ref AND a.atc_ref LIKE 'J01%') "
+     "AND d.patient_ref NOT IN (SELECT patient_ref FROM datascope_gestor_prod.exitus)", lambda r: r[0][0] >= 5),
+    ("cohort completion: the generated pneumonia patients really have no antibiotic",
+     "SELECT count(*) FROM datascope_gestor_prod.administrations a JOIN datascope_gestor_prod.diagnostics d ON d.episode_ref = a.episode_ref "
+     "WHERE d.code = 'J15.0' AND d.patient_ref >= 1000000000 AND a.atc_ref LIKE 'J01%'", lambda r: r[0][0] == 0),
     ("cohort completion: accent trap still returns 0",
      "SELECT count(*) FROM datascope_gestor_prod.lab_microbiologia WHERE micro_descr LIKE '%Eritr\u00f2cits%'", lambda r: r[0][0] == 0),
 ]
@@ -131,7 +138,9 @@ def main(argv=None):
     print("tables: %d in Trino / %d in context" % (len(tables), len(schema)))
     bad += tables != set(schema)
     for t, cols in schema.items():
-        n = run("SELECT count(*) FROM %s.%s" % (SCHEMA_NAME, t), a.url)[0][0]
+        # generated patients (patient_ref >= 1e9, added by the cohort growth) are not part of the original warehouse
+        where = " WHERE patient_ref < 1000000000" if any(c[0] == "patient_ref" for c in cols) else ""
+        n = run("SELECT count(*) FROM %s.%s%s" % (SCHEMA_NAME, t, where), a.url)[0][0]
         got = [(r[0], norm(r[1])) for r in run("SELECT column_name, data_type FROM information_schema.columns WHERE table_schema = '%s' "
                                                 "AND table_name = '%s' ORDER BY ordinal_position" % (SCHEMA_NAME, t), a.url)]
         want = [(c[0], norm(c[1])) for c in cols]

@@ -115,6 +115,13 @@ añade a la base**; después ejecuta tu consulta tal cual, sin modificarla. Así
   una de las ramas, alternándolas). Funciona con `JOIN`, CTE, subconsultas, `INTERSECT`/`UNION` de selects y autouniones (la misma tabla dos veces, p. ej.
   pacientes con pielonefritis **y** neumonía: cada instancia recibe su propia fila); la unión por `patient_ref`/`episode_ref` se mantiene entre las tablas.
   Una duración forzada alarga también el episodio que la contiene.
+- **Negaciones:** `NOT EXISTS (...)`, `x NOT IN (SELECT ...)`, `LEFT JOIN ... WHERE b.col IS NULL` (anti-unión) y `NOT LIKE` / `NOT regexp_like`
+  se respetan: lo que la subconsulta o el `ON` filtra es lo que el paciente generado **no** puede tener. Ejemplo: «neumonía sin antibiótico»
+  (`NOT EXISTS (... atc_ref LIKE 'J01%')`) genera pacientes con neumonía y con sus demás tratamientos, pero sin ningún antibiótico; «pacientes vivos»
+  (`NOT IN (SELECT patient_ref FROM exitus)`) genera pacientes sin fila de exitus. Se eliminan del paciente generado las filas que incumplirían la
+  negación (nunca episodios ni demografía: si eso hiciera falta, ese paciente se descarta). Límites: una negación sobre una CTE
+  (`NOT IN (SELECT ... FROM mi_cte)`) se trata como positiva, y varias tablas dentro de un mismo `NOT EXISTS` se prohíben cada una por separado
+  (más estricto de lo pedido, nunca menos).
 - **Cómo se generan:** con el mismo simulador que construyó la base (episodios, niveles de cuidado, laboratorio, constantes, administraciones,
   microbiología, cirugía, diagnósticos...). Para cada paciente se prueban los módulos clínicos (neumonía, sepsis, fractura de cadera, parto...) y se
   elige el que ya cumple más filtros; lo que aún falta (un fármaco, un valor de laboratorio, un código que ningún módulo emite) se fuerza sobre filas

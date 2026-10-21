@@ -27,10 +27,11 @@ class Pred:
     value: object = None
     ci: bool = False  # the column was wrapped in lower()/upper(): string comparisons ignore case
     alias: str = ""   # which instance of the table (alias + scope) the filter belongs to: a self-join has two instances
+    neg: str = ""     # non-empty: the filter belongs to a negated group (NOT EXISTS / NOT IN / anti-join): the patient must have NO row satisfying all of them
 
     def key(self):
-        return "%s.%s %s %r%s" % (self.table, self.column, self.op, self.value if not isinstance(self.value, (list, tuple)) else tuple(self.value),
-                                  " ci" if self.ci else "")
+        return "%s.%s %s %r%s%s" % (self.table, self.column, self.op, self.value if not isinstance(self.value, (list, tuple)) else tuple(self.value),
+                                    " ci" if self.ci else "", " !" + self.neg if self.neg else "")
 
 
 class NotConst(Exception):
@@ -293,7 +294,7 @@ def _preds_of(node, scope, columns, ctypes, now):
     state = {"ci": False}
     out = _preds_raw(node, scope, columns, ctypes, now, state)
     if state["ci"]:
-        out = [dataclasses.replace(p, ci=True) if p.op in ("eq", "ne", "in", "nin", "like", "regex") else p for p in out]
+        out = [dataclasses.replace(p, ci=True) if p.op in ("eq", "ne", "in", "nin", "like", "nlike", "regex", "nregex") else p for p in out]
     tagged = []
     for p in out:
         alias = ""
@@ -364,7 +365,8 @@ def _preds_raw(node, scope, columns, ctypes, now, state):
         if isinstance(node, (exp.Like, exp.ILike)):
             t = target(node.this)
             pat = const(node.expression, now)
-            return [Pred(t[0], t[1], "like", pat)] if t and t[2] == "id" and isinstance(pat, str) else []
+            op = "nlike" if node.args.get("negate") else "like"  # sqlglot parses x NOT LIKE y as Like(negate=True)
+            return [Pred(t[0], t[1], op, pat)] if t and t[2] == "id" and isinstance(pat, str) else []
         if isinstance(node, exp.RegexpLike):
             t = target(node.this)
             pat = const(node.expression, now)
@@ -381,9 +383,27 @@ def _preds_raw(node, scope, columns, ctypes, now, state):
                 t = target(inner.this)
                 if t and t[2] == "id" and inner.expressions:
                     return [Pred(t[0], t[1], "nin", tuple(const(e, now) for e in inner.expressions))]
+            if isinstance(inner, (exp.Like, exp.ILike)):
+                t = target(inner.this)
+                pat = const(inner.expression, now)
+                return [Pred(t[0], t[1], "nlike", pat)] if t and t[2] == "id" and isinstance(pat, str) else []
+            if isinstance(inner, exp.RegexpLike):
+                t = target(inner.this)
+                pat = const(inner.expression, now)
+                return [Pred(t[0], t[1], "nregex", pat)] if t and t[2] == "id" and isinstance(pat, str) else []
     except (NotConst, KeyError, ValueError, AttributeError):
         return []
     return []
+
+
+def _negation(sel):
+    """Id of the NOT that wraps this subquery (NOT EXISTS (...) / x NOT IN (...)), else ''."""
+    node = sel.parent
+    while isinstance(node, (exp.Subquery, exp.Paren)):
+        node = node.parent
+    if isinstance(node, (exp.Exists, exp.In)) and isinstance(node.parent, exp.Not):
+        return "n%x" % id(node.parent)
+    return ""
 
 
 def _or_branches(node):
@@ -412,13 +432,38 @@ def extract(tree, columns, ctypes, now):
         sel = scope.expression
         if not isinstance(sel, exp.Select):
             continue
-        conds = list(_conjuncts(sel.args["where"].this)) if sel.args.get("where") else []
+        neg_scope = _negation(sel)
+        where = list(_conjuncts(sel.args["where"].this)) if sel.args.get("where") else []
+        # LEFT JOIN b ON <filters on b> ... WHERE b.col IS NULL is an anti-join: the ON filters on b are what the patient must NOT have
+        anti = {}
+        for j in sel.args.get("joins") or []:
+            if j.args.get("side") == "LEFT" and isinstance(j.this, exp.Table):
+                alias = j.this.alias_or_name
+                if any(isinstance(c, exp.Is) and isinstance(c.expression, exp.Null) and isinstance(c.this, exp.Column) and c.this.table == alias for c in where):
+                    anti[alias] = "a%x" % id(j)
+        items = []  # (condition, neg group)
+        for c in where:
+            hit = [a for a in anti if any(col.table == a for col in c.find_all(exp.Column))]
+            if hit and isinstance(c, exp.Is):
+                continue  # the b.col IS NULL that defines the anti-join
+            items.append((c, neg_scope))
         for j in sel.args.get("joins") or []:
             if j.args.get("on") is not None:
-                conds += list(_conjuncts(j.args["on"]))
-        for c in conds:
+                alias = j.this.alias_or_name if isinstance(j.this, exp.Table) else None
+                items += [(c, anti.get(alias, neg_scope)) for c in _conjuncts(j.args["on"])]
+        produced = {}
+        for c, neg in items:
             inner = c.this if isinstance(c, exp.Paren) else c
-            if isinstance(inner, exp.Or):
+            if isinstance(inner, exp.Or) and neg:
+                for k, b in enumerate(_or_branches(inner)):  # NOT (x OR y) = NOT x AND NOT y: each branch is forbidden on its own
+                    try:
+                        bp = [p for cc in _conjuncts(b) for p in _preds_of(cc, scope, columns, ctypes, now)]
+                    except Implausible:
+                        continue
+                    for p in bp:
+                        preds.append(dataclasses.replace(p, neg="%s.%d" % (neg, k)))
+                        produced.setdefault(neg, set()).add(p.table)
+            elif isinstance(inner, exp.Or):
                 raw = []
                 for b in _or_branches(inner):
                     try:
@@ -428,7 +473,23 @@ def extract(tree, columns, ctypes, now):
                     raw.append(bp)
                 alts.append(raw)
             else:
-                preds += _preds_of(c, scope, columns, ctypes, now)
+                try:
+                    ps = _preds_of(c, scope, columns, ctypes, now)
+                except Implausible:
+                    if neg:
+                        continue  # forbidding something impossible is trivially satisfied
+                    raise
+                for p in ps:
+                    preds.append(dataclasses.replace(p, neg=neg) if neg else p)
+                    if neg:
+                        produced.setdefault(neg, set()).add(p.table)
+        # a negated scope without filters on a table ("NOT IN (SELECT patient_ref FROM exitus)") forbids every row of that table
+        for neg in {n for _, n in items if n} | ({neg_scope} if neg_scope else set()) | set(anti.values()):
+            bases = [s.name for name, s in scope.sources.items() if isinstance(s, exp.Table) and s.name in columns
+                     and (neg in anti.values() and name in anti or neg == neg_scope)]
+            for t in bases:
+                if t not in produced.get(neg, set()):
+                    preds.append(Pred(t, "patient_ref", "any", neg=neg))
     preds = list(dict.fromkeys(preds))
     check_plausible(preds, ctypes, now)
     kept = []
@@ -454,6 +515,7 @@ def extract(tree, columns, ctypes, now):
 def check_plausible(preds, ctypes, now):
     """Raises Implausible when the filters cannot describe real clinical data: dates outside YEAR_RANGE, an age above MAX_AGE (or a
     birth date in the future), absurd magnitudes in lab / vital values."""
+    preds = [p for p in preds if not p.neg]  # what the patient must NOT have never needs to be possible
     for p in preds:
         if p.op == "span":
             days = abs(p.value[3]) * {"minute": 1 / 1440, "hour": 1 / 24, "day": 1, "week": 7, "month": 30, "year": 365}.get(p.value[1], 1)
@@ -645,6 +707,8 @@ def _to_dt(v):
 
 def satisfies(pred, value, ctype):
     op, pv = pred.op, pred.value
+    if op == "any":
+        return True  # "any row of the table" (a negated group without filters)
     if op == "isnull":
         return value is None
     if op == "notnull":
@@ -653,7 +717,7 @@ def satisfies(pred, value, ctype):
         return False
     if pred.ci and isinstance(value, str):
         value = value.lower()
-        if isinstance(pv, str) and op in ("eq", "ne", "like"):
+        if isinstance(pv, str) and op in ("eq", "ne", "like", "nlike"):
             pv = pv.lower()
         elif op in ("in", "nin"):
             pv = tuple(x.lower() if isinstance(x, str) else x for x in pv)
@@ -687,8 +751,12 @@ def satisfies(pred, value, ctype):
             return v < pv
         if op == "like":
             return bool(_like_regex(pv).match(str(v)))
+        if op == "nlike":
+            return not _like_regex(pv).match(str(v))
         if op == "regex":
             return re.search(pv, str(v), flags) is not None
+        if op == "nregex":
+            return re.search(pv, str(v), flags) is None
     except (NotConst, TypeError, re.error):
         return False
     return False
@@ -845,6 +913,8 @@ def candidates(preds, ctype, template, rng):
         out += [template + "x", "x" + template]
     elif isinstance(template, (int, float)) and not isinstance(template, bool):
         out += [template + 1, template + 2]
+    if any(p.op in ("ne", "nin", "nlike", "nregex") for p in preds):
+        out.append("N/A")  # last resort for "not X" on a text column
     return out
 
 
