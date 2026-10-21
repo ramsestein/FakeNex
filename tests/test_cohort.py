@@ -106,30 +106,6 @@ class SolveTests(unittest.TestCase):
 
 
 class SqlTests(unittest.TestCase):
-    def test_literals_are_typed(self):
-        self.assertEqual(cohort.lit(None, "integer"), "CAST(NULL AS integer)")
-        self.assertEqual(cohort.lit("it's", "varchar"), "CAST('it''s' AS varchar)")
-        self.assertEqual(cohort.lit("2024-03-01 10:00:00.000", "timestamp(3)"), "CAST(TIMESTAMP '2024-03-01 10:00:00.000' AS timestamp(3))")
-        self.assertEqual(cohort.lit("2024-03-01", "date"), "DATE '2024-03-01'")
-        t = 'array(row("section_id" varchar, "section_index" integer, "section_text" varchar))'
-        self.assertEqual(cohort.lit([["A", 1, "x'y"]], t), "CAST(ARRAY[ROW('A', 1, 'x''y')] AS %s)" % t)
-        self.assertEqual(cohort.lit(["01.02.1950", "1", "ESP"], 'row("birth_date" varchar, "sex" varchar, "nation" varchar)'),
-                         "CAST(ROW('01.02.1950', '1', 'ESP') AS row(\"birth_date\" varchar, \"sex\" varchar, \"nation\" varchar))")
-
-    def test_inject_alias_forms_and_safe_spots(self):
-        sub = {"labs": "(SUB)"}
-        self.assertEqual(cohort.inject(f"SELECT 1 FROM {D}.labs l WHERE l.x = 1", sub), "SELECT 1 FROM (SUB) l WHERE l.x = 1")
-        self.assertEqual(cohort.inject(f"SELECT 1 FROM {D}.labs AS l", sub), "SELECT 1 FROM (SUB) AS l")
-        self.assertEqual(cohort.inject(f"SELECT 1 FROM {D}.labs WHERE labs.x = 1", sub), "SELECT 1 FROM (SUB) AS labs WHERE labs.x = 1")
-        self.assertEqual(cohort.inject("SELECT 1 FROM awsdatacatalog.datascope_gestor_prod.labs JOIN x ON 1=1", sub),
-                         "SELECT 1 FROM (SUB) AS labs JOIN x ON 1=1")
-        self.assertEqual(cohort.inject("SELECT 1 FROM labs", sub), "SELECT 1 FROM (SUB) AS labs")
-        self.assertEqual(cohort.inject("SELECT 1 FROM (SELECT 2 FROM labs)", sub), "SELECT 1 FROM (SELECT 2 FROM (SUB) AS labs)")
-        # untouched: a CTE with the same name, a string, a comment, a 3-part column reference, other tables
-        self.assertEqual(cohort.inject("WITH labs AS (SELECT 1) SELECT * FROM labs", sub, {"labs"}), "WITH labs AS (SELECT 1) SELECT * FROM labs")
-        for same in ("SELECT 'FROM labs'", "SELECT 1 -- FROM labs\n", f"SELECT {D}.labs.x FROM t", f"SELECT 1 FROM {D}.episodes"):
-            self.assertEqual(cohort.inject(same, sub), same)
-
     def test_probe_keeps_from_where_and_drops_the_rest(self):
         tree = sqlglot.parse_one(f"WITH c AS (SELECT patient_ref FROM {D}.exitus WHERE exitus_date > date '2025-01-01') "
                                  f"SELECT e.episode_type_ref, count(*) FROM {D}.episodes e JOIN c ON c.patient_ref = e.patient_ref "
@@ -145,78 +121,6 @@ class SqlTests(unittest.TestCase):
         self.assertTrue(cohort.hits_encoding_trap([P.Pred("micro", "method_descr", "like", "%Eritròcits%")]))
         self.assertFalse(cohort.hits_encoding_trap([P.Pred("micro", "method_descr", "like", "%Eritr%cits%")]))
         self.assertFalse(cohort.hits_encoding_trap([P.Pred("episodes", "episode_type_ref", "eq", "ñ")]))
-
-
-class FakeClient:
-    def query(self, sql):
-        raise AssertionError("no query expected: " + sql[:80])
-
-
-class BuilderOfflineTests(unittest.TestCase):
-    """Patching and re-keying on hand-made cloned cases (no Trino)."""
-
-    def make(self, preds, alts=()):
-        return cohort.Builder(FakeClient(), COLS, CT, ["episodes", "labs"], preds, list(alts), random.Random(3), NOW)
-
-    def cases(self, n=4):
-        out = []
-        for i in range(n):
-            c = cohort.Case(i, 1_000_000_000 + i, 1_100_000_000 + i, 7, 70, dt.datetime(2019, 5, 1, 8), dt.datetime(2019, 5, 6, 8))
-            c.data = {"episodes": [{"patient_ref": 70, "episode_ref": 7, "episode_type_ref": "EM", "start_date": "2019-05-01 08:00:00.000",
-                                    "end_date": "2019-05-06 08:00:00.000", "load_date": "2019-05-07 00:00:00.000"}],
-                      "labs": [{"patient_ref": 70, "episode_ref": 7, "extrac_date": "2019-05-01 09:00:00.000", "care_level_ref": 500,
-                                "lab_descr": "Sodio", "result_num": 140.0, "units": "mmol/L"} for _ in range(5)]}
-            out.append(c)
-        return out
-
-    def test_rekey_patch_and_timeline_shift(self):
-        preds = [P.Pred("episodes", "episode_type_ref", "eq", "HOSP"), P.Pred("episodes", "start_date", "ge", dt.datetime(2031, 1, 1)),
-                 P.Pred("episodes", "start_date", "lt", dt.datetime(2031, 2, 1)), P.Pred("labs", "lab_descr", "eq", "Creatinina"),
-                 P.Pred("labs", "result_num", "gt", 3), P.Pred("labs", "episode_ref", "eq", 7)]
-        b = self.make(preds)
-        b._seeds = lambda t, cols: []  # no real rows to copy: values are forced directly
-        cs = self.cases()
-        b._rekey(cs)
-        b._patch(cs)
-        for c in cs:
-            ep, labs = c.data["episodes"][0], c.data["labs"]
-            self.assertEqual(ep["patient_ref"], c.pid)
-            self.assertEqual(ep["episode_ref"], c.eid)
-            self.assertEqual(ep["episode_type_ref"], "HOSP")
-            self.assertTrue("2031-01-01" <= ep["start_date"] < "2031-02-01", ep["start_date"])
-            self.assertTrue(all(r["patient_ref"] == c.pid and r["episode_ref"] == c.eid for r in labs))  # joins by key hold
-            self.assertTrue(all(r["care_level_ref"] == 500 + 100_000_000 * (c.index + 1) for r in labs))
-            hits = [r for r in labs if r["lab_descr"] == "Creatinina" and r["result_num"] > 3]
-            self.assertEqual(len(hits), cohort.PATCH_ROWS)
-            self.assertTrue(all(r["extrac_date"].startswith("2031-") for r in labs))  # the whole timeline moved with the episode
-            self.assertEqual(sum(1 for r in labs if r["lab_descr"] == "Sodio"), len(labs) - cohort.PATCH_ROWS)  # other rows untouched
-
-    def test_seed_rows_provide_coherent_payload(self):
-        preds = [P.Pred("labs", "lab_descr", "eq", "Creatinina"), P.Pred("labs", "result_num", "gt", 3)]
-        b = self.make(preds)
-        seed = {"patient_ref": 1, "episode_ref": 2, "extrac_date": "2020-01-01 00:00:00.000", "care_level_ref": 9, "lab_descr": "Creatinina",
-                "result_num": 0.9, "units": "mg/dL"}
-        b._seed_cache = {("labs", tuple(sorted(p.key() for p in preds))): [seed]}
-        cs = self.cases(1)
-        b._rekey(cs)
-        b._patch(cs)
-        r = cs[0].data["labs"][0]
-        self.assertEqual((r["lab_descr"], r["units"]), ("Creatinina", "mg/dL"))
-        self.assertGreater(r["result_num"], 3)
-        self.assertEqual(r["care_level_ref"], 500 + 100_000_000)  # keys and dates stay the case's own, not the seed's
-
-    def test_or_branches_alternate_between_cases(self):
-        alt = ((P.Pred("episodes", "episode_type_ref", "eq", "HOSP"),), (P.Pred("episodes", "episode_type_ref", "eq", "HAH"),))
-        b = self.make([], [alt])
-        b._seed_cache = {("episodes", ("episodes.episode_type_ref eq 'HOSP'",)): [], ("episodes", ("episodes.episode_type_ref eq 'HAH'",)): []}
-        cs = self.cases(4)
-        b._rekey(cs)
-        b._patch(cs)
-        self.assertEqual([c.data["episodes"][0]["episode_type_ref"] for c in cs], ["HOSP", "HAH", "HOSP", "HAH"])
-
-    def test_deterministic_salt(self):
-        self.assertEqual(self.make([]).salt, self.make([]).salt)
-        self.assertIn(self.make([]).salt, self.make([])._hk("episode_ref"))
 
 
 class AugmenterTests(unittest.TestCase):

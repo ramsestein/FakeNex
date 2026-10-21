@@ -169,5 +169,5 @@ La contraseña por defecto es **pwd_fakenex_42**
 | `Access Denied` al crear, borrar o insertar | Es solo lectura, a propósito. |
 | `Query exceeded per-node memory limit of 384MB` | Consulta demasiado grande (por ejemplo un `CROSS JOIN`): filtra antes y usa `LIMIT`. |
 | `Column alias list has N entries but 'u' has 3 columns` | Los patrones del documento (`AS u(sec)` y `WITH ORDINALITY AS u(sec, section_pos)`) los adapta el servidor. Con otra lista de alias, nombra los tres campos: `AS u(section_id, section_index, section_text)`. |
-| Aparecen pacientes con `patient_ref` ≥ 1000000000 | Son casos generados: si un filtro lo cumplen menos de 5 pacientes, FakeNex genera 10 casos que lo cumplen (solo dentro de esa consulta). Añade `AND patient_ref < 1000000000` para ver solo la base fija. |
+| Aparecen pacientes con `patient_ref` ≥ 1000000000 | Son pacientes que FakeNex añadió a la base porque un filtro lo cumplían menos de 5 (la base crece con el uso y se reinicia al redesplegar). Añade `AND patient_ref < 1000000000` para ver solo la base original. |
 | `/jupyter` devuelve 404 | Jupyter está desactivado (`DEBUG` distinto de `true` o contraseña inválida). |

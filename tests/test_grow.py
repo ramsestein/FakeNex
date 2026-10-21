@@ -1,0 +1,130 @@
+import datetime as dt
+import json
+import random
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "runtime"))
+
+import pyarrow.parquet as pq  # noqa: E402
+
+import grow  # noqa: E402
+import predicates as P  # noqa: E402
+from datanex_fake.generator import generate  # noqa: E402
+from datanex_fake.schema import parse_schema, tabular_schema  # noqa: E402
+from datanex_fake.sim import Config  # noqa: E402
+from datanex_fake.trino_export import SCHEMA_NAME, export  # noqa: E402
+from datanex_fake.writer import write_all  # noqa: E402
+
+CONTEXT = ROOT / "context_2026-09-09.txt"
+
+
+class LocalClient:
+    """Answers the few internal queries `grow` makes, from the generated CSV (no seed rows: values are forced directly)."""
+
+    def __init__(self, schema, csv_dir):
+        self.schema, self.csv_dir = schema, Path(csv_dir)
+
+    def query(self, sql):
+        if "information_schema.columns" in sql:
+            return [], [[t, c[0], c[1].lower()] for t, cols in self.schema.items() for c in cols]
+        if "min(diag_ref)" in sql:
+            import csv
+            best = {}
+            for r in csv.DictReader(open(self.csv_dir / "diagnostics.csv", encoding="utf-8")):
+                best.setdefault(r["code"], int(r["diag_ref"]))
+            return [], [[k, v] for k, v in best.items()]
+        return [], []
+
+
+class GrowTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp(prefix="fnx_grow_"))
+        schema = parse_schema(CONTEXT)
+        sim = generate(Config(n_patients=60, seed=7))
+        write_all(sim, tabular_schema(CONTEXT), cls.tmp / "csv")
+        eps = sim.t["episodes"][:8]
+        demo = {r["patient_ref"]: r for r in sim.t["demographics"]}
+        (cls.tmp / "text").mkdir()
+        with open(cls.tmp / "text" / "clinical_reports_gestor.jsonl", "w", encoding="utf-8") as fh:
+            for i, e in enumerate(eps):
+                d = demo[e["patient_ref"]]
+                fh.write(json.dumps({"id": 100 + i, "version": 1, "creation_date": "2020-01-0%d" % (i + 1), "type": "NOTA_CLIN" if i % 3 == 0 else "IA_ALTA",
+                                     "patient_ref": e["patient_ref"], "episode_ref": e["episode_ref"],
+                                     "demographic_data": {"birth_date": d["birth_date"].isoformat(), "sex": str(d["sex"]), "nation": d["natio_ref"]},
+                                     "sections": [{"section_id": "MOTIV_CONS", "section_index": 1, "section_text": "texto %d" % i}]}) + "\n")
+        export(str(CONTEXT), str(cls.tmp / "csv"), str(cls.tmp / "text"), str(cls.tmp / "trino"))
+        cls.wh = cls.tmp / "trino" / "warehouse" / SCHEMA_NAME
+        cls.schema = schema
+        cls.columns = {t: [c[0] for c in cols] for t, cols in schema.items()}
+        cls.ctypes = {t: {c[0]: c[1].lower() for c in cols} for t, cols in schema.items()}
+        cls.client = LocalClient(schema, cls.tmp / "csv")
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def table(self, t):
+        return pq.read_table(str(self.wh / t)).to_pylist()
+
+    def test_new_patients_in_every_table_satisfy_the_filters(self):
+        preds = [P.Pred("diagnostics", "code", "eq", "ZZZ99.9"), P.Pred("diagnostics", "diag_date", "ge", dt.datetime(2040, 1, 1)),
+                 P.Pred("labs", "lab_descr", "eq", "Creatinina"), P.Pred("labs", "result_num", "gt", 3)]
+        before = {t: len(self.table(t)) for t in ("episodes", "labs", "demographics", "clinical_reports_gestor")}
+        out = grow.grow(self.client, self.columns, self.ctypes, preds, [], 10, 123, self.wh)
+        self.assertEqual(out["patients"], 10)
+        diag = [r for r in self.table("diagnostics") if r["code"] == "ZZZ99.9" and r["diag_date"] >= dt.datetime(2040, 1, 1)]
+        pats = {r["patient_ref"] for r in diag}
+        self.assertEqual(len(pats), 10)
+        self.assertTrue(all(p >= grow.ID_BASE for p in pats))
+        new_eps = [r for r in self.table("episodes") if r["patient_ref"] in pats]
+        self.assertGreaterEqual(len(new_eps), 10)
+        self.assertTrue({r["episode_ref"] for r in diag} <= {r["episode_ref"] for r in new_eps})  # diagnostics join their episodes
+        labs = [r for r in self.table("labs") if r["patient_ref"] in pats and r["lab_descr"] == "Creatinina" and r["result_num"] > 3]
+        self.assertEqual(len({r["patient_ref"] for r in labs}), 10)
+        self.assertEqual(len([r for r in self.table("demographics") if r["patient_ref"] in pats]), 10)
+        self.assertGreater(len(self.table("labs")), before["labs"] + 50)  # the rest of the record comes from the simulator
+        texts = [r for r in self.table("clinical_reports_gestor") if r["patient_ref"] in pats]
+        self.assertEqual(len(texts), 50)
+        self.assertTrue(all(r["episode_ref"] in {e["episode_ref"] for e in new_eps} for r in texts))
+        self.assertEqual(len({r["id"] for r in self.table("clinical_reports_gestor")}), len(self.table("clinical_reports_gestor")))  # ids unique
+        self.assertTrue(list(self.wh.glob("*/.tmp_grow_*")) == [])  # no half-written files left
+
+    def test_second_batch_does_not_collide_with_the_first(self):
+        preds = [P.Pred("episodes", "episode_type_ref", "eq", "HOSP"), P.Pred("episodes", "start_date", "ge", dt.datetime(2035, 5, 1)),
+                 P.Pred("episodes", "start_date", "lt", dt.datetime(2035, 6, 1))]
+        grow.grow(self.client, self.columns, self.ctypes, preds, [], 4, 1, self.wh)
+        grow.grow(self.client, self.columns, self.ctypes, preds, [], 4, 2, self.wh)
+        eps = self.table("episodes")
+        refs = [r["episode_ref"] for r in eps]
+        self.assertEqual(len(refs), len(set(refs)))
+        hit = {r["patient_ref"] for r in eps if r["episode_type_ref"] == "HOSP" and dt.datetime(2035, 5, 1) <= r["start_date"] < dt.datetime(2035, 6, 1)}
+        self.assertGreaterEqual(len(hit), 8)
+        cl = [r["care_level_ref"] for r in self.table("care_levels")]
+        self.assertEqual(len(cl), len(set(cl)))
+
+    def test_or_branches_alternate(self):
+        alt = ((P.Pred("episodes", "episode_type_ref", "eq", "HAH"),), (P.Pred("episodes", "episode_type_ref", "eq", "HOSP_IQ"),))
+        p = (P.Pred("episodes", "start_date", "ge", dt.datetime(2037, 1, 1)), P.Pred("episodes", "start_date", "lt", dt.datetime(2037, 12, 31)))
+        grow.grow(self.client, self.columns, self.ctypes, p, [alt], 6, 5, self.wh)
+        kinds = {r["episode_type_ref"] for r in self.table("episodes") if r["start_date"] >= dt.datetime(2037, 1, 1) and r["start_date"] < dt.datetime(2038, 1, 1)}
+        self.assertTrue({"HAH", "HOSP_IQ"} <= kinds)
+
+    def test_demographic_filters_shape_the_patient(self):
+        preds = [P.Pred("demographics", "sex", "eq", 2), P.Pred("episodes", "start_date", "ge", dt.datetime(2036, 3, 1)),
+                 P.Pred("episodes", "start_date", "lt", dt.datetime(2036, 4, 1))]
+        grow.grow(self.client, self.columns, self.ctypes, preds, [], 3, 9, self.wh)
+        new = {r["patient_ref"]: r for r in self.table("demographics") if r["patient_ref"] >= grow.ID_BASE}
+        eps = {r["patient_ref"] for r in self.table("episodes") if dt.datetime(2036, 3, 1) <= r["start_date"] < dt.datetime(2036, 4, 1)}
+        self.assertGreaterEqual(len(eps), 3)
+        self.assertTrue(all(new[p]["sex"] == 2 for p in eps))
+
+
+if __name__ == "__main__":
+    unittest.main()

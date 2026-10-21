@@ -38,7 +38,7 @@ RUN bash /tmp/build-metastore.sh
 # Python base on Debian 13 (glibc is new enough for the jlinked JRE, which was built on a newer distro than bookworm).
 FROM python:3.11-slim-trixie
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONUNBUFFERED=1
-RUN pip install "jupyterlab>=4.2,<5" "trino[sqlalchemy]>=0.330" "sqlalchemy>=2,<3" "pandas>=2.1" "matplotlib>=3.8" "jupysql>=0.10" "sqlglot>=25"
+RUN pip install "jupyterlab>=4.2,<5" "trino[sqlalchemy]>=0.330" "sqlalchemy>=2,<3" "pandas>=2.1" "matplotlib>=3.8" "jupysql>=0.10" "sqlglot>=25" "pyarrow>=14"
 RUN jupyter labextension disable "@jupyterlab/apputils-extension:announcements" || true
 RUN useradd -m -u 65532 -s /usr/sbin/nologin app && mkdir -p /home/app/work /home/app/.ipython/profile_default/startup && chown -R 65532:65532 /home/app
 COPY --from=caddy:2 /usr/bin/caddy /usr/local/bin/caddy
@@ -47,12 +47,14 @@ COPY --from=build /opt/trino /opt/trino
 COPY --from=build /opt/trino-cli.jar /opt/trino-cli.jar
 COPY --from=build /tmp/etc /etc/trino
 COPY --from=build /tmp/etc/resource-groups.properties /opt/trino/etc/resource-groups.properties
-COPY --from=build /data /data
+COPY --from=build --chown=65532:65532 /data /data
 COPY --from=gen /gen/public /opt/public
 COPY runtime/launch.py /opt/launch.py
 COPY runtime/sqlshim.py /opt/sqlshim.py
 COPY runtime/predicates.py /opt/predicates.py
 COPY runtime/cohort.py /opt/cohort.py
+COPY runtime/grow.py /opt/grow.py
+COPY datanex_fake /opt/datanex_fake
 COPY --chown=65532:65532 jupyter/startup.py /home/app/.ipython/profile_default/startup/00-datanex.py
 COPY jupyter/notebooks/ /opt/notebooks/
 WORKDIR /opt/trino

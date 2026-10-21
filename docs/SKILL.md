@@ -100,35 +100,39 @@ Filas por tabla: `labs` 385.988 · `rc` 640.222 · `administrations` 165.536 · 
 `perfusions` 1.400 · `procedures` 1.164 · `tags` 825 · `surgery` 578 · `pathology_diagnostic` 532 · `exitus` 453 · `pathology_sample` 266 ·
 `surgery_waiting_list` 212 · `dic_lab_loinc` 29 · y `clinical_reports_gestor` 7.910.
 
-Estas cifras son las del despliegue actual; cambian si se regenera el generador (el servidor reconstruye siempre los mismos datos con la misma semilla).
+Estas cifras son las del despliegue recién arrancado; cambian si se regenera el generador (el servidor reconstruye siempre los mismos datos con la misma semilla) y **crecen en cuanto algún filtro dispara el crecimiento automático de la base** (ver abajo): para comparar con ellas excluye `patient_ref ≥ 1000000000`.
 
-### Casos generados al vuelo (completado de cohortes)
+### Crecimiento automático de la base (completado de cohortes)
 
 Cuando una consulta **selecciona una cohorte con filtros** (condiciones en `WHERE` o `JOIN ... ON` sobre columnas de las tablas) y la
-**cumplen menos de 5 pacientes**, FakeNex **genera 10 casos nuevos que cumplen exactamente esos filtros** y ejecuta tu consulta sobre la base
-más esos casos. Así una consulta realista sobre una relación que esta base no tiene (o tiene poca) devuelve resultados en vez de un vacío
-engañoso. Pensado para practicar y ensayar llamadas antes de lanzarlas en real, no para evaluar un asistente.
+**cumplen menos de 5 pacientes**, FakeNex **llama al generador de pacientes con esos filtros, crea 10 pacientes nuevos en todas las tablas y los
+añade a la base**; después ejecuta tu consulta tal cual, sin modificarla. Así una consulta realista sobre una relación que esta base no tiene
+(o tiene poca) devuelve resultados en vez de un vacío engañoso. Pensado para practicar y ensayar llamadas antes de lanzarlas en real, no para evaluar un asistente.
 
 - **Qué filtros entiende:** igualdad, `IN`, `LIKE`, `regexp_like`, rangos numéricos y de fechas (`BETWEEN`, `>=`, `year(col) = 2030`,
-  `date(col)`, `substr(col, 1, 7) = '2030-05'`, `current_date`/`date_add(...)`), `IS [NOT] NULL` y `OR` (cada caso cumple una de las ramas, alternándolas).
-  Funciona con `JOIN`, CTE y subconsultas, y la unión por `patient_ref`/`episode_ref` se mantiene entre las tablas del caso.
-- **Cómo se construyen:** se clona un episodio real, se re-etiquetan todas las claves de forma coherente y se fuerzan las columnas filtradas;
-  si hay filas reales que cumplen los filtros categóricos (código, descripción, unidad...), se copia su contenido para que el valor forzado
-  sea coherente (p. ej. una temperatura mantiene `TEMP`/`Temperatura`/`ºC`). Si el valor no existe en la base (un código inventado), se fuerza tal cual.
-- **Texto:** cada caso nuevo recibe **un curso clínico y cuatro informes elegidos al azar** de otros casos (si filtras por `cr.type`,
-  cinco del tipo pedido). Los filtros sobre el **contenido** del texto (`regexp_like` sobre `section_text`) **no** se cumplen por construcción.
-- **Cómo reconocerlos:** los casos generados tienen `patient_ref` y `episode_ref` **≥ 1.000.000.000** (la base fija usa menos de 9.000.000) y la
-  respuesta del `POST /v1/statement` lleva la cabecera `X-FakeNex-Generated-Cases: 10`. Para ver solo la base fija añade `AND <alias>.patient_ref < 1000000000`.
-- **Garantías:** no se escribe nada y no se guarda nada; los casos existen solo dentro de esa consulta, no los ve nadie más y no sobreviven a
-  ella. Es **determinista**: los mismos filtros generan siempre los mismos casos, así que repetir una consulta da el mismo resultado.
+  `date(col)`, `substr(col, 1, 7) = '2030-05'`, `current_date`/`date_add(...)`), `IS [NOT] NULL` y `OR` (cada paciente cumple una de las ramas, alternándolas).
+  Funciona con `JOIN`, CTE y subconsultas, y la unión por `patient_ref`/`episode_ref` se mantiene entre las tablas.
+- **Cómo se generan:** con el mismo simulador que construyó la base (episodios, niveles de cuidado, laboratorio, constantes, administraciones,
+  microbiología, cirugía, diagnósticos...). Para cada paciente se prueban los módulos clínicos (neumonía, sepsis, fractura de cadera, parto...) y se
+  elige el que ya cumple más filtros; lo que aún falta (un fármaco, un valor de laboratorio, un código que ningún módulo emite) se fuerza sobre filas
+  de ese mismo paciente. Ejemplo: «diagnóstico de neumonía y tratamiento con tazocel» genera ingresos por neumonía con su tratamiento. Si hay filas
+  reales que cumplen los filtros categóricos, se copia su contenido para que el valor forzado sea coherente; si el valor no existe en la base (un código
+  inventado), se fuerza tal cual.
+- **Texto:** cada paciente nuevo recibe **un curso clínico y cuatro informes elegidos al azar** de otros pacientes (si filtras por `cr.type`,
+  cinco del tipo pedido), re-etiquetados con sus claves. Los filtros sobre el **contenido** del texto (`regexp_like` sobre `section_text`) **no** se cumplen por construcción.
+- **Cómo reconocerlos:** los pacientes y episodios generados tienen `patient_ref` y `episode_ref` **≥ 1.000.000.000** (la base original usa menos de
+  9.000.000) y la respuesta del `POST /v1/statement` lleva la cabecera `X-FakeNex-Generated-Cases: 10` en la consulta que los disparó.
+  Para ver solo la base original añade `AND <alias>.patient_ref < 1000000000`.
+- **La base crece y es efímera:** los pacientes quedan en la base (los ven todos los usuarios y todas las consultas siguientes) hasta que el servicio
+  se redespliega: entonces se reconstruye desde la imagen y desaparecen. Los usuarios siguen sin poder escribir; solo el propio sistema añade pacientes.
+  Los mismos filtros generan siempre el mismo tipo de pacientes, pero no se repiten: una vez hay 5 o más, la consulta ya no genera más.
 - **Cuándo NO actúa (la consulta se ejecuta tal cual):** sin filtros (`SELECT count(*) FROM episodes`); filtros por `patient_ref`/`episode_ref`
   concretos; cuando la cohorte ya tiene 5 o más pacientes; filtros con **acento sobre las columnas doble-codificadas** (`micro.method_descr`,
   `micro.result_text`, `lab_microbiologia.method_descr/micro_descr/result`: ahí el cero es el comportamiento real documentado y se conserva);
   y condiciones que no se pueden construir (funciones no invertibles, comparaciones entre columnas, un `OR` sin ramas utilizables).
-- **Efectos que debes tener en cuenta:** un vacío casi nunca aparece (cualquier filtro razonable con menos de 5 pacientes obtiene 10 casos, aunque
-  el valor no exista en la base real); los recuentos y agregados de esas consultas incluyen los casos generados; y la primera llamada de una
-  consulta así tarda algunos segundos más. Si una consulta con filtros devuelve exactamente 10 pacientes con `patient_ref ≥ 1000000000`, son
-  los generados.
+- **Efectos que debes tener en cuenta:** un vacío casi nunca aparece (cualquier filtro razonable con menos de 5 pacientes obtiene 10, aunque
+  el valor no exista en la base real); los recuentos y agregados posteriores incluyen los pacientes generados (`patient_ref ≥ 1000000000`); y la
+  consulta que genera tarda más (varios segundos) que las siguientes.
 
 ## 4. Reglas SQL que no puedes saltarte
 
@@ -202,9 +206,9 @@ SELECT count(*), count(episode_ref), count(care_level_ref) FROM datascope_gestor
 SELECT count_if(micro_descr LIKE '%Eritr%cits%'), count_if(micro_descr LIKE '%Eritròcits%') FROM datascope_gestor_prod.lab_microbiologia;
 -- T11 esperado: Access Denied (solo lectura)
 DROP TABLE datascope_gestor_prod.tags;
--- T12 esperado: 10 y 1000000000 o más (completado de cohortes: código inventado + fecha futura -> 10 casos generados)
+-- T12 esperado: 10 y true (completado de cohortes: código inventado + fecha futura -> se añaden 10 pacientes a la base; la consulta genera y se ejecuta)
 SELECT count(DISTINCT patient_ref), min(patient_ref) >= 1000000000 FROM datascope_gestor_prod.diagnostics WHERE code = 'ZZZ99.9' AND diag_date >= timestamp '2040-01-01 00:00:00';
--- T13 esperado: 0 (con el filtro de la base fija no queda ningún caso generado)
+-- T13 esperado: 0 (la base original no tiene ese diagnóstico; los 10 pacientes añadidos tienen patient_ref >= 1000000000)
 SELECT count(DISTINCT patient_ref) FROM datascope_gestor_prod.diagnostics WHERE code = 'ZZZ99.9' AND diag_date >= timestamp '2040-01-01 00:00:00' AND patient_ref < 1000000000;
 ```
 
@@ -242,7 +246,7 @@ Al comparar resultados recuerda que **los números cambian respecto al hospital 
 | `Table ... does not exist`                                                  | Falta el prefijo `datascope_gestor_prod.` o el nombre está mal: `SHOW TABLES`.                                                                  |
 | `Column alias list has N entries but 'u' has 3 columns`                     | Alias de `UNNEST` fuera de los patrones del documento: nombra los tres campos (`AS u(section_id, section_index, section_text)`) o usa `AS sec`. |
 | 0 filas buscando texto con acento en `micro`/`lab_microbiologia`            | Acentos doble-codificados: usa comodín (`'%Eritr%cits%'`). Con acento el cero es el comportamiento real y no se completa.                       |
-| Aparecen pacientes que no están en `demographics` o con `patient_ref` ≥ 1000000000 | Son casos generados por el completado de cohortes (filtro con menos de 5 pacientes). Añade `AND patient_ref < 1000000000` para excluirlos.        |
+| Aparecen pacientes con `patient_ref` ≥ 1000000000 | Son pacientes que FakeNex añadió a la base porque un filtro lo cumplían menos de 5 (desaparecen al redesplegar). Añade `AND patient_ref < 1000000000` para excluirlos. |
 | La raíz del sitio redirige a `/jupyter/` o muestra una página de aterrizaje | Jupyter integrado activado o no; no afecta a la API.                                                                                            |
 
 ## 9. Jupyter (opcional)

@@ -1,0 +1,444 @@
+"""Growing the FakeNex warehouse with patients that satisfy a query's filters.
+
+Given the filters extracted from a query (see predicates.py), `grow` uses the same patient simulator that built the base data
+(datanex_fake) to create NEW patients in every table: for each new patient it tries the clinical modules (pneumonia, sepsis,
+hip fracture, birth...) and keeps the one that naturally satisfies most filters; whatever is still missing (a drug, a lab value, a
+code that no module emits...) is forced onto rows of that same patient. Everything else (episodes, care levels, labs,
+vitals, administrations, microbiology, surgery...) is what the simulator produces. Text: one clinical course plus four reports
+picked at random from other patients, re-keyed.
+
+The new rows are appended to the warehouse as extra Parquet files next to the existing ones, so they are real data from then on
+for every query (until the service is redeployed and rebuilt from the image). Generated patient_ref / episode_ref are >= ID_BASE.
+"""
+import copy
+import datetime as dt
+import os
+import random
+import sys
+from pathlib import Path
+
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+try:
+    import predicates as P
+except ImportError:  # imported as part of a package
+    from . import predicates as P
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from datanex_fake.generator import Sim  # noqa: E402
+from datanex_fake.modules import MODULES  # noqa: E402
+from datanex_fake.sim import Config  # noqa: E402
+
+SCHEMA = "datascope_gestor_prod"
+ID_BASE = 1_000_000_000
+PATCH_ROWS = 3
+TEXT_TABLE = "clinical_reports_gestor"
+NO_WRITE = {"dic_lab_loinc"}
+NULL_EPISODE = {"rc"}  # documented: rc.episode_ref is always NULL
+INT_KEYS = ("care_level_ref", "treatment_ref", "surgery_ref")
+STR_KEYS = ("case_ref", "sample_ref", "antibiogram_ref", "accession_number")
+KEEP_COLUMNS = {"patient_ref", "episode_ref", *INT_KEYS, *STR_KEYS, "id"}
+MAX_ATTEMPTS = 24
+DEFAULT_RANGE = (dt.datetime(2018, 3, 1), dt.datetime(2025, 6, 30))
+H = lambda h: dt.timedelta(hours=h)
+D = lambda d: dt.timedelta(days=d)
+
+
+class GrowError(Exception):
+    pass
+
+
+class _Ids:
+    def __init__(self, start):
+        self.n = start
+
+    def next(self):
+        self.n += 1
+        return self.n
+
+
+class GrowSim(Sim):
+    """The base simulator, with patient/episode ids from a reserved range."""
+
+    def __init__(self, cfg, ids):
+        super().__init__(cfg)
+        self.ids = ids
+
+    def uid(self, kind, lo=1_000_000, hi=8_499_999):
+        if kind in ("p", "e"):
+            return self.ids.next()
+        return super().uid(kind, lo, hi)
+
+
+# ------------------------------------------------------------------ predicates
+def _q(s):
+    return "'" + str(s).replace("'", "''") + "'"
+
+
+def pred_sql(p):
+    c = '"%s"' % p.column
+    if isinstance(p.value, dt.datetime):
+        return None
+    q = lambda v: _q(v) if isinstance(v, str) else str(v)
+    return {"eq": lambda: "%s = %s" % (c, q(p.value)), "ne": lambda: "%s <> %s" % (c, q(p.value)),
+            "in": lambda: "%s IN (%s)" % (c, ", ".join(q(x) for x in p.value)), "like": lambda: "%s LIKE %s" % (c, _q(p.value)),
+            "regex": lambda: "regexp_like(%s, %s)" % (c, _q(p.value)), "ge": lambda: "%s >= %s" % (c, p.value),
+            "gt": lambda: "%s > %s" % (c, p.value), "le": lambda: "%s <= %s" % (c, p.value), "lt": lambda: "%s < %s" % (c, p.value),
+            "isnull": lambda: "%s IS NULL" % c, "notnull": lambda: "%s IS NOT NULL" % c}.get(p.op, lambda: None)()
+
+
+def group(preds):
+    out = {}
+    for p in preds:
+        if p.column not in KEEP_COLUMNS:
+            out.setdefault(p.table, {}).setdefault(p.column, []).append(p)
+    return out
+
+
+def case_preds(common, alts, i):
+    """{table: {column: [Pred]}} for patient i: the common filters plus one branch of every OR (alternating between patients)."""
+    merged = {t: {c: list(ps) for c, ps in cols.items()} for t, cols in common.items()}
+    for alt in alts:
+        for p in alt[i % len(alt)]:
+            if p.column not in KEEP_COLUMNS:
+                merged.setdefault(p.table, {}).setdefault(p.column, []).append(p)
+    return merged
+
+
+# ------------------------------------------------------------------ values and rows
+def _is_temporal(ctype):
+    return ctype == "date" or ctype.startswith("timestamp")
+
+
+def norm_row(r):
+    return {(k[:-1] if k.endswith("_") else k): v for k, v in r.items()}
+
+
+def row_score(row, cols, ctypes_t):
+    """Fraction of the filtered columns of one table that this row satisfies."""
+    if not cols:
+        return 1.0
+    ok = sum(1 for c, ps in cols.items() if row.get(c) is not None or any(p.op == "isnull" for p in ps)
+             if all(P.satisfies(p, row.get(c), ctypes_t[c]) for p in ps))
+    return ok / len(cols)
+
+
+def coerce(v, t):
+    if v is None:
+        return None
+    if pa.types.is_timestamp(t):
+        return P._to_dt(v).replace(microsecond=0)
+    if pa.types.is_date(t):
+        return P._to_dt(v).date()
+    if pa.types.is_integer(t):
+        return int(v)
+    if pa.types.is_floating(t):
+        return float(v)
+    if pa.types.is_string(t):
+        if isinstance(v, dt.datetime):
+            return v.strftime("%Y-%m-%d %H:%M:%S")
+        if isinstance(v, dt.date):
+            return v.isoformat()
+        return str(v)
+    return v
+
+
+class Grower:
+    def __init__(self, client, columns, ctypes, warehouse, rng, log=print):
+        self.client, self.columns, self.ctypes, self.rng, self.log = client, columns, ctypes, rng, log
+        self.wh = Path(warehouse)
+        self._seed_cache = {}
+        self.salt = "%012x" % rng.getrandbits(48)
+
+    # -- seeds: real rows (via Trino) whose content satisfies the categorical filters; copied so a forced value stays coherent
+    def _rowkey(self, t):
+        scalar = [c for c in self.columns[t] if not self.ctypes[t][c].startswith(("row(", "array("))][:8]
+        return "xxhash64(to_utf8('%s' || concat_ws('|', %s)))" % (self.salt, ", ".join('CAST("%s" AS varchar)' % c for c in scalar))
+
+    def seeds(self, t, cols):
+        preds = [p for ps in cols.values() for p in ps]
+        key = (t, tuple(sorted(p.key() for p in preds)))
+        if key not in self._seed_cache:
+            rows = []
+            for kinds in (None, ("eq", "in", "like", "regex", "ne", "nin")):
+                conds = [s for p in preds if kinds is None or p.op in kinds for s in [pred_sql(p)] if s]
+                if not conds:
+                    continue
+                cols_, data = self.client.query("SELECT * FROM %s.%s WHERE %s ORDER BY %s LIMIT 40"
+                                                % (SCHEMA, t, " AND ".join(conds), self._rowkey(t)))
+                names = [c["name"] for c in cols_]
+                rows = [dict(zip(names, r)) for r in data]
+                if rows:
+                    break
+            self._seed_cache[key] = rows
+        return self._seed_cache[key]
+
+    def payload(self, t):
+        return [c for c in self.columns[t] if c not in KEEP_COLUMNS and not _is_temporal(self.ctypes[t][c]) and c != "creation_date"]
+
+    # -- the simulator
+    def make_sim(self, batch):
+        cfg = Config(n_patients=0)
+        sim = GrowSim(cfg, _Ids(ID_BASE + batch * 1_000_000))
+        sim.r = random.Random(self.rng.getrandbits(48))
+        sim.cur_heap, sim.seq = [], 0
+        _, rows = self.client.query("SELECT code, min(diag_ref) FROM %s.diagnostics GROUP BY 1" % SCHEMA)
+        sim.diag_refs = {c: int(r) for c, r in rows}  # the base data's code -> diag_ref map, so new codes do not collide
+        return sim
+
+    @staticmethod
+    def window(sim, t0):
+        sim.cfg.start = (t0 - D(20)).date()
+        sim.cfg.end = (t0 + D(150)).date()
+        sim.start = dt.datetime.combine(sim.cfg.start, dt.time(0))
+        sim.end = dt.datetime.combine(sim.cfg.end, dt.time(23, 59))
+        sim.load_cap = sim.end + D(2)
+
+    def anchor(self, preds):
+        for t in sorted(preds, key=lambda t: (t != "episodes", t)):
+            for col, ps in preds[t].items():
+                if col in ("birth_date", "load_date"):
+                    continue
+                if not (_is_temporal(self.ctypes[t][col]) or any(isinstance(p.value, dt.datetime) for p in ps)):
+                    continue
+                ok, val = P.solve(ps, self.ctypes[t][col], None, self.rng)
+                if ok and val is not None:
+                    d = P._to_dt(val)
+                    return d.replace(hour=0, minute=0, second=0, microsecond=0) + H(self.rng.randint(7, 20)) + dt.timedelta(minutes=self.rng.randint(0, 59))
+        a, b = DEFAULT_RANGE
+        day = a + D(self.rng.randint(0, (b - a).days))
+        return day.replace(hour=0, minute=0, second=0, microsecond=0) + H(self.rng.randint(7, 20)) + dt.timedelta(minutes=self.rng.randint(0, 59))
+
+    def attempt(self, sim, name, t0, prefs):
+        """Runs one module for a fresh patient; returns (patient, new rows by table). The simulator is rolled back."""
+        mark = {t: len(v) for t, v in sim.t.items()}
+        try:
+            kw = {}
+            demo = prefs.get("demographics", {})
+            if "sex" in demo:
+                ok, v = P.solve(demo["sex"], "integer", None, self.rng)
+                if ok:
+                    kw["sex"] = int(v)
+            if "birth_date" in demo:
+                ok, v = P.solve(demo["birth_date"], "date", None, self.rng)
+                if ok:
+                    kw["birth"] = P._to_dt(v).date()
+            m = MODULES.get(name)
+            if "birth" not in kw:
+                lo, hi = (m["age"] if m else (18, 90))
+                kw["age"] = sim.r.uniform(max(lo, 0.5), hi)
+            if name.startswith("birth_"):
+                kw["sex"] = 2
+            p = sim.make_patient(**kw)
+            p.death = None
+            p.busy = sim.start
+            sim.emit_patient(p)
+            if m is None:
+                sim.process_am(p, t0)
+            else:
+                sim.process_acute(p, name, m, t0)
+            if p.death and p.death <= sim.end:
+                sim.add("exitus", patient_ref=p.pid, exitus_date=p.death.date(), load_date=sim.load_cap)
+            new = {t: [norm_row(r) for r in sim.t[t][mark.get(t, 0):]] for t in sim.t if len(sim.t[t]) > mark.get(t, 0)}
+            return p, new
+        except Exception as exc:  # a module that cannot run at this date/age is just not a candidate
+            self.log("[grow] attempt %s failed: %s: %s" % (name, type(exc).__name__, str(exc)[:120]))
+            return None, {}
+        finally:
+            for t in list(sim.t):
+                del sim.t[t][mark.get(t, 0):]
+
+    def score(self, new, pid, prefs):
+        total = 0.0
+        for t, cols in prefs.items():
+            if t == TEXT_TABLE or t not in self.columns:
+                total += 0.0
+                continue
+            mine = [r for r in new.get(t, []) if r.get("patient_ref") == pid]
+            total += max((row_score(r, cols, self.ctypes[t]) for r in mine), default=0.0)
+        return total
+
+    def need(self, prefs):
+        return float(sum(1 for t in prefs if t != TEXT_TABLE and t in self.columns))
+
+    # -- forcing what the simulator did not produce
+    def blank(self, t, pid, ep, win):
+        row = {c: None for c in self.columns[t]}
+        row["patient_ref"] = pid
+        if "episode_ref" in row and t not in NULL_EPISODE:
+            row["episode_ref"] = ep
+        for c in self.columns[t]:
+            ct = self.ctypes[t][c]
+            if _is_temporal(ct) and c != "birth_date":
+                row[c] = win[1] + H(1) if c == "load_date" else win[0] + dt.timedelta(minutes=self.rng.randint(0, 600))
+        return row
+
+    def force(self, new, pid, ep, win, prefs):
+        rng = self.rng
+        for t, cols in prefs.items():
+            if t == TEXT_TABLE or t not in self.columns or t in NO_WRITE:
+                continue
+            ct = self.ctypes[t]
+            mine = [r for r in new.setdefault(t, []) if r.get("patient_ref") == pid]
+            if any(row_score(r, cols, ct) >= 1.0 for r in mine):
+                continue
+            if mine:
+                inep = [r for r in mine if r.get("episode_ref") == ep] or mine
+                targets = sorted(inep, key=lambda r: -row_score(r, cols, ct))[:PATCH_ROWS]
+            else:
+                targets = [self.blank(t, pid, ep, win) for _ in range(1 if t in ("demographics", "exitus") else PATCH_ROWS)]
+                new[t].extend(targets)
+            seeds = self.seeds(t, cols)
+            for r in targets:
+                if seeds:
+                    seed = rng.choice(seeds)
+                    for c in self.payload(t):
+                        if c in seed:
+                            r[c] = seed[c]
+                for c, ps in cols.items():
+                    cur = r.get(c)
+                    if cur is not None and all(P.satisfies(p, cur, ct[c]) for p in ps):
+                        continue
+                    ok, val = P.solve(ps, ct[c], cur, rng)
+                    if ok:
+                        r[c] = val
+
+    # -- text
+    def text_pool(self):
+        d = self.wh / TEXT_TABLE
+        files = sorted(f for f in d.glob("*.parquet"))
+        pool = pq.read_table([str(f) for f in files]).to_pylist() if files else []
+        pool.sort(key=lambda r: str(r["id"]))
+        return pool
+
+    def reports(self, pool, pid, ep, win, demo, tprefs, used):
+        rng = self.rng
+        if not pool:
+            return []
+        tp = tprefs.get("type", [])
+        usable = [d for d in pool if all(P.satisfies(p, d["type"], "varchar") for p in tp)] if tp else pool
+        usable = usable or pool
+        course = [d for d in usable if d["type"] == "NOTA_CLIN"]
+        others = [d for d in usable if d["type"] != "NOTA_CLIN"]
+        docs = [rng.choice(usable) for _ in range(5)] if (tp or not course or len(others) < 4) else [rng.choice(course)] + [rng.choice(others) for _ in range(4)]
+        out = []
+        span = max(1, (win[1] - win[0]).days)
+        for d in docs:
+            nd = copy.deepcopy(d)
+            while True:
+                rid = rng.randint(10_000_000_000, 20_000_000_000)
+                if rid not in used:
+                    used.add(rid)
+                    break
+            nd.update(id=rid, patient_ref=pid, episode_ref=ep)
+            nd["creation_date"] = (win[0] + D(rng.randint(0, span))).strftime("%Y-%m-%d")
+            if demo and isinstance(nd.get("demographic_data"), dict):
+                dd = nd["demographic_data"]
+                b = P._to_dt(demo["birth_date"])
+                dd["birth_date"] = b.strftime("%d.%m.%Y")
+                if demo.get("sex") is not None:
+                    dd["sex"] = type(dd.get("sex"))(demo["sex"]) if dd.get("sex") is not None else demo["sex"]
+                if demo.get("natio_ref") is not None:
+                    dd["nation"] = demo["natio_ref"]
+            for c, ps in tprefs.items():
+                if c in ("type", "id"):
+                    continue
+                cur = nd.get(c)
+                if cur is None or not all(P.satisfies(p, cur, "varchar" if isinstance(cur, str) else "integer") for p in ps):
+                    ok, val = P.solve(ps, "varchar" if isinstance(cur, str) or cur is None else "integer", cur, rng)
+                    if ok:
+                        nd[c] = val
+            out.append(nd)
+        return out
+
+    # -- main
+    def build(self, n, common, alts, batch):
+        sim = self.make_sim(batch)
+        names = [k for k, m in MODULES.items() if m.get("inc70", 0) > 0 or k.startswith("birth_")] + ["am_visit"]
+        out = {}
+        pool = self.text_pool() if TEXT_TABLE in self.columns else []
+        used_ids = set()
+        made = 0
+        for i in range(n):
+            prefs = case_preds(common, alts, i)
+            t0 = self.anchor(prefs)
+            self.window(sim, t0)
+            best, best_s, need = None, -1.0, self.need(prefs)
+            order = self.rng.sample(names, len(names))
+            for name in order[:MAX_ATTEMPTS]:
+                p, new = self.attempt(sim, name, t0, prefs)
+                if p is None:
+                    continue
+                s = self.score(new, p.pid, prefs)
+                if s > best_s:
+                    best, best_s = (p, new), s
+                if s >= need:
+                    break
+            if best is None:
+                continue
+            p, new = best
+            eps = [r for r in new.get("episodes", []) if r.get("patient_ref") == p.pid]
+            main = max(eps, key=lambda r: ((P._to_dt(r["end_date"]) - P._to_dt(r["start_date"])) if r.get("end_date") and r.get("start_date") else dt.timedelta(0)), default=None)
+            ep = main["episode_ref"] if main else None
+            win = (P._to_dt(main["start_date"]), P._to_dt(main.get("end_date") or main["start_date"])) if main and main.get("start_date") else (t0, t0 + D(3))
+            self.force(new, p.pid, ep, win, prefs)
+            demo = next((r for r in new.get("demographics", []) if r.get("patient_ref") == p.pid), None)
+            if TEXT_TABLE in self.columns:
+                new[TEXT_TABLE] = self.reports(pool, p.pid, ep, win, demo, prefs.get(TEXT_TABLE, {}), used_ids)
+            for t, rows in new.items():
+                out.setdefault(t, []).extend(rows)
+            made += 1
+        return out, made
+
+    def rekey(self, out, batch):
+        """Moves the simulator's own surrogate keys out of the range the base data uses; applied to every table, so joins hold."""
+        off, suffix = 100_000_000 * (batch % 20 + 1), "~g%d" % batch
+        for t, rows in out.items():
+            ct = self.ctypes.get(t, {})
+            for r in rows:
+                for c in INT_KEYS + STR_KEYS:
+                    if r.get(c) is None or c not in ct:
+                        continue
+                    r[c] = (str(r[c]) + suffix) if ct[c] == "varchar" else int(r[c]) + off
+
+    def write(self, out, batch):
+        written = {}
+        tmp = []
+        for t, rows in out.items():
+            d = self.wh / t
+            if t in NO_WRITE or not rows or not d.is_dir():
+                continue
+            files = sorted(d.glob("*.parquet"))
+            if not files:
+                continue
+            schema = pq.read_schema(files[0])
+            data = [{f.name: coerce(r.get(f.name), f.type) if t != TEXT_TABLE else r.get(f.name) for f in schema} for r in rows]
+            table = pa.Table.from_pylist(data, schema=schema)
+            part = d / (".tmp_grow_%04d.parquet" % batch)
+            pq.write_table(table, part, compression="snappy")
+            tmp.append((part, d / ("grow_%04d.parquet" % batch)))
+            written[t] = len(rows)
+        for part, final in tmp:  # hidden names are ignored by Trino until the rename
+            os.replace(part, final)
+        return written
+
+
+def next_batch(warehouse):
+    d = Path(warehouse) / "demographics"
+    return len(list(d.glob("grow_*.parquet")))
+
+
+def grow(client, columns, ctypes, preds, alts, n, seed, warehouse, log=print):
+    """Appends `n` new patients satisfying the filters to the warehouse. Returns {"patients": made, "rows": {table: count}}."""
+    rng = random.Random(seed)
+    g = Grower(client, columns, ctypes, warehouse, rng, log)
+    batch = next_batch(warehouse)
+    common = group(preds)
+    alts = [tuple(tuple(p for p in br if p.column not in KEEP_COLUMNS) for br in alt) for alt in alts]
+    out, made = g.build(n, common, alts, batch)
+    if not made:
+        raise GrowError("no patient could be generated")
+    g.rekey(out, batch)
+    return {"patients": made, "rows": g.write(out, batch)}
