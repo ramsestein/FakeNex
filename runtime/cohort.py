@@ -168,7 +168,11 @@ class Augmenter:
         tree = sqlglot.parse_one(sql, read="trino")
         import datetime as dt
         now = self.now or dt.datetime.now().replace(microsecond=0)
-        preds, tables, alts = P.extract(tree, columns, ctypes, now)
+        try:
+            preds, tables, alts = P.extract(tree, columns, ctypes, now)
+        except P.Implausible as exc:  # an age of 30000 years, year 9999999...: the honest answer is the (empty) real one
+            self.log("[cohort] nothing generated: implausible filters (%s)" % exc)
+            return Result(sql, 0, "implausible: %s" % exc)
         if not preds and not alts:
             return Result(sql, 0, "no filters")
         every = list(preds) + [p for alt in alts for br in alt for p in br]

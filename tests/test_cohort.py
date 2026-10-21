@@ -17,10 +17,11 @@ COLS = {
     "exitus": ["patient_ref", "exitus_date"],
     "micro": ["patient_ref", "episode_ref", "method_descr", "micro_descr"],
     "clinical_reports_gestor": ["id", "creation_date", "type", "patient_ref", "episode_ref"],
+    "demographics": ["patient_ref", "birth_date", "sex"],
 }
 TYPES = {"patient_ref": "integer", "episode_ref": "integer", "care_level_ref": "integer", "start_date": "timestamp(3)", "end_date": "timestamp(3)",
          "load_date": "timestamp(3)", "diag_date": "timestamp(3)", "extrac_date": "timestamp(3)", "result_num": "real", "exitus_date": "date",
-         "id": "bigint"}
+         "birth_date": "date", "id": "bigint"}
 CT = {t: {c: TYPES.get(c, "varchar") for c in cs} for t, cs in COLS.items()}
 NOW = dt.datetime(2026, 10, 21, 12, 0, 0)
 D = "datascope_gestor_prod"
@@ -121,6 +122,44 @@ class SqlTests(unittest.TestCase):
         self.assertTrue(cohort.hits_encoding_trap([P.Pred("micro", "method_descr", "like", "%Eritròcits%")]))
         self.assertFalse(cohort.hits_encoding_trap([P.Pred("micro", "method_descr", "like", "%Eritr%cits%")]))
         self.assertFalse(cohort.hits_encoding_trap([P.Pred("episodes", "episode_type_ref", "eq", "ñ")]))
+
+
+class PlausibilityTests(unittest.TestCase):
+    def test_age_filters_become_birth_date_bounds(self):
+        preds, _, _ = extract(f"SELECT 1 FROM {D}.demographics p WHERE date_diff('year', p.birth_date, current_date) > 100")
+        self.assertEqual([(p.column, p.op, p.value.year) for p in preds], [("birth_date", "le", NOW.year - 101)])
+        preds, _, _ = extract(f"SELECT 1 FROM {D}.demographics p WHERE year(current_date) - year(p.birth_date) BETWEEN 65 AND 80")
+        self.assertEqual(sorted((p.op, p.value.year) for p in preds), [("gt", NOW.year - 81), ("le", NOW.year - 65)])
+
+    def test_absurd_values_are_rejected(self):
+        for sql in (f"SELECT 1 FROM {D}.demographics p WHERE date_diff('year', p.birth_date, current_date) > 30000",
+                    f"SELECT 1 FROM {D}.demographics p WHERE year(current_date) - year(p.birth_date) >= 130",
+                    f"SELECT 1 FROM {D}.demographics p WHERE p.birth_date < date '1700-01-01'",
+                    f"SELECT 1 FROM {D}.demographics p WHERE p.birth_date > current_date + interval '5' year",
+                    f"SELECT 1 FROM {D}.diagnostics WHERE diag_date >= timestamp '9999-01-01 00:00:00'",
+                    f"SELECT 1 FROM {D}.diagnostics WHERE year(diag_date) = 30000",
+                    f"SELECT 1 FROM {D}.diagnostics WHERE diag_date >= date_add('year', 99999999, current_date)",
+                    f"SELECT 1 FROM {D}.labs WHERE result_num > 1000000000000",
+                    f"SELECT 1 FROM {D}.demographics p WHERE date_diff('year', p.birth_date, current_date) > 200 OR year(current_date) - year(p.birth_date) > 150"):
+            with self.assertRaises(P.Implausible, msg=sql):
+                extract(sql)
+
+    def test_plausible_values_pass_and_one_impossible_branch_is_dropped(self):
+        for sql in (f"SELECT 1 FROM {D}.demographics p WHERE date_diff('year', p.birth_date, current_date) >= 110",
+                    f"SELECT 1 FROM {D}.diagnostics WHERE diag_date >= timestamp '2041-01-01 00:00:00'",
+                    f"SELECT 1 FROM {D}.labs WHERE result_num > 5000"):
+            self.assertTrue(extract(sql)[0], sql)
+        preds, _, alts = extract(f"SELECT 1 FROM {D}.demographics p WHERE date_diff('year', p.birth_date, current_date) > 30000 OR p.sex = 2")
+        self.assertEqual(len(alts), 1)
+        self.assertEqual(len(alts[0]), 1)
+
+    def test_augmenter_does_not_generate_for_impossible_filters(self):
+        a = cohort.Augmenter(("x", 1), log=lambda m: None, now=NOW)
+        a._schema = (COLS, CT)
+        sql = f"SELECT count(*) FROM {D}.demographics p WHERE date_diff('year', p.birth_date, current_date) > 30000"
+        r = a.augment(sql)
+        self.assertEqual((r.sql, r.generated), (sql, 0))
+        self.assertTrue(r.note.startswith("implausible"), r.note)
 
 
 class CaseInsensitiveTests(unittest.TestCase):

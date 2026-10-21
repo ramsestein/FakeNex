@@ -8,6 +8,7 @@ be inverted) is ignored: the query still runs, it just gets no help for that con
 """
 import datetime as dt
 import dataclasses
+import math
 import re
 from dataclasses import dataclass
 
@@ -35,6 +36,15 @@ class NotConst(Exception):
     pass
 
 
+class Implausible(Exception):
+    """The filters ask for something that cannot exist (a 30000-year-old patient, year 9999999...): nothing must be generated."""
+
+
+MAX_AGE = 120
+YEAR_RANGE = (1880, 2100)
+MAX_FLOAT = 1e7  # lab / vital / quantity values above this are not clinical data
+
+
 # ------------------------------------------------------------------ constants
 def _add_months(d, months):
     m = d.month - 1 + months
@@ -46,18 +56,21 @@ def _add_months(d, months):
 
 def _shift(base, n, unit):
     unit = unit.lower().rstrip("s")
-    if unit == "day":
-        return base + dt.timedelta(days=n)
-    if unit == "week":
-        return base + dt.timedelta(weeks=n)
-    if unit == "hour":
-        return base + dt.timedelta(hours=n)
-    if unit == "minute":
-        return base + dt.timedelta(minutes=n)
-    if unit == "month":
-        return _add_months(base, n)
-    if unit == "year":
-        return _add_months(base, 12 * n)
+    try:
+        if unit == "day":
+            return base + dt.timedelta(days=n)
+        if unit == "week":
+            return base + dt.timedelta(weeks=n)
+        if unit == "hour":
+            return base + dt.timedelta(hours=n)
+        if unit == "minute":
+            return base + dt.timedelta(minutes=n)
+        if unit == "month":
+            return _add_months(base, n)
+        if unit == "year":
+            return _add_months(base, 12 * n)
+    except (OverflowError, ValueError):
+        raise Implausible("date out of range (%s %s from %s)" % (n, unit, base.date()))
     raise NotConst(unit)
 
 
@@ -188,6 +201,8 @@ def _compare(table, column, ctype, kind, n, op, val):
     if kind == "year":
         if not isinstance(val, int):
             return []
+        if not YEAR_RANGE[0] <= val <= YEAR_RANGE[1]:
+            raise Implausible("year %s is out of range" % val)
         y0, y1 = dt.datetime(val, 1, 1), dt.datetime(val + 1, 1, 1)
         return {"eq": [Pred(table, column, "ge", y0), Pred(table, column, "lt", y1)], "ge": [Pred(table, column, "ge", y0)],
                 "gt": [Pred(table, column, "ge", y1)], "le": [Pred(table, column, "lt", y1)], "lt": [Pred(table, column, "lt", y0)]}.get(op, [])
@@ -220,6 +235,34 @@ def _has_case(node):
     return False
 
 
+def _age_target(expr, scope, columns, now):
+    """(table, column, reference datetime) when `expr` is an age in years: date_diff('year', col, ref) or year(ref) - year(col)."""
+    try:
+        if isinstance(expr, exp.DateDiff) and expr.args.get("unit") is not None and expr.args["unit"].name.upper().startswith("YEAR") \
+                and isinstance(expr.expression, exp.Column):
+            col, ref = expr.expression, const(expr.this, now)
+        elif isinstance(expr, exp.Sub) and isinstance(expr.this, exp.Year) and isinstance(expr.expression, exp.Year) \
+                and isinstance(expr.expression.this, exp.Column):
+            col, ref = expr.expression.this, const(expr.this.this, now)
+        else:
+            return None
+    except NotConst:
+        return None
+    r = _resolve(col, scope, columns)
+    return (r[0], r[1], ref) if r and isinstance(ref, dt.datetime) else None
+
+
+def _age_preds(table, column, ref, op, n):
+    """Preds on the date column that make `age op n` true (age in whole years at `ref`)."""
+    if isinstance(n, bool) or not isinstance(n, (int, float)):
+        return []
+    n = math.floor(n)
+    born = lambda k: _shift(ref, -k, "year")
+    return {"gt": lambda: [Pred(table, column, "le", born(n + 1))], "ge": lambda: [Pred(table, column, "le", born(n))],
+            "lt": lambda: [Pred(table, column, "gt", born(n))], "le": lambda: [Pred(table, column, "gt", born(n + 1))],
+            "eq": lambda: [Pred(table, column, "gt", born(n + 1)), Pred(table, column, "le", born(n))]}.get(op, lambda: [])()
+
+
 def _preds_of(node, scope, columns, ctypes, now):
     state = {"ci": False}
     out = _preds_raw(node, scope, columns, ctypes, now, state)
@@ -241,6 +284,12 @@ def _preds_raw(node, scope, columns, ctypes, now, state):
     try:
         if isinstance(node, tuple(_OPS)):
             op = _OPS[type(node)]
+            a = _age_target(node.left, scope, columns, now)
+            if a:
+                return _age_preds(*a, op, const(node.right, now))
+            a = _age_target(node.right, scope, columns, now)
+            if a:
+                return _age_preds(*a, _FLIP[op], const(node.left, now))
             t, v, flipped = target(node.left), None, False
             if t:
                 v = const(node.right, now)
@@ -251,6 +300,9 @@ def _preds_raw(node, scope, columns, ctypes, now, state):
                 v, op, flipped = const(node.left, now), _FLIP[op], True
             return _compare(t[0], t[1], ctypes[t[0]][t[1]], t[2], t[3], op, v)
         if isinstance(node, exp.Between):
+            a = _age_target(node.this, scope, columns, now)
+            if a:
+                return _age_preds(*a, "ge", const(node.args["low"], now)) + _age_preds(*a, "le", const(node.args["high"], now))
             t = target(node.this)
             if not t:
                 return []
@@ -324,16 +376,56 @@ def extract(tree, columns, ctypes, now):
         for c in conds:
             inner = c.this if isinstance(c, exp.Paren) else c
             if isinstance(inner, exp.Or):
-                branches = []
+                branches, dropped = [], False
                 for b in _or_branches(inner):
-                    bp = [p for cc in _conjuncts(b) for p in _preds_of(cc, scope, columns, ctypes, now)]
+                    try:
+                        bp = [p for cc in _conjuncts(b) for p in _preds_of(cc, scope, columns, ctypes, now)]
+                        check_plausible(bp, ctypes, now)
+                    except Implausible:
+                        dropped = True  # an impossible alternative is just not generated
+                        continue
                     if bp:
                         branches.append(tuple(dict.fromkeys(bp)))
                 if branches:
                     alts.append(tuple(branches))
+                elif dropped:
+                    raise Implausible("every alternative of an OR asks for impossible values")
             else:
                 preds += _preds_of(c, scope, columns, ctypes, now)
-    return list(dict.fromkeys(preds)), tables, list(dict.fromkeys(alts))
+    preds = list(dict.fromkeys(preds))
+    check_plausible(preds, ctypes, now)
+    return preds, tables, list(dict.fromkeys(alts))
+
+
+def check_plausible(preds, ctypes, now):
+    """Raises Implausible when the filters cannot describe real clinical data: dates outside YEAR_RANGE, an age above MAX_AGE (or a
+    birth date in the future), absurd magnitudes in lab / vital values."""
+    for p in preds:
+        for v in (p.value if isinstance(p.value, (tuple, list)) else (p.value,)):
+            if isinstance(v, dt.datetime) and not YEAR_RANGE[0] <= v.year <= YEAR_RANGE[1]:
+                raise Implausible("%s.%s: date %s is out of range" % (p.table, p.column, v.date()))
+            if isinstance(v, (int, float)) and not isinstance(v, bool) and ctypes.get(p.table, {}).get(p.column) in ("double", "real") and abs(v) > MAX_FLOAT:
+                raise Implausible("%s.%s: value %s is not a clinical magnitude" % (p.table, p.column, v))
+    by_table = {}
+    for p in preds:
+        if p.column == "birth_date":
+            by_table.setdefault(p.table, []).append(p)
+    for table, ps in by_table.items():
+        lo, hi = _add_months(now, -12 * MAX_AGE), now
+        for p in ps:
+            vals = [x for x in (p.value if isinstance(p.value, (tuple, list)) else (p.value,)) if isinstance(x, dt.datetime)]
+            if not vals:
+                continue
+            if p.op in ("ge", "gt"):
+                lo = max(lo, vals[0])
+            elif p.op in ("le", "lt"):
+                hi = min(hi, vals[0])
+            elif p.op == "eq":
+                lo, hi = max(lo, vals[0]), min(hi, vals[0])
+            elif p.op == "in" and not any(_add_months(now, -12 * MAX_AGE) <= x <= now for x in vals):
+                raise Implausible("%s.birth_date: no value implies an age between 0 and %d" % (table, MAX_AGE))
+        if lo > hi:
+            raise Implausible("%s: the filters imply an age above %d years or a birth date in the future" % (table, MAX_AGE))
 
 
 # ------------------------------------------------------------------ satisfaction and solving

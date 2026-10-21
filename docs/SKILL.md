@@ -130,6 +130,11 @@ añade a la base**; después ejecuta tu consulta tal cual, sin modificarla. Así
   concretos; cuando la cohorte ya tiene 5 o más pacientes; filtros con **acento sobre las columnas doble-codificadas** (`micro.method_descr`,
   `micro.result_text`, `lab_microbiologia.method_descr/micro_descr/result`: ahí el cero es el comportamiento real documentado y se conserva);
   y condiciones que no se pueden construir (funciones no invertibles, comparaciones entre columnas, un `OR` sin ramas utilizables).
+- **Valores absurdos, rechazados:** si los filtros piden algo que no puede existir —edad superior a 120 años o fecha de nacimiento futura
+  (`date_diff('year', birth_date, current_date) > 30000`), fechas fuera de 1880–2100 o magnitudes no clínicas en valores numéricos
+  (`result_num > 1e12`)— no se genera nada y la consulta devuelve su resultado real (normalmente vacío). Una rama imposible de un `OR` se descarta
+  y se generan las demás. Los filtros de edad con `date_diff('year', ...)` o `year(current_date) - year(birth_date)` sí se entienden
+  (se traducen a `birth_date`).
 - **Efectos que debes tener en cuenta:** un vacío casi nunca aparece (cualquier filtro razonable con menos de 5 pacientes obtiene 10, aunque
   el valor no exista en la base real); los recuentos y agregados posteriores incluyen los pacientes generados (`patient_ref ≥ 1000000000`); y la
   consulta que genera tarda más (varios segundos) que las siguientes.

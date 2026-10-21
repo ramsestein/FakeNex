@@ -209,6 +209,10 @@ reconstruye desde la imagen. Los usuarios siguen sin poder escribir: solo escrib
   por `patient_ref`/`episode_ref`, sin filtros o con la cohorte ya ≥ 5.
 - **Nunca rompe una consulta:** cualquier fallo interno (tiempo máximo de 150 s, Trino ocupado, SQL no analizable) deja la base como estaba y
   ejecuta la consulta original.
+- **Valores absurdos, rechazados:** edad superior a 120 años o fecha de nacimiento futura, fechas fuera de 1880–2100 y magnitudes no
+  clínicas (|valor| > 1e7 en columnas `double`/`real`) lanzan `Implausible` (`predicates.check_plausible`): no se genera nada y la consulta se
+  ejecuta tal cual. Los filtros de edad (`date_diff('year', birth_date, ...)`, `year(current_date) - year(birth_date)`) se traducen a
+  filtros sobre `birth_date`; una rama imposible de un `OR` se descarta.
 - **Desactivar:** variable de entorno `FAKENEX_COMPLETE=false` en el servicio.
 - **Decisión tomada (propietario):** se genera siempre que haya menos de 5 resultados, **incluso con 0 y aunque el valor no exista en la
   base real**. Por eso un vacío casi nunca llega al usuario, y un test que espere cero resultados dejará de verlos (salvo en los casos de
