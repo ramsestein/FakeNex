@@ -157,6 +157,16 @@ class PlausibilityTests(unittest.TestCase):
                     f"SELECT 1 FROM {D}.episodes WHERE start_date >= timestamp '2026-09-30 23:59:59'"):
             self.assertTrue(extract(sql)[0], sql)
 
+    def test_age_at_the_event_is_understood(self):
+        dem = f"{D}.diagnostics d JOIN {D}.demographics p ON p.patient_ref = d.patient_ref"
+        with self.assertRaises(P.Implausible):
+            extract(f"SELECT 1 FROM {dem} WHERE regexp_like(d.code, '^O8[0-4]') AND date_diff('year', p.birth_date, d.diag_date) > 80")
+        preds, _, _ = extract(f"SELECT 1 FROM {dem} WHERE d.code LIKE 'G30%' AND date_diff('year', p.birth_date, d.diag_date) >= 90")
+        b = next(p for p in preds if p.column == "birth_date")
+        self.assertEqual((b.op, b.value.year), ("le", NOW.year - 90 - P.DATA_YEARS))
+        preds, _, _ = extract(f"SELECT 1 FROM {dem} WHERE year(d.diag_date) - year(p.birth_date) < 18")
+        self.assertEqual([(p.column, p.op, p.value.year) for p in preds], [("birth_date", "gt", NOW.year - 18)])
+
     def test_clinically_impossible_combinations_are_rejected(self):
         dem = f"{D}.diagnostics d JOIN {D}.demographics p ON p.patient_ref = d.patient_ref"
         for sql in (f"SELECT 1 FROM {dem} WHERE p.sex = 1 AND regexp_like(d.code, '^O8[0-4]')",

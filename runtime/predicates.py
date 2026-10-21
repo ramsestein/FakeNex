@@ -237,31 +237,42 @@ def _has_case(node):
 
 
 def _age_target(expr, scope, columns, now):
-    """(table, column, reference datetime) when `expr` is an age in years: date_diff('year', col, ref) or year(ref) - year(col)."""
+    """(table, column, reference datetime, at_event) when `expr` is an age in years: date_diff('year', col, ref) or year(ref) - year(col).
+    The reference may be another date column (age at diagnosis / admission): then it is approximated by today and at_event is True."""
+    def ref_of(node):
+        if isinstance(node, exp.Column):
+            r = _resolve(node, scope, columns)
+            return (now, True) if r and r[1] != "birth_date" else None
+        return const(node, now), False
+
     try:
         if isinstance(expr, exp.DateDiff) and expr.args.get("unit") is not None and expr.args["unit"].name.upper().startswith("YEAR") \
                 and isinstance(expr.expression, exp.Column):
-            col, ref = expr.expression, const(expr.this, now)
+            col, ref = expr.expression, ref_of(expr.this)
         elif isinstance(expr, exp.Sub) and isinstance(expr.this, exp.Year) and isinstance(expr.expression, exp.Year) \
                 and isinstance(expr.expression.this, exp.Column):
-            col, ref = expr.expression.this, const(expr.this.this, now)
+            col, ref = expr.expression.this, ref_of(expr.this.this)
         else:
             return None
     except NotConst:
         return None
+    if ref is None:
+        return None
     r = _resolve(col, scope, columns)
-    return (r[0], r[1], ref) if r and isinstance(ref, dt.datetime) else None
+    return (r[0], r[1], ref[0], ref[1]) if r and r[1] == "birth_date" and isinstance(ref[0], dt.datetime) else None
 
 
-def _age_preds(table, column, ref, op, n):
-    """Preds on the date column that make `age op n` true (age in whole years at `ref`)."""
+def _age_preds(table, column, ref, at_event, op, n):
+    """Preds on the date column that make `age op n` true (age in whole years at `ref`). For an age at an event, the event lies in the
+    data window (at most DATA_YEARS before today), so "older than n at the event" is guaranteed by being older than n + DATA_YEARS today."""
     if isinstance(n, bool) or not isinstance(n, (int, float)):
         return []
     n = math.floor(n)
+    up = DATA_YEARS if at_event else 0
     born = lambda k: _shift(ref, -k, "year")
-    return {"gt": lambda: [Pred(table, column, "le", born(n + 1))], "ge": lambda: [Pred(table, column, "le", born(n))],
+    return {"gt": lambda: [Pred(table, column, "le", born(n + 1 + up))], "ge": lambda: [Pred(table, column, "le", born(n + up))],
             "lt": lambda: [Pred(table, column, "gt", born(n))], "le": lambda: [Pred(table, column, "gt", born(n + 1))],
-            "eq": lambda: [Pred(table, column, "gt", born(n + 1)), Pred(table, column, "le", born(n))]}.get(op, lambda: [])()
+            "eq": lambda: [Pred(table, column, "gt", born(n + 1 + up)), Pred(table, column, "le", born(n))]}.get(op, lambda: [])()
 
 
 def _span_target(expr, scope, columns, ctypes):
