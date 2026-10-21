@@ -135,6 +135,20 @@ Sliplane despliega desde GitHub usando el `Dockerfile` (no soporta docker-compos
 4. Sin volúmenes: los datos van dentro de la imagen (redeploy = datos nuevos, sin riesgo de corrupción). Sin variables de entorno obligatorias.
 5. Servidor con **≥ 2 GB de RAM** sin Jupyter (Trino usa ~1 GB; se ajusta con `TRINO_JAVA_OPTS`, por defecto `-Xmx768m`) y **≥ 4 GB** si activas Jupyter.
 
+#### Un despliegue al mes (en vez de uno por commit)
+
+Cada despliegue reconstruye la imagen y descarta los pacientes que el crecimiento de la base añadió desde el anterior, así que se hace una vez al mes
+(`.github/workflows/monthly-deploy.yml`, el día 1 a las 03:00 UTC) y a demanda. Configuración, una sola vez:
+1. En Sliplane, en el servicio → **Deploy rules**: desactiva **Autodeploy** («Automatically deploy new commits»). A partir de ahí un `git push` ya no despliega.
+2. En Sliplane, copia la **Deploy Hook** del servicio (**rótala antes** si alguna vez se ha pegado en un chat o un ticket: invalida la URL anterior).
+3. En GitHub → *Settings → Secrets and variables → Actions → New repository secret*: nombre `SLIPLANE_DEPLOY_HOOK`, valor la URL del hook.
+4. Para desplegar fuera de calendario: pestaña *Actions → monthly-deploy → Run workflow*. El job lanza el hook, espera a que aparezca una instancia nueva
+   (`coordinatorId` distinto, `starting: false`, máximo 20 min) y ejecuta una consulta de humo con `tools/fakenex_query.py`.
+
+Avisos: lo que se suba a `main` no estará en producción hasta el siguiente despliegue; cambiar variables de entorno o los ajustes del servicio en
+Sliplane también redespliega (*«Updating configuration triggers a redeploy»*); y el programador de GitHub Actions es «best effort» (puede retrasarse
+unos minutos). En repositorios públicos GitHub desactiva los workflows programados tras 60 días sin actividad; este repositorio es privado.
+
 Los clientes se conectan por HTTPS al dominio de Sliplane (guía en [docs/CONECTAR.md](docs/CONECTAR.md)). Un proxy Caddy escucha en
 el puerto 8080 y reenvía a Trino (puerto interno 8081) y, si está activado, a Jupyter (`/jupyter`); Trino interpreta las cabeceras
 `X-Forwarded-*` (`http-server.process-forwarded=true`). El build en Sliplane descarga `trinodb/trino:483` (~1 GB, solo como fuente
@@ -165,7 +179,8 @@ notebook: `q("SELECT ...")` devuelve un DataFrame y `%%sql` funciona si jupysql 
   `/context` (el documento de contexto **completo**, con una nota de entorno delante) y `/guide`
   (`docs/CONECTAR.md`). Así un LLM solo necesita la URL del servicio. **`/context` publica el documento original**, que procede del
   hospital (volúmenes y notas operativas): es una decisión del propietario; para retirarlo, quita su entrada de `PUBLIC_ROUTES` en
-  `runtime/launch.py`. Ojo: cualquier cambio en `docs/`, `tools/` o `runtime/context_header.txt` reconstruye y redespliega el servicio.
+  `runtime/launch.py`. Ojo: con el autodeploy activado, cualquier cambio en `docs/`, `tools/` o `runtime/context_header.txt` reconstruye y redespliega el servicio
+  (con el despliegue mensual, ver arriba, llega a producción en el siguiente).
 
 ### Publicar en GitHub: qué entra y qué no
 

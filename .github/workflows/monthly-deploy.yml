@@ -1,0 +1,59 @@
+name: monthly-deploy
+
+# Deploys FakeNex to Sliplane once a month (and on demand). Requires, in Sliplane, "Automatically deploy new commits" turned OFF for the
+# service, and the repository secret SLIPLANE_DEPLOY_HOOK (the service's deploy hook URL). A deploy rebuilds the image from main and
+# discards the patients that the cohort growth added since the previous one.
+on:
+  schedule:
+    - cron: "0 3 1 * *" # 03:00 UTC on the 1st of every month
+  workflow_dispatch: # Actions tab -> monthly-deploy -> Run workflow: deploy now
+
+concurrency:
+  group: monthly-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SERVICE_URL: https://fakenex.sliplane.app
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Remember the running instance
+        id: before
+        run: |
+          old=$(curl -fsS -m 30 "$SERVICE_URL/v1/info" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("coordinatorId",""))' || true)
+          echo "old=$old" >> "$GITHUB_OUTPUT"
+          echo "running instance: ${old:-unknown}"
+
+      - name: Trigger the Sliplane deploy
+        env:
+          HOOK: ${{ secrets.SLIPLANE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "::error::The repository secret SLIPLANE_DEPLOY_HOOK is not set"; exit 1; fi
+          curl -fsS -m 60 "$HOOK" > /dev/null
+          echo "deploy triggered"
+
+      - name: Wait for the new instance
+        env:
+          OLD: ${{ steps.before.outputs.old }}
+        run: |
+          for i in $(seq 1 80); do
+            info=$(curl -fsS -m 20 "$SERVICE_URL/v1/info" || true)
+            new=$(printf '%s' "$info" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("coordinatorId",""))' 2>/dev/null || true)
+            if [ -n "$new" ] && [ "$new" != "$OLD" ] && printf '%s' "$info" | grep -q '"starting":false'; then
+              echo "new instance: $new"; exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::The new instance did not come up within 20 minutes (check the deploy in Sliplane)"; exit 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Smoke query
+        run: |
+          python tools/fakenex_query.py --format csv "SELECT count(*) FROM datascope_gestor_prod.episodes WHERE patient_ref < 1000000000" | tee /tmp/out.csv
+          grep -Eq '^[1-9][0-9]*$' /tmp/out.csv
