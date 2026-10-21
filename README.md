@@ -221,6 +221,8 @@ reconstruye desde la imagen. Los usuarios siguen sin poder escribir: solo escrib
   genital femenino solo en mujeres, próstata y genital masculino solo en hombres, Alzheimer ≥ 30, perinatal ≤ 1 año, parto 9–60; la edad en el
   diagnóstico se acota con la ventana de datos de 9 años); `LAB_LIMITS`/`RC_LIMITS` fijan límites fisiológicos absolutos por código o
   descripción y cualquier resultado negativo se rechaza; una duración `date_diff` negativa también. Sin `HAVING`/`QUALIFY`: no se genera.
+  Tampoco si un `WHERE`/`ON` mira el contenido de las secciones (`section_text`, `cohort.has_text_filter`): los informes generados son al azar
+  y no lo cumplirían (decisión del propietario).
 - **Desactivar:** variable de entorno `FAKENEX_COMPLETE=false` en el servicio.
 - **Decisión tomada (propietario):** se genera siempre que haya menos de 5 resultados, **incluso con 0 y aunque el valor no exista en la
   base real**. Por eso un vacío casi nunca llega al usuario, y un test que espere cero resultados dejará de verlos (salvo en los casos de

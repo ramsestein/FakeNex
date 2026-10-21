@@ -51,6 +51,12 @@ def hits_encoding_trap(preds):
     return False
 
 
+def has_text_filter(tree):
+    """True when a WHERE / JOIN ... ON condition looks at the content of the report sections (section_text)."""
+    conds = [w.this for w in tree.find_all(exp.Where)] + [j.args["on"] for j in tree.find_all(exp.Join) if j.args.get("on") is not None]
+    return any(c.name.lower() == "section_text" for cond in conds for c in cond.find_all(exp.Column))
+
+
 class CohortError(Exception):
     pass
 
@@ -192,6 +198,9 @@ class Augmenter:
         if any(s.args.get("having") is not None or s.args.get("qualify") is not None for s in tree.find_all(exp.Select)):
             # "patients with more than 40 admissions": an aggregate condition cannot be built row by row
             return Result(sql, 0, "aggregate condition (HAVING): not generated")
+        if has_text_filter(tree):
+            # owner's decision: generated reports are random, so a filter on their content would never be met
+            return Result(sql, 0, "filter on report text: not generated")
         import datetime as dt
         now = self.now or dt.datetime.now().replace(microsecond=0)
         try:

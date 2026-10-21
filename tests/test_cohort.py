@@ -187,6 +187,18 @@ class PlausibilityTests(unittest.TestCase):
         self.assertEqual(len(alts), 1)
         self.assertEqual([p.value for br in alts[0] for p in br], ["J18%"])
 
+    def test_text_content_filters_are_not_generated(self):
+        a = cohort.Augmenter(("x", 1), log=lambda m: None, now=NOW)
+        a._schema = (COLS, CT)
+        sql = (f"SELECT count(*) FROM {D}.clinical_reports_gestor cr CROSS JOIN UNNEST(cr.sections) AS u(sec) "
+               f"WHERE cr.type = 'IA_ALTA' AND regexp_like(lower(sec.section_text), 'endocarditis')")
+        r = a.augment(sql)
+        self.assertEqual((r.sql, r.generated), (sql, 0))
+        self.assertIn("text", r.note)
+        only_select = sqlglot.parse_one(f"SELECT substr(sec.section_text, 1, 10) FROM {D}.clinical_reports_gestor cr "
+                                        f"CROSS JOIN UNNEST(cr.sections) AS u(sec) WHERE cr.type = 'X'", read="trino")
+        self.assertFalse(cohort.has_text_filter(only_select))
+
     def test_having_is_not_generated(self):
         a = cohort.Augmenter(("x", 1), log=lambda m: None, now=NOW)
         a._schema = (COLS, CT)

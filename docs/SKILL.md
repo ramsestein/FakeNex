@@ -122,7 +122,8 @@ añade a la base**; después ejecuta tu consulta tal cual, sin modificarla. Así
   reales que cumplen los filtros categóricos, se copia su contenido para que el valor forzado sea coherente; si el valor no existe en la base (un código
   inventado), se fuerza tal cual.
 - **Texto:** cada paciente nuevo recibe **un curso clínico y cuatro informes elegidos al azar** de otros pacientes (si filtras por `cr.type`,
-  cinco del tipo pedido), re-etiquetados con sus claves. Los filtros sobre el **contenido** del texto (`regexp_like` sobre `section_text`) **no** se cumplen por construcción.
+  cinco del tipo pedido), re-etiquetados con sus claves. Si la consulta filtra por el **contenido** del texto (`regexp_like`/`LIKE` sobre
+  `section_text`), **no se genera nada** y devuelve su resultado real (un 0 ahí es legítimo: esa expresión no aparece en los informes).
 - **Cómo reconocerlos:** los pacientes y episodios generados tienen `patient_ref` y `episode_ref` **≥ 1.000.000.000** (la base original usa menos de
   9.000.000) y la respuesta del `POST /v1/statement` lleva la cabecera `X-FakeNex-Generated-Cases: 10` en la consulta que los disparó.
   Para ver solo la base original añade `AND <alias>.patient_ref < 1000000000`.

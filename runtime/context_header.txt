@@ -25,8 +25,8 @@ escritos. Diferencias con lo que dice el documento:
    pacientes añadidos quedan para todos los usuarios y consultas hasta que el servicio se redespliegue, y tienen patient_ref y
    episode_ref >= 1000000000 (para ver solo la base original añade AND <alias>.patient_ref < 1000000000). Los recuentos de las
    tablas crecen con el uso. No actúa sin filtros, con filtros por patient_ref/episode_ref concretos ni con filtros con acento sobre
-   las columnas doble-codificadas de micro y lab_microbiologia (ahí el cero es el comportamiento real). Los filtros sobre el contenido
-   del texto de los informes no se cumplen por construcción. Tampoco se generan pacientes para filtros imposibles (edad de más de 120 años,
+   las columnas doble-codificadas de micro y lab_microbiologia (ahí el cero es el comportamiento real). Si la consulta filtra por el
+   contenido del texto de los informes (section_text), no se genera nada y devuelve su resultado real. Tampoco se generan pacientes para filtros imposibles (edad de más de 120 años,
    fechas fuera de 1880-2100, valores numéricos absurdos, pacientes del futuro, combinaciones clínicamente imposibles como un parto en un
    hombre o Alzheimer en un niño, valores fisiológicamente imposibles como creatinina negativa o temperatura de 60 ºC, duraciones negativas)
    ni para condiciones sobre agregados (HAVING): ahí la consulta devuelve su resultado real.
