@@ -121,7 +121,8 @@ añade a la base**; después ejecuta tu consulta tal cual, sin modificarla. Así
   (`NOT IN (SELECT patient_ref FROM exitus)`) genera pacientes sin fila de exitus. Se eliminan del paciente generado las filas que incumplirían la
   negación (nunca episodios ni demografía: si eso hiciera falta, ese paciente se descarta). Límites: una negación sobre una CTE
   (`NOT IN (SELECT ... FROM mi_cte)`) se trata como positiva, y varias tablas dentro de un mismo `NOT EXISTS` se prohíben cada una por separado
-  (más estricto de lo pedido, nunca menos).
+  (más estricto de lo pedido, nunca menos). Si los filtros se contradicen (`code = 'A' AND code NOT LIKE 'A%'`, un rango de fechas vacío, «tiene X y no tiene X»)
+  no se genera nada: la consulta devuelve su resultado real.
 - **Cómo se generan:** con el mismo simulador que construyó la base (episodios, niveles de cuidado, laboratorio, constantes, administraciones,
   microbiología, cirugía, diagnósticos...). Para cada paciente se prueban los módulos clínicos (neumonía, sepsis, fractura de cadera, parto...) y se
   elige el que ya cumple más filtros; lo que aún falta (un fármaco, un valor de laboratorio, un código que ningún módulo emite) se fuerza sobre filas

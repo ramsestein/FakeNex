@@ -269,6 +269,19 @@ class NegationTests(unittest.TestCase):
                               f"(SELECT 1 FROM {D}.labs l WHERE l.episode_ref = d.episode_ref AND l.lab_sap_ref = 'LAB120' AND l.result_num < 0)")
         self.assertTrue(any(p.neg for p in preds))  # forbidding an impossible value is trivially satisfied: no Implausible
 
+    def test_contradictory_filters_are_not_generated(self):
+        for sql in (f"SELECT 1 FROM {D}.diagnostics WHERE code = 'R50.9' AND code NOT LIKE 'R%'",
+                    f"SELECT 1 FROM {D}.diagnostics d WHERE d.code = 'J15.1' AND NOT EXISTS (SELECT 1 FROM {D}.diagnostics h WHERE h.patient_ref = d.patient_ref AND h.code = 'J15.1')",
+                    f"SELECT 1 FROM {D}.episodes WHERE start_date >= timestamp '2026-05-01 00:00:00' AND start_date < timestamp '2026-04-01 00:00:00'",
+                    f"SELECT 1 FROM {D}.labs WHERE result_num > 10 AND result_num < 5",
+                    f"SELECT 1 FROM {D}.episodes WHERE episode_type_ref = 'HOSP' AND episode_type_ref IN ('EM', 'AM')"):
+            with self.assertRaises(P.Implausible, msg=sql):
+                extract(sql)
+        for sql in (f"SELECT 1 FROM {D}.diagnostics WHERE code = 'R50.9' AND diag_descr NOT LIKE '%aguda%'",
+                    f"SELECT 1 FROM {D}.diagnostics d WHERE d.code = 'J15.1' AND NOT EXISTS (SELECT 1 FROM {D}.diagnostics h WHERE h.patient_ref = d.patient_ref AND h.code = 'I10')",
+                    f"SELECT 1 FROM {D}.episodes WHERE start_date >= timestamp '2026-04-01 00:00:00' AND start_date < timestamp '2026-05-01 00:00:00'"):
+            self.assertTrue(extract(sql)[0], sql)
+
     def test_negated_scope_does_not_make_the_query_look_like_an_identity_filter(self):
         a = cohort.Augmenter(("x", 1), log=lambda m: None, now=NOW)
         a._schema = (COLS, CT)

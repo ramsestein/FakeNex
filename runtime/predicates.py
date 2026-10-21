@@ -515,6 +515,7 @@ def extract(tree, columns, ctypes, now):
 def check_plausible(preds, ctypes, now):
     """Raises Implausible when the filters cannot describe real clinical data: dates outside YEAR_RANGE, an age above MAX_AGE (or a
     birth date in the future), absurd magnitudes in lab / vital values."""
+    negs = [p for p in preds if p.neg]
     preds = [p for p in preds if not p.neg]  # what the patient must NOT have never needs to be possible
     for p in preds:
         if p.op == "span":
@@ -555,6 +556,35 @@ def check_plausible(preds, ctypes, now):
             raise Implausible("%s: the filters imply an age above %d years or a birth date in the future" % (table, MAX_AGE))
     _check_measures(preds)
     _check_sex_age(preds, now)
+    _check_contradictions(preds, negs)
+
+
+def _check_contradictions(preds, negs):
+    """Filters that cannot all hold (code = 'A' AND code NOT LIKE 'A%', start >= 2026-05 AND start < 2026-04, "has X AND has no X"): nothing to generate."""
+    groups = {}
+    for p in preds:
+        if p.op != "span":
+            groups.setdefault((p.table, p.alias, p.column), []).append(p)
+    for (table, _, column), ps in groups.items():
+        explicit = [p for p in ps if p.op in ("eq", "in")]
+        if explicit:
+            vals = set(explicit[0].value if explicit[0].op == "in" else (explicit[0].value,))
+            if not any(all(satisfies(p, v, "varchar" if isinstance(v, str) else "double") for p in ps) for v in vals):
+                raise Implausible("%s.%s: the filters contradict each other" % (table, column))
+        try:
+            lo, hi = _bounds(ps)
+        except TypeError:
+            continue
+        if lo and hi and (lo[0] > hi[0] or (lo[0] == hi[0] and (lo[1] or hi[1]))):
+            raise Implausible("%s.%s: the range is empty" % (table, column))
+    positive = {(p.table, p.column, p.op, p.value if not isinstance(p.value, list) else tuple(p.value)) for p in preds}
+    by_group = {}
+    for p in negs:
+        by_group.setdefault((p.neg, p.table), []).append(p)
+    for (_, table), ps in by_group.items():
+        keys = [(p.table, p.column, p.op, p.value if not isinstance(p.value, list) else tuple(p.value)) for p in ps if p.op != "any"]
+        if keys and len(keys) == len(ps) and all(k in positive for k in keys):
+            raise Implausible("%s: the patient must have and not have the same thing" % table)
 
 
 # ------------------------------------------------------------------ physiology
