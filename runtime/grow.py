@@ -38,6 +38,8 @@ PATCH_ROWS = 3
 TEXT_TABLE = "clinical_reports_gestor"
 NO_WRITE = {"dic_lab_loinc"}
 NULL_EPISODE = {"rc"}  # documented: rc.episode_ref is always NULL
+PATIENT_LEVEL = {"demographics", "exitus", "health_issues"}
+SIBLINGS = {"drug_descr": ("drug_ref", "atc_ref", "atc_descr"), "atc_descr": ("atc_ref",), "atc_ref": ("atc_descr",)}
 INT_KEYS = ("care_level_ref", "treatment_ref", "surgery_ref")
 STR_KEYS = ("case_ref", "sample_ref", "antibiogram_ref", "accession_number")
 KEEP_COLUMNS = {"patient_ref", "episode_ref", *INT_KEYS, *STR_KEYS, "id"}
@@ -364,14 +366,16 @@ class Grower:
                 continue
             ct = self.ctypes[tt]
             mine = [r for r in new.setdefault(tt, []) if r.get("patient_ref") == pid]
-            done = [r for r in mine if id(r) not in claimed and row_score(r, cols, ct) >= 1.0]
+            # rows that belong to an episode must sit in the patient's main episode, or a join by episode_ref would not find them together
+            episodic = ep is not None and "episode_ref" in self.columns[tt] and tt not in NULL_EPISODE and tt not in PATIENT_LEVEL
+            scope = [r for r in mine if r.get("episode_ref") == ep] if episodic else mine
+            done = [r for r in scope if id(r) not in claimed and row_score(r, cols, ct) >= 1.0]
             if done:
                 claimed.add(id(done[0]))
                 continue
-            free = [r for r in mine if id(r) not in claimed]
+            free = [r for r in scope if id(r) not in claimed]
             if free:
-                inep = [r for r in free if r.get("episode_ref") == ep] or free
-                targets = sorted(inep, key=lambda r: -row_score(r, cols, ct))[:PATCH_ROWS]
+                targets = sorted(free, key=lambda r: -row_score(r, cols, ct))[:PATCH_ROWS]
             else:
                 targets = [self.blank(tt, pid, ep, win) for _ in range(1 if tt in ("demographics", "exitus") else PATCH_ROWS)]
                 new[tt].extend(targets)
@@ -392,6 +396,12 @@ class Grower:
                     ok, val = P.solve(ps, ct[c], cur, rng)
                     if ok:
                         r[c] = val
+                if not seeds:  # a forced name/code the base does not know: never keep the previous item's siblings
+                    for c, sibs in SIBLINGS.items():
+                        if c in cols:
+                            for s in sibs:
+                                if s in self.columns[tt] and s not in cols:
+                                    r[s] = None
                 for p in cols.get(SPAN, []):
                     if not span_ok(p, r):
                         force_span(p, r)
@@ -474,7 +484,10 @@ class Grower:
                 continue
             p, new = best
             eps = [r for r in new.get("episodes", []) if r.get("patient_ref") == p.pid]
-            main = max(eps, key=lambda r: ((P._to_dt(r["end_date"]) - P._to_dt(r["start_date"])) if r.get("end_date") and r.get("start_date") else dt.timedelta(0)), default=None)
+            epc = prefs.get("episodes")
+            dur = lambda r: ((P._to_dt(r["end_date"]) - P._to_dt(r["start_date"])) if r.get("end_date") and r.get("start_date") else dt.timedelta(0))
+            # the episode every other table's rows are tied to: the one that best satisfies the episode filters, else the longest stay
+            main = max(eps, key=lambda r: ((row_score(r, epc, self.ctypes["episodes"]) if epc else 0), dur(r)), default=None)
             ep = main["episode_ref"] if main else None
             win = (P._to_dt(main["start_date"]), P._to_dt(main.get("end_date") or main["start_date"])) if main and main.get("start_date") else (t0, t0 + D(3))
             self.force(new, p.pid, ep, win, prefs)

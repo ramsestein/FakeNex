@@ -134,6 +134,24 @@ class GrowTests(unittest.TestCase):
         self.assertGreaterEqual(len({r["patient_ref"] for r in long_icu}), 5)
         self.assertTrue(all(eps[r["episode_ref"]]["end_date"] >= r["end_date"] for r in long_icu))
 
+    def test_one_episode_holds_every_joined_row(self):
+        import sqlglot
+        s = "datascope_gestor_prod."
+        sql = (f"SELECT 1 FROM {s}episodes e JOIN {s}diagnostics a ON a.episode_ref = e.episode_ref JOIN {s}diagnostics b ON b.episode_ref = e.episode_ref "
+               f"JOIN {s}administrations m ON m.episode_ref = e.episode_ref WHERE e.episode_type_ref LIKE 'HOSP%' AND e.start_date > timestamp '2025-09-30 23:59:59' "
+               f"AND regexp_like(a.code, '^N1[01]') AND regexp_like(b.code, '^J1[2-8]') AND lower(m.drug_descr) LIKE '%vancomicina%'")
+        preds, _, alts = P.extract(sqlglot.parse_one(sql, read="trino"), self.columns, self.ctypes, dt.datetime.now())
+        grow.grow(self.client, self.columns, self.ctypes, preds, alts, 8, 31, self.wh)
+        eps = {r["episode_ref"]: r for r in self.table("episodes") if r["patient_ref"] >= grow.ID_BASE and r["episode_type_ref"].startswith("HOSP")
+               and r["start_date"] > dt.datetime(2025, 9, 30, 23, 59, 59)}
+        diag, adm = self.table("diagnostics"), self.table("administrations")
+        ok = {e for e in eps
+              if any(d["episode_ref"] == e and d["code"].startswith("N1") for d in diag) and any(d["episode_ref"] == e and d["code"].startswith("J1") for d in diag)
+              and any(a["episode_ref"] == e and "vancomicina" in (a["drug_descr"] or "").lower() for a in adm)}
+        self.assertGreaterEqual(len({eps[e]["patient_ref"] for e in ok}), 8)
+        forced = [a for a in adm if a["patient_ref"] >= grow.ID_BASE and a["drug_descr"] == "vancomicina"]
+        self.assertTrue(forced and all(a["atc_ref"] is None for a in forced))  # no ATC code of another drug
+
     def test_or_branches_alternate(self):
         alt = ((P.Pred("episodes", "episode_type_ref", "eq", "HAH"),), (P.Pred("episodes", "episode_type_ref", "eq", "HOSP_IQ"),))
         p = (P.Pred("episodes", "start_date", "ge", dt.datetime(2024, 1, 1)), P.Pred("episodes", "start_date", "lt", dt.datetime(2024, 12, 31)))
