@@ -113,6 +113,27 @@ agente se las arregla solo.
 La nota de entorno avisa de que las cifras de volumen del documento son del hospital real y no de FakeNex, y
 confirma que los patrones SQL del documento funcionan **tal cual están escritos**, incluido `UNNEST(cr.sections) AS u(sec)` (con `sec.section_id` o con `section_id` a secas). 
 
+### Lo más rápido: dale al LLM esta instrucción
+
+```text
+Vas a consultar una base de datos clínica sintética (FakeNex: Trino con dialecto Athena, solo lectura).
+REGLA Nº 1: ejecuta TODAS las consultas de verdad contra https://fakenex.sliplane.app. No inventes, estimes ni simules resultados y no los
+sustituyas por otra base de datos. Si el sandbox bloquea la red, NO te rindas: pide al usuario que permita HTTPS (443) a fakenex.sliplane.app
+o que apruebe tus comandos curl y python, y espera su respuesta. Si no es posible, marca el SQL como "NO EJECUTADO" y no des cifras.
+0. Comprueba la conexión:           curl -sS -m 30 https://fakenex.sliplane.app/v1/info     (debe decir "state":"ACTIVE")
+1. Descarga el cliente:             curl -s https://fakenex.sliplane.app/tool -o fakenex_query.py
+2. Lee el diccionario de datos:     curl -s https://fakenex.sliplane.app/context -o fakenex_context.txt
+   Empieza por la "NOTA DE ENTORNO" del principio.
+3. Haz las consultas con:           python fakenex_query.py "SELECT ..."
+Descubre el esquema con SHOW TABLES y DESCRIBE datascope_gestor_prod.<tabla>; usa siempre el prefijo datascope_gestor_prod.
+y LIMIT o agregaciones para no devolver miles de filas.
+```
+
+(En PowerShell escribe `curl.exe`; `curl` es un alias de otra cosa.) O, todavía más corto: pásale solo la dirección
+`https://fakenex.sliplane.app/guide` y pídele que la lea y siga.
+
+**Tamaño:** `/context` ocupa unos 106 KB (del orden de 25 000 a 30 000 tokens). Si tu modelo tiene poco contexto, que lo guarde en fichero (`-o fakenex_context.txt`) y lo consulte por partes o con `grep` (por ejemplo, la sección de una tabla concreta).
+
 ### El cliente `fakenex_query.py`
 
 ```powershell

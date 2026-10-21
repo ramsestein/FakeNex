@@ -29,9 +29,10 @@ FakeNex sirve para **comprobar consultas ejecutándolas**, no para razonar sobre
    > Por favor, permite ese host (o aprueba/autoriza los comandos `curl` y `python fakenex_query.py`, o ejecútalos fuera del sandbox en esta
    > sesión). Sin eso no puedo comprobar nada y no voy a inventar resultados.
 
-   Pide *qué* necesitas (host y puerto, o aprobar el comando), no un ajuste concreto: el nombre de la opción cambia de una herramienta y de una
+   Pide _qué_ necesitas (host y puerto, o aprobar el comando), no un ajuste concreto: el nombre de la opción cambia de una herramienta y de una
    versión a otra (aprobación por comando, lista de dominios permitidos, activar el acceso a red del sandbox, ejecutar sin sandbox...). Si la
    herramienta pide confirmación por comando, **pídela**: autorizar `curl` y `python fakenex_query.py` para ese host evita repetirla.
+
 4. **Hace falta una shell con red, no basta una herramienta de «abrir URL».** Trino solo acepta consultas por `POST` en `/v1/statement`; un
    navegador, un buscador o una herramienta de fetch que solo hace `GET` pueden descargar `/tool`, `/context` y `/guide`, pero **no pueden ejecutar SQL**.
    Usa `curl`, `python fakenex_query.py` o cualquiera de los clientes de la sección 2.
@@ -271,10 +272,7 @@ Si T1 a T10 dan lo esperado, la conexión, los datos y el patrón de `UNNEST` de
 ## 6. Qué puedes hacer con FakeNex
 
 - **Practicar SQL de Athena** sobre datos clínicos con las trampas reales (claves que no unen, `rc` sin episodio, acentos rotos, duplicados).
-- **Probar un asistente text-to-SQL de DataNex:** lanzarle preguntas en lenguaje natural, ejecutar el SQL que genera aquí y compararlo con una
-  consulta de referencia. Ejemplos de preguntas con solución comprobable: «¿cuántos ingresos con paso por UCI hay por año?»
-  (`episodes` + `care_levels` con `care_level_type_ref = 'ICU'`), «mediana de creatinina en pacientes con insuficiencia cardiaca»,
-  «informes de alta que mencionan neumonía y sus otros diagnósticos» (texto + `diagnostics`), «ingresos con exitus» (`adm_disch`, `mot_descr = 'Exitus'`).
+- **Probar un asistente text-to-SQL de DataNex:** lanzarle preguntas en lenguaje natural, ejecutar el SQL que genera aquí y compararlo con una consulta de referencia. Ejemplos de preguntas con solución comprobable: «¿cuántos ingresos con paso por UCI hay por año?» (`episodes` + `care_levels` con `care_level_type_ref = 'ICU'`), «mediana de creatinina en pacientes con insuficiencia cardiaca», «informes de alta que mencionan neumonía y sus otros diagnósticos» (texto + `diagnostics`), «ingresos con exitus» (`adm_disch`, `mot_descr = 'Exitus'`).
 - **Probar la búsqueda en texto libre:** negaciones («sin diabetes»), variantes en catalán y castellano, sinónimos, secciones concretas.
 - **Probar trampas del documento:** que no se invente columnas, que use el prefijo del esquema, que acote fechas, que deduplique `provisions`, que no
   filtre `procedures.catalog` ni use `labs.care_level_ref` como clave.
@@ -293,18 +291,18 @@ Al comparar resultados recuerda que **los números cambian respecto al hospital 
 
 ## 8. Problemas frecuentes
 
-| Síntoma                                                                     | Causa y solución                                                                                                                                |
-| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Trino server is still initializing`                                        | El servicio acaba de desplegarse; espera uno o dos minutos y reintenta.                                                                         |
-| Error de conexión o SSL                                                     | Falta `https` y puerto `443` (con `trino-python-client`: `http_scheme="https"`).                                                                |
-| `Could not resolve host`, `Network is unreachable`, timeout, `403`/`407` de proxy, comando rechazado | Sandbox sin red: **no inventes resultados**; pide al usuario permitir `fakenex.sliplane.app:443` o aprobar el comando (sección 0). |
-| `Access Denied`                                                             | Es solo lectura, a propósito.                                                                                                                   |
-| `Query exceeded per-node memory limit of 384MB`                             | Consulta demasiado grande: filtra antes, agrega y usa `LIMIT`.                                                                                  |
-| `Table ... does not exist`                                                  | Falta el prefijo `datascope_gestor_prod.` o el nombre está mal: `SHOW TABLES`.                                                                  |
-| `Column alias list has N entries but 'u' has 3 columns`                     | Alias de `UNNEST` fuera de los patrones del documento: nombra los tres campos (`AS u(section_id, section_index, section_text)`) o usa `AS sec`. |
-| 0 filas buscando texto con acento en `micro`/`lab_microbiologia`            | Acentos doble-codificados: usa comodín (`'%Eritr%cits%'`). Con acento el cero es el comportamiento real y no se completa.                       |
-| Aparecen pacientes con `patient_ref` ≥ 1000000000 | Son pacientes que FakeNex añadió a la base porque un filtro lo cumplían menos de 5 (desaparecen al redesplegar). Añade `AND patient_ref < 1000000000` para excluirlos. |
-| La raíz del sitio redirige a `/jupyter/` o muestra una página de aterrizaje | Jupyter integrado activado o no; no afecta a la API.                                                                                            |
+| Síntoma                                                                                              | Causa y solución                                                                                                                                                       |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Trino server is still initializing`                                                                 | El servicio acaba de desplegarse; espera uno o dos minutos y reintenta.                                                                                                |
+| Error de conexión o SSL                                                                              | Falta `https` y puerto `443` (con `trino-python-client`: `http_scheme="https"`).                                                                                       |
+| `Could not resolve host`, `Network is unreachable`, timeout, `403`/`407` de proxy, comando rechazado | Sandbox sin red: **no inventes resultados**; pide al usuario permitir `fakenex.sliplane.app:443` o aprobar el comando (sección 0).                                     |
+| `Access Denied`                                                                                      | Es solo lectura, a propósito.                                                                                                                                          |
+| `Query exceeded per-node memory limit of 384MB`                                                      | Consulta demasiado grande: filtra antes, agrega y usa `LIMIT`.                                                                                                         |
+| `Table ... does not exist`                                                                           | Falta el prefijo `datascope_gestor_prod.` o el nombre está mal: `SHOW TABLES`.                                                                                         |
+| `Column alias list has N entries but 'u' has 3 columns`                                              | Alias de `UNNEST` fuera de los patrones del documento: nombra los tres campos (`AS u(section_id, section_index, section_text)`) o usa `AS sec`.                        |
+| 0 filas buscando texto con acento en `micro`/`lab_microbiologia`                                     | Acentos doble-codificados: usa comodín (`'%Eritr%cits%'`). Con acento el cero es el comportamiento real y no se completa.                                              |
+| Aparecen pacientes con `patient_ref` ≥ 1000000000                                                    | Son pacientes que FakeNex añadió a la base porque un filtro lo cumplían menos de 5 (desaparecen al redesplegar). Añade `AND patient_ref < 1000000000` para excluirlos. |
+| La raíz del sitio redirige a `/jupyter/` o muestra una página de aterrizaje                          | Jupyter integrado activado o no; no afecta a la API.                                                                                                                   |
 
 ## 9. Jupyter (opcional)
 
