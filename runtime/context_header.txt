@@ -19,6 +19,13 @@ escritos. Diferencias con lo que dice el documento:
    dependencias) y úsalo: python fakenex_query.py "SELECT ...". La guía completa está en GET /guide.
 5. Usa siempre el prefijo datascope_gestor_prod.<tabla>, añade LIMIT o agrega para no devolver miles de filas, y descubre el
    esquema con SHOW TABLES / DESCRIBE datascope_gestor_prod.<tabla> en lugar de suponer columnas.
+6. Completado de cohortes: si una consulta con filtros (WHERE / JOIN ... ON sobre columnas de las tablas) la cumplen menos de 5
+   pacientes, FakeNex genera 10 casos sintéticos que cumplen exactamente esos filtros y ejecuta tu consulta sobre la base más esos
+   casos (solo dentro de esa consulta: no se escribe ni se guarda nada, y los mismos filtros dan siempre los mismos casos). Los casos
+   generados tienen patient_ref y episode_ref >= 1000000000. Para ver solo la base fija añade AND <alias>.patient_ref < 1000000000.
+   No actúa sin filtros, con filtros por patient_ref/episode_ref concretos ni con filtros con acento sobre las columnas
+   doble-codificadas de micro y lab_microbiologia (ahí el cero es el comportamiento real). Los filtros sobre el contenido del texto
+   de los informes no se cumplen por construcción.
 
 === FIN DE LA NOTA DE ENTORNO ===
 

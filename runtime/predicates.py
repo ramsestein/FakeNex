@@ -1,0 +1,531 @@
+"""Filter extraction and constraint solving for FakeNex's cohort completion (pure functions, no I/O).
+
+`extract` turns the conjunctive filters of a SQL query (WHERE and JOIN ... ON, per scope: main query, CTEs, subqueries) into
+`Pred` objects bound to the base tables of the schema. Only conditions that can be satisfied by construction are extracted:
+`column <op> constant` with optional wrappers (lower/upper/trim/coalesce/cast, year(), date(), substr(col,1,n)), IN, BETWEEN,
+LIKE, regexp_like, IS [NOT] NULL. Anything else (OR, NOT of other things, column-to-column comparisons, functions that cannot
+be inverted) is ignored: the query still runs, it just gets no help for that condition.
+"""
+import datetime as dt
+import re
+from dataclasses import dataclass
+
+from sqlglot import exp
+from sqlglot.optimizer.scope import build_scope
+
+NUMERIC = {"integer", "bigint", "double", "real"}
+IDENTITY_COLUMNS = {"patient_ref", "episode_ref"}
+
+
+@dataclass(frozen=True)
+class Pred:
+    table: str
+    column: str
+    op: str          # eq ne in nin ge gt le lt like regex isnull notnull
+    value: object = None
+
+    def key(self):
+        return "%s.%s %s %r" % (self.table, self.column, self.op, self.value if not isinstance(self.value, (list, tuple)) else tuple(self.value))
+
+
+class NotConst(Exception):
+    pass
+
+
+# ------------------------------------------------------------------ constants
+def _add_months(d, months):
+    m = d.month - 1 + months
+    y = d.year + m // 12
+    m = m % 12 + 1
+    day = min(d.day, [31, 29 if y % 4 == 0 and (y % 100 or y % 400 == 0) else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1])
+    return d.replace(year=y, month=m, day=day)
+
+
+def _shift(base, n, unit):
+    unit = unit.lower().rstrip("s")
+    if unit == "day":
+        return base + dt.timedelta(days=n)
+    if unit == "week":
+        return base + dt.timedelta(weeks=n)
+    if unit == "hour":
+        return base + dt.timedelta(hours=n)
+    if unit == "minute":
+        return base + dt.timedelta(minutes=n)
+    if unit == "month":
+        return _add_months(base, n)
+    if unit == "year":
+        return _add_months(base, 12 * n)
+    raise NotConst(unit)
+
+
+def parse_dt(text):
+    text = text.strip()
+    for fmt in ("%Y-%m-%d %H:%M:%S.%f", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d"):
+        try:
+            return dt.datetime.strptime(text, fmt)
+        except ValueError:
+            pass
+    raise NotConst(text)
+
+
+def const(node, now):
+    """Python value of a constant expression, or NotConst."""
+    if isinstance(node, exp.Paren):
+        return const(node.this, now)
+    if isinstance(node, exp.Literal):
+        if node.is_string:
+            return node.name
+        txt = node.name
+        return float(txt) if any(c in txt for c in ".eE") else int(txt)
+    if isinstance(node, exp.Neg):
+        v = const(node.this, now)
+        if isinstance(v, (int, float)):
+            return -v
+        raise NotConst("neg")
+    if isinstance(node, exp.Cast):
+        v = const(node.this, now)
+        to = node.args["to"].this
+        if to in (exp.DataType.Type.DATE, exp.DataType.Type.TIMESTAMP, exp.DataType.Type.TIMESTAMPTZ, exp.DataType.Type.DATETIME) and isinstance(v, str):
+            d = parse_dt(v)
+            return d.replace(hour=0, minute=0, second=0, microsecond=0) if to == exp.DataType.Type.DATE else d
+        return v
+    if isinstance(node, exp.CurrentDate):
+        return now.replace(hour=0, minute=0, second=0, microsecond=0)
+    if isinstance(node, (exp.CurrentTimestamp, exp.CurrentDatetime)):
+        return now
+    if isinstance(node, exp.DateAdd):
+        base, n = const(node.this, now), const(node.expression, now)
+        unit = node.args.get("unit")
+        if not isinstance(base, dt.datetime) or not isinstance(n, int) or unit is None:
+            raise NotConst("dateadd")
+        return _shift(base, n, unit.name)
+    if isinstance(node, (exp.Sub, exp.Add)):
+        left, right = const(node.this, now), node.expression
+        if isinstance(right, exp.Interval) and isinstance(left, dt.datetime):
+            n = const(right.this, now)
+            n = int(n)
+            return _shift(left, -n if isinstance(node, exp.Sub) else n, right.args["unit"].name)
+    raise NotConst(type(node).__name__)
+
+
+# ------------------------------------------------------------------ column resolution
+def _resolve(col, scope, columns):
+    if col.table:
+        src = scope.sources.get(col.table)
+        if isinstance(src, exp.Table) and src.name in columns and col.name in columns[src.name]:
+            return src.name, col.name
+        return None
+    bases = [s for s in scope.sources.values() if isinstance(s, exp.Table) and s.name in columns]
+    others = [s for s in scope.sources.values() if not isinstance(s, exp.Table)]
+    hits = [s.name for s in bases if col.name in columns[s.name]]
+    return (hits[0], col.name) if len(hits) == 1 and not others else None
+
+
+def _unwrap(node):
+    """(column_node, kind, n) for a possibly wrapped column; kind is id, date, year, month or substr."""
+    if isinstance(node, exp.Column):
+        return node, "id", None
+    if isinstance(node, exp.Paren):
+        return _unwrap(node.this)
+    if isinstance(node, (exp.Lower, exp.Upper, exp.Trim)):
+        return _unwrap(node.this)
+    if isinstance(node, exp.Coalesce):
+        return _unwrap(node.this)
+    if isinstance(node, exp.Cast):
+        to = node.args["to"].this
+        if to == exp.DataType.Type.DATE:
+            c = _unwrap(node.this)
+            return (c[0], "date", None) if c and c[1] == "id" else None
+        if to in (exp.DataType.Type.VARCHAR, exp.DataType.Type.TEXT):
+            return _unwrap(node.this)
+        return None
+    if isinstance(node, exp.Date):
+        c = _unwrap(node.this)
+        return (c[0], "date", None) if c and c[1] == "id" else None
+    if isinstance(node, exp.Year):
+        c = _unwrap(node.this)
+        return (c[0], "year", None) if c and c[1] == "id" else None
+    if isinstance(node, exp.Substring):
+        c = _unwrap(node.this)
+        try:
+            start = int(node.args["start"].name)
+            length = int(node.args["length"].name)
+        except Exception:
+            return None
+        return (c[0], "substr", length) if c and c[1] == "id" and start == 1 else None
+    return None
+
+
+# ------------------------------------------------------------------ predicate construction
+def _day(d):
+    return d.replace(hour=0, minute=0, second=0, microsecond=0)
+
+
+def _compare(table, column, ctype, kind, n, op, val):
+    """Preds for `wrapped(column) op val`."""
+    temporal = ctype in ("date",) or ctype.startswith("timestamp")
+    if kind == "id":
+        if isinstance(val, str) and temporal:
+            try:
+                val = parse_dt(val)
+            except NotConst:
+                return []
+        if isinstance(val, str) and ctype in NUMERIC:
+            try:
+                val = float(val) if "." in val else int(val)
+            except ValueError:
+                return []
+        return [Pred(table, column, op, val)]
+    if kind == "date":
+        if not isinstance(val, dt.datetime):
+            return []
+        d0, d1 = _day(val), _day(val) + dt.timedelta(days=1)
+        return {"eq": [Pred(table, column, "ge", d0), Pred(table, column, "lt", d1)], "ge": [Pred(table, column, "ge", d0)],
+                "gt": [Pred(table, column, "ge", d1)], "le": [Pred(table, column, "lt", d1)], "lt": [Pred(table, column, "lt", d0)]}.get(op, [])
+    if kind == "year":
+        if not isinstance(val, int):
+            return []
+        y0, y1 = dt.datetime(val, 1, 1), dt.datetime(val + 1, 1, 1)
+        return {"eq": [Pred(table, column, "ge", y0), Pred(table, column, "lt", y1)], "ge": [Pred(table, column, "ge", y0)],
+                "gt": [Pred(table, column, "ge", y1)], "le": [Pred(table, column, "lt", y1)], "lt": [Pred(table, column, "lt", y0)]}.get(op, [])
+    if kind == "substr":
+        return [Pred(table, column, "like", val + "%")] if op == "eq" and isinstance(val, str) and len(val) == n else []
+    return []
+
+
+_OPS = {exp.EQ: "eq", exp.NEQ: "ne", exp.GT: "gt", exp.GTE: "ge", exp.LT: "lt", exp.LTE: "le"}
+_FLIP = {"gt": "lt", "ge": "le", "lt": "gt", "le": "ge", "eq": "eq", "ne": "ne"}
+
+
+def _conjuncts(node):
+    if node is None:
+        return
+    if isinstance(node, exp.And):
+        yield from _conjuncts(node.left)
+        yield from _conjuncts(node.right)
+    elif isinstance(node, exp.Paren) and isinstance(node.this, exp.And):
+        yield from _conjuncts(node.this)
+    else:
+        yield node
+
+
+def _preds_of(node, scope, columns, ctypes, now):
+    def target(expr):
+        u = _unwrap(expr)
+        if not u:
+            return None
+        r = _resolve(u[0], scope, columns)
+        return (r[0], r[1], u[1], u[2]) if r else None
+
+    try:
+        if isinstance(node, tuple(_OPS)):
+            op = _OPS[type(node)]
+            t, v, flipped = target(node.left), None, False
+            if t:
+                v = const(node.right, now)
+            else:
+                t = target(node.right)
+                if not t:
+                    return []
+                v, op, flipped = const(node.left, now), _FLIP[op], True
+            return _compare(t[0], t[1], ctypes[t[0]][t[1]], t[2], t[3], op, v)
+        if isinstance(node, exp.Between):
+            t = target(node.this)
+            if not t:
+                return []
+            lo, hi = const(node.args["low"], now), const(node.args["high"], now)
+            ct = ctypes[t[0]][t[1]]
+            return _compare(t[0], t[1], ct, t[2], t[3], "ge", lo) + _compare(t[0], t[1], ct, t[2], t[3], "le", hi)
+        if isinstance(node, exp.In):
+            t = target(node.this)
+            if not t or t[2] != "id" or not node.expressions:
+                return []
+            ct = ctypes[t[0]][t[1]]
+            vals = [const(e, now) for e in node.expressions]
+            if ct in NUMERIC:
+                vals = [float(v) if isinstance(v, str) and "." in v else int(v) if isinstance(v, str) else v for v in vals]
+            return [Pred(t[0], t[1], "in", tuple(vals))]
+        if isinstance(node, (exp.Like, exp.ILike)):
+            t = target(node.this)
+            pat = const(node.expression, now)
+            return [Pred(t[0], t[1], "like", pat)] if t and t[2] == "id" and isinstance(pat, str) else []
+        if isinstance(node, exp.RegexpLike):
+            t = target(node.this)
+            pat = const(node.expression, now)
+            return [Pred(t[0], t[1], "regex", pat)] if t and t[2] == "id" and isinstance(pat, str) else []
+        if isinstance(node, exp.Is) and isinstance(node.expression, exp.Null):
+            t = target(node.this)
+            return [Pred(t[0], t[1], "isnull")] if t and t[2] == "id" else []
+        if isinstance(node, exp.Not):
+            inner = node.this.this if isinstance(node.this, exp.Paren) else node.this
+            if isinstance(inner, exp.Is) and isinstance(inner.expression, exp.Null):
+                t = target(inner.this)
+                return [Pred(t[0], t[1], "notnull")] if t and t[2] == "id" else []
+            if isinstance(inner, exp.In):
+                t = target(inner.this)
+                if t and t[2] == "id" and inner.expressions:
+                    return [Pred(t[0], t[1], "nin", tuple(const(e, now) for e in inner.expressions))]
+    except (NotConst, KeyError, ValueError, AttributeError):
+        return []
+    return []
+
+
+def _or_branches(node):
+    node = node.this if isinstance(node, exp.Paren) else node
+    if isinstance(node, exp.Or):
+        yield from _or_branches(node.left)
+        yield from _or_branches(node.right)
+    else:
+        yield node
+
+
+def extract(tree, columns, ctypes, now):
+    """(preds, tables, alts) for the whole query tree.
+
+    `columns` = {table: [names]}, `ctypes` = {table: {col: type}}. `alts` lists, for every top-level OR, its extractable branches:
+    a case only has to satisfy one branch of each OR, so each case is given one (alternating between them).
+    """
+    root = build_scope(tree)
+    preds, tables, alts = [], set(), []
+    if root is None:
+        return preds, tables, alts
+    for scope in root.traverse():
+        for s in scope.sources.values():
+            if isinstance(s, exp.Table) and s.name in columns:
+                tables.add(s.name)
+        sel = scope.expression
+        if not isinstance(sel, exp.Select):
+            continue
+        conds = list(_conjuncts(sel.args["where"].this)) if sel.args.get("where") else []
+        for j in sel.args.get("joins") or []:
+            if j.args.get("on") is not None:
+                conds += list(_conjuncts(j.args["on"]))
+        for c in conds:
+            inner = c.this if isinstance(c, exp.Paren) else c
+            if isinstance(inner, exp.Or):
+                branches = []
+                for b in _or_branches(inner):
+                    bp = [p for cc in _conjuncts(b) for p in _preds_of(cc, scope, columns, ctypes, now)]
+                    if bp:
+                        branches.append(tuple(dict.fromkeys(bp)))
+                if branches:
+                    alts.append(tuple(branches))
+            else:
+                preds += _preds_of(c, scope, columns, ctypes, now)
+    return list(dict.fromkeys(preds)), tables, list(dict.fromkeys(alts))
+
+
+# ------------------------------------------------------------------ satisfaction and solving
+def _like_regex(pattern):
+    return re.compile("^" + "".join(".*" if ch == "%" else "." if ch == "_" else re.escape(ch) for ch in pattern) + "$", re.S)
+
+
+def _to_dt(v):
+    if isinstance(v, dt.datetime):
+        return v
+    if isinstance(v, dt.date):
+        return dt.datetime(v.year, v.month, v.day)
+    if isinstance(v, str):
+        return parse_dt(v)
+    raise NotConst(v)
+
+
+def satisfies(pred, value, ctype):
+    op, pv = pred.op, pred.value
+    if op == "isnull":
+        return value is None
+    if op == "notnull":
+        return value is not None
+    if value is None:
+        return False
+    try:
+        if op in ("ge", "gt", "le", "lt", "eq", "ne", "in", "nin") and (ctype == "date" or ctype.startswith("timestamp") or isinstance(pv, dt.datetime)):
+            v = _to_dt(value)
+            if op in ("in", "nin"):
+                inset = [_to_dt(x) for x in pv]
+                return (v in inset) == (op == "in")
+            pv = _to_dt(pv)
+            if ctype == "varchar":  # date stored as text: compare at day precision
+                v = _day(v)
+        else:
+            v = value
+        if op == "eq":
+            return v == pv
+        if op == "ne":
+            return v != pv
+        if op == "in":
+            return v in pv
+        if op == "nin":
+            return v not in pv
+        if op == "ge":
+            return v >= pv
+        if op == "gt":
+            return v > pv
+        if op == "le":
+            return v <= pv
+        if op == "lt":
+            return v < pv
+        if op == "like":
+            return bool(_like_regex(pv).match(str(v)))
+        if op == "regex":
+            return re.search(pv, str(v)) is not None
+    except (NotConst, TypeError, re.error):
+        return False
+    return False
+
+
+def regex_example(pattern, rng):
+    """A string matching a simple regex (alternations, classes, groups, quantifiers), or None."""
+    def alt(p):
+        out, depth, cur, cls = [], 0, "", False
+        for i, ch in enumerate(p):
+            if ch == "[" and (i == 0 or p[i - 1] != "\\"):
+                cls = True
+            elif ch == "]" and cls:
+                cls = False
+            if not cls and ch == "(" and (i == 0 or p[i - 1] != "\\"):
+                depth += 1
+            elif not cls and ch == ")" and (i == 0 or p[i - 1] != "\\"):
+                depth -= 1
+            if ch == "|" and depth == 0 and not cls:
+                out.append(cur)
+                cur = ""
+            else:
+                cur += ch
+        out.append(cur)
+        return out
+
+    def build(p):
+        p = rng.choice(alt(p))
+        res, i = "", 0
+        while i < len(p):
+            ch, atom = p[i], None
+            if ch in "^$":
+                i += 1
+                continue
+            if ch == "\\" and i + 1 < len(p):
+                nxt = p[i + 1]
+                atom = {"d": "1", "w": "a", "s": " ", "D": "a", "W": "a", "S": "a"}.get(nxt, nxt)
+                i += 2
+            elif ch == "[":
+                j = p.index("]", i + 1)
+                body = p[i + 1:j]
+                atom = ("a" if body.startswith("^") else body[0]) if body else "a"
+                i = j + 1
+            elif ch == "(":
+                depth, j = 1, i + 1
+                while j < len(p) and depth:
+                    depth += (p[j] == "(") - (p[j] == ")")
+                    j += 1
+                inner = p[i + 1:j - 1]
+                if inner.startswith("?:"):
+                    inner = inner[2:]
+                atom = build(inner)
+                i = j
+            elif ch == ".":
+                atom, i = "a", i + 1
+            else:
+                atom, i = ch, i + 1
+            q = p[i] if i < len(p) else ""
+            if q and q in "*?":
+                atom, i = "", i + 1
+            elif q == "+":
+                i += 1
+            elif q == "{":
+                j = p.index("}", i)
+                lo = p[i + 1:j].split(",")[0]
+                atom, i = atom * int(lo or 1), j + 1
+            res += atom
+        return res
+
+    try:
+        example = build(pattern)
+        return example if re.search(pattern, example) else None
+    except (ValueError, IndexError, re.error):
+        return None
+
+
+def _num(v, ctype, rng_value):
+    if ctype in ("integer", "bigint"):
+        return int(round(rng_value))
+    return round(rng_value, 2)
+
+
+def _bounds(preds):
+    lo = hi = None
+    for p in preds:
+        if p.op in ("ge", "gt") and (lo is None or p.value > lo[0] or (p.value == lo[0] and p.op == "gt")):
+            lo = (p.value, p.op == "gt")
+        if p.op in ("le", "lt") and (hi is None or p.value < hi[0] or (p.value == hi[0] and p.op == "lt")):
+            hi = (p.value, p.op == "lt")
+    return lo, hi
+
+
+def candidates(preds, ctype, template, rng):
+    """Candidate values for one column, best first; the caller keeps the first that satisfies every predicate."""
+    out = []
+    temporal = ctype == "date" or ctype.startswith("timestamp") or any(isinstance(p.value, dt.datetime) for p in preds)
+    for p in preds:
+        if p.op == "eq":
+            out.append(p.value)
+        elif p.op == "in":
+            out += rng.sample(list(p.value), len(p.value))
+    if any(p.op == "isnull" for p in preds):
+        out.append(None)
+    lo, hi = _bounds(preds)
+    if (lo or hi) and temporal:
+        a = lo[0] if lo else None
+        b = hi[0] if hi else None
+        if a is not None and b is not None and b > a:
+            v = a + (b - a) * rng.uniform(0.1, 0.9)
+        elif a is not None:
+            v = a + dt.timedelta(days=rng.uniform(0, 300), hours=rng.uniform(0, 8))
+        elif b is not None:
+            v = b - dt.timedelta(days=rng.uniform(1, 300), hours=rng.uniform(0, 8))
+        else:
+            v = None
+        if v is not None:
+            v = v.replace(microsecond=0)
+            if ctype == "date" or ctype == "varchar":
+                v = _day(v)
+            elif v.hour in (0,) and ctype.startswith("timestamp"):
+                v = v + dt.timedelta(hours=rng.randint(8, 17), minutes=rng.randint(0, 59))
+            out.append(v)
+    elif lo or hi:
+        a = lo[0] if lo else None
+        b = hi[0] if hi else None
+        if a is not None and b is not None and b >= a:
+            v = a + (b - a) * rng.uniform(0.15, 0.85)
+        elif a is not None:
+            v = a + max(abs(a) * 0.05, 1.0 if ctype in ("integer", "bigint") else 0.5) * rng.uniform(0.15, 1.0)
+        else:
+            v = b - max(abs(b) * 0.05, 1.0 if ctype in ("integer", "bigint") else 0.5) * rng.uniform(0.15, 1.0)
+        out += [_num(None, ctype, v), _num(None, ctype, v) + (1 if ctype in ("integer", "bigint") else 0.01), _num(None, ctype, v) - (1 if ctype in ("integer", "bigint") else 0.01)]
+    for p in preds:
+        if p.op == "like":
+            m = re.fullmatch(r"([^%_]*)%", p.value)
+            if m and isinstance(template, str) and len(template) > len(m.group(1)):
+                out.append(m.group(1) + template[len(m.group(1)):])  # keep the template's tail: '2024-03%' -> '2024-03-12'
+            out.append(re.sub(r"[%_]", lambda mm: "" if mm.group() == "%" else "x", p.value))
+        elif p.op == "regex":
+            for _ in range(4):
+                ex = regex_example(p.value, rng)
+                if ex is not None:
+                    out.append(ex)
+                    break
+    if any(p.op == "notnull" for p in preds) and template is None:
+        out.append(1 if ctype in NUMERIC else "x")
+    out.append(template)
+    if isinstance(template, str):
+        out += [template + "x", "x" + template]
+    elif isinstance(template, (int, float)) and not isinstance(template, bool):
+        out += [template + 1, template + 2]
+    return out
+
+
+def solve(preds, ctype, template, rng):
+    """(True, value) with a value satisfying every predicate on the column, else (False, None)."""
+    for c in candidates(preds, ctype, template, rng):
+        if all(satisfies(p, c, ctype) for p in preds):
+            return True, c
+    return False, None

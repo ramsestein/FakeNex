@@ -92,6 +92,8 @@ def rewrite_sql(sql):
 class _Handler(http.server.BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     upstream = UPSTREAM
+    hook = None
+    host_override = None
 
     def log_message(self, *args):
         pass
@@ -132,14 +134,22 @@ class _Handler(http.server.BaseHTTPRequestHandler):
         body = self._read_body()
         if body is None:
             return
+        generated = 0
         if not self.headers.get("Content-Encoding"):
             try:
-                body = rewrite_sql(body.decode("utf-8")).encode("utf-8")
+                sql = rewrite_sql(body.decode("utf-8"))
+                if self.hook is not None and self.path.rstrip("/") == "/v1/statement":
+                    res = self.hook.augment(sql)
+                    sql, generated = res.sql, res.generated
+                body = sql.encode("utf-8")
             except UnicodeDecodeError:
                 pass
         headers = {k: v for k, v in self.headers.items() if k.lower() not in HOP_BY_HOP}
+        if self.host_override:  # tests only: the public Host must be kept in production so Trino builds correct nextUri values
+            headers["Host"] = self.host_override
         try:
-            conn = http.client.HTTPConnection(*self.upstream, timeout=300)
+            up = self.upstream
+            conn = (http.client.HTTPSConnection if len(up) > 2 and up[2] else http.client.HTTPConnection)(up[0], up[1], timeout=300)
             conn.request("POST", self.path, body, headers)
             resp = conn.getresponse()
             data = resp.read()
@@ -150,6 +160,8 @@ class _Handler(http.server.BaseHTTPRequestHandler):
         self.send_response(resp.status, resp.reason)
         for k, v in out:
             self.send_header(k, v)
+        if generated:
+            self.send_header("X-FakeNex-Generated-Cases", str(generated))
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
@@ -160,9 +172,12 @@ class _Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
     allow_reuse_address = True
 
 
-def start(port=SHIM_PORT, upstream=UPSTREAM):
-    """Binds 127.0.0.1:port (raises if it cannot) and serves in a daemon thread. Returns the server."""
-    handler = type("Handler", (_Handler,), {"upstream": upstream})
+def start(port=SHIM_PORT, upstream=UPSTREAM, hook=None, host_override=None):
+    """Binds 127.0.0.1:port (raises if it cannot) and serves in a daemon thread. Returns the server.
+
+    `hook` (optional) has `augment(sql) -> object with .sql and .generated`; it sees every POST /v1/statement after the UNNEST rewrite.
+    """
+    handler = type("Handler", (_Handler,), {"upstream": upstream, "hook": hook, "host_override": host_override})
     server = _Server(("127.0.0.1", port), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server

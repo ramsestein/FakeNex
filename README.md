@@ -172,6 +172,43 @@ notebook: `q("SELECT ...")` devuelve un DataFrame y `%%sql` funciona si jupysql 
 - CI (`.github/workflows/ci.yml`): tests + reproducibilidad de los datos + build de la imagen + checks Athena contra el contenedor.
 - Si cambias el generador o la semilla, regenera `data/text/` (`python -m datanex_fake.text ...`) y `data/expected_row_counts.json`.
 
+### Completado automático de cohortes (`runtime/cohort.py`, `runtime/predicates.py`)
+
+Para practicar y ensayar llamadas antes de lanzarlas en real, **una consulta con filtros que seleccione menos de 5 pacientes no devuelve
+un vacío por limitaciones de la base de pruebas**: FakeNex genera 10 casos que cumplen esos filtros y ejecuta la consulta sobre la base más
+esos casos. Va en el mismo proxy de `runtime/sqlshim.py` (solo `POST /v1/statement`, después de la reescritura del `UNNEST`).
+
+1. **Análisis** (con `sqlglot`, dialecto Trino): se extraen los filtros de `WHERE` y `JOIN ... ON` de cada ámbito (consulta, CTE, subconsultas)
+   y se asocian a las tablas base: `=`, `<>`, `IN`, `NOT IN`, `LIKE`, `regexp_like`, `<`/`>`, `BETWEEN`, `IS [NOT] NULL`, con envoltorios
+   (`lower`, `upper`, `trim`, `coalesce`, `cast`, `year()`, `date()`, `substr(col,1,n)`) y constantes (`current_date`, `date_add`, intervalos).
+   Un `OR` de primer nivel aporta una rama por caso. Lo que no se puede construir (funciones no invertibles, comparaciones entre
+   columnas, contenido de las secciones de texto) se ignora.
+2. **Sonda**: se ejecuta `SELECT count(DISTINCT patient_ref)` sobre el `FROM/JOIN/WHERE` real de la consulta (sin `GROUP BY`, `ORDER BY` ni
+   `LIMIT`). Si hay 5 o más, la consulta pasa sin tocar.
+3. **Generación**: se eligen episodios reales como plantilla (preferentemente los que ya cumplen los filtros categóricos), se clonan sus
+   filas en las tablas que usa la consulta, se re-etiquetan las claves (`patient_ref`/`episode_ref` ≥ 1.000.000.000; `care_level_ref`,
+   `treatment_ref`, `surgery_ref` y las claves de texto con un desplazamiento propio de cada caso, para que las uniones sigan valiendo)
+   y se fuerzan las columnas filtradas. Una fecha en el filtro mueve la línea temporal completa del caso. Si hay filas reales que cumplen
+   los filtros categóricos, se copia su contenido (código, unidad, descripción...) para que el valor forzado sea coherente. Texto: un curso
+   clínico y cuatro informes al azar de otros casos, re-etiquetados (cinco del tipo pedido si se filtra por `cr.type`).
+4. **Inyección**: cada tabla afectada se sustituye en esa sola consulta por `(SELECT * FROM tabla UNION ALL SELECT * FROM (VALUES ...))`,
+   con las filas generadas como literales tipados. No se escribe en ningún sitio y no hay estado compartido.
+
+- **Determinista:** la semilla sale de los filtros y toda "aleatoriedad" en Trino es un hash con sal, así que los mismos filtros dan el mismo SQL.
+- **Marcas:** los casos generados se reconocen por `patient_ref ≥ 1000000000`; la respuesta lleva la cabecera `X-FakeNex-Generated-Cases`.
+- **Se conserva el cero cuando es el comportamiento real documentado:** un filtro con acento sobre las columnas doble-codificadas
+  (`micro.method_descr`, `micro.result_text`, `lab_microbiologia.method_descr/micro_descr/result`) no se completa. Tampoco actúa con filtros
+  por `patient_ref`/`episode_ref`, sin filtros o con la cohorte ya ≥ 5.
+- **Nunca rompe una consulta:** cualquier fallo interno (tiempo máximo de 40 s, Trino ocupado, SQL no analizable, sentencia generada de más de
+  900.000 caracteres) devuelve la consulta original sin tocar. Un máximo de 2 generaciones simultáneas protege a las consultas de los usuarios.
+- **Desactivar:** variable de entorno `FAKENEX_COMPLETE=false` en el servicio.
+- **Decisión tomada (propietario):** se genera siempre que haya menos de 5 resultados, **incluso con 0 y aunque el valor no exista en la
+  base real**. Por eso un vacío casi nunca llega al usuario, y un test que espere cero resultados dejará de verlos (salvo en los casos de
+  arriba). Se aparta de lo que ocurriría en el DataNex real: para ver solo la base fija, añade `AND <alias>.patient_ref < 1000000000`.
+- **Límites conocidos:** no valida la coherencia clínica de los casos más allá de copiar contenido de filas reales; las condiciones
+  anidadas dentro de un `OR` o sobre funciones no invertibles no se satisfacen; el coste son ~10-15 consultas internas la primera vez
+  (varios segundos); los agregados de esas consultas incluyen los casos.
+
 Diferencias con Athena real: sin workgroups, sin límite de bytes escaneados, sin Glue (metastore en fichero), sin `OPTIMIZE`/`MSCK`,
 y la versión exacta de Trino de Athena no es pública.
 

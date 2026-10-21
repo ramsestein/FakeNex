@@ -140,7 +140,16 @@ def main():
     enabled, reason = jupyter_decision(setting("DEBUG"), password)
     print("[launch] jupyter: %s (%s)" % ("ON at %s" % BASE_URL if enabled else "OFF", reason), flush=True)
     public_port = os.environ.get("PORT") or "8080"
-    sqlshim.start(SHIM_PORT, ("127.0.0.1", TRINO_PORT))
+    hook = None
+    if str(setting("FAKENEX_COMPLETE") or "true").strip().lower() in TRUE_VALUES:
+        try:
+            import cohort  # needs sqlglot; without it queries simply run as written
+
+            hook = cohort.Augmenter(("127.0.0.1", TRINO_PORT))
+        except Exception as exc:
+            print("[launch] cohort completion unavailable (%s)" % type(exc).__name__, flush=True)
+    print("[launch] cohort completion: %s" % ("ON" if hook else "OFF"), flush=True)
+    sqlshim.start(SHIM_PORT, ("127.0.0.1", TRINO_PORT), hook=hook)
     procs = {"trino": subprocess.Popen(trino_command())}
     if enabled:
         try:

@@ -155,6 +155,8 @@ Por defecto imprime 50 filas y 120 caracteres por celda, para no llenar el conte
 
 El servicio puede ofrecer JupyterLab en `https://fakenex.sliplane.app/jupyter`, ya conectado a Trino (con `q("SELECT ...")` y `%%sql`, y un notebook de ejemplo `00_empezar.ipynb`). **Solo está disponible si el servicio se arranca con `DEBUG=true` y una `JUPYTER_PASSWORD` de 12 o más caracteres**; si no, esa ruta devuelve 404 y solo se sirve Trino. Cuando está activo, la raíz `https://fakenex.sliplane.app/` redirige a él.
 
+La contraseña por defecto es **pwd_fakenex_42**
+
 - **Navegador:** abre la URL e introduce la contraseña (no hay usuario).
 - **VSCode con ese servidor como kernel:** *Select Kernel → Select Another Kernel → Existing Jupyter Server* → pega `https://fakenex.sliplane.app/jupyter` → introduce la contraseña cuando la pida. **No lo he probado**; si tu versión de la extensión no acepta contraseña, usa la Opción A.
 
@@ -167,4 +169,5 @@ El servicio puede ofrecer JupyterLab en `https://fakenex.sliplane.app/jupyter`, 
 | `Access Denied` al crear, borrar o insertar | Es solo lectura, a propósito. |
 | `Query exceeded per-node memory limit of 384MB` | Consulta demasiado grande (por ejemplo un `CROSS JOIN`): filtra antes y usa `LIMIT`. |
 | `Column alias list has N entries but 'u' has 3 columns` | Los patrones del documento (`AS u(sec)` y `WITH ORDINALITY AS u(sec, section_pos)`) los adapta el servidor. Con otra lista de alias, nombra los tres campos: `AS u(section_id, section_index, section_text)`. |
+| Aparecen pacientes con `patient_ref` ≥ 1000000000 | Son casos generados: si un filtro lo cumplen menos de 5 pacientes, FakeNex genera 10 casos que lo cumplen (solo dentro de esa consulta). Añade `AND patient_ref < 1000000000` para ver solo la base fija. |
 | `/jupyter` devuelve 404 | Jupyter está desactivado (`DEBUG` distinto de `true` o contraseña inválida). |

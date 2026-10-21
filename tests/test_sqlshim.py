@@ -150,5 +150,35 @@ class ProxyTests(unittest.TestCase):
             dead.shutdown()
 
 
+class HookTests(unittest.TestCase):
+    class Hook:
+        calls = []
+
+        def augment(self, sql):
+            self.calls.append(sql)
+            return type("R", (), {"sql": sql + " /*aug*/", "generated": 10})()
+
+    def test_hook_rewrites_post_statement_and_sets_header(self):
+        hook = self.Hook()
+        hook.calls = []
+        up = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Upstream)
+        threading.Thread(target=up.serve_forever, daemon=True).start()
+        srv = shim.start(port=0, upstream=("127.0.0.1", up.server_address[1]), hook=hook)
+        base = "http://127.0.0.1:%d" % srv.server_address[1]
+        try:
+            _Upstream.seen.clear()
+            resp = urllib.request.urlopen(urllib.request.Request(base + "/v1/statement", b"SELECT 1"), timeout=10)
+            resp.read()
+            self.assertEqual(_Upstream.seen[0][2], b"SELECT 1 /*aug*/")
+            self.assertEqual(resp.headers["X-FakeNex-Generated-Cases"], "10")
+            self.assertEqual(hook.calls, ["SELECT 1"])
+            # Other paths do not reach the hook
+            urllib.request.urlopen(urllib.request.Request(base + "/v1/statement/other", b"SELECT 2"), timeout=10).read()
+            self.assertEqual(hook.calls, ["SELECT 1"])
+        finally:
+            srv.shutdown()
+            up.shutdown()
+
+
 if __name__ == "__main__":
     unittest.main()

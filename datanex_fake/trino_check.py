@@ -84,6 +84,21 @@ BATTERY = [
      "SELECT count(*) FROM datascope_gestor_prod.episodes e JOIN datascope_gestor_prod.rc r ON r.patient_ref = e.patient_ref "
      "AND r.result_date >= e.start_date AND r.result_date < coalesce(e.end_date, current_timestamp) WHERE e.episode_type_ref = 'HOSP' AND r.rc_sap_ref = 'TEMP'",
      lambda r: r[0][0] > 0),
+    ("cohort completion: invented code + future date -> exactly 10 generated patients",
+     "SELECT count(DISTINCT patient_ref), min(patient_ref) >= 1000000000 FROM datascope_gestor_prod.diagnostics "
+     "WHERE code = 'ZZZ99.9' AND diag_date >= timestamp '2040-01-01 00:00:00'", lambda r: r[0][0] == 10 and r[0][1] is True),
+    ("cohort completion: fixed base excluded -> 0",
+     "SELECT count(DISTINCT patient_ref) FROM datascope_gestor_prod.diagnostics WHERE code = 'ZZZ99.9' "
+     "AND diag_date >= timestamp '2040-01-01 00:00:00' AND patient_ref < 1000000000", lambda r: r[0][0] == 0),
+    ("cohort completion: identity filter is not completed",
+     "SELECT count(*) FROM datascope_gestor_prod.episodes WHERE patient_ref = 987654321", lambda r: r[0][0] == 0),
+    ("cohort completion: large cohort untouched",
+     "SELECT count(*) FROM datascope_gestor_prod.episodes WHERE episode_type_ref = 'HOSP' AND patient_ref >= 1000000000", lambda r: r[0][0] == 0),
+    ("cohort completion: accent trap still returns 0",
+     "SELECT count(*) FROM datascope_gestor_prod.lab_microbiologia WHERE micro_descr LIKE '%Eritr\u00f2cits%'", lambda r: r[0][0] == 0),
+    ("cohort completion: reports with type filter and 2041 date -> 50 rows",
+     "SELECT count(*) FROM datascope_gestor_prod.clinical_reports_gestor cr WHERE cr.type = 'IA_ALTA' "
+     "AND date(cr.creation_date) >= date '2041-01-01'", lambda r: r[0][0] == 50),
 ]
 
 
