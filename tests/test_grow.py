@@ -82,6 +82,7 @@ class GrowTests(unittest.TestCase):
         diag = [r for r in self.table("diagnostics") if r["code"] == "ZZZ99.9" and r["diag_date"] >= dt.datetime(2040, 1, 1)]
         pats = {r["patient_ref"] for r in diag}
         self.assertEqual(len(pats), 10)
+        self.assertTrue(all(r["diag_descr"] == "Diagnóstico ZZZ99.9 (sintético)" for r in diag))
         self.assertTrue(all(p >= grow.ID_BASE for p in pats))
         new_eps = [r for r in self.table("episodes") if r["patient_ref"] in pats]
         self.assertGreaterEqual(len(new_eps), 10)

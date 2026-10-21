@@ -308,9 +308,10 @@ class Grower:
                     ok, val = P.solve(ps, ct[c], cur, rng)
                     if ok:
                         r[c] = val
-
-    # -- text
-    def text_pool(self):
+                if t == "diagnostics" and not seeds and "code" in cols and "diag_descr" not in cols and r.get("code"):
+                    r["diag_descr"] = "Diagnóstico %s (sintético)" % r["code"]  # never keep another diagnosis' description on a forced code
+                        # -- text
+                        def text_pool(self):
         d = self.wh / TEXT_TABLE
         files = sorted(f for f in d.glob("*.parquet"))
         pool = pq.read_table([str(f) for f in files]).to_pylist() if files else []
