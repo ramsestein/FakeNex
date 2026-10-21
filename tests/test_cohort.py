@@ -181,6 +181,13 @@ class SelfJoinSpanAndSetTests(unittest.TestCase):
         with self.assertRaises(P.Implausible):
             extract(f"SELECT 1 FROM {D}.care_levels c WHERE date_diff('day', c.start_date, c.end_date) > 99999")
 
+    def test_probe_for_unaliased_subquery(self):
+        q = (f"SELECT count(*) FROM (SELECT patient_ref FROM {D}.diagnostics WHERE code = 'A' INTERSECT "
+             f"SELECT patient_ref FROM {D}.diagnostics WHERE code = 'B')")
+        probe = cohort.build_probe(sqlglot.parse_one(q, read="trino"), COLS)
+        self.assertNotIn('""', probe)
+        self.assertIn("SELECT patient_ref AS fnx_p FROM (SELECT patient_ref", probe)
+
     def test_probe_for_intersect_and_union(self):
         q = f"SELECT patient_ref FROM {D}.diagnostics WHERE code = 'A' INTERSECT SELECT patient_ref FROM {D}.diagnostics WHERE code = 'B'"
         probe = cohort.build_probe(sqlglot.parse_one(q, read="trino"), COLS)

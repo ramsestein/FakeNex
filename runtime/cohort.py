@@ -126,7 +126,7 @@ def _probe_select(tree, columns):
                 break
     if alias is None:
         return None
-    t.set("expressions", [exp.alias_(exp.column("patient_ref", table=alias), "fnx_p")])
+    t.set("expressions", [exp.alias_(exp.column("patient_ref", table=alias or None), "fnx_p")])
     for k in ("group", "having", "order", "limit", "offset", "distinct", "qualify", "windows"):
         t.set(k, None)
     return t.sql(dialect="trino")
