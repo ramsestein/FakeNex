@@ -157,6 +157,10 @@ notebook: `q("SELECT ...")` devuelve un DataFrame y `%%sql` funciona si jupysql 
 - **Estado:** el lanzador tiene tests unitarios (`tests/test_launch.py`); el build de la imagen con Python, Caddy y Jupyter no he
   podido probarlo en local (Docker no respondía), se comprueba en producción.
 - Cómo conectar tu propio Jupyter, VSCode o un agente LLM (Claude Code, Codex...) a la API: [docs/CONECTAR.md](docs/CONECTAR.md).
+- **Documento para agentes** ([docs/SKILL.md](docs/SKILL.md), para compartir; no se publica en `/guide`): explica cómo funciona todo y empieza con la
+  **regla nº 1: ejecutar de verdad contra la API**. Los agentes suelen tener el sandbox sin red, así que el documento les obliga a pedir al usuario
+  acceso a `fakenex.sliplane.app:443` (o aprobar sus comandos) en lugar de simular o inventar resultados; la misma regla va en la nota de `/context` y
+  en el mensaje de error de `/tool` cuando no hay red. Una herramienta que solo hace GET no sirve: Trino exige POST.
 - **Endpoints públicos sin autenticación** (texto plano, servidos por Caddy desde la imagen): `/tool` (cliente `tools/fakenex_query.py`),
   `/context` (el documento de contexto **completo**, con una nota de entorno delante) y `/guide`
   (`docs/CONECTAR.md`). Así un LLM solo necesita la URL del servicio. **`/context` publica el documento original**, que procede del
@@ -234,7 +238,7 @@ reconstruye desde la imagen. Los usuarios siguen sin poder escribir: solo escrib
 - **Decisión tomada (propietario):** se genera siempre que haya menos de 5 resultados, **incluso con 0 y aunque el valor no exista en la
   base real**. Por eso un vacío casi nunca llega al usuario, y un test que espere cero resultados dejará de verlos (salvo en los casos de
   arriba). Se aparta de lo que ocurriría en el DataNex real: para ver solo la base original, añade `AND <alias>.patient_ref < 1000000000`.
-- **Límites conocidos:** no valida la coherencia clínica de los valores forzados más allá de copiar contenido de filas reales (un código
+- **Límites conocidos:** las dosis no se validan (decisión del propietario: es contenido clínico); no valida la coherencia clínica de los valores forzados más allá de copiar contenido de filas reales (un código
   inventado puede llevar una descripción que no le corresponde); las condiciones sobre funciones no invertibles o entre columnas no se
   satisfacen; la consulta que dispara el crecimiento tarda varios segundos; el almacenamiento es efímero (disco del contenedor).
 

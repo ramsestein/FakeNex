@@ -11,6 +11,24 @@ ROWS = [["AM", 19269], ["EM", None]]
 
 
 class RenderTests(unittest.TestCase):
+    def test_network_errors_tell_the_agent_to_ask_for_permission_not_to_invent(self):
+        import urllib.error
+        import urllib.request
+        from unittest import mock
+
+        for exc in (urllib.error.URLError("Temporary failure in name resolution"), TimeoutError("timed out"),
+                    urllib.error.HTTPError("http://x", 403, "Forbidden", {}, None)):
+            with mock.patch.object(urllib.request, "urlopen", side_effect=exc):
+                with self.assertRaises(SystemExit) as cm:
+                    fq._call(urllib.request.Request("http://x"), 1)
+            msg = str(cm.exception)
+            self.assertIn("DO NOT invent", msg)
+            self.assertIn("fakenex.sliplane.app", msg)
+        with mock.patch.object(urllib.request, "urlopen", side_effect=urllib.error.HTTPError("http://x", 500, "boom", {}, None)):
+            with self.assertRaises(SystemExit) as cm:
+                fq._call(urllib.request.Request("http://x"), 1)
+        self.assertNotIn("DO NOT invent", str(cm.exception))  # a real server error is not a network block
+
     def test_table_aligns_columns_and_shows_null_as_empty(self):
         out = fq.render(NAMES, ROWS).splitlines()
         self.assertEqual(len(out), 4)

@@ -7,6 +7,7 @@
 
 Environment: FAKENEX_URL (default https://fakenex.sliplane.app), FAKENEX_USER (default alumno).
 The server enforces read-only access; this client only sends the query and prints the result.
+Run every query for real: never invent or simulate results. If the network is blocked (sandbox), ask the user for access to fakenex.sliplane.app:443.
 """
 import argparse
 import csv
@@ -23,13 +24,23 @@ CATALOG = "awsdatacatalog"
 SCHEMA = "datascope_gestor_prod"
 
 
+NETWORK_HINT = (
+    "\nThis is almost always a sandbox / network restriction, NOT a FakeNex failure.\n"
+    "DO NOT invent, estimate or simulate results, and do not replace FakeNex with another database.\n"
+    "Ask the user to allow HTTPS (port 443) to fakenex.sliplane.app, or to approve this command / run it outside the sandbox, then retry.\n"
+    "If that is impossible, report the query as 'NOT EXECUTED: no access to FakeNex' and give no figures.\n"
+    "(Es casi seguro un bloqueo de red del sandbox, no un fallo de FakeNex: pide permiso al usuario para fakenex.sliplane.app:443 y NO inventes resultados.)"
+)
+
+
 def _call(req, timeout):
     try:
         return json.load(urllib.request.urlopen(req, timeout=timeout))
     except urllib.error.HTTPError as exc:
-        raise SystemExit("ERROR: HTTP %s from the server" % exc.code)
-    except urllib.error.URLError as exc:
-        raise SystemExit("ERROR: cannot reach the server (%s)" % exc.reason)
+        hint = NETWORK_HINT if exc.code in (403, 407, 451) else ""  # a proxy / firewall answering instead of FakeNex
+        raise SystemExit("ERROR: HTTP %s from the server%s" % (exc.code, hint))
+    except (urllib.error.URLError, OSError) as exc:  # OSError covers timeouts and resets raised while reading the body
+        raise SystemExit("ERROR: cannot reach the server (%s)%s" % (getattr(exc, "reason", exc), NETWORK_HINT))
 
 
 def run(sql, url, user, max_rows, timeout=120):

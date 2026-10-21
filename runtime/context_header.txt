@@ -30,7 +30,11 @@ escritos. Diferencias con lo que dice el documento:
    contenido del texto de los informes (section_text), no se genera nada y devuelve su resultado real. Tampoco se generan pacientes para filtros imposibles (edad de más de 120 años,
    fechas fuera de 1880-2100, valores numéricos absurdos, pacientes del futuro, combinaciones clínicamente imposibles como un parto en un
    hombre o Alzheimer en un niño, valores fisiológicamente imposibles como creatinina negativa o temperatura de 60 ºC, duraciones negativas)
-   ni para condiciones sobre agregados (HAVING): ahí la consulta devuelve su resultado real.
+   ni para condiciones sobre agregados (HAVING): ahí la consulta devuelve su resultado real. Las dosis no se validan (es contenido clínico).
+7. Ejecuta de verdad: todo resultado que des debe salir de haber ejecutado la consulta contra FakeNex en esta sesión; no inventes, estimes ni
+   simules cifras ni las sustituyas por otra base de datos. Si tu sandbox bloquea la red, pide al usuario que permita HTTPS (443) a
+   fakenex.sliplane.app o apruebe tus comandos curl / python; con herramientas que solo hacen GET no se puede ejecutar SQL (Trino exige POST).
+   Si no hay acceso, marca el SQL como "NO EJECUTADO" y no des cifras.
 
 === FIN DE LA NOTA DE ENTORNO ===
 

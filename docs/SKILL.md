@@ -1,6 +1,6 @@
 ---
 name: fakenex
-description: Consulta y prueba FakeNex, un warehouse clínico 100 % sintético (Trino con el dialecto SQL de AWS Athena, solo lectura) que replica el esquema de DataNex. Úsala cuando haya que escribir, ejecutar o evaluar SQL tipo Athena contra tablas clínicas (episodios, diagnósticos, analítica, microbiología, cirugía...) o contra texto clínico (clinical_reports_gestor), o probar un asistente text-to-SQL de DataNex sin datos reales.
+description: Consulta y prueba FakeNex, un warehouse clínico 100 % sintético (Trino con el dialecto SQL de AWS Athena, solo lectura) que replica el esquema de DataNex. Úsala cuando haya que escribir, ejecutar o evaluar SQL tipo Athena contra tablas clínicas (episodios, diagnósticos, analítica, microbiología, cirugía...) o contra texto clínico (clinical_reports_gestor), o probar un asistente text-to-SQL de DataNex sin datos reales. OBLIGATORIO ejecutar las consultas de verdad contra la API (https://fakenex.sliplane.app); si el sandbox bloquea la red, pide permiso al usuario en vez de simular o inventar resultados.
 ---
 
 # FakeNex: cómo funciona y cómo probarlo
@@ -11,9 +11,40 @@ mismo dialecto SQL que Athena, con el esquema `datascope_gestor_prod` y 31 tabla
 
 Servicio: `https://fakenex.sliplane.app`.
 
+## 0. Regla nº 1: ejecuta las consultas de verdad contra la API (y pide permiso de red si hace falta)
+
+FakeNex sirve para **comprobar consultas ejecutándolas**, no para razonar sobre ellas. Todo resultado que des («devuelve 12», «funciona»,
+«da 0 filas») tiene que salir de haberlo ejecutado **en esta sesión** contra `https://fakenex.sliplane.app`.
+
+1. **Ejecuta, no supongas.** Está prohibido inventar, estimar o «simular» resultados, contestar de memoria o sustituir FakeNex por SQLite,
+   DuckDB, pandas u otros datos locales: eso no prueba nada y engaña al usuario. Tampoco escribas «saldría aproximadamente...».
+2. **Comprueba la conexión al empezar:** `curl -sS -m 30 https://fakenex.sliplane.app/v1/info` debe devolver un JSON con `"state":"ACTIVE"`.
+   Si dice `"starting":true`, el servicio acaba de arrancar: espera uno o dos minutos y repite.
+3. **Casi todos los agentes corren en un sandbox con la red bloqueada o filtrada. Si no llegas al servicio, NO te rindas y NO improvises:
+   pide acceso al usuario.** Síntomas típicos: `Could not resolve host`, `Network is unreachable`, `Connection refused`, un timeout, un `403` o
+   `407` de un proxy, `CERTIFICATE_VERIFY_FAILED`, `Operation not permitted`, o que el propio agente rechace el comando por política.
+   Detente y dile al usuario, con estas palabras o parecidas:
+
+   > Necesito salida de red por HTTPS (puerto 443) a **fakenex.sliplane.app** para ejecutar las consultas; ahora mismo el sandbox la bloquea.
+   > Por favor, permite ese host (o aprueba/autoriza los comandos `curl` y `python fakenex_query.py`, o ejecútalos fuera del sandbox en esta
+   > sesión). Sin eso no puedo comprobar nada y no voy a inventar resultados.
+
+   Pide *qué* necesitas (host y puerto, o aprobar el comando), no un ajuste concreto: el nombre de la opción cambia de una herramienta y de una
+   versión a otra (aprobación por comando, lista de dominios permitidos, activar el acceso a red del sandbox, ejecutar sin sandbox...). Si la
+   herramienta pide confirmación por comando, **pídela**: autorizar `curl` y `python fakenex_query.py` para ese host evita repetirla.
+4. **Hace falta una shell con red, no basta una herramienta de «abrir URL».** Trino solo acepta consultas por `POST` en `/v1/statement`; un
+   navegador, un buscador o una herramienta de fetch que solo hace `GET` pueden descargar `/tool`, `/context` y `/guide`, pero **no pueden ejecutar SQL**.
+   Usa `curl`, `python fakenex_query.py` o cualquiera de los clientes de la sección 2.
+5. **Si el usuario no puede dar acceso:** que sea él quien ejecute las consultas (su Jupyter o VSCode, guía en `/guide`) y te pegue la salida; tú
+   sigues sin inventar nada. Si no hay ninguna vía, entrega el SQL marcado **«NO EJECUTADO: sin acceso a FakeNex»** y no des ninguna cifra.
+6. **Pide solo la red.** El acceso de lectura es anónimo: no necesitas ni debes pedir contraseñas, claves de API ni el _deploy hook_.
+7. **Informa con lo que has ejecutado:** la consulta exacta y la salida o el recuento. Si la consulta disparó el crecimiento de la base
+   (pacientes con `patient_ref ≥ 1000000000`, ver sección 3), dilo, porque cambia lo que verá quien repita la consulta.
+
 ## 1. Empezar en tres pasos
 
-Necesitas Python 3 y salida a internet hacia `fakenex.sliplane.app` por HTTPS. No hace falta instalar nada más.
+Necesitas Python 3 y salida a internet hacia `fakenex.sliplane.app` por HTTPS (si el sandbox la bloquea, lee antes la **sección 0**: hay que pedir permiso
+al usuario, no saltarse la ejecución). No hace falta instalar nada más.
 
 ```bash
 curl -s https://fakenex.sliplane.app/tool    -o fakenex_query.py      # cliente de un solo fichero, solo biblioteca estándar
@@ -253,6 +284,8 @@ Al comparar resultados recuerda que **los números cambian respecto al hospital 
 ## 7. Qué no hacer
 
 - No trates los datos como reales ni mezcles conclusiones clínicas con ellos: son inventados.
+- **No des ningún resultado que no hayas ejecutado** contra FakeNex ni lo sustituyas por otra base de datos (sección 0).
+- **No te quedes en «el sandbox no deja»:** pide al usuario acceso a `fakenex.sliplane.app:443` (sección 0).
 - No intentes escribir ni crear objetos (está bloqueado, y no hay usuario administrador).
 - No lances consultas sin `LIMIT` ni agregación sobre `labs` o `rc` (385.988 y 640.222 filas) ni `CROSS JOIN` sin condición: el servidor corta a 384 MB.
 - No uses ni pidas claves de API, contraseñas ni el _deploy hook_ del servicio: para consultar no hacen falta y no deben circular.
@@ -264,6 +297,7 @@ Al comparar resultados recuerda que **los números cambian respecto al hospital 
 | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Trino server is still initializing`                                        | El servicio acaba de desplegarse; espera uno o dos minutos y reintenta.                                                                         |
 | Error de conexión o SSL                                                     | Falta `https` y puerto `443` (con `trino-python-client`: `http_scheme="https"`).                                                                |
+| `Could not resolve host`, `Network is unreachable`, timeout, `403`/`407` de proxy, comando rechazado | Sandbox sin red: **no inventes resultados**; pide al usuario permitir `fakenex.sliplane.app:443` o aprobar el comando (sección 0). |
 | `Access Denied`                                                             | Es solo lectura, a propósito.                                                                                                                   |
 | `Query exceeded per-node memory limit of 384MB`                             | Consulta demasiado grande: filtra antes, agrega y usa `LIMIT`.                                                                                  |
 | `Table ... does not exist`                                                  | Falta el prefijo `datascope_gestor_prod.` o el nombre está mal: `SHOW TABLES`.                                                                  |
@@ -280,7 +314,14 @@ instala `trino[sqlalchemy]` y `pandas` y usa los datos de conexión de la secci�
 
 ## 10. Lo que está comprobado y lo que no
 
-- **Comprobado contra el servicio:** recuentos y tipos de las 31 tablas idénticos al documento de contexto; los patrones SQL del documento
-  (líneas 150, 265, 272, 392-402 y 404) con resultados; solo lectura; límites de memoria; el cliente `fakenex_query.py`; las pruebas T1 a T11.
+- **Comprobado contra el servicio:** recuentos y tipos de las 31 tablas idénticos al documento de contexto (solo la base original; las generadas se
+  excluyen con `patient_ref < 1000000000`); los patrones SQL del documento (líneas 150, 265, 272, 392-402 y 404) con resultados; solo lectura;
+  límites de memoria; el cliente `fakenex_query.py`; las pruebas T1 a T13. **Crecimiento de la base** ejecutado en producción: filtros raros por
+  diagnóstico, fármaco, laboratorio, constantes, edad, fechas y duraciones (estancia de más de 30 días en UCI); autouniones (pielonefritis **y** neumonía);
+  `INTERSECT`; negaciones (`NOT EXISTS`, `NOT IN`, anti-unión con `LEFT JOIN ... IS NULL`, `NOT LIKE`) con verificación de que el paciente
+  generado no tiene lo prohibido; rechazo de lo imposible (30000 años, año 9999, fechas futuras, creatinina negativa, parto en hombres, Alzheimer
+  en niños); cuatro consultas idénticas a la vez generan una sola vez.
+- **No se valida a propósito:** las **dosis** (p. ej. «paracetamol 100 g en una dosis» se genera): es contenido clínico y queda fuera de alcance.
 - **Sin comprobar:** cómo se comporta el patrón `UNNEST ... AS u(sec)` en un Athena real; el uso desde Claude Code, Codex o la extensión de
-  Jupyter de VSCode en concreto; la calidad clínica de los textos más allá de una auditoría automática de formato, fugas y coherencia con las tablas.
+  Jupyter de VSCode en concreto; la calidad clínica de los textos más allá de una auditoría automática de formato, fugas y coherencia con las tablas;
+  que un agente con sandbox consiga el permiso de red (depende de cada herramienta: por eso la sección 0).

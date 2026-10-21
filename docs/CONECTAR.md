@@ -113,23 +113,6 @@ agente se las arregla solo.
 La nota de entorno avisa de que las cifras de volumen del documento son del hospital real y no de FakeNex, y
 confirma que los patrones SQL del documento funcionan **tal cual están escritos**, incluido `UNNEST(cr.sections) AS u(sec)` (con `sec.section_id` o con `section_id` a secas). 
 
-### Lo más rápido: dale al LLM esta instrucción
-
-```text
-Vas a consultar una base de datos clínica sintética (FakeNex: Trino con dialecto Athena, solo lectura).
-1. Descarga el cliente:             curl -s https://fakenex.sliplane.app/tool -o fakenex_query.py
-2. Lee el diccionario de datos:     curl -s https://fakenex.sliplane.app/context -o fakenex_context.txt
-   Empieza por la "NOTA DE ENTORNO" del principio.
-3. Haz las consultas con:           python fakenex_query.py "SELECT ..."
-Descubre el esquema con SHOW TABLES y DESCRIBE datascope_gestor_prod.<tabla>; usa siempre el prefijo datascope_gestor_prod.
-y LIMIT o agregaciones para no devolver miles de filas.
-```
-
-(En PowerShell escribe `curl.exe`; `curl` es un alias de otra cosa.) O, todavía más corto: pásale solo la dirección
-`https://fakenex.sliplane.app/guide` y pídele que la lea y siga.
-
-**Tamaño:** `/context` ocupa unos 106 KB (del orden de 25 000 a 30 000 tokens). Si tu modelo tiene poco contexto, que lo guarde en fichero (`-o fakenex_context.txt`) y lo consulte por partes o con `grep` (por ejemplo, la sección de una tabla concreta).
-
 ### El cliente `fakenex_query.py`
 
 ```powershell
@@ -145,7 +128,13 @@ Por defecto imprime 50 filas y 120 caracteres por celda, para no llenar el conte
 
 ### Notas
 
-- **Red:** el agente necesita salida a `fakenex.sliplane.app` por HTTPS. Algunos entornos aíslan la red por defecto (por ejemplo, el sandbox de Codex): permite ese host o ejecuta el comando tú y pega la salida.
+- **Red (importante):** el agente necesita salida a `fakenex.sliplane.app` por HTTPS (443) **y una shell con `curl` o Python**: una herramienta que solo
+  abre URLs (GET) descarga `/tool`, `/context` y `/guide` pero no puede ejecutar SQL, porque Trino exige `POST`. Muchos entornos aíslan la red por
+  defecto (el sandbox de Codex, p. ej.): en ese caso el agente debe **pedirte permiso** (permitir ese host, aprobar sus comandos `curl` y
+  `python fakenex_query.py`, o ejecutar sin sandbox esa sesión), y no debe inventar resultados. Si no puedes dar acceso, ejecuta tú las consultas y pega la salida.
+  El cliente `/tool` y `SKILL.md` ya incluyen esta regla.
+- **La base crece:** cuando un filtro lo cumplen menos de 5 pacientes, FakeNex añade 10 que lo cumplen (con `patient_ref ≥ 1000000000`) y se quedan hasta el
+  próximo despliegue. Los recuentos cambian con el uso; para ver solo la base original añade `AND patient_ref < 1000000000`.
 - **Permisos:** muchos agentes piden confirmación para cada comando; puedes autorizar `python fakenex_query.py` para no repetirla.
 - **Sin descargar el cliente:** el agente puede usar los fragmentos de la Opción A (`pip install trino pandas`).
 - **MCP:** existen servidores MCP de Trino de la comunidad.
