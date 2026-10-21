@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t datanex-trino-lite .
-      - run: docker run -d --name t -p 8080:8080 datanex-trino-lite
+      - run: docker run -d --name fakenex -p 8080:8080 datanex-trino-lite
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
