@@ -145,9 +145,21 @@ class PlausibilityTests(unittest.TestCase):
             with self.assertRaises(P.Implausible, msg=sql):
                 extract(sql)
 
+    def test_patients_from_the_future_are_rejected(self):
+        for sql in (f"SELECT 1 FROM {D}.diagnostics WHERE diag_date >= timestamp '2041-01-01 00:00:00'",
+                    f"SELECT 1 FROM {D}.episodes WHERE start_date > current_date + interval '1' day",
+                    f"SELECT 1 FROM {D}.episodes WHERE year(start_date) = 2030",
+                    f"SELECT 1 FROM {D}.episodes WHERE date(start_date) = date '2027-01-01'"):
+            with self.assertRaises(P.Implausible, msg=sql):
+                extract(sql)
+        # upper bounds in the future are fine (past dates satisfy them), and so is today
+        for sql in (f"SELECT 1 FROM {D}.episodes WHERE start_date <= timestamp '2041-01-01 00:00:00' AND episode_type_ref = 'HOSP'",
+                    f"SELECT 1 FROM {D}.episodes WHERE start_date >= timestamp '2026-09-30 23:59:59'"):
+            self.assertTrue(extract(sql)[0], sql)
+
     def test_plausible_values_pass_and_one_impossible_branch_is_dropped(self):
         for sql in (f"SELECT 1 FROM {D}.demographics p WHERE date_diff('year', p.birth_date, current_date) >= 110",
-                    f"SELECT 1 FROM {D}.diagnostics WHERE diag_date >= timestamp '2041-01-01 00:00:00'",
+                    f"SELECT 1 FROM {D}.diagnostics WHERE diag_date >= timestamp '2026-01-01 00:00:00'",
                     f"SELECT 1 FROM {D}.labs WHERE result_num > 5000"):
             self.assertTrue(extract(sql)[0], sql)
         preds, _, alts = extract(f"SELECT 1 FROM {D}.demographics p WHERE date_diff('year', p.birth_date, current_date) > 30000 OR p.sex = 2")

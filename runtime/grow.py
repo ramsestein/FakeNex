@@ -161,8 +161,13 @@ def force_span(p, row):
     k = max({"gt": n + 1, "ge": n, "lt": n - 1, "le": n, "eq": n}[op], 0)
     delta = dt.timedelta(seconds=(k + 0.25) * UNIT_SECONDS[unit])
     s, e = row.get(start), row.get(p.column)
+    now = dt.datetime.now().replace(microsecond=0)
     if s is not None:
-        row[p.column] = P._to_dt(s) + delta
+        end = P._to_dt(s) + delta
+        if end > now:  # never end in the future: move the start back instead
+            end, s = now - dt.timedelta(hours=1), now - dt.timedelta(hours=1) - delta
+            row[start] = s
+        row[p.column] = end
     elif e is not None:
         row[start] = P._to_dt(e) - delta
 
@@ -246,13 +251,23 @@ class Grower:
 
     @staticmethod
     def window(sim, t0):
+        now = dt.datetime.now().replace(microsecond=0)
         sim.cfg.start = (t0 - D(20)).date()
-        sim.cfg.end = (t0 + D(150)).date()
+        sim.cfg.end = (min(t0 + D(150), now)).date()
         sim.start = dt.datetime.combine(sim.cfg.start, dt.time(0))
-        sim.end = dt.datetime.combine(sim.cfg.end, dt.time(23, 59))
-        sim.load_cap = sim.end + D(2)
+        sim.end = max(min(t0 + D(150), now - H(1)), t0 + D(1))  # nothing happens after today
+        sim.load_cap = min(sim.end + D(2), now)
 
     def anchor(self, preds):
+        now = dt.datetime.now().replace(microsecond=0)
+        span_days = max([abs(p.value[3]) * UNIT_SECONDS[p.value[1]] / 86400 for ps in preds.values() for p in ps.get(SPAN, [])
+                         if p.value[2] in ("gt", "ge", "eq")] or [0])
+        latest = now - D(3 + span_days)  # the stay must end before today
+
+        def pick(d):
+            d = d.replace(hour=0, minute=0, second=0, microsecond=0) + H(self.rng.randint(7, 20)) + dt.timedelta(minutes=self.rng.randint(0, 59))
+            return min(d, latest)
+
         for t in sorted(preds, key=lambda t: (tbl(t) != "episodes", t)):
             for col, ps in preds[t].items():
                 if col in ("birth_date", "load_date", SPAN):
@@ -262,11 +277,9 @@ class Grower:
                     continue
                 ok, val = P.solve(ps, ctype, None, self.rng)
                 if ok and val is not None:
-                    d = P._to_dt(val)
-                    return d.replace(hour=0, minute=0, second=0, microsecond=0) + H(self.rng.randint(7, 20)) + dt.timedelta(minutes=self.rng.randint(0, 59))
+                    return pick(P._to_dt(val))
         a, b = DEFAULT_RANGE
-        day = a + D(self.rng.randint(0, (b - a).days))
-        return day.replace(hour=0, minute=0, second=0, microsecond=0) + H(self.rng.randint(7, 20)) + dt.timedelta(minutes=self.rng.randint(0, 59))
+        return pick(a + D(self.rng.randint(0, (b - a).days)))
 
     def attempt(self, sim, name, t0, prefs):
         """Runs one module for a fresh patient; returns (patient, new rows by table). The simulator is rolled back."""
@@ -329,7 +342,7 @@ class Grower:
         for c in self.columns[t]:
             ct = self.ctypes[t][c]
             if _is_temporal(ct) and c != "birth_date":
-                row[c] = win[1] + H(1) if c == "load_date" else win[0] + dt.timedelta(minutes=self.rng.randint(0, 600))
+                row[c] = min(win[1] + H(1), dt.datetime.now()) if c == "load_date" else win[0] + dt.timedelta(minutes=self.rng.randint(0, 600))
         return row
 
     @staticmethod

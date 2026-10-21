@@ -74,14 +74,19 @@ class GrowTests(unittest.TestCase):
         return pq.read_table(str(self.wh / t)).to_pylist()
 
     def test_new_patients_in_every_table_satisfy_the_filters(self):
-        preds = [P.Pred("diagnostics", "code", "eq", "ZZZ99.9"), P.Pred("diagnostics", "diag_date", "ge", dt.datetime(2040, 1, 1)),
+        preds = [P.Pred("diagnostics", "code", "eq", "ZZZ99.9"), P.Pred("diagnostics", "diag_date", "ge", dt.datetime(2025, 3, 1)),
                  P.Pred("labs", "lab_descr", "eq", "Creatinina"), P.Pred("labs", "result_num", "gt", 3)]
         before = {t: len(self.table(t)) for t in ("episodes", "labs", "demographics", "clinical_reports_gestor")}
         out = grow.grow(self.client, self.columns, self.ctypes, preds, [], 10, 123, self.wh)
         self.assertEqual(out["patients"], 10)
-        diag = [r for r in self.table("diagnostics") if r["code"] == "ZZZ99.9" and r["diag_date"] >= dt.datetime(2040, 1, 1)]
+        diag = [r for r in self.table("diagnostics") if r["code"] == "ZZZ99.9" and r["diag_date"] >= dt.datetime(2025, 3, 1)]
         pats = {r["patient_ref"] for r in diag}
         self.assertEqual(len(pats), 10)
+        now = dt.datetime.now()
+        for t in ("episodes", "diagnostics", "labs", "care_levels", "administrations"):  # no patients from the future
+            for r in self.table(t):
+                if r["patient_ref"] >= grow.ID_BASE:
+                    self.assertTrue(all(v <= now for k, v in r.items() if isinstance(v, dt.datetime)), (t, r))
         self.assertTrue(all(r["diag_descr"] == "Diagnóstico ZZZ99.9 (sintético)" for r in diag))
         self.assertTrue(all(p >= grow.ID_BASE for p in pats))
         new_eps = [r for r in self.table("episodes") if r["patient_ref"] in pats]
@@ -98,30 +103,30 @@ class GrowTests(unittest.TestCase):
         self.assertTrue(list(self.wh.glob("*/.tmp_grow_*")) == [])  # no half-written files left
 
     def test_second_batch_does_not_collide_with_the_first(self):
-        preds = [P.Pred("episodes", "episode_type_ref", "eq", "HOSP"), P.Pred("episodes", "start_date", "ge", dt.datetime(2035, 5, 1)),
-                 P.Pred("episodes", "start_date", "lt", dt.datetime(2035, 6, 1))]
+        preds = [P.Pred("episodes", "episode_type_ref", "eq", "HOSP"), P.Pred("episodes", "start_date", "ge", dt.datetime(2025, 5, 1)),
+                 P.Pred("episodes", "start_date", "lt", dt.datetime(2025, 6, 1))]
         grow.grow(self.client, self.columns, self.ctypes, preds, [], 4, 1, self.wh)
         grow.grow(self.client, self.columns, self.ctypes, preds, [], 4, 2, self.wh)
         eps = self.table("episodes")
         refs = [r["episode_ref"] for r in eps]
         self.assertEqual(len(refs), len(set(refs)))
-        hit = {r["patient_ref"] for r in eps if r["episode_type_ref"] == "HOSP" and dt.datetime(2035, 5, 1) <= r["start_date"] < dt.datetime(2035, 6, 1)}
+        hit = {r["patient_ref"] for r in eps if r["episode_type_ref"] == "HOSP" and dt.datetime(2025, 5, 1) <= r["start_date"] < dt.datetime(2025, 6, 1)}
         self.assertGreaterEqual(len(hit), 8)
         cl = [r["care_level_ref"] for r in self.table("care_levels")]
         self.assertEqual(len(cl), len(set(cl)))
 
     def test_two_instances_of_one_table_get_different_rows(self):
         preds = [P.Pred("diagnostics", "code", "regex", "^N1[01]", alias="a@1"), P.Pred("diagnostics", "code", "regex", "^J1[2-8]", alias="b@2"),
-                 P.Pred("episodes", "start_date", "ge", dt.datetime(2033, 3, 1)), P.Pred("episodes", "start_date", "lt", dt.datetime(2033, 4, 1))]
+                 P.Pred("episodes", "start_date", "ge", dt.datetime(2025, 3, 1)), P.Pred("episodes", "start_date", "lt", dt.datetime(2025, 4, 1))]
         grow.grow(self.client, self.columns, self.ctypes, preds, [], 6, 77, self.wh)
         diag = [r for r in self.table("diagnostics") if r["patient_ref"] >= grow.ID_BASE]
-        pyelo = {r["patient_ref"] for r in diag if r["code"].startswith("N1") and r["diag_date"] >= dt.datetime(2033, 3, 1)}
-        pneu = {r["patient_ref"] for r in diag if r["code"].startswith("J1") and r["diag_date"] >= dt.datetime(2033, 3, 1)}
+        pyelo = {r["patient_ref"] for r in diag if r["code"].startswith("N1") and r["diag_date"] >= dt.datetime(2025, 3, 1)}
+        pneu = {r["patient_ref"] for r in diag if r["code"].startswith("J1") and r["diag_date"] >= dt.datetime(2025, 3, 1)}
         self.assertGreaterEqual(len(pyelo & pneu), 6)
 
     def test_span_filter_makes_long_icu_stays_that_fit_their_episode(self):
         preds = [P.Pred("care_levels", "care_level_type_ref", "eq", "ICU"), P.Pred("care_levels", "end_date", "span", ("start_date", "day", "gt", 30)),
-                 P.Pred("episodes", "start_date", "ge", dt.datetime(2034, 1, 1)), P.Pred("episodes", "start_date", "lt", dt.datetime(2034, 2, 1))]
+                 P.Pred("episodes", "start_date", "ge", dt.datetime(2025, 1, 1)), P.Pred("episodes", "start_date", "lt", dt.datetime(2025, 2, 1))]
         grow.grow(self.client, self.columns, self.ctypes, preds, [], 5, 88, self.wh)
         eps = {r["episode_ref"]: r for r in self.table("episodes") if r["patient_ref"] >= grow.ID_BASE}
         long_icu = [r for r in self.table("care_levels") if r["patient_ref"] >= grow.ID_BASE and r["care_level_type_ref"] == "ICU"
@@ -131,17 +136,18 @@ class GrowTests(unittest.TestCase):
 
     def test_or_branches_alternate(self):
         alt = ((P.Pred("episodes", "episode_type_ref", "eq", "HAH"),), (P.Pred("episodes", "episode_type_ref", "eq", "HOSP_IQ"),))
-        p = (P.Pred("episodes", "start_date", "ge", dt.datetime(2037, 1, 1)), P.Pred("episodes", "start_date", "lt", dt.datetime(2037, 12, 31)))
+        p = (P.Pred("episodes", "start_date", "ge", dt.datetime(2024, 1, 1)), P.Pred("episodes", "start_date", "lt", dt.datetime(2024, 12, 31)))
         grow.grow(self.client, self.columns, self.ctypes, p, [alt], 6, 5, self.wh)
-        kinds = {r["episode_type_ref"] for r in self.table("episodes") if r["start_date"] >= dt.datetime(2037, 1, 1) and r["start_date"] < dt.datetime(2038, 1, 1)}
+        kinds = {r["episode_type_ref"] for r in self.table("episodes") if r["start_date"] >= dt.datetime(2024, 1, 1) and r["start_date"] < dt.datetime(2025, 1, 1)
+                 and r["patient_ref"] >= grow.ID_BASE}
         self.assertTrue({"HAH", "HOSP_IQ"} <= kinds)
 
     def test_demographic_filters_shape_the_patient(self):
-        preds = [P.Pred("demographics", "sex", "eq", 2), P.Pred("episodes", "start_date", "ge", dt.datetime(2036, 3, 1)),
-                 P.Pred("episodes", "start_date", "lt", dt.datetime(2036, 4, 1))]
+        preds = [P.Pred("demographics", "sex", "eq", 2), P.Pred("episodes", "start_date", "ge", dt.datetime(2025, 6, 1)),
+                 P.Pred("episodes", "start_date", "lt", dt.datetime(2025, 7, 1))]
         grow.grow(self.client, self.columns, self.ctypes, preds, [], 3, 9, self.wh)
         new = {r["patient_ref"]: r for r in self.table("demographics") if r["patient_ref"] >= grow.ID_BASE}
-        eps = {r["patient_ref"] for r in self.table("episodes") if dt.datetime(2036, 3, 1) <= r["start_date"] < dt.datetime(2036, 4, 1)}
+        eps = {r["patient_ref"] for r in self.table("episodes") if dt.datetime(2025, 6, 1) <= r["start_date"] < dt.datetime(2025, 7, 1) and r["patient_ref"] >= grow.ID_BASE}
         self.assertGreaterEqual(len(eps), 3)
         self.assertTrue(all(new[p]["sex"] == 2 for p in eps))
 

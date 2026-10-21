@@ -438,6 +438,9 @@ def check_plausible(preds, ctypes, now):
             if days > 3650:
                 raise Implausible("%s.%s: a span of %s %ss is not a clinical duration" % (p.table, p.column, p.value[3], p.value[1]))
             continue
+        dts = [v for v in (p.value if isinstance(p.value, (tuple, list)) else (p.value,)) if isinstance(v, dt.datetime)]
+        if dts and ((p.op in ("ge", "gt", "eq") and dts[0] > now) or (p.op == "in" and all(v > now for v in dts))):
+            raise Implausible("%s.%s: asks for dates after today (%s): no patients from the future" % (p.table, p.column, dts[0].date()))
         for v in (p.value if isinstance(p.value, (tuple, list)) else (p.value,)):
             if isinstance(v, dt.datetime) and not YEAR_RANGE[0] <= v.year <= YEAR_RANGE[1]:
                 raise Implausible("%s.%s: date %s is out of range" % (p.table, p.column, v.date()))
@@ -633,6 +636,11 @@ def candidates(preds, ctype, template, rng):
     if (lo or hi) and temporal:
         a = lo[0] if lo else None
         b = hi[0] if hi else None
+        cap = dt.datetime.now().replace(microsecond=0) - dt.timedelta(days=1)  # never invent a date in the future
+        if b is None and a is not None and a < cap:
+            b = cap
+        elif a is None and b is not None and b > cap:
+            b = cap
         if a is not None and b is not None and b > a:
             v = a + (b - a) * rng.uniform(0.1, 0.9)
         elif a is not None:

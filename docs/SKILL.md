@@ -134,7 +134,8 @@ añade a la base**; después ejecuta tu consulta tal cual, sin modificarla. Así
   `micro.result_text`, `lab_microbiologia.method_descr/micro_descr/result`: ahí el cero es el comportamiento real documentado y se conserva);
   y condiciones que no se pueden construir (funciones no invertibles, comparaciones entre columnas, un `OR` sin ramas utilizables).
 - **Valores absurdos, rechazados:** si los filtros piden algo que no puede existir —edad superior a 120 años o fecha de nacimiento futura
-  (`date_diff('year', birth_date, current_date) > 30000`), fechas fuera de 1880–2100 o magnitudes no clínicas en valores numéricos
+  (`date_diff('year', birth_date, current_date) > 30000`), **pacientes del futuro** (fechas posteriores a hoy en un `>=`, `>` o `=`; los generados nunca
+  tienen fechas posteriores a hoy), fechas fuera de 1880–2100 o magnitudes no clínicas en valores numéricos
   (`result_num > 1e12`)— no se genera nada y la consulta devuelve su resultado real (normalmente vacío). Una rama imposible de un `OR` se descarta
   y se generan las demás. Los filtros de edad con `date_diff('year', ...)` o `year(current_date) - year(birth_date)` sí se entienden
   (se traducen a `birth_date`).
@@ -214,10 +215,10 @@ SELECT count(*), count(episode_ref), count(care_level_ref) FROM datascope_gestor
 SELECT count_if(micro_descr LIKE '%Eritr%cits%'), count_if(micro_descr LIKE '%Eritròcits%') FROM datascope_gestor_prod.lab_microbiologia;
 -- T11 esperado: Access Denied (solo lectura)
 DROP TABLE datascope_gestor_prod.tags;
--- T12 esperado: 10 y true (completado de cohortes: código inventado + fecha futura -> se añaden 10 pacientes a la base; la consulta genera y se ejecuta)
-SELECT count(DISTINCT patient_ref), min(patient_ref) >= 1000000000 FROM datascope_gestor_prod.diagnostics WHERE code = 'ZZZ99.9' AND diag_date >= timestamp '2040-01-01 00:00:00';
+-- T12 esperado: 10 y true (completado de cohortes: código inventado + fecha reciente -> se añaden 10 pacientes a la base; la consulta genera y se ejecuta)
+SELECT count(DISTINCT patient_ref), min(patient_ref) >= 1000000000 FROM datascope_gestor_prod.diagnostics WHERE code = 'ZZZ99.9' AND diag_date >= timestamp '2026-02-01 00:00:00';
 -- T13 esperado: 0 (la base original no tiene ese diagnóstico; los 10 pacientes añadidos tienen patient_ref >= 1000000000)
-SELECT count(DISTINCT patient_ref) FROM datascope_gestor_prod.diagnostics WHERE code = 'ZZZ99.9' AND diag_date >= timestamp '2040-01-01 00:00:00' AND patient_ref < 1000000000;
+SELECT count(DISTINCT patient_ref) FROM datascope_gestor_prod.diagnostics WHERE code = 'ZZZ99.9' AND diag_date >= timestamp '2026-02-01 00:00:00' AND patient_ref < 1000000000;
 ```
 
 Si T1 a T10 dan lo esperado, la conexión, los datos y el patrón de `UNNEST` del documento están bien. Si T11 **no** da `Access Denied`, avisa: no debería poder escribirse. T12 y T13 comprueban el completado de cohortes.
