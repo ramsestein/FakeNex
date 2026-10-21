@@ -12,6 +12,7 @@ for every query (until the service is redeployed and rebuilt from the image). Ge
 """
 import copy
 import datetime as dt
+import math
 import os
 import random
 import sys
@@ -93,21 +94,43 @@ def pred_sql(p):
             "isnull": lambda: "%s IS NULL" % c, "notnull": lambda: "%s IS NOT NULL" % c}.get(p.op, lambda: None)()
 
 
-def group(preds):
+SPAN = "@span"  # pseudo column holding the date_diff(start, end) filters of one table instance
+
+
+class Keyer:
+    """Names the instances of each table in the filters: 'diagnostics' for the first alias, 'diagnostics#1' for the second (self-joins,
+    subqueries over the same table). Every instance needs its own rows, since e.g. one diagnosis row cannot be both N10 and J18."""
+
+    def __init__(self):
+        self.m = {}
+
+    def key(self, p):
+        k = (p.table, p.alias)
+        if k not in self.m:
+            n = sum(1 for kk in self.m if kk[0] == p.table)
+            self.m[k] = p.table if n == 0 else "%s#%d" % (p.table, n)
+        return self.m[k]
+
+
+def tbl(key):
+    return key.split("#", 1)[0]
+
+
+def group(preds, keyer):
     out = {}
     for p in preds:
         if p.column not in KEEP_COLUMNS:
-            out.setdefault(p.table, {}).setdefault(p.column, []).append(p)
+            out.setdefault(keyer.key(p), {}).setdefault(SPAN if p.op == "span" else p.column, []).append(p)
     return out
 
 
-def case_preds(common, alts, i):
-    """{table: {column: [Pred]}} for patient i: the common filters plus one branch of every OR (alternating between patients)."""
+def case_preds(common, alts, i, keyer):
+    """{instance: {column: [Pred]}} for patient i: the common filters plus one branch of every OR (alternating between patients)."""
     merged = {t: {c: list(ps) for c, ps in cols.items()} for t, cols in common.items()}
     for alt in alts:
         for p in alt[i % len(alt)]:
             if p.column not in KEEP_COLUMNS:
-                merged.setdefault(p.table, {}).setdefault(p.column, []).append(p)
+                merged.setdefault(keyer.key(p), {}).setdefault(SPAN if p.op == "span" else p.column, []).append(p)
     return merged
 
 
@@ -120,12 +143,40 @@ def norm_row(r):
     return {(k[:-1] if k.endswith("_") else k): v for k, v in r.items()}
 
 
+UNIT_SECONDS = {"minute": 60, "hour": 3600, "day": 86400, "week": 604800, "month": 2629800, "year": 31557600}
+
+
+def span_ok(p, row):
+    """date_diff(unit, start, end) op n on one row; p.column is the end column, p.value = (start column, unit, op, n)."""
+    start, unit, op, n = p.value
+    s, e = row.get(start), row.get(p.column)
+    if s is None or e is None:
+        return False
+    v = math.floor((P._to_dt(e) - P._to_dt(s)).total_seconds() / UNIT_SECONDS[unit])
+    return {"gt": v > n, "ge": v >= n, "lt": v < n, "le": v <= n, "eq": v == n}[op]
+
+
+def force_span(p, row):
+    start, unit, op, n = p.value
+    k = max({"gt": n + 1, "ge": n, "lt": n - 1, "le": n, "eq": n}[op], 0)
+    delta = dt.timedelta(seconds=(k + 0.25) * UNIT_SECONDS[unit])
+    s, e = row.get(start), row.get(p.column)
+    if s is not None:
+        row[p.column] = P._to_dt(s) + delta
+    elif e is not None:
+        row[start] = P._to_dt(e) - delta
+
+
 def row_score(row, cols, ctypes_t):
-    """Fraction of the filtered columns of one table that this row satisfies."""
+    """Fraction of the filtered columns of one table instance that this row satisfies."""
     if not cols:
         return 1.0
-    ok = sum(1 for c, ps in cols.items() if row.get(c) is not None or any(p.op == "isnull" for p in ps)
-             if all(P.satisfies(p, row.get(c), ctypes_t[c]) for p in ps))
+    ok = 0
+    for c, ps in cols.items():
+        if c == SPAN:
+            ok += all(span_ok(p, row) for p in ps)
+        elif (row.get(c) is not None or any(p.op == "isnull" for p in ps)) and all(P.satisfies(p, row.get(c), ctypes_t[c]) for p in ps):
+            ok += 1
     return ok / len(cols)
 
 
@@ -154,6 +205,7 @@ class Grower:
         self.client, self.columns, self.ctypes, self.rng, self.log = client, columns, ctypes, rng, log
         self.wh = Path(warehouse)
         self._seed_cache = {}
+        self.keyer = Keyer()
         self.salt = "%012x" % rng.getrandbits(48)
 
     # -- seeds: real rows (via Trino) whose content satisfies the categorical filters; copied so a forced value stays coherent
@@ -201,13 +253,14 @@ class Grower:
         sim.load_cap = sim.end + D(2)
 
     def anchor(self, preds):
-        for t in sorted(preds, key=lambda t: (t != "episodes", t)):
+        for t in sorted(preds, key=lambda t: (tbl(t) != "episodes", t)):
             for col, ps in preds[t].items():
-                if col in ("birth_date", "load_date"):
+                if col in ("birth_date", "load_date", SPAN):
                     continue
-                if not (_is_temporal(self.ctypes[t][col]) or any(isinstance(p.value, dt.datetime) for p in ps)):
+                ctype = self.ctypes[tbl(t)][col]
+                if not (_is_temporal(ctype) or any(isinstance(p.value, dt.datetime) for p in ps)):
                     continue
-                ok, val = P.solve(ps, self.ctypes[t][col], None, self.rng)
+                ok, val = P.solve(ps, ctype, None, self.rng)
                 if ok and val is not None:
                     d = P._to_dt(val)
                     return d.replace(hour=0, minute=0, second=0, microsecond=0) + H(self.rng.randint(7, 20)) + dt.timedelta(minutes=self.rng.randint(0, 59))
@@ -257,15 +310,15 @@ class Grower:
     def score(self, new, pid, prefs):
         total = 0.0
         for t, cols in prefs.items():
-            if t == TEXT_TABLE or t not in self.columns:
-                total += 0.0
+            tt = tbl(t)
+            if tt == TEXT_TABLE or tt not in self.columns:
                 continue
-            mine = [r for r in new.get(t, []) if r.get("patient_ref") == pid]
-            total += max((row_score(r, cols, self.ctypes[t]) for r in mine), default=0.0)
+            mine = [r for r in new.get(tt, []) if r.get("patient_ref") == pid]
+            total += max((row_score(r, cols, self.ctypes[tt]) for r in mine), default=0.0)
         return total
 
     def need(self, prefs):
-        return float(sum(1 for t in prefs if t != TEXT_TABLE and t in self.columns))
+        return float(sum(1 for t in prefs if tbl(t) != TEXT_TABLE and tbl(t) in self.columns))
 
     # -- forcing what the simulator did not produce
     def blank(self, t, pid, ep, win):
@@ -279,36 +332,58 @@ class Grower:
                 row[c] = win[1] + H(1) if c == "load_date" else win[0] + dt.timedelta(minutes=self.rng.randint(0, 600))
         return row
 
+    @staticmethod
+    def extend_episode(new, table, row, end):
+        """A forced long stay (care level, movement...) must fit inside its episode."""
+        if table == "episodes" or row.get("episode_ref") is None or end is None:
+            return
+        end = P._to_dt(end)
+        for e in new.get("episodes", []):
+            if e.get("episode_ref") == row["episode_ref"] and e.get("end_date") is not None and P._to_dt(e["end_date"]) < end:
+                e["end_date"] = end
+
     def force(self, new, pid, ep, win, prefs):
         rng = self.rng
+        claimed = set()  # a row can only satisfy one instance of the table (a self-join needs two different rows)
         for t, cols in prefs.items():
-            if t == TEXT_TABLE or t not in self.columns or t in NO_WRITE:
+            tt = tbl(t)
+            if tt == TEXT_TABLE or tt not in self.columns or tt in NO_WRITE:
                 continue
-            ct = self.ctypes[t]
-            mine = [r for r in new.setdefault(t, []) if r.get("patient_ref") == pid]
-            if any(row_score(r, cols, ct) >= 1.0 for r in mine):
+            ct = self.ctypes[tt]
+            mine = [r for r in new.setdefault(tt, []) if r.get("patient_ref") == pid]
+            done = [r for r in mine if id(r) not in claimed and row_score(r, cols, ct) >= 1.0]
+            if done:
+                claimed.add(id(done[0]))
                 continue
-            if mine:
-                inep = [r for r in mine if r.get("episode_ref") == ep] or mine
+            free = [r for r in mine if id(r) not in claimed]
+            if free:
+                inep = [r for r in free if r.get("episode_ref") == ep] or free
                 targets = sorted(inep, key=lambda r: -row_score(r, cols, ct))[:PATCH_ROWS]
             else:
-                targets = [self.blank(t, pid, ep, win) for _ in range(1 if t in ("demographics", "exitus") else PATCH_ROWS)]
-                new[t].extend(targets)
-            seeds = self.seeds(t, cols)
+                targets = [self.blank(tt, pid, ep, win) for _ in range(1 if tt in ("demographics", "exitus") else PATCH_ROWS)]
+                new[tt].extend(targets)
+            claimed.update(id(r) for r in targets)
+            seeds = self.seeds(tt, cols)
             for r in targets:
                 if seeds:
                     seed = rng.choice(seeds)
-                    for c in self.payload(t):
+                    for c in self.payload(tt):
                         if c in seed:
                             r[c] = seed[c]
                 for c, ps in cols.items():
+                    if c == SPAN:
+                        continue
                     cur = r.get(c)
                     if cur is not None and all(P.satisfies(p, cur, ct[c]) for p in ps):
                         continue
                     ok, val = P.solve(ps, ct[c], cur, rng)
                     if ok:
                         r[c] = val
-                if t == "diagnostics" and not seeds and "code" in cols and "diag_descr" not in cols and r.get("code"):
+                for p in cols.get(SPAN, []):
+                    if not span_ok(p, r):
+                        force_span(p, r)
+                        self.extend_episode(new, tt, r, r.get(p.column))
+                if tt == "diagnostics" and not seeds and "code" in cols and "diag_descr" not in cols and r.get("code"):
                     r["diag_descr"] = "Diagnóstico %s (sintético)" % r["code"]  # never keep another diagnosis' description on a forced code
 
     # -- text
@@ -368,7 +443,7 @@ class Grower:
         used_ids = set()
         made = 0
         for i in range(n):
-            prefs = case_preds(common, alts, i)
+            prefs = case_preds(common, alts, i, self.keyer)
             t0 = self.anchor(prefs)
             self.window(sim, t0)
             best, best_s, need = None, -1.0, self.need(prefs)
@@ -441,7 +516,7 @@ def grow(client, columns, ctypes, preds, alts, n, seed, warehouse, log=print):
     rng = random.Random(seed)
     g = Grower(client, columns, ctypes, warehouse, rng, log)
     batch = next_batch(warehouse)
-    common = group(preds)
+    common = group(preds, g.keyer)
     alts = [tuple(tuple(p for p in br if p.column not in KEEP_COLUMNS) for br in alt) for alt in alts]
     out, made = g.build(n, common, alts, batch)
     if not made:

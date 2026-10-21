@@ -110,8 +110,11 @@ añade a la base**; después ejecuta tu consulta tal cual, sin modificarla. Así
 (o tiene poca) devuelve resultados en vez de un vacío engañoso. Pensado para practicar y ensayar llamadas antes de lanzarlas en real, no para evaluar un asistente.
 
 - **Qué filtros entiende:** igualdad, `IN`, `LIKE`, `regexp_like`, rangos numéricos y de fechas (`BETWEEN`, `>=`, `year(col) = 2030`,
-  `date(col)`, `substr(col, 1, 7) = '2030-05'`, `current_date`/`date_add(...)`), `IS [NOT] NULL` y `OR` (cada paciente cumple una de las ramas, alternándolas).
-  Funciona con `JOIN`, CTE y subconsultas, y la unión por `patient_ref`/`episode_ref` se mantiene entre las tablas.
+  `date(col)`, `substr(col, 1, 7) = '2030-05'`, `current_date`/`date_add(...)`), `IS [NOT] NULL`, edades (`date_diff('year', birth_date, current_date) > 100`),
+  duraciones entre dos columnas de la misma tabla (`date_diff('day', start_date, end_date) > 30`, p. ej. estancias largas en UCI) y `OR` (cada paciente cumple
+  una de las ramas, alternándolas). Funciona con `JOIN`, CTE, subconsultas, `INTERSECT`/`UNION` de selects y autouniones (la misma tabla dos veces, p. ej.
+  pacientes con pielonefritis **y** neumonía: cada instancia recibe su propia fila); la unión por `patient_ref`/`episode_ref` se mantiene entre las tablas.
+  Una duración forzada alarga también el episodio que la contiene.
 - **Cómo se generan:** con el mismo simulador que construyó la base (episodios, niveles de cuidado, laboratorio, constantes, administraciones,
   microbiología, cirugía, diagnósticos...). Para cada paciente se prueban los módulos clínicos (neumonía, sepsis, fractura de cadera, parto...) y se
   elige el que ya cumple más filtros; lo que aún falta (un fármaco, un valor de laboratorio, un código que ningún módulo emite) se fuerza sobre filas

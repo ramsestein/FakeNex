@@ -110,6 +110,25 @@ class GrowTests(unittest.TestCase):
         cl = [r["care_level_ref"] for r in self.table("care_levels")]
         self.assertEqual(len(cl), len(set(cl)))
 
+    def test_two_instances_of_one_table_get_different_rows(self):
+        preds = [P.Pred("diagnostics", "code", "regex", "^N1[01]", alias="a@1"), P.Pred("diagnostics", "code", "regex", "^J1[2-8]", alias="b@2"),
+                 P.Pred("episodes", "start_date", "ge", dt.datetime(2033, 3, 1)), P.Pred("episodes", "start_date", "lt", dt.datetime(2033, 4, 1))]
+        grow.grow(self.client, self.columns, self.ctypes, preds, [], 6, 77, self.wh)
+        diag = [r for r in self.table("diagnostics") if r["patient_ref"] >= grow.ID_BASE]
+        pyelo = {r["patient_ref"] for r in diag if r["code"].startswith("N1") and r["diag_date"] >= dt.datetime(2033, 3, 1)}
+        pneu = {r["patient_ref"] for r in diag if r["code"].startswith("J1") and r["diag_date"] >= dt.datetime(2033, 3, 1)}
+        self.assertGreaterEqual(len(pyelo & pneu), 6)
+
+    def test_span_filter_makes_long_icu_stays_that_fit_their_episode(self):
+        preds = [P.Pred("care_levels", "care_level_type_ref", "eq", "ICU"), P.Pred("care_levels", "end_date", "span", ("start_date", "day", "gt", 30)),
+                 P.Pred("episodes", "start_date", "ge", dt.datetime(2034, 1, 1)), P.Pred("episodes", "start_date", "lt", dt.datetime(2034, 2, 1))]
+        grow.grow(self.client, self.columns, self.ctypes, preds, [], 5, 88, self.wh)
+        eps = {r["episode_ref"]: r for r in self.table("episodes") if r["patient_ref"] >= grow.ID_BASE}
+        long_icu = [r for r in self.table("care_levels") if r["patient_ref"] >= grow.ID_BASE and r["care_level_type_ref"] == "ICU"
+                    and (r["end_date"] - r["start_date"]).days > 30]
+        self.assertGreaterEqual(len({r["patient_ref"] for r in long_icu}), 5)
+        self.assertTrue(all(eps[r["episode_ref"]]["end_date"] >= r["end_date"] for r in long_icu))
+
     def test_or_branches_alternate(self):
         alt = ((P.Pred("episodes", "episode_type_ref", "eq", "HAH"),), (P.Pred("episodes", "episode_type_ref", "eq", "HOSP_IQ"),))
         p = (P.Pred("episodes", "start_date", "ge", dt.datetime(2037, 1, 1)), P.Pred("episodes", "start_date", "lt", dt.datetime(2037, 12, 31)))

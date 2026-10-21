@@ -108,8 +108,8 @@ class TrinoClient:
 
 
 # ------------------------------------------------------------------ probe
-def build_probe(tree, columns):
-    """`SELECT count(DISTINCT patient) FROM (<the query's FROM/JOIN/WHERE>)`, or None when no source exposes patient_ref."""
+def _probe_select(tree, columns):
+    """`SELECT <patient> AS fnx_p FROM <the select's FROM/JOIN/WHERE>`, or None when no source exposes patient_ref."""
     if not isinstance(tree, exp.Select):
         return None
     t = tree.copy()
@@ -129,7 +129,30 @@ def build_probe(tree, columns):
     t.set("expressions", [exp.alias_(exp.column("patient_ref", table=alias), "fnx_p")])
     for k in ("group", "having", "order", "limit", "offset", "distinct", "qualify", "windows"):
         t.set(k, None)
-    return "SELECT count(DISTINCT fnx_p) FROM (%s) AS fnx_probe" % t.sql(dialect="trino")
+    return t.sql(dialect="trino")
+
+
+def _leaves(node, kind):
+    while isinstance(node, exp.Subquery) and not node.args.get("with"):
+        node = node.this
+    if isinstance(node, kind) and not node.args.get("with") and not node.args.get("order") and not node.args.get("limit"):
+        return _leaves(node.this, kind) + _leaves(node.expression, kind)
+    return [node]
+
+
+def build_probe(tree, columns):
+    """`SELECT count(DISTINCT patient) FROM (<the query's FROM/JOIN/WHERE>)`; for INTERSECT / UNION of selects, the same over the
+    combined patient sets. None when no source exposes patient_ref."""
+    if isinstance(tree, exp.Select):
+        sel = _probe_select(tree, columns)
+        return None if sel is None else "SELECT count(DISTINCT fnx_p) FROM (%s) AS fnx_probe" % sel
+    if isinstance(tree, (exp.Intersect, exp.Union)) and not tree.args.get("with"):
+        sels = [_probe_select(leaf.this if isinstance(leaf, exp.Subquery) else leaf, columns) for leaf in _leaves(tree, type(tree))]
+        if not sels or any(s is None for s in sels):
+            return None
+        joiner = " INTERSECT " if isinstance(tree, exp.Intersect) else " UNION "
+        return "SELECT count(DISTINCT fnx_p) FROM (%s) AS fnx_probe" % joiner.join("(%s)" % s for s in sels)
+    return None
 
 
 # ------------------------------------------------------------------ public entry point

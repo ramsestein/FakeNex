@@ -18,6 +18,7 @@ COLS = {
     "micro": ["patient_ref", "episode_ref", "method_descr", "micro_descr"],
     "clinical_reports_gestor": ["id", "creation_date", "type", "patient_ref", "episode_ref"],
     "demographics": ["patient_ref", "birth_date", "sex"],
+    "care_levels": ["patient_ref", "episode_ref", "care_level_ref", "start_date", "end_date", "care_level_type_ref"],
 }
 TYPES = {"patient_ref": "integer", "episode_ref": "integer", "care_level_ref": "integer", "start_date": "timestamp(3)", "end_date": "timestamp(3)",
          "load_date": "timestamp(3)", "diag_date": "timestamp(3)", "extrac_date": "timestamp(3)", "result_num": "real", "exitus_date": "date",
@@ -160,6 +161,35 @@ class PlausibilityTests(unittest.TestCase):
         r = a.augment(sql)
         self.assertEqual((r.sql, r.generated), (sql, 0))
         self.assertTrue(r.note.startswith("implausible"), r.note)
+
+
+class SelfJoinSpanAndSetTests(unittest.TestCase):
+    def test_self_join_gives_two_instances(self):
+        preds, _, _ = extract(f"SELECT 1 FROM {D}.diagnostics a JOIN {D}.diagnostics b ON a.patient_ref = b.patient_ref "
+                              f"WHERE regexp_like(a.code, '^N1') AND regexp_like(b.code, '^J1')")
+        self.assertEqual(len(preds), 2)
+        self.assertEqual(len({p.alias for p in preds}), 2)
+
+    def test_subquery_over_the_same_table_is_another_instance(self):
+        preds, _, _ = extract(f"SELECT 1 FROM {D}.diagnostics d WHERE d.code = 'A' AND d.patient_ref IN (SELECT patient_ref FROM {D}.diagnostics WHERE code = 'B')")
+        self.assertEqual(len({p.alias for p in preds if p.column == "code"}), 2)
+
+    def test_date_diff_over_two_columns_is_a_span(self):
+        preds, _, _ = extract(f"SELECT 1 FROM {D}.care_levels c WHERE c.care_level_type_ref = 'ICU' AND date_diff('day', c.start_date, c.end_date) > 30")
+        span = next(p for p in preds if p.op == "span")
+        self.assertEqual((span.table, span.column, span.value), ("care_levels", "end_date", ("start_date", "day", "gt", 30)))
+        with self.assertRaises(P.Implausible):
+            extract(f"SELECT 1 FROM {D}.care_levels c WHERE date_diff('day', c.start_date, c.end_date) > 99999")
+
+    def test_probe_for_intersect_and_union(self):
+        q = f"SELECT patient_ref FROM {D}.diagnostics WHERE code = 'A' INTERSECT SELECT patient_ref FROM {D}.diagnostics WHERE code = 'B'"
+        probe = cohort.build_probe(sqlglot.parse_one(q, read="trino"), COLS)
+        self.assertIn("INTERSECT", probe)
+        self.assertEqual(probe.count("fnx_p"), 4)
+        self.assertIn(" UNION ", cohort.build_probe(sqlglot.parse_one(q.replace("INTERSECT", "UNION"), read="trino"), COLS))
+        self.assertIsNone(cohort.build_probe(sqlglot.parse_one(q.replace("INTERSECT", "EXCEPT"), read="trino"), COLS))
+        preds, _, _ = extract(q)
+        self.assertEqual(len({p.alias for p in preds}), 2)
 
 
 class CaseInsensitiveTests(unittest.TestCase):

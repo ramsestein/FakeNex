@@ -26,6 +26,7 @@ class Pred:
     op: str          # eq ne in nin ge gt le lt like regex isnull notnull
     value: object = None
     ci: bool = False  # the column was wrapped in lower()/upper(): string comparisons ignore case
+    alias: str = ""   # which instance of the table (alias + scope) the filter belongs to: a self-join has two instances
 
     def key(self):
         return "%s.%s %s %r%s" % (self.table, self.column, self.op, self.value if not isinstance(self.value, (list, tuple)) else tuple(self.value),
@@ -263,12 +264,35 @@ def _age_preds(table, column, ref, op, n):
             "eq": lambda: [Pred(table, column, "gt", born(n + 1)), Pred(table, column, "le", born(n))]}.get(op, lambda: [])()
 
 
+def _span_target(expr, scope, columns, ctypes):
+    """(table, end_column, start_column, unit) for date_diff('unit', start_col, end_col) over two temporal columns of one table instance."""
+    if not (isinstance(expr, exp.DateDiff) and expr.args.get("unit") is not None
+            and isinstance(expr.this, exp.Column) and isinstance(expr.expression, exp.Column)):
+        return None
+    end, start = _resolve(expr.this, scope, columns), _resolve(expr.expression, scope, columns)
+    if not end or not start or end[0] != start[0] or expr.this.table != expr.expression.table:
+        return None
+    ct = ctypes[end[0]]
+    if not all(c == "date" or c.startswith("timestamp") for c in (ct[end[1]], ct[start[1]])):
+        return None
+    return end[0], end[1], start[1], expr.args["unit"].name.lower().rstrip("s")
+
+
 def _preds_of(node, scope, columns, ctypes, now):
     state = {"ci": False}
     out = _preds_raw(node, scope, columns, ctypes, now, state)
     if state["ci"]:
         out = [dataclasses.replace(p, ci=True) if p.op in ("eq", "ne", "in", "nin", "like", "regex") else p for p in out]
-    return out
+    tagged = []
+    for p in out:
+        alias = ""
+        for col in node.find_all(exp.Column):
+            r = _resolve(col, scope, columns)
+            if r and r == (p.table, p.column):
+                alias = "%s@%x" % (col.table, id(scope))
+                break
+        tagged.append(dataclasses.replace(p, alias=alias))
+    return tagged
 
 
 def _preds_raw(node, scope, columns, ctypes, now, state):
@@ -284,6 +308,14 @@ def _preds_raw(node, scope, columns, ctypes, now, state):
     try:
         if isinstance(node, tuple(_OPS)):
             op = _OPS[type(node)]
+            sp = _span_target(node.left, scope, columns, ctypes)
+            if sp and op != "ne":
+                n = const(node.right, now)
+                return [Pred(sp[0], sp[1], "span", (sp[2], sp[3], op, n))] if isinstance(n, (int, float)) and not isinstance(n, bool) else []
+            sp = _span_target(node.right, scope, columns, ctypes)
+            if sp and op != "ne":
+                n = const(node.left, now)
+                return [Pred(sp[0], sp[1], "span", (sp[2], sp[3], _FLIP[op], n))] if isinstance(n, (int, float)) and not isinstance(n, bool) else []
             a = _age_target(node.left, scope, columns, now)
             if a:
                 return _age_preds(*a, op, const(node.right, now))
@@ -401,6 +433,11 @@ def check_plausible(preds, ctypes, now):
     """Raises Implausible when the filters cannot describe real clinical data: dates outside YEAR_RANGE, an age above MAX_AGE (or a
     birth date in the future), absurd magnitudes in lab / vital values."""
     for p in preds:
+        if p.op == "span":
+            days = abs(p.value[3]) * {"minute": 1 / 1440, "hour": 1 / 24, "day": 1, "week": 7, "month": 30, "year": 365}.get(p.value[1], 1)
+            if days > 3650:
+                raise Implausible("%s.%s: a span of %s %ss is not a clinical duration" % (p.table, p.column, p.value[3], p.value[1]))
+            continue
         for v in (p.value if isinstance(p.value, (tuple, list)) else (p.value,)):
             if isinstance(v, dt.datetime) and not YEAR_RANGE[0] <= v.year <= YEAR_RANGE[1]:
                 raise Implausible("%s.%s: date %s is out of range" % (p.table, p.column, v.date()))

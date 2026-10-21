@@ -96,6 +96,12 @@ BATTERY = [
      "SELECT count(*) FROM datascope_gestor_prod.demographics WHERE date_diff('year', birth_date, current_date) > 30000", lambda r: r[0][0] == 0),
     ("cohort completion: age > 100 is understood",
      "SELECT count(*) FROM datascope_gestor_prod.demographics WHERE date_diff('year', birth_date, current_date) > 100", lambda r: r[0][0] >= 5),
+    ("cohort completion: self-join (pyelonephritis and pneumonia in the same patient) is completed",
+     "SELECT count(DISTINCT a.patient_ref) FROM datascope_gestor_prod.diagnostics a JOIN datascope_gestor_prod.diagnostics b ON a.patient_ref = b.patient_ref "
+     "WHERE regexp_like(a.code, '^N1[01]') AND regexp_like(b.code, '^J1[2-8]')", lambda r: r[0][0] >= 5),
+    ("cohort completion: ICU stay > 30 days (date_diff over two columns)",
+     "SELECT count(DISTINCT patient_ref) FROM datascope_gestor_prod.care_levels WHERE care_level_type_ref = 'ICU' AND date_diff('day', start_date, end_date) > 30",
+     lambda r: r[0][0] >= 5),
     ("cohort completion: accent trap still returns 0",
      "SELECT count(*) FROM datascope_gestor_prod.lab_microbiologia WHERE micro_descr LIKE '%Eritr\u00f2cits%'", lambda r: r[0][0] == 0),
     ("cohort completion: reports with type filter and 2041 date -> 50 rows",

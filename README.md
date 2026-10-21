@@ -209,6 +209,9 @@ reconstruye desde la imagen. Los usuarios siguen sin poder escribir: solo escrib
   por `patient_ref`/`episode_ref`, sin filtros o con la cohorte ya ≥ 5.
 - **Nunca rompe una consulta:** cualquier fallo interno (tiempo máximo de 150 s, Trino ocupado, SQL no analizable) deja la base como estaba y
   ejecuta la consulta original.
+- **Instancias y duraciones:** cada alias de una misma tabla (autounión, subconsulta, rama de `INTERSECT`) es una instancia con sus propias filas
+  (`Pred.alias`, `grow.Keyer`); un filtro `date_diff(unit, col_inicio, col_fin) op N` es un filtro "span" que se fuerza sobre la fila y alarga el
+  episodio. La sonda de `INTERSECT`/`UNION` combina los conjuntos de pacientes de cada rama.
 - **Valores absurdos, rechazados:** edad superior a 120 años o fecha de nacimiento futura, fechas fuera de 1880–2100 y magnitudes no
   clínicas (|valor| > 1e7 en columnas `double`/`real`) lanzan `Implausible` (`predicates.check_plausible`): no se genera nada y la consulta se
   ejecuta tal cual. Los filtros de edad (`date_diff('year', birth_date, ...)`, `year(current_date) - year(birth_date)`) se traducen a
