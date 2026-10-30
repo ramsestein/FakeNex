@@ -4,8 +4,8 @@ import pandas as pd
 from .. import catalogs as C
 
 SPEC_DESCR = {v[0]: v[1].title() for v in C.SPECIALTIES.values()}
-KEY_LABS = ["Creatinina", "Hemoglobina", "Leucocitos recuento", "Proteína C reactiva", "Plaquetas recuento", "Sodio", "Potasio",
-            "Glucosa", "Lactato", "Troponina T ultrasensible", "NT-proBNP", "Procalcitonina", "pH arterial"]
+# described in the reports, in dictionary order; names come from catalogs so they always match labs.lab_descr
+KEY_LABS = [C.LABS[k][1] for k in ("crea", "hb", "wbc", "crp", "plt", "na", "k", "glu", "lact", "tnt", "ntbnp", "pct", "ph")]
 SEX = {"1": "varón", "2": "mujer", "3": "otro", "-1": "no consta"}
 TABLES = ["episodes", "demographics", "diagnostics", "procedures", "surgery", "labs", "prescriptions", "micro", "health_issues",
           "care_levels", "adm_disch", "provisions", "exitus", "surgery_timestamps"]

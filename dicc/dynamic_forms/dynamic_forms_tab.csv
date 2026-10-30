@@ -1,0 +1,467 @@
+tab_ref,tab_descr
+ADH_TER,adherencia terapeutica 
+ADH_TERA,educacion terapeutica sobre adhe erca 
+ADMIG_HD,hd adultos/perinatal - admin - ingreso 
+AGA_NEO,escala aga de encefalopatia hipoxico isquemica neonatal 
+AGS_DUM,indicadores agresion sexual facilitada por drogas (asfd) 
+AGS_GIN,ginecologia/cirugia 
+AGS_INF,enfermeria 
+AGS_INFE,infectologia 
+AGS_PSI,psiquiatria 
+AGS_TS,trabajo social 
+ALDETE_E,escala aldrete (modificada) (aldrete) 
+ALDRETE_PA,escala de recuperacion post anestesica de aldrete modificada por cma (alta hospital) 
+ALTA_ADMIN,motivo de la no alta administrativa 
+ALTRES,otros 
+ALT_ADMIN,hd adults /perinatal - admin - alta 
+APACHEII,escala apacha ii 
+ASIG_SEG,segmentacion de paciente 
+AUDITC,audit c 
+AUTOCURA,escala europea de autocuidado en insuficiencia cardiaca 
+A_AILL_G1,datos aislamiento 
+A_I_AB,asma grave - enfermeria - visita de administracion biologica 
+A_I_NP,asma grave - enfermeria/medicina - consulta no programada 
+A_M_PV,asma grave - medicina - primera visita 
+A_M_S,asma grave - medicina - visita seguimiento 
+BARTHEL,escala barthel 
+BARTHEL_1,escala barthel 1 
+BARTHEL_2,escala barthel 2 
+BARTHEL_3,escala barthel 3 
+BARTHEL_4,escala barthel 4 
+BARTHEL_5,escala barthel 
+BCLCIT,inicio tratamiento 
+BCLCLL,llamada telefonica 
+BCLCPE,inicio programa educativo 
+BCLCPI,primera visita enfermeria 
+BCLCSI,seguimiento 
+BILIRRUBIN,bilirrubina tc media 
+BLIVER,re*liver 
+BRADEN,escala braden 
+BROMA_E,escala bromage 
+CAIGUDES,riesgo de caidas 
+CAMP_LET,aet 
+CANADENCA,escala canadiense 
+CANDADENCA,escala canadiense neuro ec (canadiense) 
+CAR_INI,caracteristicas iniciales 
+CAR_INIC,caracteristicas iniciales 
+CAR_T,escala terapia car-t (ice) 
+CC_CCR,curso clinico medico - cribado ccr 
+CC_HDA,curso clinico - hospital de dia adultos 
+CC_HDG,curso clinico - hospital de dia general 
+CC_HD_PRE,curso clinico - hospital de dia perinatal 
+CC_OBS,curso clinico - obs 
+CC_RNS,curso clinico - control neonatal 
+CC_SAVI,curso clinico medico - savi 
+CC_TCA,curso clinico - hospital de dia tca 
+CC_TEA,curso clinico - hospital de dia tea 
+CDB_R_V_G1,detalle de variante 
+CDR,cdr 
+CFS,escala cfs 
+CHARLSON,escala charlson 
+CLI_URE,valoracion clinica uremica 
+CMA_COM_IN,comite - inclusion 
+CMA_COM_RE,comite - revision 
+CMA_G_SE,ginecologia - visita seguimiento 
+CMA_IPM_AV,ipa patologia mamaria - avv 1a visita 
+CMA_IPM_CI,ipa patologia mamaria - 1a visita: circuito pre / post iq 
+CMA_IPM_EX,ipa patologia mamaria - 1a visita: estudio externo 
+CMA_IPM_IM,ipa patologia mamaria - visita imprevista 
+CMA_IPM_IQ,ipa patologia mamaria - visita post iq 
+CMA_IPM_SA,ipa patologia mamaria - avv visita seguimiento 
+CMA_IPM_SC,ipa patologia mamaria - seguimiento cura 
+CMA_IPM_VO,ipa patologia mamaria - valoracion volante de derivacion 
+CMA_IPO_CC,ipa oncologia - curas cutaneas 
+CMA_IPO_ET,ipa oncologia - educacion terapeutica 
+CMA_IPO_IM,ipa oncologia - visita imprevista 
+CMA_IPO_PV,mama - ipa oncologia - 1a visita 
+CMA_IPO_RO,mama - ipa oncologia - activacion recursos / manejo opioides 
+CMA_IPO_S1,ipa oncologica - visita seguimiento 
+CMA_OM_2,oncologia medica - 1r ciclo y sucesivos 
+COD_SEPSIS,codigo sepsis interhospitalario 
+COMFORT,comfort: escala valoracion del dolor 
+COMORB,comorbilidad 
+COM_IN,inclusion a comite de tumores 
+COM_RE,revision en comite de tumores 
+CON_CUA,control cuarentena 
+CON_NO_PRO,consulta no programada erca 
+CORMO,comorbilidad 
+CPD_INTRA,actividades intraprocedimiento 
+CPD_POST,actividades postprocedimiento 
+CPD_PREV,actividades previas procedimiento 
+CP_COM_REV,revision en comite de tumores 
+CP_C_1A,cirugia - 1a visita 
+CP_C_PIQ,cirugia - visita de control postoperatorio 
+CP_M_P,comite toracico - neumologia - primera visita 
+CP_M_PV,comite toracico - neumologia - visita de diagnostico 
+CP_M_SEG,neumologia - visita seguimiento 
+CP_OM_REV,oncologia medica - revision 
+CP_ONCR_1A,medicina - 1a visita oncologia radioterapica 
+CP_ONM_1A,oncologia medica - 1a visita 
+CP_ONR_TTO,medicina - visita tratamiento oncologia radioterapica 
+CSI_GRUP,endometriosis - csi cuestionario 
+CUR_ESTADA,valoracion corta estancia 
+C_MA_MPV,mama - medicina - primera visita 
+C_MA_RAD,mama - radiologia 
+C_NH_AP,cabeza y cuello - anatomia patologica 
+C_NH_APN2,neo 2 
+C_NH_APS,cabeza y cuello - anatomia patologica - post tratamiento 
+C_NH_CDR,cabeza y cuello - medicina - consulta de diagnostico rapido 
+C_NH_COM,cabeza y cuello - medicina - revision en comite de tumores 
+C_NH_DIS,cabeza y cuello - logopedia - valoracion disfagia 
+C_NH_FTRT,medicina - fin tratamiento radioterapia 
+C_NH_FTRT2,fin tratamiento radioterapia 
+C_NH_FTS,cabeza y cuello - medicina - fin tratamiento sistemico 
+C_NH_ID,cabeza y cuello - imagen - diagnostico 
+C_NH_IPA,cabeza y cuello - enfermeria - valoracion ipa 
+C_NH_IS,cabeza y cuello - imagen - seguimiento 
+C_NH_LO,cabeza y cuello - logopedia - primera visita 
+C_NH_MS,cabeza y cuello - medicina - seguimiento 
+C_NH_MSN2,neo 2 
+C_NH_N,cabeza y cuello - nutricion - visita prehabilitacion 
+C_NH_NS,cabeza y cuello - nutricion - visita de seguimiento 
+C_NH_PTT,cabeza y cuello - medicina - visita post tratamiento 
+C_NH_RHB,cabeza y cuello - rehabilitacion - visita rehabilitacion 
+DATOS_EMC,dispositivos diabetes 
+DAT_ALT,hd perinatal/adultos - medico - alta 
+DELIRI,escala diagnostica del delirio - cam 
+DESTAB_INI,deshabituacion tabaquica - visita inicial 
+DESTAB_SEG,deshabituacion tabaquica - seguimiento 
+DIVA,escala a-diva 
+DMAE_PS,dmae - primera visita 
+DMAE_VS,dmae - visita seguimiento/tratamiento 
+DMAE_VT,dmae - tratamiento 
+DOLOR_EVA,escala eva 
+DOLOR_EVC,escala evc 
+DOLOR_EVN,escala evn 
+DOLOR_PIPP,escala pipp 
+DOLOR_WB,escala wong baker 
+DOR,dolor 
+DOWNTON,escala dowton 
+EASI,indice easi 
+EAT-10,escala eat 10 
+EAT_SLEEP,escala eat
+ECISACH,escala ecisach - bcn psmar 
+ECOG,escala ecog 
+EDSS,escala edss 
+EDUCACIO,educacion terapeutica 
+EFT,eft 
+EICH_AGUDA,eich aguda 
+EICH_CRONI,eich cronica 
+EM_I_C,esclerosis multiple - enfermeria - valoracion cognitiva 
+EM_I_ES,esclerosis multiple - enfermeria - visita acogida 
+EM_I_ET,esclerosis multiple - enfermeria - educacion tratamiento 
+EM_I_S,esclerosis multiple - enfermeria - visita seguimiento 
+EM_I_TT,esclerosis multiple - enfermeria - administracion tratamiento 
+EM_M_OCT,esclerosis multiple - medicina - visita oct 
+EM_M_PV,esclerosis multiple - medicina - primera visita 
+EM_M_S,esclerosis multiple - medicina - visita seguimiento 
+ENDO_PROM,endometriosis - prom 
+EPDS,test epds 
+ESAS,escala esas 
+ESCALAS,escales 
+ESCID,escala escid 
+ESD,escala de signos de depresion 
+ESP_AERIS,dispositivos aereos 
+ESP_CONT,contenciones 
+ESP_DREN,drenajes 
+ESP_ED_TER,registro especial educacion terapeutica 
+ESP_ENTER,dispositivos enterales 
+ESP_FERID,heridas 
+ESP_OSTOMI,ostomias 
+ESP_RECT,dispositivos rectales 
+ESP_VASC,dispositivos vasculares 
+ESP_VESIC,dispositivos vesicales 
+ESTIL_VIDA,estilo de vida 
+EST_VIDA,impacto funcional - estilo de vida 
+ET_ENDO,nivel endometriosis 
+EVENTO_INT,escala eventos uci 
+EVENTO_UCI,escala eventos int 
+EXACTO,escala exacto 
+EXP_FI_N,exploracion fisica neonatologia 
+EXP_NPS_IJ,exploracion neuropsicologica ij 
+EXT_QMT,registro extravasacion quimioterapia - inicial 
+EXT_QMT_SG,registro extravasacion quimioterapia - seguimiento 
+EX_NPS_CI,ci 
+EX_NPS_FA,ffee y atencion 
+EX_NPS_LLE,lenguaje 
+EX_NSP_MEM,memoria 
+E_EVA_AUTA,escala visual analogica de autoeficacia percibida para el abandono del tabaco 
+E_EVA_MOTA,escala visual analogica de motivacion para el abandono del tabaco 
+E_FAGERSTR,escala de dependencia fisica a la nicotina de fagerstrom 
+E_GL_NI_NI,escala de dependencia psicologica a la nicotina de glover-nilsson 
+E_MINN_TAB,escala de abstinencia a la nicotina de minnesota 
+E_RICH_TAB,escala de motivacion para el abandono del tabaco de richmond 
+FAT_SUE,fatiga/sueno 
+FEOS,escala feos 
+FINAL_VIDA,valoracion fin de vida 
+FINNEGAN,escala finnegan 
+FLEBITIS,escala valoracion grado flebitis 
+FORM_CCR,curso clinico enfermera - cribado ccr 
+FORM_PROA,formulario proa 
+FRAG,fragilidad 
+FRAGIL_VIG,indice fragil - vig 
+FRAIL,frail 
+FUNC,funcional 
+G8,escala geriatric 8 (g8) (geriatric8) 
+GENERAL,general 
+GENER_IJ,general 
+GENER_PA,general 
+GLASGOW,escala glasgow 
+GLIM,criterios glim 
+GOLDMAN,adaptacion propia escala goldman 
+GOMET_ACTI,diabetes segmentacion 
+GOMET_DESA,salir segmentacion diabetes 
+GR_PSICO,impacto psicologico 
+GUIJON,escala gijon 
+G_ENT_PERS,entorno personal 
+G_NTOP_ADM,n-top administrativo 
+G_NTOP_ASI,n-top asistencial 
+HAD,escala had 
+HADS_A,escala hads ansiedad 
+HADS_D,escala hads depresion 
+HAT_TEATCA,hd general ij/tea/tca - admin - alta 
+HA_HEMATO,historia hematologica 
+HDA_INFJUV,hd general ij - admin - ingreso 
+HDA_TCA,hd tca infanto-juvenil - admin - ingreso 
+HDA_TEA,hd tea infanto-juvenil - admin - ingreso 
+HDT_TEATCA,hd general ij/tea /tca - medico - alta 
+HD_INFJUV,datos pre-ingreso hospital de dia 
+HEATHERTON,heatherton 
+HIST_MED,historial medico 
+HIST_NEF,historia nefrologica 
+HONOS,escala honos 
+HONOSCA,escala honosca 
+HP_I_PV,hipertension pulmonar - enfermeria - primera visita 
+HP_M_D,hipertension pulmonar - diagnostico 
+HP_M_I,hipertension pulmonar - primera visita 
+HP_M_S,hipertension pulmonar - seguimiento 
+HP_M_T,hipertension pulmonar - tratamiento 
+ICHDB,diabetes - medicina - primera visita 
+ICHDEEC,deterioro cognitivo - enfermeria - educacion terapeutica 
+ICHDEIL,deterioro cognitivo - enfermeria - llamada telefonica 
+ICHDEIP,deterioro cognitivo - enfermeria - primera visita 
+ICHDEM,ichdem 
+ICHDEMS,deterioro cognitivo - medicina - seguimiento 
+ICHDEN,deterioro cognitivo - neuropsicologia - visita 
+ICHDEP,diabetes - enfermeria - primera visita 
+ICHDES,diabetes - enfermeria - seguimiento 
+ICHDET,deterioro cognitivo - medicina - diagnostico y tratamiento 
+ICHDETP,trabajo social - primera visita 
+ICHDETS,deterioro cognitivo - trabajo social - seguimiento 
+ICHDMS,diabetes - medicina - seguimiento 
+ICHDNS,diabetes - nutricion - seguimiento 
+ICHDP,diabetes - psicologia 
+ICHG_I,visita indicacion 
+ICHG_S,protesis rodilla primaria - seguimiento 
+ICHM_C,visita generica telefonica 
+ICHM_R,protesis de cadera - radiologia 
+ICHM_S,protesis de cadera - seguimiento 
+ICHM_T,taller educativo 
+IMSE_I,artroscopia hombro / pti - visita inclusion 
+IMSE_S,artroscopia hombro / pti - visita seguimiento 
+IMSG_I,artroscopia rodilla - visita inclusion 
+IMSG_S,artroscopia rodilla - visita seguimiento 
+IMS_IQ,artroscopia rodilla / hombro / pti - hoja quirurgica 
+IMS_T,llamada telefonica 
+IND_CR,indicadores criticos 
+IND_TRA,indicacion tratamiento 
+INFEC_NOSO,interconsulta de infecciones nosocomiales 
+INF_ALTA,infeccion al alta 
+INF_PRE,informe de pre-alta 
+INGHD_ADU,datos pre-ingreso hospital de dia 
+INGHD_PERI,datos pre-ingreso hospital de dia 
+INMOBILITZ,inmovilizaciones 
+INUT,inut renal - cribado al ingreso 
+IN_COM_CHA,indice de comorbilidad de charlson 
+ISCA,escala isca 
+ITU_RECSEG,itu recurrente - seguimiento 
+ITU_RECURR,itu recurrente 
+I_DM_I,indicadores agrsx 
+I_DM_P,indicadores de intoxicacion 
+I_HADD,ichom - escala hadd 
+I_HADS,ichom - escala hads 
+I_MERC,capacidad para caminar 
+I_MERD,dolor 
+KSS_OB,kss 2011 - indicadors objectius de genoll 
+LAWTON_H,escala lawton y brody - hombre 
+LAWTON_M,escala lawton y brody 
+L_IN,leucemia y neoplasias mieloides - medicina - inclusion en comite de tumores 
+L_REV,leucemia y neoplasias mieloides - medicina - revision en comite de tumores 
+MADRS,escala montgomery-asberg depression rating scale (madrs) 
+MECV-V,escala mec.v 
+MENTA,mental 
+MEN_ABU,menstruacion abundante 
+MINICOG,escala mini-cog 
+MIN_MENTAL,escala mini mental 
+MNA,escala mna 
+MNA_RED,mna reducida 
+MOCA,moca (evaluacion cognitiva montreal) 
+MORISKY,escala morisky-green 
+MUCOSITIS,escala de la mucositis 
+MUST,escala de la malnutricion 
+NEO_GE_NNT,valoracion nnt 
+NEO_NSRAS,escala nsras 
+NEUR_IJ,valoracion neurologica 
+NEUR_PA,valoracion neurologica 
+NH_COM_S2,sospecha 2 
+NH_COM_S3,sospecha 3 
+NH_ENOLD,gramos enol al dia 
+NIHSS,escala nihss 
+NNT_AERI,dispositivos aereos neo 
+NNT_DREN,drenajes neo 
+NNT_ENTER,dispositivos enterales neo 
+NNT_FERI,heridas neo 
+NNT_OSTO,ostomias neo 
+NNT_VASC,dispositivos vasculares neo 
+NNT_VESIC,dispositivos vesicales neo 
+NUTR,nutricional 
+NU_DESC,escala delirio nu-desc 
+OBTETRICA,valoracion obstetrica 
+OTR_OBS,otras observaciones 
+PAINAD,escala painad 
+PALCOM,palcom 
+PALS,pals (evaluacion clinica afasia primaria progresiva) 
+PAT_DEGENE,patologia degenerativa de cadera y rodilla 
+PAUTA_TRRC,pauta trrc 
+PDP_GR1,sistema que utiliza el paciente 
+PFEIFFER,escala pfeiffer 
+PHQ-2,escala deteccion depresion (phq2) 
+PIQC,piqc (priority index quirurgic clinic) 
+PLA_ACC,plan de accion 
+POSSRENAL,pos - s renal 
+PPS,escala pps 
+PRE_ANE,informe valoracion pre-anestesia 
+PRMVIS_ERC,primera visita 
+PRO_INTE,problemas intestinales 
+PRUIJA,escala valoracion intensidad prurito (prurito) 
+PUE_BA_RSG,curso clinico - puerperio bajo riesgo 
+PUN_FRQ,puntuacion frecuencia 
+PUN_IMP,puntuacion impacto 
+PVS,escala pvs 
+RASS,rass 
+RA_GENERAL,recogida de datos 
+REGITIR,regitir 
+RESUM_PAC,resumen del paciente eich 
+RESVECH,escala resvech 
+RHC_DATOS,rhc - datos basales 
+RHC_FINAL,rhc - visita final 
+RHC_INICIA,rhc - visita inicial 
+RHC_PUTPUT,sesion rhc 
+RIESGO_ENF,escala riesgo deterioro enfermeria 
+RIESGO_MED,escala riesgo deterioro medico 
+RISCOS,riesgos 
+RISC_AD,riesgos 
+RISC_IJ,riesgos 
+RQ_APEN,apendicitis aguda 
+RQ_PVES,patologia vesicular 
+RVD_BCN,escala rvd-bcn 
+R_NRLCAROT,visita nrlcarot (patologia carotidea) 
+R_NRLSVD,registro microangiopatia cerebral 
+R_NRLVAS,visita nrlvas (visita neurovascular) 
+SALUD_GEN,salud general y calidad de vida 
+SARCO,sarcopenia 
+SAVI_NO,formulario no viaje 
+SAVI_POST,formulario post-viaje 
+SAVI_PREV,formulario pre-viaje 
+SAVI_SEGUI,formulario seguimiento chagas 
+SED_RAMSAY,escala sed_ramsay 
+SEGU_ENF,seguimiento enfermeria err 
+SEGU_MED,seguimiento medicina err 
+SEG_ERCA,toma de decisiones sobre terapias renales 
+SEG_INF,seguimiento enfermeria 
+SEG_MED,seguimiento clinico 
+SEG_MET,seguimiento medicina 
+SEG_METS,seguimiento medicina 
+SENSORS,sensores invasivos 
+SILVERMAN,escala silverman 
+SIND_GER,sindromes geriatricos 
+SINTO_ENDO,sintomas relacionados con la endometriosis 
+SIVIC_IRA,servei vigilancia - infeccio respiratoria aguda 
+SLP_INF,seguimiento a largo plazo de enfermeria 
+SLP_MED,seguimiento a largo plazo medico 
+SMAQ,cuestionario de adherencia al tratamiento (smaq) 
+SOCIA,social 
+SOFA,escala sofa - sequential organ failure assestment 
+SOP_SOC,escala de soporte social 
+SPPB,sppb 
+SUICIDI,escala mini deteccion riesgo de suicidio 
+S_AILL_G1,datos 
+TAM,t@m (test de alteracion de memoria) 
+TES_ELE_HE,test elegibilidad para hemodialisis-hemodialisis ambulatoria/hemodialisis domicl 
+TES_ELE_TE,test elegibilidad para tecnicas domiciliarias -hemodialisis domiciliaria/dialisis peritoneal- 
+TES_ELE_TR,test elegibilidad para trasplante renal 
+TIPUS_IRA,tipus de pacient ira 
+TRC_CMA,registro llamada pacientes cma 
+TRC_TELEF,registro telefonico 
+TREBALLSOC,trabajo social 
+TSO,escala tso 
+TTO_CRONI,evaluacion de la respuesta al tratamiento 
+UACC,registro asistencial por la uacc 
+UAD_INCLUS,inclusion uad 
+UCLA,escala de soledad de ucla 
+VAL_CARDIO,valoracion cardiovascular 
+VAL_CAR_AD,valoracion cardiovascular 
+VAL_CAR_IJ,valoracion cardiovascular 
+VAL_CRITIC,valoracion enfermo critico 
+VAL_DOL,valoracion dolor y disconfort 
+VAL_DOL_AD,valoracion dolor y disconfort 
+VAL_DOL_IJ,valoracion dolor y disconfort 
+VAL_FRAG,fragilidad 
+VAL_FRAGL,valoracion de fragilidad en el paciente hematologico 
+VAL_FUN,funcional 
+VAL_GASTRO,valoracion gastrointestinal 
+VAL_GAS_AD,valoracion gastrointestinal 
+VAL_GAS_IJ,valoracion gastrointestinal 
+VAL_GEN_AD,valoracion genitourinaria 
+VAL_GEN_IJ,valoracion genitourinaria 
+VAL_GINE,valoracion ginecologica 
+VAL_GIN_IJ,valoracion ginecologica 
+VAL_GIN_PA,valoracion ginecologica 
+VAL_HDOM,valoracion hdom 
+VAL_INI,valoracion inicial err 
+VAL_MENT,mental 
+VAL_MUSC,valoracion musculoesqueletica 
+VAL_MUS_AD,valoracion musculoesqueletica 
+VAL_MUS_IJ,valoracion musculoesqueletica 
+VAL_NEURO,valoracion neurologica 
+VAL_NUTR,nutricional 
+VAL_PELL,valoracion piel y mucosas 
+VAL_PEL_AD,valoracion piel y mucosas 
+VAL_PEL_IJ,valoracion piel y mucosas 
+VAL_RESP,valoracion aparato respiratorio 
+VAL_RES_AD,valoracion aparato respiratorio 
+VAL_RES_IJ,valoracion aparato respiratorio 
+VAL_SAL_ME,valoracion salud mental y adicciones 
+VAL_SARC,sarcopenia 
+VAL_SME_AD,valoracion salud mental y adicciones 
+VAL_SM_ADD,valoracion salud mental y adicciones 
+VAL_SOC,social 
+VAL_SON,valoracion sueno y descanso 
+VAL_SON_AD,valoracion sueno y descanso 
+VAL_SON_IJ,valoracion sueno y descanso 
+VAL_TEA_ES,valoracion salud mental especifica tea con discapacidad 
+VAL_UAD1,motivo seguimiento uad 
+VAL_UAD10,programa aplasia 
+VAL_UAD11,programa patologia aguda 
+VAL_UAD12,programa car-t 
+VAL_UAD13,programa tph 
+VAL_UAD2,valoracion fragilidad 
+VAL_UAD5,inclusion a programa 
+VAL_UAD6,seguimiento uad 
+VAL_UAD7,programa inmunoterapia 
+VAL_UAD8,programa cronico 
+VAL_UAD9,prevencion ingreso y alta precoz 
+VAL_URIN,valoracion genitourinaria 
+VAL_URPA,valoracion postanestesica 
+VA_HDOM_MN,valoracion para hdom m-n 
+VIES_INV,vias invasivas/dispositivos especiales 
+VISI_ACTUA,visita actual 
+VIS_NTOP,registro asistencial visita n-top 
+VIS_PAC,visita paciente 
+VIS_PQ,1a visita ipa artroplastia rodilla y cadera 
+VTT_N2,neo 2 
+WEST_HAVEN,west_haven 
+WHOLEY,cuestionario de wholey 
+YESAVAGE,yesavage 
+YMRS,escala de young para la evaluacion de la mania (ymrs) 
+ZARIT,escala zarit 

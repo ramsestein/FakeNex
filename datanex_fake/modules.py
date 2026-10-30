@@ -139,7 +139,7 @@ MODULES = {
         dx_s=[("N17.9", "Fallo renal agudo no especificado", 0.15, "Y"), ("E87.2", "Acidosis", 0.9, "Y")],
         ed_dx=("E10.10", "Diabetes tipo 1 con cetoacidosis sin coma"), proc=[],
         drugs=["insulina_gl", "insulina_rap", "paracetamol", "enoxaparina"], perf=["insulina_perf"],
-        labs_peak={"glu": 520, "ph": 7.12, "hco3": 9, "k": 5.6, "crea": 1.5, "na": 131, "hba1c": 12.0},
+        labs_peak={"glu": 520, "ph": 7.12, "hco3": 9, "k": 5.6, "crea": 1.5, "na": 131, "hba1c": 107.6},
         vit_peak={"FR": 26, "FC": 112}, panel="icu", images=[("ecg", 0.9)], micro=[], labmicro=[],
         drg=(420, 0.9, "10"), tag=None),
     "aki": dict(

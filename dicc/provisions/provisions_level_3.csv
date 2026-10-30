@@ -1,0 +1,181 @@
+level_3_ref,level_3_descr
+000,no aplica
+001,complementos
+007,anestesia
+017,alta
+036,ecografia general
+041,mamografias
+050,medicina fetal
+052,hospital de dia farmacologico
+053,hospital de dia procedimental
+054,hospital de dia control
+057,hospital de dia sociosanitario
+058,prueba de esfuerzo
+060,fecundacion in vitro
+063,ginecologia
+065,fiv con semen donante
+068,oftalmologia
+076,fiv con oocitos y semen donante
+084,cistoscopia
+085,vitrificacion de oocitos
+089,alta quirurgica
+090,alta medica
+091,alta neonatologia
+092,alta reingreso
+093,cma
+094,alta obstetrica
+095,alta trasplante
+096,alta no catsalut
+097,cma no catsalut
+098,diagnostico no vascular
+099,diagnostico vascular
+100,intervencionismo de mama
+101,intervencionismo general
+102,intervencionismo terapeutico no vascular
+103,intervencionisme terapeutico vascular
+104,neuro vascular e intervencionista
+105,radiologia digestiva
+106,radiologia simple
+107,cirurgia general y digestiva
+108,endocrinologia
+109,dieteticos farmacia
+110,nutricion enteral y dieteticos farmacia
+111,hemoderivados y sangre
+112,med. apar. digest.i metab
+113,med. sangre y org. hemato
+114,med. varios otros farm.
+115,med. varios antiparasit.
+116,med. varios apar. cardio.
+117,med. varios apar. locomo.
+118,med. varios apar. respir.
+119,med. varios form. magist.
+120,med. varios mat. pri.far.
+121,med. varios med. varis
+122,med. varios med.estranger
+123,med. varios nutric.parent
+124,med. varios organs sentis
+125,med. varios sistema nerv.
+126,med. varios terap.antiinf
+127,med. varios terap.antineo
+128,med. varios terap.dermat.
+129,med. varios terap.genito.
+130,med. varios terap.hormon.
+131,medicamentos dialisis
+132,material de limpieza farmacia
+133,material de limpieza general
+134,vestuario
+135,endoscopia general
+136,endoscopia intervencionista
+137,endoscopia intervencionista de alta complejidad
+138,endoscopia respiratoria
+139,ciclos con dgp
+141,trasplante hematologico
+143,trasplante de higado
+144,trasplante renal
+145,trasplante de corazon
+146,trasplante de pancreas
+149,rm
+150,rastreo gammagrafico
+151,renograma
+152,estudis especifics de pediatria
+153,spect
+154,tomografia computarizada
+155,contraste
+157,cerebral
+158,cuerpo entero
+159,visita medica
+161,visita dietista
+162,visita optometrista
+163,visita psicologia
+164,visita trabajo social
+165,visita genetista
+167,visita terapeuta ocupacional
+168,sesiones
+172,visita logopeda
+173,visita tecnico farmacia
+175,visita farmaceutica
+176,visita enfermeria
+188,dermatoscopia
+190,neonatologia
+193,visita educador social
+196,medicina interna
+198,potenciales evocados
+199,pruebas cutaneas
+201,procedimientos de aferesi
+202,biopsia
+203,histeroscopia
+204,exeresi
+205,cart
+207,holter
+208,amniocentesis
+209,cancelados
+210,cordocentesis
+211,inseminacion
+212,criopreservacion
+213,mantenimiento anual criopreservacion
+214,lavado seminal
+215,seminograma
+216,transferencia
+217,fiv con oocitos donante
+218,urodinamia
+219,test h2
+220,polisomnografia
+221,test del sueno
+223,tratamiento con laser oftalmologico
+224,terapia fotodinamica
+225,tratamiento intravitri
+227,poligrafia respiratoria
+228,test latencia multiple
+229,cpap automatica
+231,claudicometria
+232,electrocardiograma
+233,audiometria
+234,olfatometria/ gustometria
+235,infiltracion
+236,laringoestroboscopia
+237,rinomanometria
+238,video
+239,crioterapia
+240,electroencefalograma
+241,electromiografia
+242,electroneurologia
+243,test salud mental
+249,fluximetria
+250,biometria
+251,campimetria
+252,electroretinograma
+253,paquimetria
+254,test de lancaster
+255,topografia
+256,espirometria
+258,funcionalismo completo
+259,gasometria arterial
+260,pruebas provocacion
+261,test farmacologico
+262,dialisi domiciliaria
+263,hemodialisi hospitalaria
+264,dialisi peritoneal ambulataria
+265,hemodialisi asistida
+266,micropigmentacion aureola
+267,logopedia
+268,diag. fertilidad
+273,transfusiones central
+277,visita podologia
+278,perinatal
+279,electroneurografia
+280,session hospital de dia sm intensiva
+281,session hospital de dia sm puntual
+282,eco doppler cerebral-vascular
+283,monitorizacion cerebral
+284,monitorizacion periferica
+285,monitorizacion pedicle
+286,monitorizacion medular
+287,monitorizacion mapping
+288,monitorizacion supratentorial
+289,montorizacion infratentorial
+290,electroxoc
+291,reflexologia
+292,monotoritzacion epilepsia
+999,otras
+ZZZ,pendiente
+\\N,\\N

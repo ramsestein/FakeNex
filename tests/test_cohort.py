@@ -174,7 +174,7 @@ class PlausibilityTests(unittest.TestCase):
                     f"SELECT 1 FROM {dem} WHERE date_diff('year', p.birth_date, current_date) < 5 AND d.code LIKE 'G30%'",
                     f"SELECT 1 FROM {dem} WHERE date_diff('year', p.birth_date, current_date) > 80 AND regexp_like(d.code, '^O8[0-4]')",
                     f"SELECT 1 FROM {dem} WHERE date_diff('year', p.birth_date, current_date) > 40 AND d.code LIKE 'P07%'",
-                    f"SELECT 1 FROM {D}.labs WHERE lab_sap_ref = 'LAB120' AND result_num < 0",
+                    f"SELECT 1 FROM {D}.labs WHERE lab_sap_ref = 'LAB2467' AND result_num < 0",
                     f"SELECT 1 FROM {D}.labs WHERE lower(lab_descr) LIKE '%potasio%' AND result_num > 50",
                     f"SELECT 1 FROM {D}.labs WHERE result_num < -1",
                     f"SELECT 1 FROM {D}.care_levels c WHERE date_diff('day', c.start_date, c.end_date) < 0",
@@ -188,7 +188,7 @@ class PlausibilityTests(unittest.TestCase):
                     f"SELECT 1 FROM {dem} WHERE p.sex = 1 AND d.code LIKE 'C50%'",  # male breast cancer exists
                     f"SELECT 1 FROM {dem} WHERE date_diff('year', p.birth_date, current_date) > 85 AND d.code LIKE 'G30%'",
                     f"SELECT 1 FROM {dem} WHERE date_diff('year', p.birth_date, current_date) < 3 AND d.code LIKE 'P07%'",
-                    f"SELECT 1 FROM {D}.labs WHERE lab_sap_ref = 'LAB131' AND result_num > 9",
+                    f"SELECT 1 FROM {D}.labs WHERE lab_sap_ref = 'LABRPAK' AND result_num > 9",
                     f"SELECT 1 FROM {D}.labs WHERE lower(lab_descr) LIKE '%sodio%' AND result_num < 110",
                     f"SELECT 1 FROM {D}.labs WHERE lab_descr = 'Troponina I' AND result_num > 50000",  # unknown lab: only sign is checked
                     f"SELECT 1 FROM {D}.care_levels c WHERE date_diff('day', c.start_date, c.end_date) <= 0"):
@@ -266,7 +266,7 @@ class NegationTests(unittest.TestCase):
 
     def test_negated_filters_are_not_plausibility_checked_and_do_not_skip(self):
         preds, _, _ = extract(f"SELECT 1 FROM {D}.diagnostics d WHERE d.code LIKE 'J18%' AND NOT EXISTS "
-                              f"(SELECT 1 FROM {D}.labs l WHERE l.episode_ref = d.episode_ref AND l.lab_sap_ref = 'LAB120' AND l.result_num < 0)")
+                              f"(SELECT 1 FROM {D}.labs l WHERE l.episode_ref = d.episode_ref AND l.lab_sap_ref = 'LAB2467' AND l.result_num < 0)")
         self.assertTrue(any(p.neg for p in preds))  # forbidding an impossible value is trivially satisfied: no Implausible
 
     def test_contradictory_filters_are_not_generated(self):

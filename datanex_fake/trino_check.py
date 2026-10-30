@@ -79,7 +79,7 @@ BATTERY = [
      "FROM datascope_gestor_prod.clinical_reports_gestor cr) WHERE rn = 1", lambda r: r[0][0] > 0),
     ("date_add / current_date", "SELECT date_add('day', -30, current_date) IS NOT NULL", lambda r: r[0][0] is True),
     ("approx_percentile / count_if (Trino aggregates)",
-     "SELECT approx_percentile(result_num, 0.5), count_if(result_num > 100) FROM datascope_gestor_prod.labs WHERE lab_sap_ref = 'LAB140'", lambda r: r[0][0] is not None),
+     "SELECT approx_percentile(result_num, 0.5), count_if(result_num > 100) FROM datascope_gestor_prod.labs WHERE lab_sap_ref = 'LAB2422'", lambda r: r[0][0] is not None),
     ("rc joined by patient + time window (documented workaround)",
      "SELECT count(*) FROM datascope_gestor_prod.episodes e JOIN datascope_gestor_prod.rc r ON r.patient_ref = e.patient_ref "
      "AND r.result_date >= e.start_date AND r.result_date < coalesce(e.end_date, current_timestamp) WHERE e.episode_type_ref = 'HOSP' AND r.rc_sap_ref = 'TEMP'",
@@ -112,7 +112,7 @@ BATTERY = [
      "SELECT count(DISTINCT d.patient_ref) FROM datascope_gestor_prod.diagnostics d JOIN datascope_gestor_prod.demographics p ON p.patient_ref = d.patient_ref "
      "WHERE p.sex = 1 AND regexp_like(d.code, '^O8[0-4]')", lambda r: r[0][0] == 0),
     ("cohort completion: negative creatinine is not generated",
-     "SELECT count(*) FROM datascope_gestor_prod.labs WHERE lab_sap_ref = 'LAB120' AND result_num < 0", lambda r: r[0][0] == 0),
+     "SELECT count(*) FROM datascope_gestor_prod.labs WHERE lab_sap_ref = 'LAB2467' AND result_num < 0", lambda r: r[0][0] == 0),
     ("cohort completion: negations (NOT EXISTS + NOT IN) -> pneumonia without any antibiotic, alive",
      "SELECT count(DISTINCT d.patient_ref) FROM datascope_gestor_prod.diagnostics d WHERE d.code = 'J15.0' AND d.diag_date >= timestamp '2026-03-03 00:00:00' "
      "AND NOT EXISTS (SELECT 1 FROM datascope_gestor_prod.administrations a WHERE a.episode_ref = d.episode_ref AND a.atc_ref LIKE 'J01%') "

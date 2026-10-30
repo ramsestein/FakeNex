@@ -1,0 +1,3302 @@
+diag_code,diag_descr
+10011000135101,"carcinoma neuroendocrino, grado 3, in situ"
+10057001,pitiriasis liquenoide crÃ³nica
+10191000135107,"tumor filoide, in situ"
+10200004,hÃ­gado
+10293006,arteria ilÃ­aca
+103607002,extendido acelular
+103614000,quiste folicular
+10362008,bazo accesorio
+103622007,inflamaciÃ³n leve
+103623002,inflamaciÃ³n moderada
+103630008,condrocalcinosis
+103632000,cariotipo anormal
+103635003,atipia celular de significaciÃ³n indeterminada
+103649007,atipia de cÃ©lulas mesenquimatosas
+103657005,atipia de cÃ©lulas de mÃºsculo estriado
+103674005,displasia atÃ­pica
+103675006,displasia focal
+103678008,quiste endometriÃ³sico
+103682005,linfoma de cÃ©lulas T paniculÃ­tico subcutÃ¡neo
+103685007,linfoma hepatoesplÃ©nico de cÃ©lulas gamma - delta
+103686008,enteropatÃ­a asociada con un linfoma intestinal de
+103688009,leucemia mieloide aguda con eosinÃ³filos anormales
+103690005,leucemia mielocÃ­tica aguda sin maduraciÃ³n
+103691009,leucemia mielocÃ­tica aguda con maduraciÃ³n
+10376009,carcinoma papilar in situ
+10438002,tumor glÃ³mico
+10481004,cÃ³rnea trasplantada
+10501004,proteinosis alveolar pulmonar
+105461009,donante de Ã³rgano
+105962006,"enfermedad vesiculosa Y/O ampollosa, no infecciosa"
+105986008,displasia esquelÃ©tica congÃ©nita
+10623005,displasia fibrosa del hueso
+10639003,plasmocitoma solitario
+106573004,hongos no clasificados
+10690002,Ã©mbolo ateromatoso
+10705005,cistadenofibroma mucinoso
+107521000135105,fenotipo HPN
+107601000135104,detecciÃ³n por inmunohistoquÃ­mica de her2-neu
+107669003,anormalidad degenerativa
+107674006,hallazgo citolÃ³gico
+107681000135107,miopatÃ­a con vacuolas ribeteadas
+107694002,paraganglioma benigno
+107721000135102,miopatÃ­a vacuolar
+107801000135100,predominio de fibras tipo II
+107921000135104,material citolÃ³gico de seno nasal
+107961000135105,material citolÃ³gico de seno maxilar
+108001000135108,material citolÃ³gico de seno frontal
+108081000135100,material citolÃ³gico de la orofaringe
+108121000135102,material citolÃ³gico de la hipofaringe
+108201000135102,material citolÃ³gico del ojo
+108262000,mÃ©todo de biologÃ­a molecular
+10828004,positivo
+108365000,infecciÃ³n de la piel
+108421000135105,material citolÃ³gico ectocÃ©rvix y endocÃ©rvix
+10851000135106,"teratoma con transformaciÃ³n maligna, in situ"
+108511000135102,ganglio centinela
+109333005,osteorradionecrosis
+109433009,esteatocistoma mÃºltiple
+109562007,corioangiosis
+109895008,retenciÃ³n de fragmentos placentarios
+11013005,glomerulonefritis asociada a lupus eritematoso sis
+110264005,efectos de la quimioterapia
+110396000,sin evidencia de cÃ¡ncer
+110406006,efecto de la cirugÃ­a
+110407002,extrofia
+110411008,quiste odontÃ³geno inflamado
+110413006,quiste odontÃ³geno ortoqueratinizado
+110417007,queratoquiste odontÃ³geno
+110420004,ectasia ductal
+110428006,fÃ­stula inflamatoria
+110429003,diverticulitis perforada
+110433005,trombosis inflamatoria
+110444002,hiperplasia melanocÃ­tica atÃ­pica
+110446000,metaplasia intestinal atÃ­pica
+110448004,pÃ³lipo juvenil
+110459008,linfoma maligno metastÃ¡sico
+110485007,glÃ¡ndulas de la piel
+110501003,cuadrante superior externo de la mama izquierda
+110636009,"Ãºtero, trompas de Falopio y ovarios, SC"
+110642008,"trompa de Falopio y ovario, SC"
+11071001,hemangioma arteriovenoso
+110749006,"arteria y arteria, SC"
+110797007,"colon y recto, SC"
+110893002,material citolÃ³gico de la piel
+110894008,material citolÃ³gico de la mama
+110895009,material citolÃ³gico sinovial
+110896005,material citolÃ³gico subcutÃ¡neo
+110897001,material citolÃ³gico de la mÃ©dula Ã³sea
+110899003,material citolÃ³gico del pezÃ³n
+110901007,material citolÃ³gico de hueso
+110905003,material citolÃ³gico de la nasofaringe
+110908001,material citolÃ³gico de la laringe
+110910004,material citolÃ³gico pulmonar
+110912007,material citolÃ³gico de los bronquios
+110913002,material citolÃ³gico de la pleura
+110919003,material citolÃ³gico del pericardio
+110920009,material citolÃ³gico de la trÃ¡quea
+110925004,material citolÃ³gico de la boca
+110926003,material citolÃ³gico de la vesÃ­cula biliar
+110927007,material citolÃ³gico del hÃ­gado
+110928002,material citolÃ³gico de vÃ­a biliar
+110929005,material citolÃ³gico del pÃ¡ncreas
+110930000,material citolÃ³gico de glÃ¡ndula salival
+110931001,material citolÃ³gico del pene
+110932008,material citolÃ³gico de la glÃ¡ndula parÃ³tida
+110933003,material citolÃ³gico de la prÃ³stata
+110934009,material citolÃ³gico de la faringe
+110936006,material citolÃ³gico del estÃ³mago
+110938007,material citolÃ³gico del duodeno
+110942005,material citolÃ³gico del recto
+110943000,material citolÃ³gico de la pelvis renal
+110944006,material citolÃ³gico del peritoneo
+110945007,material citolÃ³gico de la vulva
+110947004,material citolÃ³gico de la vagina
+110948009,material citolÃ³gico del riÃ±Ã³n
+110949001,material citolÃ³gico del cuello del Ãºtero
+110950001,material citolÃ³gico de la vejiga urinaria
+110951002,material citolÃ³gico endocervical
+110952009,material citolÃ³gico de la glÃ¡ndula submaxilar
+110954005,material citolÃ³gico del intestino delgado
+110955006,material citolÃ³gico del endometrio
+110956007,material citolÃ³gico del colon
+110958008,material citolÃ³gico del tracto urinario
+110960005,material citolÃ³gico del urÃ©ter
+110962002,material citolÃ³gico del esÃ³fago
+110963007,material citolÃ³gico del ano
+110968003,material citolÃ³gico del feto
+110969006,material citolÃ³gico del LCR
+110972004,"feto y placenta, SC"
+110986000,fibroqueratoma digital adquirido
+111002,glÃ¡ndula paratiroides
+111009002,necrosis sÃ©ptica
+11108009,dehiscencia
+111196000,dermatitis herpetiforme
+111199007,pÃºrpura pigmentaria crÃ³nica
+111293003,trombosis venosa
+111374002,seudoquiste pancreÃ¡tico
+11181000135101,"hemangioendotelioma epitelioide, in situ"
+111812000,infecciÃ³n por micobacterias atÃ­picas
+11211003,enfisema intersticial
+112130006,linfocito B
+11214006,reactivo
+11251000,cistitis por irradiaciÃ³n
+11256005,melanosis coli
+112631006,espÃ©cimen insatisfactorio para el diagnÃ³stico
+112640005,saco herniario
+112641009,telangiectasia
+112652003,efecto citopÃ¡tico
+112663000,cambios citolÃ³gicos por reparaciÃ³n
+112669001,hiperplasia seudoepiteliomatosa
+112670000,hiperplasia fibromuscular
+112671001,metaplasia cartilaginosa
+112673003,Ã©pulis fibromatoso de origen periodontal
+112674009,fibrosis
+112676006,"carcinoma de cÃ©lulas de transiciÃ³n, sarcomatoide"
+112677002,adenocarcinoma bronquioloalveolar
+112679004,seudomixoma peritoneal
+112681002,nevo intradÃ©rmico
+112682009,fibroma
+112683004,liposarcoma pleomÃ³rfico
+112687003,"linfoma de Hodgkin, depleciÃ³n linfocÃ­tica"
+11279006,polÃ­gono de Willis
+1131000135102,"neoplasia, in situ"
+11314008,pÃ³lipo del cuerpo uterino
+113192009,esqueleto
+113197003,estructura Ã³sea de costilla
+113262008,arteria aorta torÃ¡cica
+113276009,estructura intestinal
+113277000,mucosa bucal
+113279002,encÃ­a
+113305005,cerebelo
+113327001,pabellÃ³n auditivo
+113345001,abdomen
+113346000,estructura de la transcavidad de los epiplones
+1138003,atipia moderada de cÃ©lulas escamosas
+11381005,acnÃ©
+11429006,consulta
+115225009,neoplasia fibromatosa
+115230008,neoplasia fibroepitelial
+115233005,neoplasia de cÃ©lulas germinales
+115235003,tumor de vasos sanguÃ­neos
+115248004,trastorno mieloproliferativo crÃ³nico
+115267000,descripciÃ³n del espÃ©cimen
+11528001,mucinosis
+115759009,fenotipo >nulo<Rh
+115987006,Pneumocystis
+116061001,carcinoma sÃ³lido seudopapilar
+116063003,lipoma atÃ­pico
+116064009,tumor miofibroblÃ¡stico inflamatorio
+11612004,corioamnionitis
+116160003,material citolÃ³gico de la glÃ¡ndula tiroides
+116213003,material citolÃ³gico de ovario
+11671000,carcinoma adenoide quÃ­stico
+117055006,mÃ©todo de tinciÃ³n con rojo Congo
+117169008,quiste hidatÃ­dico
+117590005,estructura del oÃ­do
+117617002,procedimiento inmunohistoquÃ­mico
+11791001,vasculitis necrosante
+11817007,infecciÃ³n actinomicÃ³tica
+11854003,nÃ³dulo fibroso
+118622000,fÃ­stula
+118635009,revisiÃ³n
+119216005,parte del hÃ­gado
+119221008,parte de la vejiga urinaria
+119254005,estructura de la subglotis
+119255006,supraglotis
+119282003,estructura de glÃ¡ndula salival mayor
+11961000135106,"tumor gigantocelular tenosinovial, in situ"
+12143007,quiste congÃ©nito
+12167004,linfocele
+12169001,tumor de cÃ©lulas granulosas
+12205003,adenoma de cÃ©lulas principales
+122171000135105,ependimoma RELA fusiÃ³n - positiva
+122201000135106,"meduloblastoma, no - WNT / no - SHH"
+122421000135103,"glioma difuso de lÃ­nea media, H3 K27M-mutante"
+122461000135109,schwanoma melanocÃ­tico
+122478003,biopsia sinovial
+122489005,aparato urinario
+122731000135107,linfoma de cÃ©lulas B grandes intravascular
+12295008,bronquiectasia
+12304001,estructura de la cÃ¡psula del riÃ±Ã³n
+1231004,meninges
+123151001,quiste dermoideo
+123151001,QUISTE DERMOIDE
+123587001,bronconeumonÃ­a aguda
+123628000,diverticulitis obstructiva
+123632006,inflamaciÃ³n crÃ³nica difusa
+123633001,inflamaciÃ³n granulomatosa focal
+12368000,cirrosis biliar secundaria
+123687007,foliculitis aguda
+123688002,foliculitis crÃ³nica
+123751005,pÃ³lipo inflamado
+123752003,glomerulonefritis por inmunocomplejos
+123827008,cambios celulares reactivos asociados con inflamac
+123840003,espÃ©cimen contaminado
+12393003,pÃºrpura
+12400006,carcinoma papilar de cÃ©lulas de transiciÃ³n
+12402003,cicatriz
+12411000135106,"tumor de la vaina nerviosa perifÃ©rica, in situ"
+12478003,"carcinoma de cÃ©lulas escamosas, microinvasivo"
+125112009,morfologÃ­a dentro de los lÃ­mites normales
+125114005,histomorfologÃ­a microscÃ³pica normal
+125152006,espÃ©cimen satisfactorio para evaluaciÃ³n
+125154007,espÃ©cimen insatisfactorio para evaluaciÃ³n
+125219006,anastomosis obstruida
+125220000,estoma funcional
+125240007,quiste solitario de origen congÃ©nito
+125293008,quiste colapsado
+125316002,ulceraciÃ³n difusa
+125334003,inflamaciÃ³n descamativa crÃ³nica
+125335002,inflamaciÃ³n granulomatosa exudativa
+125336001,granuloma infeccioso
+125344001,degeneraciÃ³n difusa
+125347008,degeneraciÃ³n atrÃ³fica
+125358004,fibroelastosis difusa
+125360002,necrosis confluente
+125361003,necrosis inicial
+125362005,necrosis de la zona media
+125364006,necrosis de la zona centrolobulillar
+125367004,depÃ³sito amiloide primario
+125368009,depÃ³sito amiloide secundario
+125369001,calcificaciÃ³n focal
+125374009,calcificaciÃ³n difusa
+12540003,"atrofia de la fibra muscular, tipo II"
+125429001,agrandamiento mitocondrial
+125513006,cambios celulares reactivos
+125514000,atipia citolÃ³gica focal
+125515004,atipia citolÃ³gica difusa
+125523002,hiperplasia focal
+125529003,hiperplasia linfoide focal
+125530008,hiperplasia linfoide multifocal
+125541005,hiperplasia de mastocitos
+125542003,metaplasia focal
+125547009,metaplasia escamosa focal
+125550007,metaplasia tubÃ¡rica
+125554003,hiperparaqueratosis
+125556001,proliferaciÃ³n atÃ­pica
+125558000,pÃ³lipo ulcerado
+125559008,pÃ³lipo vascular
+125562006,fibrosis reactiva
+125563001,fibrosis hialinizada
+125565008,fibrosis intersticial
+125574005,hiperplasia angiolinfoidea con eosinofilia
+125671007,ruptura
+12591000135103,"cÃ©lulas tumorales malignas, metastÃ¡sico"
+12611008,estructura Ã³sea de tibia
+12645001,amplificaciÃ³n genÃ©tica
+126485001,urticaria
+126729006,microangiopatÃ­a trombÃ³tica
+126944002,lesiÃ³n cerebral secundaria a hipoxia - isquemia
+127013003,nefropatÃ­a diabÃ©tica
+127034005,pancitopenia
+127069007,sÃ­ndrome hemofagocÃ­tico
+12711000135100,"tumor de cÃ©lulas claras, metastÃ¡sico"
+127217009,linfadenitis histiocÃ­tica necrosante
+127294003,lesiÃ³n cerebral traumÃ¡tica Y/O no traumÃ¡tica
+12738006,encÃ©falo
+127457009,espÃ©cimen de tejido mamario
+12747003,microcalcificaciÃ³n
+127560004,anomalÃ­a adquirida
+127572005,"carcinoma neuroendocrino, grado 1"
+127573000,"carcinoma neuroendocrino, grado 2"
+127574006,"carcinoma neuroendocrino, grado 3"
+127796002,procedimiento de inmunofluorescencia directa
+127797006,procedimiento de inmunofluorescencia indirecta
+127857003,mama ectÃ³pica
+127954009,estructura del mÃºsculo esquelÃ©tico
+127962001,divertÃ­culo de Meckel
+128060009,vÃ¡rices venosas
+128120005,infecciÃ³n micÃ³tica del sistema nervioso central
+128139000,trastorno inflamatorio
+12817009,tÃºnica vaginal (testicular)
+128287004,Ãºlcera pÃ©ptica crÃ³nica
+128475008,adenoma paratiroideo ectÃ³pico
+128490007,tejido ectÃ³pico
+12856003,vÃ¡rice
+128604004,trastorno de los productos de la concepciÃ³n
+128623006,sÃ­ndrome mielodisplÃ¡sico
+128624000,carcinoma tricolÃ©mico
+128625004,"neoplasia papilar urotelial, de bajo potencial can"
+128626003,tumor de cÃ©lulas claras
+128627007,"tumor maligno, tipo carcinoma renal"
+128628002,carcinoma de cÃ©lulas grandes neuroendocrino
+128632008,carcinoma de cÃ©lulas no microcÃ­ticas
+128634009,carcinoma escamoso basaloide
+128635005,"carcinoma escamoso, de cÃ©lulas claras"
+128636006,"carcinoma basocelular, nodular"
+128638007,quiste tricolÃ©mico proliferante
+128639004,"carcinoma urotelial, micropapilar"
+128640002,"neoplasia glandular intraepitelial, alto grado"
+128646008,"carcinoma hepatocelular, escirroso"
+128647004,carcinoma escamocelular papilar in situ
+128649001,carcinoma hepatocelular de cÃ©lulas claras
+128651002,adenoma de la lactancia
+128652009,adenoma plano
+128653004,adenoma serrado tradicional
+128658008,tumor carcinoide atÃ­pico
+128660005,"carcinoma bronquioloalveolar, mucinoso"
+128662002,adenocarcinoma combinado con otros subtipos de car
+128664001,adenoma hipofisario
+128665000,carcinoma hipofisario
+128666004,carcinoma quÃ­stico de cÃ©lulas renales
+128667008,carcinoma renal de cÃ©lulas cromÃ³fobas
+128668003,"carcinoma de cÃ©lulas renales, sarcomatoide"
+128670007,adenoma metanÃ©frico
+128671006,carcinoma folicular encapsulado
+128672004,adenoma trabecular hialinizante
+128673009,carcinoma insular
+128674003,microcarcinoma papilar
+128675002,"carcinoma papilar, cÃ©lulas oxÃ­filas"
+128676001,"carcinoma papilar, encapsulado"
+128677005,"carcinoma papilar, cÃ©lulas columnares"
+128682003,"adenocarcinoma, endocervical"
+128684002,siringofibroadenoma
+128685001,poroma ecrino maligno
+128686000,adenocarcinoma ecrino
+128689007,neoplasia papilar mucinosa intraductal con displas
+128691004,neoplasia papilar mucinosa intraductal con displas
+128692006,"carcinoma papilar - mucinoso intraductal, invasor"
+128694007,tumor superficial papilar seroso de malignidad int
+128695008,adenocarcinoma mucinoso endocervical
+128700001,carcinoma ductal infiltrante combinado con otros t
+128701002,carcinoma lobulillar infiltrante combinado con otr
+128702009,adenocarcinoma polimorfo bien diferenciado
+128704005,adenocarcinoma con diferenciaciÃ³n neuroendocrina
+128705006,carcinoma metaplÃ¡sico
+128706007,carcinoma hepatoide
+128707003,"timoma, tipo A"
+128709000,"timoma, tipo AB"
+128711009,"timoma, tipo B1"
+128713007,"timoma, tipo B2"
+128714001,"timoma, tipo B2, maligno"
+128715000,"timoma, tipo B3"
+128717008,carcinoma tÃ­mico
+128726006,"sarcoma estromal endometriÃ³sico, de bajo grado"
+128729004,melanocitosis difusa
+12873001,dermatitis liquenoide
+128731008,melanomatosis menÃ­ngea
+128732001,melanoma lentiginoso de mucosas
+128733006,lesiÃ³n dÃ©rmica proliferativa en nevo congÃ©nito
+128734000,sarcoma indiferenciado
+128735004,tumor desmoplÃ¡sico de cÃ©lulas redondas pequeÃ±as
+128736003,tumor fibroso solitario
+128737007,"tumor fibroso solitario, maligno"
+128738002,miofibroblastoma
+128739005,angiomiofibroblastoma
+128741006,histiocitoma profundo
+128742004,fibroblastoma gigantocelular
+128743009,tumor fibrohistiocÃ­tico plexiforme
+128744003,histiocitoma fibroso angiomatoide
+128745002,tumor fibromixoide osificante
+128747005,leiomioma que genera metÃ¡stasis
+128752000,tumor estromal
+128753005,sarcoma estromal
+128754004,tumor estromal gastrointestinal benigno
+128755003,tumor del estroma gastrointestinal de potencial ma
+128756002,"tumor estromal gastrointestinal, maligno"
+128757006,nefroma quÃ­stico benigno
+128765009,adenomioepitelioma
+128766005,"tumor de cÃ©lulas germinales, no seminomatoso"
+128770002,osteosarcoma central
+128771003,osteosarcoma central de bajo grado
+128776008,condrosarcoma desdiferenciado
+128781004,craneofaringioma adamantinomatoso
+128782006,"craneofaringioma, papilar"
+128784007,cordoma condroide
+128788005,tumor neuroepitelial disembrioplÃ¡sico
+128795001,tumor de cÃ©lulas granulares
+128796000,tumor de cÃ©lulas granulares maligno
+128799007,"linfoma hodgkiniano clÃ¡sico, rico en linfocitos"
+128800006,linfoma primario con derrame
+128801005,linfoma mediastÃ­nico de linfocitos B grandes
+128802003,linfoma esplÃ©nico de la zona marginal
+128803008,linfoma de la zona marginal
+128805001,linfoma de cÃ©lulas T/NK
+128806000,linfoma linfoblÃ¡stico de cÃ©lulas precursoras
+128808004,linfoma linfoblÃ¡stico de linfocitos T precursores
+128809007,histiocitosis de cÃ©lulas de Langerhans
+128813000,sarcoma histiocÃ­tico
+128814006,sarcoma de cÃ©lulas de Langerhans
+128816008,sarcoma folicular de cÃ©lulas dendrÃ­ticas
+128817004,amiloidosis primaria
+128818009,leucemia bifenotÃ­pica aguda
+128820007,"leucemia prolinfocÃ­tica, de linfocitos B"
+128821006,"leucemia prolinfocÃ­tica, de linfocitos T"
+128822004,leucemia linfoblÃ¡stica de cÃ©lulas precursoras
+128827005,leucemia mieloide aguda con displasia multilÃ­nea
+128831004,leucemia mielomonocÃ­tica crÃ³nica
+128834007,leucemia neutrofÃ­lica crÃ³nica
+128837000,sÃ­ndrome mielodisplÃ¡sico con sÃ­ndrome 5q
+128838005,sÃ­ndrome mielodisplÃ¡sico asociado al tratamiento
+128839002,ependimoma papilar
+128840000,meningioma papilar
+128841001,policitemia vera
+128842008,enfermedad mieloproliferativa crÃ³nica
+128843003,mielofibrosis crÃ³nica idiopÃ¡tica
+128844009,trombocitemia esencial
+128845005,anemia refractaria
+128846006,anemia refractaria con sideroblastos en anillo
+128847002,anemia refractaria con exceso de blastos
+128848007,anemia refractaria con exceso de blastocitos en tr
+128849004,tumor seroso de bajo potencial de malignidad
+128851000,(M)cistoadenoma papilar seroso de malignidad inter
+128852007,cistoadenoma mucinoso de malignidad intermedia
+128854008,astrocitoma pilocÃ­tico
+128856005,timoma
+128857001,tumor de cÃ©lulas de Sertoli
+128858006,neurocitoma central
+128859003,adenoma velloso
+128877008,"carcinoma papilar urotelial, no invasor"
+128880009,"carcinoma ductal in situ, sÃ³lido"
+128881008,nevo congÃ©nito pequeÃ±o
+128882001,fibroma celular
+128884000,mioepitelioma maligno
+128885004,cistoadenofibroma seroso de potencial maligno inte
+128891002,adenocarcinofibroma de cÃ©lulas claras
+128892009,adenoma folicular atÃ­pico
+128893004,adenocarcinoma fetal
+128894005,hidroadenoma nodular maligno
+128896007,carcinoma anexial microquÃ­stico
+128900005,"cistoadenocarcinoma mucinoso, no invasor"
+128901009,mesotelioma multiquÃ­stico benigno
+128902002,neoplasia de cÃ©lulas germinales intratubulares
+128903007,hemangioma adquirido sobrelevado
+128904001,papiloma atÃ­pico del plexo coroides
+12891000135101,"carcinoma indiferenciado, metastÃ¡sico"
+128912009,ganglioglioma anaplÃ¡sico
+128914005,meningioma atÃ­pico
+128915006,poroma ecrino
+128916007,carcinoma medular con estroma amiloide
+128917003,miofibroma
+128919000,gangliocitoma
+128920006,histiocitosis maligna
+128921005,"plasmocitoma, extramedular (no en un hueso)"
+128922003,leucemia de cÃ©lulas plasmÃ¡ticas
+128923008,leucemia prolinfocÃ­tica
+128928004,neoplasia neuroendocrina
+129141005,quiste linfoepitelial
+129142003,lesiÃ³n linfoepitelial benigna
+12920002,dermatitis perivascular superficial
+12921003,regiÃ³n pÃ©lvica
+129249002,biopsia por punciÃ³n y aspiraciÃ³n
+129256008,torsiÃ³n
+129262003,cuerpo suelto osteocartilaginoso
+12951000135104,"carcinoma pleomorfo, metastÃ¡sico"
+13024002,estructura tendinosa
+13059002,ictiosis congÃ©nita de la piel
+13071008,tumor mesonÃ©frico
+13161000135109,"carcinoma microcÃ­tico, metastÃ¡sico"
+13170006,regiÃ³n perirrectal
+13213009,cardiopatÃ­a congÃ©nita
+13285005,cistitis quÃ­stica
+13331008,atrofia
+13341000135105,"carcinoma papilar, metastÃ¡sico"
+13351007,bolsa serosa
+1338007,carcinoma basocelular
+133850008,condromatosis sinovial
+133855003,cicatriz radial
+133857006,fibromatosis musculoaponeurÃ³tica
+13467000,seudoquiste
+13561001,estructura de la glÃ¡ndula lagrimal
+13576009,vena umbilical fetal
+13600006,foliculitis
+13641000135103,"carcinoma linfoepitelial, metastÃ¡sico"
+13647002,arteria coronaria derecha
+13648007,uretra
+13671000135107,"carcinoma escamoso basaloide, metastÃ¡sico"
+13713005,tromboÃ©mbolo
+13783004,estructura de la regiÃ³n paraovÃ¡rica
+13810000,luxaciÃ³n congÃ©nita
+13853000,injerto de piel
+13861005,biopsia de hueso
+13920009,encefalopatÃ­a hepÃ¡tica
+13954005,Ãºlcera isquÃ©mica
+14016003,mÃ©dula Ã³sea
+14031000135102,"carcinoma de cÃ©lulas transicionales, metastÃ¡sico"
+14093007,descalcificaciÃ³n
+14105008,uraco
+1426004,glomerulonefritis necrosante
+14317002,leucemia eritroide aguda
+14331000135100,"adenocarcinoma, tipo intestinal, metastÃ¡sico"
+14350002,angiomatosis
+1443001,carcinoma cromÃ³fobo
+14537002,enfermedad de Hodgkin
+14560005,micosis dÃ©rmica
+14631000135107,"colangiocarcinoma, metastÃ¡sico"
+14691000135108,"tumor de Klatskin, metastÃ¡sico"
+14696003,degeneraciÃ³n quÃ­stica
+14721000135101,"carcinoma hepatocÃ­tico, metastÃ¡sico"
+14742008,intestino grueso
+14766002,aspiraciÃ³n
+14789005,implante protÃ©sico
+14799000,tumor secundario
+1482004,chalaziÃ³n
+14847005,triploidÃ­a
+14961000135109,"carcinoma adenoide quÃ­stico, metastÃ¡sico"
+14975008,antebrazo
+14990007,condrosarcoma
+15076001,estadio pN2
+15079008,estructura de la mucosa rectal
+15112009,queratosis invertida
+15196006,hematoma intraplacentario
+15409002,cÃ©lula fusiforme (cÃ©lula)
+15425007,peritoneo
+15441000135102,"carcinoma neuroendocrino, metastÃ¡sico"
+15471000135106,"carcinoma de cÃ©lulas de Merkel, metastÃ¡sico"
+15497006,ovario
+15501000135101,"tumor carcinoide atÃ­pico, metastÃ¡sico"
+15503003,cuerpos de molusco
+15524008,obliteraciÃ³n
+1556006,"melanoma, grado 4 de Clark"
+15561000135102,"adenocarcinoma alveolar, metastÃ¡sico"
+15619004,hepatocarcinoma fibrolaminar
+15656008,diagnÃ³stico morfolÃ³gico diferido
+15672000,estructura de la arteria temporal superficial
+15674004,carcinoma papilar de superficie serosa
+15711000135109,"adenocarcinoma papilar, metastÃ¡sico"
+15776009,pÃ¡ncreas
+15825003,arteria aorta
+15874002,diagnÃ³stico revisado
+15926001,tronco encefÃ¡lico
+15937000,proliferaciÃ³n vascular congÃ©nita
+15949004,"timoma, maligno"
+15960008,granuloma reticulohistiocÃ­tico
+15988002,displasia del cemento dental
+16011000135103,"adenocarcinoma de cÃ©lulas claras, metastÃ¡sico"
+16014003,vÃ­a biliar extrahepÃ¡tica
+16041000135102,"carcinoma de cÃ©lulas renales, metastÃ¡sico"
+16080000,depÃ³sito de fibrina
+16090008,leiomiosarcoma mixoide
+16104005,glomeruloesclerosis fragmentaria
+16107003,rabdomioma del adulto
+1623000,ependimoma mixopapilar
+16241000,Chlamydia
+16277007,colapso
+16294009,esplenomegalia
+16356006,embarazo mÃºltiple
+165123009,"biopsia no quirÃºrgica, normal"
+165131004,biopsia quirÃºrgica normal
+165324008,"resultado de biopsia, normal"
+165326005,espÃ©cimen de biopsia insuficiente
+16566002,"tumor filodes, benigno"
+16740003,anasarca
+16741004,carcinoma pleomorfo
+16759001,inflamaciÃ³n eosinÃ³fila crÃ³nica
+16761005,esofagitis
+167638005,materia fecal: sin componente extraÃ±o
+168139001,muestra de lÃ­quido peritoneal
+168477001,citologÃ­a del esputo: positiva
+16851000135108,"carcinoma endometrioide, metastÃ¡sico"
+16851005,miopatÃ­a mitocondrial
+16971000135107,"adenocarcinoma, endocervical, metastÃ¡sico"
+16974005,"melanoma acral lentiginoso, maligno"
+16982005,hombro
+17141001,calcificaciÃ³n subcutÃ¡nea
+1717003,hipomelanosis idiopÃ¡tica en gotas
+17182001,agranulocitosis
+17264009,carcinoma ex-adenoma pleomÃ³rfico
+17331000135108,"carcinoma mucoepidermoide, metastÃ¡sico"
+17369002,expulsiÃ³n vaginal del producto de la concepciÃ³n
+17372009,granuloma piÃ³geno
+17387004,lÃ­quido del pÃ¡ncreas
+17391000135109,"cistadenocarcinoma seroso, metastÃ¡sico"
+17398003,lado izquierdo del corazÃ³n
+17401000,vÃ¡lvula cardÃ­aca
+174637007,angiectasia
+17474009,hiperplasia glandular atÃ­pica
+1752006,adenoma de cÃ©lulas claras
+17571000135100,"cistoadenocarcinoma papilar seroso, metastÃ¡sico"
+17579001,Cryptococcus
+17602002,amiloidosis
+1761006,cirrosis biliar
+1765002,estructura de vaso linfÃ¡tico del tÃ³rax
+17661000135109,"cistadenocarcinoma mucinoso, metastÃ¡sico"
+176639008,estenosis adquirida
+17665002,metaplasia
+176916000,salpingectomÃ­a derecha
+176917009,salpingectomÃ­a izquierda
+17788007,leucemia mieloide aguda
+17810004,trombosis capilar
+17841000135107,"carcinoma ductal infiltrante, metastÃ¡sico"
+17880006,prepucio
+17941002,arterioloesclerosis
+17944005,calcificaciÃ³n cerebral
+17966003,Taenia solium
+17968002,degeneraciÃ³n mucinosa
+18016009,fleboesclerosis
+18021000135108,"carcinoma medular, metastÃ¡sico"
+18021007,papiloma del plexo coroideo
+18105004,"adenofibroma endometrioide, maligno"
+181132007,cuadrante superior interno de la mama
+181134008,cuadrante superior externo de la mama
+18115005,calcificaciÃ³n patolÃ³gica
+181203001,seno nasal
+181204007,seno maxilar
+181205008,seno frontal
+181206009,seno etmoidal
+181207000,seno esfenoidal
+18126004,diverticulitis
+181279003,bazo [como un todo]
+181566006,piel de la planta del pie
+181577000,uÃ±a humana [como un todo]
+18171000135106,"carcinoma lobulillar, metastÃ¡sico"
+181756000,ganglio linfÃ¡tico [como un todo]
+181760002,ganglio linfÃ¡tico mediastÃ­nico
+181817002,vÃ©rtebra [como un todo]
+18201000135107,"carcinoma ductular infiltrante, metastÃ¡sico"
+182257006,degeneraciÃ³n fibrinoide
+182350006,regiÃ³n de la superficie perianal
+18295000,duplicaciÃ³n congÃ©nita
+183205001,degeneraciÃ³n ateromatosa
+18365006,adenoma de corteza suprarrenal
+18374008,estructura de la comisura anterior de la laringe
+18450009,melanoma maligno en melanosis precancerosa
+18501000135105,"carcinoma de cÃ©lulas acinares, metastÃ¡sico"
+18545000,duramadre
+18561000135109,"carcinoma adenoescamoso, metastÃ¡sico"
+18639004,estructura del riÃ±Ã³n izquierdo
+18665000,erosiÃ³n aguda de estÃ³mago
+18680006,carcinoma intraductal y carcinoma lobulillar in si
+187192000,toxoplasmosis
+18735004,onfalocele
+18765009,lipogranuloma esclerosante
+18782006,seno cavernoso
+18799007,mola hidatiforme invasora
+18834007,artropatÃ­a por cristales
+18861007,"tumor de cÃ©lulas de la granulosa, maligno"
+18911002,pene
+1893007,estructura articular de la cintura escapular o del
+18977007,"adenoma de la corteza suprarrenal, cÃ©lulas claras"
+19010006,degeneraciÃ³n hialina
+190681003,cistinosis
+190794006,enfermedad de Gaucher
+190905008,fibrosis quÃ­stica
+190913009,porfiria congÃ©nita
+1910005,oÃ­do
+191268006,anemia crÃ³nica
+19128006,hiperortoqueratosis
+191306005,pÃºrpura de Henoch-SchÃ¶nlein
+19155002,sangrado uterino disfuncional
+191829009,dependencia de drogas: cocaÃ­na
+19227008,cuerpo extraÃ±o
+1929004,"linfoma, no hodgkiniano"
+19311003,colitis colagenosa
+19340000,linfoma maligno linfoplasmocÃ­tico
+19351000,glomerulonefritis aguda
+19380009,glomeruloesclerosis esclerosante segmentaria con h
+193839007,distrofia corneal de Fuchs
+19387007,heterotopÃ­a pancreÃ¡tica
+19453003,meningioma
+19467007,teratoma inmaduro maligno
+19471005,linfadenitis
+195020003,miocardiopatÃ­a hipertrÃ³fica sin obstrucciÃ³n
+195353004,granulomatosis con poliangeÃ­tis
+195394007,flebitis y tromboflebitis
+19551000135102,"melanoma maligno recidivante, metastÃ¡sico"
+195825009,mucocele de seno nasal
+195847009,pÃ³lipo de cuerda vocal o laringe
+195957006,enfisema bulloso
+195967001,asma bronquial
+196051003,neumopatÃ­as intersticiales medicamentosas
+196125002,fibrosis pulmonar intersticial difusa
+1963002,hemoglobinuria paroxÃ­stica nocturna
+19633006,quiste mucoso
+19636003,monocitosis
+196548000,quiste epidermoide de la boca
+19665009,adenoma tubular
+19668006,patrÃ³n atrÃ³fico
+19672005,condiloma
+196735001,gastritis superficial crÃ³nica
+196781001,apendicitis aguda con peritonitis
+197013009,enterocolitis por radiaciÃ³n
+197284004,hepatitis activa crÃ³nica
+197315008,esteatosis hepÃ¡tica no alcohÃ³lica
+197321007,esteatosis hepÃ¡tica
+197352008,hepatitis tÃ³xica
+197354009,hepatopatÃ­a tÃ³xica
+197441003,colangitis esclerosante primaria
+197626007,glomerulonefritis membranoproliferativa focal
+197632002,nefropatÃ­a por IgA o IgG de Berger
+197834003,cistitis intersticial
+19791000135104,"melanoma desmoplÃ¡sico maligno, metastÃ¡sico"
+197983000,orquitis y epididimitis
+198033005,balanitis xerÃ³tica obliterante
+198322002,hiperplasia endometrial compleja
+198324001,hiperplasia endometrial simple
+19843006,cicatriz hipertrÃ³fica
+198901003,feto macerado
+19897006,tumor maligno de la vaina nerviosa perifÃ©rica
+19906005,retinoblastoma
+19928005,fibromatosis
+19929002,angiomiolipoma
+19940005,liquenificaciÃ³n
+19943007,cirrosis hepÃ¡tica
+199625002,sÃ­ndromes de transfusiÃ³n placentaria
+19965007,virus del herpes simple humano
+20023005,estructura del pÃ¡ncreas exocrino
+20061000135107,"sarcoma fusocelular, metastÃ¡sico"
+200691000135105,metÃ¡stasis de pleura
+200771000135104,metÃ¡stasis de vÃ­as biliares extrahepÃ¡ticas
+200851000135100,metÃ¡stasis de duodeno
+200891000135106,metÃ¡stasis de intestino delgado
+200920000,eritema anular
+200931000135103,metÃ¡stasis de apÃ©ndice cecal
+200936003,lupus eritematoso
+200937007,lupus eritematoso crÃ³nico
+200938002,lupus eritematoso discoide
+200971000135101,metÃ¡stasis de pelvis renal
+200973000,psoriasis pustulosa
+200983001,pitiriasis liquenoide
+201011000135101,metÃ¡stasis de urÃ©ter
+201049004,morfea
+201051000135102,metÃ¡stasis de carcinoma urotelial
+201091002,fibroma blando
+201131000135106,metÃ¡stasis de endometrio
+201211000135106,metÃ¡stasis de trompa uterina
+201251000135105,metÃ¡stasis de carcinoma basocelular
+201291000135104,metÃ¡stasis de paratiroides
+201331000135109,metÃ¡stasis de timo
+20159001,partes blandas de la pelvis
+201637001,condrocalcinosis por cristales de pirofosfato
+201771000135107,citologÃ­a peroperatoria
+20181000135101,"sarcoma indiferenciado, metastÃ¡sico"
+201811000135107,metaplasia de glÃ¡ndulas pilÃ³ricas
+20196005,paniculitis lobulillar
+20233005,escroto
+20258000,poliarteritis
+2026006,cistadenofibroma seroso
+2028007,eritema indurado
+20281003,estructura del estrato cÃ³rneo
+2032001,edema cerebral
+20365006,"neoplasia intraepitelial escamosa, grado III"
+20369000,inflamaciÃ³n mucosa crÃ³nica
+203923004,acrania
+204470001,arteria umbilical Ãºnica
+20462008,ameloblastoma
+204731000135107,cistoadenoma mucinoso
+204741000135100,tumor seromucinoso bordeline
+204751000135102,carcinoma seromucinoso
+204781000135106,"PEComa NOS, benigno"
+204791000135108,"PEComa NOS, maligno"
+204811000135109,tumor fibrolipomatoso hemosiderÃ³tico
+204821000135100,fibromatosis palmar / plantar
+204841000135105,tumor fibroso calcificante
+204851000135108,fascitis proliferativa
+204861000135106,dermatofibrosarcoma protuberans
+204891000135102,sarcoma intimal
+2049008,estructura de las vellosidades coriÃ³nicas
+204920009,quiste de hidÃ¡tide de Morgagni
+204921000135108,tumor hÃ­bridoÂ deÂ vainaÂ deÂ nervio
+204941000135103,hiperplasia adenomatosa atÃ­pica
+204961000135102,hamartoma pulmonar
+204981000135109,glioblastoma-IDH-mutante
+204991000135106,mesotelioma papilar bien diferenciado
+205011000135104,carcinoma lobular de tipo pleomÃ³rfico in situ
+205041000135103,linfagioma
+205051000135100,angiomiolipoma epiteloide
+205121000135107,carcinoma verrugoso
+205131000135109,preservaciÃ³n de muestra en el banco de tumores
+2052000,necrosis aguda
+205237003,neumonitis
+205391000135108,determinaciÃ³n TCR Beta
+205401000135106,clonal
+205411000135108,policlonal
+205421000135104,muestra no valorable
+205431000135102,determinaciÃ³n IGH (Fr3)
+205441000135109,determinaciÃ³n IGH (Fr1)
+205451000135107,determinaciÃ³n TCR gamma
+205481000135103,no se detecta mutaciÃ³n
+205491000135101,se detecta mutaciÃ³n
+205511000135107,determinaciÃ³n de la mutaciÃ³n KRAS
+205531000135101,determinaciÃ³n de la mutaciÃ³n BRAF
+205541000135108,determinaciÃ³n de la mutaciÃ³n cKIT
+205551000135106,determinaciÃ³n de la mutaciÃ³n PDGFRA
+20558004,efecto adverso de la radioterapia
+205581000135102,no se detecta alteraciÃ³n cromosÃ³mica
+205611000135106,"se detectan alteraciones en los cromosomas 1,6 o 8"
+205652000,trisomÃ­a 11
+205653005,trisomÃ­a 12
+205681000135101,FISH para reordenamiento del gen ALK
+205691000135104,no se detecta reordenamiento del gen ALK
+205711000135102,determinaciÃ³n de la mutaciÃ³n EGFR
+205751000135103,determinaciÃ³n del reordenamiento del gen EWSR1
+205757003,glÃ¡ndula paratiroides ectÃ³pica
+205761000135100,no se detecta reordenamiento del gen EWSR1
+205771000135105,se detecta reordenamiento del gen EWSR1
+205791000135109,no se detecta amplificaciÃ³n del gen MDM2
+205911000135100,determinaciÃ³n del reordenamiento del gen BCL2
+205921000135109,no se detecta reordenamiento del gen BCL2
+205931000135106,se detecta reordenamiento del gen BCL2
+205941000135104,se detecta ganancias del gen BCL2
+205951000135101,envÃ­o de alÃ­cuotas de ADN
+205971000135108,enfermedad asociada a IgG4
+205981000135105,inmunohistoquÃ­mica proteÃ­nas reparadoras ADN
+206071000135100,determinaciÃ³n de la expresiÃ³n del gen MLH1
+206231000135109,"grado 1R, rechazo cardÃ­aco"
+206241000135102,"grado 2R, rechazo cardÃ­aco"
+206251000135104,"grado 3R, rechazo cardÃ­aco"
+206271000135106,exostosis subungueal
+206281000135108,proliferaciÃ³n osteocondromatosa bizarra parostal
+206291000135105,tumor cartilaginoso atÃ­pico / condrosarcoma grado
+206331000135100,enfermedad de Erdheim-Chester
+206376005,sepsis neonatal
+20677005,mÃ©dula Ã³sea de cresta ilÃ­aca [como un todo]
+207036003,enfermedad de Castleman
+20717008,placa fibrosa aterosclerÃ³tica
+20774006,reepitelizaciÃ³n
+20776008,tumor de Warthin
+20810002,mielolipoma
+20811000135104,"leiomiosarcoma, metastÃ¡sico"
+20824003,colecistitis crÃ³nica
+20829008,cistoadenofibroma endometrioide
+2089002,enfermedad de Paget Ã³sea
+20893004,hiperplasia polipoide
+2091000135106,"carcinoma escamoso con queratoma, in situ"
+20917003,glomerulonefritis crÃ³nica
+2092003,melanoma
+2095001,seno paranasal
+2097009,disqueratosis
+20985003,hemangioma verrugoso queratÃ³sico
+2099007,hemangioma
+21007002,enfermedad de Wernicke
+21008007,cistadenocarcinoma
+21082005,boca
+21103001,fibrosis aguda
+21111006,sÃ­ndrome de trisomÃ­a 13 completa
+21119008,nevo melanocÃ­tico
+21139007,organizaciÃ³n
+2121000135107,"carcinoma linfoepitelial, in situ"
+21306003,yeyuno
+21321000135107,"sarcoma estromal gastrointestinal, metastÃ¡sico"
+21323007,calcinosis cutÃ¡nea
+21362003,Ã¡ngulo cerebelopontino
+21386001,cÃ©lula gigante de reacciÃ³n a cuerpo extraÃ±o
+21390004,anomalÃ­a congÃ©nita
+213921006,displasia adquirida
+21396005,lipoma pleomÃ³rfico
+2142002,melanoma nodular
+21453001,necrosis masiva
+21454007,hemorragia subaracnoidea intracraneal
+21483005,estructura del sistema nervioso central
+2151000135104,"carcinoma escamoso basaloide, in situ"
+21589007,ependimoma anaplÃ¡sico
+21708004,osteosarcoma convencional -OSTEOBLÃSTICO
+21711000135104,"carcinosarcoma, metastÃ¡sico"
+21711003,hidrosalpinge
+21793004,tejido conjuntivo
+2181000135108,"carcinoma escamoso in situ, de cÃ©lulas claras"
+21814001,ventrÃ­culo cardÃ­aco
+21843009,pÃ¡ncreas endocrino trasplantado
+21848000,angioqueratoma circunscripto
+21861000,cirrosis micronodular
+21917009,estadio pN0
+21951000135103,"neoplasia neuroendocrina maligna, epitelial, metas"
+21964009,linfoma maligno
+21968007,"carcinoma papilar, tipo folicular"
+21974007,lengua
+21983002,tiroiditis de Hashimoto
+22024005,lipoadenoma
+22033007,retardo del crecimiento fetal
+22049009,ectasia de conducto galactÃ³foro
+22083002,estructura de la arteria esplÃ©nica
+2211000135109,"carcinoma basocelular, in situ"
+22116003,cistadenoma papilar seroso
+22125009,paniculitis
+22197008,leucemia de cÃ©lulas de Burkitt
+2221008,adenocarcinoma mesonÃ©frico
+22217002,glioma mixto
+22255007,leucoencefalopatÃ­a multifocal progresiva
+2227007,adenocarcinoma cortical adrenal
+2232008,cariotipo normal
+22331004,leucemia monocÃ­tica aguda
+22356005,estructura Ã³sea del hueso ilÃ­aco
+2241000135105,"carcinoma basocelular multicÃ©ntrico, in situ"
+22427006,degeneraciÃ³n elastoide
+22431000135106,"seminoma, metastÃ¡sico"
+22524002,disqueratoma verrugoso
+22611000135102,"tumor del seno endodÃ©rmico, metastÃ¡sico"
+22640007,fractura patolÃ³gica
+22687000,carcinoma de cÃ©lulas grandes
+22694002,adenocarcinoma con metaplasia apocrina
+22707006,lÃ³bulo izquierdo de la prÃ³stata [como un todo]
+22811006,leucoencefalopatÃ­a
+22858003,nevo de tejido conjuntivo
+229013007,biopsia de estructura articular
+22943007,tronco
+22945000,oÃ­do interno
+22984005,atipia moderada de cÃ©lulas columnares
+22995004,hiperplasia nodular focal
+2301000135103,"carcinoma basocelular in situ, tipo fibroepitelial"
+230270009,demencia frontotemporal
+230281007,enfermedad cerebral argirofÃ­lica
+230351001,encefalopatÃ­as adquiridas metabÃ³licas y tÃ³xicas
+230352008,encefalopatÃ­a por deficiencia vitamÃ­nica
+230354009,encefalopatÃ­a medicamentosa
+23041001,histiocitosis sinusal
+230572002,neuropatÃ­a diabÃ©tica
+230724001,angiopatÃ­a amiloide cerebral
+230745008,hidrocefalia
+230769007,leucomalacia periventricular
+23108001,atipia leve de cÃ©lulas escamosas
+23109009,carcinoma pseudosarcomatoso
+23153004,estructura de la vÃ¡lvula ileocecal
+232369001,granulomatosis de Wegener de la nariz
+232436000,edema de Reinke
+23290009,hiperplasia glandular
+2334006,cÃ¡liz renal
+233604007,neumonÃ­a
+233703007,enfermedad pulmonar intersticial
+233933006,rechazo del trasplante cardÃ­aco
+234124003,malformaciÃ³n venosa
+23416004,cÃºbito
+23451007,glÃ¡ndula suprarrenal
+234646005,enfermedad de injerto contra huÃ©sped
+2348006,tumor adenomatoide
+23496000,hongo
+235112000,quiste odontogÃ©nico inflamatorio
+23513009,infecciÃ³n por Herpesvirus
+235494005,pancreatitis crÃ³nica
+235595009,reflujo esofÃ¡gico
+235599003,esofagitis eosinofÃ­lica
+23566007,gÃ©nero Listeria
+235663001,gastritis granulomatosa inespecÃ­fica
+235686008,poliposis de glÃ¡ndula fÃºndica estomacal
+235753003,colitis microscÃ³pica
+23583003,inflamaciÃ³n
+235858002,hepatitis reactiva no especÃ­fica
+235876009,hepatitis inducida por drogas
+235877000,hepatitis isquÃ©mica
+235888006,colestasia del embarazo
+235917005,colangitis esclerosante
+235918000,obstrucciÃ³n de la vÃ­a biliar
+236016008,enterocolitis hemorrÃ¡gica aguda
+23604003,hamartoma cartilaginoso
+23615008,dermatitis espongiÃ³tica
+23620008,acantosis
+23627006,pericarditis crÃ³nica
+236393009,glomerulonefritis endocapilar
+236395002,glomerulonefritis posinfecciosa
+236403004,glomerulosclerosis segmentaria focal
+236407003,nefropatÃ­a por IgA
+236414001,glomerulonefritis membranosa - estadio II
+236415000,glomerulonefritis membranosa - estadio III
+236417008,glomerulonefritis membranosa - estadio V
+236420000,nefritis hereditaria tipo sÃ­ndrome de Alport
+236439005,enfermedad quÃ­stica del riÃ±Ã³n
+236504007,nefritis de Henoch-SchÃ¶nlein
+236505008,glomerulonefritis crioglobulinÃ©mica
+236506009,enfermedad de Goodpasture
+236522005,nefrotoxicidad crÃ³nica por ciclosporina A
+236570004,rechazo del trasplante renal
+236571000,rechazo hiperagudo del trasplante renal
+236574008,rechazo agudo del trasplante renal
+236578006,"rechazo de trasplante renal, crÃ³nico"
+236587002,glomerulopatÃ­a del trasplante
+236743008,balanitis de Zoon
+237072009,hiperplasia endometrial
+237110007,condiloma acuminado vulvar
+237249000,mola hidatÃ­dica completa
+237261008,cordÃ³n umbilical largo
+237293000,hematoma retroplacentario
+237294006,membranas y placenta retenidas
+23730008,"papiloma, (excepto papiloma de vejiga urinaria M -"
+237309005,nudo de cordÃ³n umbilical
+237361005,muerte fetal preparto
+237362003,muerte fetal intraparto
+23756001,alteraciÃ³n congÃ©nita del crecimiento
+237570007,bocio multinodular
+237777008,hiperplasia corticosuprarrenal
+238525001,fotodermatitis polimorfa
+238631008,poroqueratosis lineal
+238641006,queratosis folicular adquirida
+23870009,endometrio gestacional hipersecretor
+238702000,incontinencia pigmentaria
+238748009,hiperplasia sebÃ¡cea
+23875004,sin hallazgos patolÃ³gicos
+238828009,anetodermia
+238930007,reacciÃ³n esclerodermiforme
+238931006,celulitis eosinofÃ­lica
+238956000,calcificaciÃ³n idiopÃ¡tica cutÃ¡nea
+23896006,ambos conductos deferentes
+239891002,lupus eritematoso cutÃ¡neo subagudo
+239926000,poliarteritis nodosa cutÃ¡nea
+240059009,distrofia muscular congÃ©nita
+240095001,miopatÃ­a por almacenamiento de lÃ­pidos
+24018003,quiste entÃ©rico
+240205003,quiste sinovial
+24045002,lipoma intramuscular
+24072005,leucemia aguda
+24097009,estructura Ã³sea de la mano
+24142002,pezÃ³n
+24183004,pÃ³lipo fibrinoso
+2421006,estructura del ganglio submaxilar
+24216005,agenesia
+2424003,sarcoma de partes blandas
+24253004,lesiÃ³n intraepitelial escamosa
+2429008,Aspergillus
+24327009,estruma ovÃ¡rico
+243368001,Mycobacterium
+243579005,citomegalovirus humano
+244570000,disco intervertebral [como un todo]
+24482001,adenoma atÃ­pico
+24486003,trasplante
+24526004,enfermedad inflamatoria intestinal
+245340002,ganglio mamario interno
+245425000,regiÃ³n del colon
+24551003,anomalÃ­a arteriovenosa
+245524004,lÃ³bulo del pulmÃ³n [como un todo]
+24565001,quiste de Naboth
+246114006,deleciÃ³n genÃ©tica
+2464004,atipia citolÃ³gica moderada
+246455001,recidiva
+24700007,esclerosis mÃºltiple
+24734008,picadura de insecto
+247470007,erupciÃ³n morbiliforme
+24804006,vestigio del conducto mesonÃ©frico
+24887001,maceraciÃ³n
+24976005,prolapso uterino
+25149004,trofoblasto
+25169009,neuroma
+25173007,recidiva tumoral
+25182001,estructura de la uretra femenina
+25190001,"adenocarcinoma, tipo intestinal"
+25201003,nevo epitelial
+252319002,ensayo inmunohistoquÃ­mico
+252360009,prueba para trasplante
+252379007,estudio de perfil de marcadores celulares (procedi
+25238003,nervio craneano
+25239006,linfangiomioma
+25251000135108,"neuroblastoma, metastÃ¡sico"
+25271004,uniÃ³n cardioesofÃ¡gica
+25283002,displasia congÃ©nita
+253020008,hidradenoma cutÃ¡neo
+25308007,estructura del urÃ©ter derecho
+253098009,defecto del tubo neural
+253122002,meningocele - craneal
+253150002,heterotopÃ­a neuronal
+253192007,fibrolipoma de filamento terminal
+25322007,dilataciÃ³n
+25324008,insulinoma
+25342003,oÃ­do medio
+25370001,carcinoma hepatocelular
+253786009,vÃ³lvulo congÃ©nito
+25393007,desviaciÃ³n congÃ©nita
+254145001,displasia fibrosa
+25458004,gastritis aguda
+254662007,queratoacantoma
+254663002,queratoacantoma solitario
+254664008,queratoacantoma eruptivo
+254666005,queratosis
+254677004,quiste triquilemal
+254678009,quiste triquilemal proliferante
+254695001,tricoadenoma
+254700008,tricodiscoma
+254703005,fibroepitelioma de Pinkus
+254716005,hidrocistoma ecrino
+254717001,siringocistadenoma
+254725004,cistadenoma apocrino
+254745007,pÃ¡pula fibrosa de la nariz
+254751002,xantogranuloma eruptivo solitario
+254754005,fibroxantoma atÃ­pico de la piel
+254768003,piloleiomioma mÃºltiple
+254817005,nevo de Ota
+254818000,nevo cutÃ¡neo displÃ¡sico
+25483004,estructura del pliegue ileocecal
+254836000,linfangioma congÃ©nito
+25499005,queratosis seborreica
+255003,nÃ³dulo calcificado
+255052006,tumor maligno - primario desconocido
+25508008,intoxicaciÃ³n patolÃ³gica por drogas
+255119002,linfangitis carcinomatosa
+255469002,limitado
+25603007,fibroma osificante
+256248008,material de origen vegetal
+25631003,epitelio de transiciÃ³n de la vejiga urinaria
+256674009,grasa
+25674000,liquen escleroso y atrÃ³fico
+256906008,material hemÃ¡tico
+25694009,pÃ¡pula
+25723000,displasia
+25821008,esclerosis glomerular focal
+258333005,hueso
+258339009,suprarrenal
+258344002,pelvis
+258345001,Ã³rbita
+258414004,espÃ©cimen obtenido de tejido adiposo
+258417006,muestra de tejido Ã³seo
+25873009,Demodex
+25889007,histiocitoma fibroso (dermatofibroma)
+25910003,carcinoma papilar
+25924004,litiasis biliar con colecistitis
+25990002,pelvis renal
+259971003,perforaciÃ³n inflamatoria
+259976008,reordenamiento genÃ©tico
+259978009,reordenamiento genÃ©tico monoclonal
+26031000135102,queratoacantoma incierto
+26036001,obstrucciÃ³n
+260385009,negativo
+26103000,hidatidosis hepÃ¡tica
+26107004,sistema musculoesquelÃ©tico
+26111005,miopatÃ­a metabÃ³lica
+26138003,gliomatosis cerebral
+26140008,Ãºvula palatina
+2615004,quiste folicular de ovario (trastorno)
+26181000135104,tumor papilar agresivo incierto
+26246006,inflamaciÃ³n de cÃ©lulas plasmÃ¡ticas
+26301000135109,tumor cÃ­stico incierto
+2631000135100,"carcinoma de cÃ©lulas transicionales, micropapilar"
+26317001,Ãºlcera aguda
+26361000135108,carcinoma micropapilar invasivo
+2639009,tejido neuroendocrino
+264311001,evaluaciÃ³n de depÃ³sitos de hierro
+26435006,dermatitis aguda
+264585001,colostomÃ­a - estoma
+26496005,histiocitoma fibroso atÃ­pico
+26519002,bulbo raquÃ­deo
+26522000,rechazo hiperagudo del injerto
+26541000135104,miopericitoma incierto
+26545006,adenoma macrofolicular
+26559004,estructura del urÃ©ter izquierdo
+26571000135108,tumor fibroso solitario extrapleural incierto
+265787001,amÃ­gdala palatina [como un todo]
+26601000135103,sarcoma miofibroblÃ¡stico de bajo grado
+266474003,cÃ¡lculo en la vÃ­a biliar
+26661000135104,angiomixoma superficial
+26721000135101,tumor mixoide variante
+267252001,malformaciÃ³n del sistema nervioso central fetal
+267374005,bocio difuso tÃ³xico
+26751004,inflamaciÃ³n en estadio de organizaciÃ³n
+26759002,resto embrionario
+26810009,angioqueratoma
+26811000135102,mioepitelioma incierto
+268228006,criptorquidia bilateral
+268284006,hamartomas vasculares
+26841000135101,adenomioepitelioma maligno
+26845001,aneurisma disecante
+268585006,infarto placentario
+26859008,moco cervical
+26864007,producto de la concepciÃ³n
+268817004,muy prematuro - inferior a 1000g o menor de 28 sem
+26889001,miositis
+26893007,regiÃ³n inguinal
+26901000135105,hemangioma de cÃ©lulas fusiformes
+26929004,enfermedad de Alzheimer
+269958004,extendido cervical - negativo
+26996000,hiperqueratosis
+269964006,extendido cervical - virus papiloma
+27019000,queratitis superficial
+27051000135105,astrocitoma pilomixoide
+27058005,inflamaciÃ³n granulomatosa necrosante
+27090000,carcinoma urotelial
+2710003,fibrolipoma neural
+271558008,mononucleosis infecciosa
+271766002,fÃ­stula cutÃ¡nea
+27230006,adenoma de cÃ©lulas basales
+27232003,miometrio
+272673000,estructura Ã³sea de
+27313007,lipoma fusocelular
+27317008,transposiciÃ³n completa
+2735009,cistadenocarcinoma papilar
+2739003,endometrio
+27391005,pÃ³lipo hamartomatoso
+27398004,epiplÃ³n
+274100004,hemorragia cerebral
+27431007,cambios fibroquÃ­sticos de mama
+27441000135101,histiocitosis de cÃ©lulas de Langerghans
+274644002,"muerte sÃºbita, causa desconocida"
+2748008,mÃ©dula espinal
+274900003,tricolemoma
+274901004,pilomatricoma
+27520001,psoriasis pustulosa palmar Y/O plantar
+275403002,atrofia vellositaria
+275425008,productos retenidos despuÃ©s de aborto espontÃ¡neo
+27605001,cambios endometriales del embarazo
+2763006,comedÃ³n
+276503009,muerte perinatal y neonatal
+276695003,neumonÃ­a neonatal por aspiraciÃ³n
+27696007,nudo verdadero del cordÃ³n umbilical
+277158007,hiperplasia endometrial atÃ­pica
+27720003,dermatitis facticia
+27721004,hamartoma biliar
+27742002,asociaciÃ³n VATER
+277577000,gammapatÃ­a monoclonal de significaciÃ³n incierta
+2778004,lÃ­quido pleural
+277942005,tricoblastoma
+27849002,liposarcoma mixoide
+27872000,congelaciÃ³n del espÃ©cimen
+27876002,infartos mÃºltiples
+27881006,callo Ã³seo
+279245009,espacio del sistema ventricular encefÃ¡lico
+27925004,nÃ³dulo
+279618004,conductillo eferente de testÃ­culo
+279977003,apÃ©ndice epiploico (como un todo)
+28035005,"diente, encÃ­a y estructuras de sostÃ©n"
+28047004,carcinoma embrionario
+28054005,linfoma cutÃ¡neo
+2811000135105,"adenocarcinoma basocelular, in situ"
+2812003,cabeza femoral
+281266006,espÃ©cimen no recibido
+281268007,muestra insuficiente
+281273001,muestra inadecuada para esta prueba
+28218003,atipia severa de cÃ©lulas columnares
+28231008,vesÃ­cula biliar
+28237007,neurofibroma melanÃ³tico
+28307001,tumor de cÃ©lulas germinales
+28347008,oÃ­do externo
+28349006,exocÃ©rvix
+2841007,arteria renal
+28543008,visceromegalia
+28637003,nefropatÃ­a tubulointersticial aguda
+28655007,"liposarcoma, bien diferenciado/ tumor lipomatoso a"
+28661005,sistema cerebrovascular
+28677006,estructura del feto inviable
+28689008,nefritis intersticial
+286967008,apendicitis aguda perforada
+28726007,cÃ³rnea
+28727003,quiste odontÃ³geno
+28728008,"poliquistosis renal, tipo adulto"
+28770003,"poliquistosis renal, tipo infantil"
+28773001,trombosis de vasos del cordÃ³n umbilical
+287731003,isquemia cerebral
+28807005,crioglobulinemia secundaria
+28826002,sialolitiasis
+28899001,carcinoma escamoso
+28944009,infecciÃ³n por citomegalovirus
+28960008,arteriosclerosis
+28978003,parÃ¡lisis supranuclear progresiva
+29092000,vena
+29185008,degeneraciÃ³n grasa
+29240004,autopsia
+29359004,extendido para detecciÃ³n de eosinÃ³filos
+29422001,neumoconiosis de los trabajadores del carbÃ³n
+29445007,conjuntiva
+29483008,placa ateromatosa calcificada
+295046003,proctocolitis ulcerosa
+2953007,hiperplasia microglandular
+29565003,lÃ³bulo derecho de la glÃ¡ndula tiroides
+2962009,adenofibroma
+29633007,glucogenosis
+29696001,prolapso
+29704000,estructura del parÃ©nquima del riÃ±Ã³n
+29707007,dedo del pie
+29745008,arÃ©ola
+29771007,vestigios mesonÃ©fricos
+29836001,cadera
+2985005,"enfermedad de Paget, mamaria"
+29870000,cordÃ³n umbilical
+299025000,aborto
+299325009,feto con peso menor de 500 gramos
+30085007,neuroma interdigital (de Morton)
+301183007,endocarditis bacteriana
+30156004,carcinoma cribiforme
+301761003,biopsia sinovial artroscÃ³pica
+30188007,deficiencia de alfa-1-antitripsina
+30217000,proliferaciÃ³n
+302375005,interrupciÃ³n quirÃºrgica de embarazo
+302455000,drenaje de ascitis (procedimiento)
+302523002,costilla [como un todo]
+30285000,verruga
+30289006,adenocarcinoma endometrioide
+302914006,esÃ³fago de Barret
+30315005,intestino delgado
+303266002,aplasia de mÃ©dula Ã³sea
+303337002,estructura de la amÃ­gdala palatina y adenoides
+30383009,mesotelioma maligno bifÃ¡sico
+30389008,tejido normal
+30494009,nevo de la uniÃ³n dermoepidÃ©rmica
+30546008,carcinoma de cÃ©lulas claras
+30566004,carcinoma papilar intraductal
+3057000,nervio
+30588004,colitis isquÃ©mica
+306058006,anemia aplÃ¡sica
+306721000,estructura de huesos y/o articulaciones
+30685006,hiperplasia linfoide atÃ­pica
+30699005,paraganglioma del cuerpo carotÃ­deo
+307340003,sÃ­ndrome de monosomÃ­a 7
+30740000,conducto de la glÃ¡ndula salival menor
+30771009,pigmentaciÃ³n por metal pesado
+30807003,benigno
+308546005,disecciÃ³n de aorta
+309105004,muestra obtenida de hueso mediante biopsia
+309121009,muestra obtenida de tejido sinovial
+309162003,hallazgos histolÃ³gicos normales
+309196005,hallazgos citolÃ³gicos anormales
+309198006,hallazgos histolÃ³gicos anormales
+309239009,hallazgos citolÃ³gicos limÃ­trofes
+30924005,rabdomiosarcoma
+309307000,hallazgos citolÃ³gicos positivos
+309309002,hallazgos citolÃ³gicos negativos
+309426007,glomerulopatÃ­a diabÃ©tica
+309507001,muestra obtenida de mÃºsculo por biopsia
+309582009,ausencia de hallazgos citolÃ³gicos
+309583004,hallazgos citolÃ³gcos presentes
+30962008,leucemia mielomonocÃ­tica aguda
+3102004,oligodendroglioma anaplÃ¡sico
+310440009,citologÃ­a urinaria limÃ­trofe
+31069005,pÃ³lipo fibroepitelial
+310701003,sÃ­ndrome de Behcet
+310841002,extendido cervical - inflamaciÃ³n leve
+310842009,extendido cervical - inflamaciÃ³n moderada
+31104000,hemangioendotelioma benigno
+31113003,divertÃ­culo
+31186001,condroma-encondroma
+3120008,pleura
+312116004,infecciÃ³n bacteriana del sistema nervioso
+312280008,identificaciÃ³n de cristales
+312342009,neumonÃ­a infecciosa
+312500006,estructura de ganglio linfÃ¡tico regional
+312948004,determinaciÃ³n del cariotipo
+312991009,demencia senil tipo cuerpos de Lewy
+313017000,anhidramnios
+31323000,inmunodeficiencia combinada severa
+31384009,polimiositis
+31389004,orofaringe
+31390008,hiperplasia epitelial
+3139003,degeneraciÃ³n balonizante
+31396002,tumor carcinoide de cÃ©lulas caliciformes
+31429000,disgenesia cerebral cortical
+31435000,trompa de Falopio
+31437008,colitis plasmocÃ­tica - linfocÃ­tica
+314592008,resecciÃ³n anterior baja de recto (procedimiento)
+31467002,base del crÃ¡neo
+31470003,adenosarcoma
+314754005,ganglio mesentÃ©rico
+314987003,metÃ¡stasis de melanoma maligno de piel
+314988008,metÃ¡stasis de tumor maligno de piel
+314989000,metÃ¡stasis de tumor maligno de partes blandas
+314992001,metÃ¡stasis de tumor maligno del cuello uterino
+314993006,metÃ¡stasis de tumor maligno del Ãºtero
+314994000,metÃ¡stasis de tumor maligno de la prÃ³stata
+314995004,metÃ¡stasis de tumor maligno de la vejiga
+314996003,metÃ¡stasis de tumor maligno de riÃ±Ã³n
+314997007,metÃ¡stasis de tumor maligno del recto
+314998002,metÃ¡stasis de tumor maligno del colon
+315000005,metÃ¡stasis de tumor maligno del hÃ­gado
+315002002,metÃ¡stasis de tumor maligno del estÃ³mago
+315003007,metÃ¡stasis de tumor maligno del esÃ³fago
+315004001,metÃ¡stasis de tumor maligno de mama
+315005000,metÃ¡stasis de tumor maligno de bronquio
+315006004,metÃ¡stasis de tumor maligno de pulmÃ³n
+315007008,metÃ¡stasis de tumor maligno de glÃ¡ndula tiroides
+315008003,metÃ¡stasis de tumor maligno de la cavidad bucal
+31511007,seudoartrosis
+31541009,sarcoidosis
+31593006,lesiÃ³n mÃ­nima
+31653004,displasia fibromuscular
+31671006,pineoblastoma
+3169005,nervio raquÃ­deo
+31712002,cirrosis biliar primaria
+3172003,linfoma perifÃ©rico de linfocitos T
+31794002,paraganglioma simpÃ¡tico
+31807009,estructura embrionaria persistente
+31980008,inflamaciÃ³n necrosante
+31996006,vasculitis
+32004001,uniÃ³n ureteropÃ©lvica
+320150004,eosinofilia idiopÃ¡tica
+32048006,adenoma
+32071008,carcinoide estrumal (ovÃ¡rico)
+3218000,micosis
+32224006,necrosis por coagulaciÃ³n
+32272007,carcinoma de glÃ¡ndula sudorÃ­para
+32273002,pÃºrpura trombocitopÃ©nica idiopÃ¡tica
+32278006,riÃ±Ã³n del mieloma
+32280000,leucemia linfocÃ­tica
+32288007,quiste seroso
+32296002,papilomatosis intraductal
+32416003,hiperplasia atÃ­pica
+32434004,adenomatosis pulmonar
+32452004,virus de la Hepatitis A
+32456001,meduloblastoma desmoplÃ¡sico
+32525006,nevo lipomatoso
+32551008,cÃ¡psula articular
+32622004,colon descendente
+3265006,Candida
+32693004,desmielinizaciÃ³n
+32713005,ciego
+32764006,vena porta
+32776006,malformaciÃ³n vascular
+32844007,tumor mixto de cÃ©lulas germinales
+32849002,esÃ³fago
+32861005,eritema nudoso
+32913002,carcinoma medular
+32916005,nefrosclerosis
+32968003,carcinoma inflamatorio
+32980006,mÃ©dula Ã³sea del esternÃ³n
+33059009,tricofoliculoma
+3310005,granuloma de la piel por cuerpo extraÃ±o
+33170000,adenoma mucinoso
+33176006,hemangioendotelioma maligno
+33180001,glÃ¡ndula paratiroides superior derecha
+33288004,displasia epitelial leve
+33359002,degeneraciÃ³n
+33377007,hemangioma cavernoso
+3341006,estructura del pulmÃ³n derecho
+33437000,mesocolon
+33548005,antracosilicosis
+33552005,anomalÃ­a placentaria
+33593002,degeneraciÃ³n de la pared vascular
+33655002,cistitis crÃ³nica
+33659008,cicatriz queloide de la piel
+33688009,colestasis
+33719002,nÃ³dulo reumatoide subcutÃ¡neo
+3380003,lesiÃ³n traumÃ¡tica superficial
+33851008,necrosis subaguda
+33889003,hiperplasia lobulillar atÃ­pica
+339008,ampolla
+3391005,negativo para cÃ©lulas malignas
+33929001,hemangioma epitelioide
+33940009,necrosis caseosa
+34000006,enfermedad de Crohn
+34014006,enfermedad infecciosa viral
+34129005,pericondritis del pabellÃ³n de la oreja
+34202007,vÃ¡lvula aÃ³rtica
+34287003,histiocitosis sinusal con linfadenopatÃ­a masiva
+344001,tobillo
+34402009,recto
+3441000135103,"adenocarcinoma tubular, in situ"
+34411009,estructura del ligamento ancho del Ãºtero
+34419006,alteraciÃ³n de la decidua
+34429004,lÃ­quido pericÃ¡rdico
+34516001,Ã­leon
+34603009,adenocarcinoma basocelular
+34630004,pitiriasis
+34636005,regeneraciÃ³n
+34706006,Plasmodium
+34707002,vÃ­a biliar
+34720004,endometrio menstrual
+34801009,embarazo ectÃ³pico
+34823008,necrosis tumoral
+34936007,dermatitis crÃ³nica
+34941004,mixoma odontÃ³geno
+3501000135102,"adenocarcinoma del conducto anal, in situ"
+35039007,Ãºtero
+35054001,mÃºsculo papilar
+35073002,seudotumor inflamatorio
+35100001,timpanoesclerosis que compromete a la membrana tim
+35232005,carcinoma ductal y lobulillar infiltrante
+35262004,gliosarcoma
+35287006,sarcoma mieloide
+3531000135106,"adenocarcinoma en poliposis adenomatosa del colon,"
+353295004,enfermedad de Graves
+35331000,sustancia tÃ³xica
+35366003,epiplÃ³n mayor
+35455006,necrosis tubular aguda
+35458008,Anisakis
+35532006,vena cava
+35546006,glomerulonefritis proliferativa mesangial
+35562000,macroglobulinemia de WaldenstrÃ¶m
+35566002,hematoma
+35696001,infarto roto
+35701008,meningioma hemangioblÃ¡stico
+3572006,estructura del cuerpo vertebral
+35872008,hiperplasia secundaria
+35917007,adenocarcinoma
+35933005,laceraciÃ³n
+359580009,gliosis fibrilar
+359804008,gastroenteritis eosinofÃ­lica
+35992002,alteraciÃ³n predecidual
+36024000,gangrena
+360375007,gastritis linfocÃ­tica
+36060005,hemangiopericitoma
+36118008,neumotÃ³rax
+361670003,amÃ­gdalas y adenoides
+361702001,pelo
+36171008,glomerulonefritis
+361791000,cabeza del fÃ©mur [como un todo]
+36191001,perforaciÃ³n
+36195005,hiperplasia nodular
+362143006,pÃ­loro
+362152002,mucosa ileal [como un todo]
+362163004,colon transverso [como un todo]
+362256006,epitelio endocervical [como un todo]
+362842004,decidua [como un todo]
+36310008,adenocarcinoma alveolar
+363130003,tejido conjuntivo fibroso
+36319009,poliomavirus JC
+363538002,estructura de la narina
+36360002,estructura del piso de la boca
+363639001,neoplasia de cÃ©lulas de Hurthle
+363641000,lesiÃ³n quÃ­stica - no diagnÃ³stica
+363654007,estructura de Ã³rbita propiamente dicha
+363681007,embarazo con aborto como desenlace
+363778006,determinaciÃ³n del fenotipo
+363779003,determinaciÃ³n del genotipo
+365692006,presencia de elementos micÃ³ticos - hallazgo
+36585007,linfadenitis dermatopÃ¡tica
+36689008,pielonefritis aguda
+36715001,eritema polimorfo
+36721002,cistoadenoma papilar mucinoso
+36741007,seminoma
+367611001,estructura del fÃ³rnix de la vagina
+367620005,estructura de feto menor de 500 g
+367643001,quiste
+367644007,quiste simple
+367645008,quiste de retenciÃ³n
+367647000,cambio fibroquÃ­stico
+367648005,cambio fibroquÃ­stico no proliferativo
+36765005,arteria subclavia
+3679006,cambio poliquÃ­stico
+36948007,fascitis
+36971009,sinusitis
+36973007,endocÃ©rvix
+370049004,ausencia de invasiÃ³n tumoral
+370078003,displasia multifocal
+3704008,glomerulonefritis proliferativa difusa endocapilar
+37042000,psoriasis guttata
+37058002,granuloma de cÃ©lulas gigantes por cuerpo extraÃ±o
+370610003,granuloma eosinÃ³filo no neoplÃ¡sico
+37095002,lipomatosis
+371023001,comunicaciÃ³n congÃ©nita anormal
+371374003,productos de la concepciÃ³n retenidos
+37138001,melanoma de cÃ©lulas epitelioides
+371488000,compromiso tumoral del margen
+37159008,hiperplasia glandular y muscular
+3716002,bocio
+37206003,sarcoma sinovial monofÃ¡sico fusocelular
+372152003,"sarcoma, metastÃ¡sico"
+372158004,"melanoma maligno, metastÃ¡sico"
+372243000,parte de la vulva
+372287009,invasiÃ³n tumoral vascular presente
+3723001,artritis
+37258009,cementoma
+37266000,endometrio secretor
+37279009,tumor amiloide
+37302003,adenoma pigmentado de la corteza suprarrenal
+37304002,carcinoma basoescamoso
+373526007,agente citotÃ³xico
+373601005,queratosis liquenoide crÃ³nica
+37367006,anomalÃ­a del par de cromosomas 7
+373875003,cambios celulares compatibles con herpes simple
+373880007,espÃ©cimen rechazado / no procesado
+373887005,negativo para lesiÃ³n intraepitelial o cÃ¡ncer
+37471005,alveolitis alÃ©rgica extrÃ­nseca
+3755001,pitiriasis rubra pilaris
+37719003,milio
+37763007,parÃ¡sito
+37782003,daÃ±o
+37810007,leucemia mieloide
+37871000,hepatitis aguda
+37949006,endocardio
+38102005,colecistectomÃ­a
+38109001,metaplasia Ã³sea
+38146002,hipoplasia congÃ©nita
+38199008,diente
+38254008,mÃ©dula suprarrenal
+3833004,tumor odontÃ³geno
+38431002,meningioma psamomatoso
+38444007,hiperplasia de vasos sanguÃ­neos
+38481006,nefropatÃ­a hipertensiva
+38493002,inflamaciÃ³n fibrogranulomatosa
+385294005,estructura de glÃ¡ndula salival
+385297003,deformidad congÃ©nita
+38542009,glomeruloesclerosis nodular
+38549000,carcinoma indiferenciado
+385504003,degeneraciÃ³n eosinofÃ­lica
+38594006,estructura de la pelvis renal izquierda
+3860006,hÃ­gado trasplantado
+386103008,litiasis renal (sustancia)
+386152007,hidrocele
+38713004,astrocitoma
+38716007,ateroesclerosis
+387381009,metotrexato
+3875003,tofo
+387732009,distrofia muscular de Becker (trastorno)
+387736007,PAAF de mama
+38804009,sÃ­ndrome de Turner
+38837006,porencefalia adquirida
+38848004,duodeno
+38864007,perineo
+38898003,pielonefritis xantogranulomatosa
+388984008,fibroblastoma desmoplÃ¡sico
+388987001,adenomioma polipoide atÃ­pico
+38907003,varicela
+389086002,hipoxia
+3891000135109,"adenocarcinoma bronquioloalveolar, in situ"
+38911009,anemia hemolÃ­tica hereditaria
+38969003,melanosis precancerosa
+3898006,tumor benigno
+39000009,angiosarcoma
+39011001,hemosiderosis
+39056008,carcinoma papilar de cÃ©lulas escamosas
+39057004,vÃ¡lvula pulmonar
+39086001,"enfermedad de Hodgkin, tipo esclerosis nodular, fa"
+391147004,prueba positiva para papilomavirus humano
+391148009,prueba negativa para HPV
+39143003,mixoma
+3921000135103,"adenocarcinoma alveolar, in situ"
+39352004,articulaciÃ³n
+39462005,quiste del conducto tirogloso
+39477002,materia fecal
+39499005,arterias del tÃ³rax Y/O del abdomen
+3951002,proctitis
+395157005,estudios genÃ©tico
+395529007,bajo grado (bien a moderadamente diferenciado)
+395530002,alto grado (escasamente diferenciado a indiferenci
+39553005,fibroma condromixoide
+39607008,pulmÃ³n
+396223002,endometriosis externa
+396224008,endometriosis
+396227001,queratodermia palmoplantar adquirida
+396230008,dermatomiositis
+396275006,artrosis
+396331005,enfermedad celÃ­aca
+396337009,gastritis aguda y crÃ³nica
+396339007,trombo
+396343006,funisitis
+396351009,defecto congÃ©nito del tabique
+396780003,quimioterapia Y/O radioterapia previa a la linfade
+397353001,papulosis linfomatoide
+397683000,enterocolitis seudomembranosa
+397729009,enterocolitis necrosante perinatal
+397758007,necrosis avascular Ã³sea
+397810006,piosalpinge
+39781001,tumor neuroectodÃ©rmico primitivo/PNET
+39804004,productos anormales de la concepciÃ³n
+398254007,preeclampsia
+398318005,gangrena de Fournier
+398744007,lentigo
+398900000,lentigo simple
+398909004,rosÃ¡cea
+39896009,(M)melanoma maligno en regresiÃ³n
+399187006,hemocromatosis
+399291005,divertÃ­culo de Zenker
+39937001,piel
+399379004,gastropatÃ­a reactiva
+399417005,tumor epitelial mixto de malignidad limÃ­trofe
+399468008,pÃ³lipo glandular fÃºndico solitario
+399497006,hiperplasia compleja endometrial atÃ­pica
+399506006,tumor multifocal
+399579000,invasiÃ³n vascular de tumor presente
+399591009,cambio morfolÃ³gico relacionado con el tratamiento
+399914006,eritema anular centrÃ­fugo
+399973007,hemangioma congÃ©nito no involutivo
+399979006,atrofodermia
+399989005,ectasia venosa (anomalÃ­a morfolÃ³gica)
+399994005,fibromatosis desmoide
+400016000,malformaciÃ³n linfÃ¡tica congÃ©nita
+400048001,excoriaciÃ³n (anomalÃ­a morfolÃ³gica)
+400080004,poroqueratosis
+400088006,alopecia cicatrizal
+40009002,craneofaringioma
+400097005,uÃ±a encarnada
+400109004,hemangioma congÃ©nito
+400129003,fibromatosis extrabdominal
+400138001,fascitis nodular
+400151006,nevo melanocÃ­tico congÃ©nito
+400177003,neoplasia y/o hamartoma
+40055000,sinusitis crÃ³nica
+40070004,infecciÃ³n por molusco contagioso
+40122008,neumoconiosis
+40123003,rabdomioma fetal
+40133006,estructura del cuerpo del pÃ¡ncreas
+40146001,corteza cerebral
+40168006,virus herpes humano tipo 4
+40225001,linfangioma quÃ­stico
+402624000,lentiginosis
+402633003,melanoniquia
+402656007,vasculitis urticaria
+402682003,elastosis dÃ©rmica
+402699002,condrodermatitis nodular
+402870005,proliferaciÃ³n de tejido fibroso reactivo
+40293003,adenomioma
+403179001,tatuaje accidental y/o traumÃ¡tico
+403536009,mÃ¡cula melanÃ³tica
+403538005,lentiginosis nevoide
+403541001,nevo acrÃ³mico
+403928006,triquilemoma desmoplÃ¡sico
+403933005,sebaceoma
+403939009,carcinoma ductal ecrino de piel
+403987004,fibroma de la nuca
+403993007,colagenoma estoriforme
+403995000,dermatomiofibroma
+404012007,"fibroxantoma atÃ­pico, tipo fusocelular"
+404018006,neuroma cutÃ¡neo
+404020009,neuroma de corpÃºsculo de Pacini digital
+40411000,"linfoma folicular, grado 3"
+40442005,rechazo celular agudo del injerto
+404500000,levadura con seudohifas - hallazgo
+404507002,hallazgo relacionado con componentes de hifas
+40487009,granuloma de colesterol
+40488004,sÃ­ndrome de Fanconi
+405286004,endometrio proliferativo alterado
+40560008,Actinomyces
+405719001,Ãºlcera crÃ³nica
+405813007,sitio del procedimiento - directo
+405819006,inflamaciÃ³n linfoplasmocitaria
+405825005,prueba genÃ©tica molecular
+406102004,displasia con neoplasia
+406139003,cadÃ¡ver (estructura corporal)
+406586005,infecciÃ³n del SNC por virus del herpes
+40689003,testÃ­culo
+4071000135102,"adenocarcinoma papilar, in situ"
+40724001,plexo venoso hemorroidal
+40733004,enfermedad infecciosa
+40740003,gÃ©nero Trypanosoma
+407444007,Cytomegalovirus
+40745008,estructura de glÃ¡ndula fÃºndica gÃ¡strica
+4079000,carcinoma mucoepidermoide
+408335007,hepatitis autoinmunitaria
+40941005,glÃ¡ndula paratiroides superior izquierda
+409589004,sarna de la piel
+409614007,lÃ­quido peritoneal (sustancia)
+409615008,lÃ­quido ascÃ­tico
+410039003,micetoma
+41034006,inflamaciÃ³n supurativa
+41040004,sÃ­ndrome de Down
+41052006,estructura del cartÃ­lago articular
+410812005,enfermedad de Dupuytren
+41116009,infecciÃ³n por espiroquetas
+41146007,bacteria
+41183007,mesotelioma benigno
+4120002,bronquiolitis
+41216001,prÃ³stata
+4125007,quiste de bolsa serosa
+41252002,neurofibroma plexiforme
+41309000,hepatopatÃ­a alcohÃ³lica
+41329004,pÃ³lipo
+41353005,quiste neuroentÃ©rico
+413844008,isquemia miocÃ¡rdica crÃ³nica
+414256007,Pneumocystis jiroveci presente
+414341000,arteritis de cÃ©lulas gigantes
+414403008,hernia
+414545008,cardiopatÃ­a isquÃ©mica
+4146003,arteria de extremidad
+414667000,mielomeningocele
+414794006,trastorno mieloproliferativo
+414795007,isquemia miocÃ¡rdica
+414850009,neutrofilia
+415105001,desprendimiento placentario
+41529000,"linfoma de Hodgkin, celularidad mixta"
+41556003,granulomatosis linfoide
+415582006,estenosis
+416010008,hipospadias
+416053008,tumor positivo a estrÃ³genos
+41607009,carcinoma de cÃ©lulas renales
+41614006,anemia hipoplÃ¡sica
+416189003,exostosis
+416286003,ectopia congÃ©nita
+416377005,angioma plano
+416402001,enfermedad trofoblÃ¡stica gestacional
+416635001,sitio placentario exagerado
+416675009,forÃºnculo
+416836002,nÃ³dulo del sitio placentario
+416916004,neumonitis lipoidea
+41695006,cuero cabelludo
+41699000,derrame
+417746004,lesiÃ³n traumÃ¡tica
+41796003,anastomosis
+41801008,arteria coronaria
+41841004,anemia sideroblÃ¡stica
+418560003,ausencia
+418630001,quiste queratinizante
+41867009,interrupciÃ³n total de la espermatogenia
+41882004,epitelio de trompa uterina
+41889008,hepatitis crÃ³nica persistente
+41890004,liquen nÃ­tido
+418930003,quiste de inclusiÃ³n epidÃ©rmico
+419093005,quiste triquilÃ©mico
+41919003,carcinoma secretor de la mama
+419366003,quiste de inclusiÃ³n epitelial
+419670003,quiste epidermoide
+420054005,cirrosis alcohÃ³lica
+42091004,hipertrofia de la fibra muscular
+42142007,exudado
+42194009,"tumor de Brenner, maligno"
+42218003,hiperplasia melanocÃ­tica
+422543003,estructura de la fosa axilar
+42278009,conducto tirogloso
+423044005,Molluscipoxvirus
+424470006,Adenoviridae
+42453007,granuloma miliar
+42575006,silla turca
+42603006,hipoplasia bilateral
+426101004,humor vÃ­treo
+426329006,hibridaciÃ³n in situ fluorescente (FISH)
+42685002,adherencia
+42695009,tÃ¡lamo
+42717009,teratoma benigno
+427605002,virus herpes humano 8
+42859004,membrana timpÃ¡nica
+42982001,sialoadenitis
+429998004,demencia vascular
+430250001,espÃ©cimen obtenido de peritoneo
+430297000,material citolÃ³gico obtenido de sitio corporal no
+430312009,material citolÃ³gico obtenido de lÃ­quido sinovial
+430318008,material citolÃ³gico obtenido de orina
+430387006,triple toma cervicovaginal
+430408004,material citolÃ³gico obtenido de lÃ­quido pleural
+43064006,hidronefrosis
+43144004,quiste de mandÃ­bula
+43174007,estructura gonadal
+43185009,displasia leve
+431898009,lÃ­quido articular (sustancia)
+43233001,adenocarcinoma en pÃ³lipo adenomatoso
+432504007,infarto cerebral
+43327007,acantÃ³lisis
+4335006,maxilar superior
+43618000,infarto focal
+43620002,atipia inflamatoria leve
+4369007,mucosa del intestino delgado
+43756009,ruptura traumÃ¡tica del bazo
+43846000,esclerosis
+43917008,granuloma de cÃ©lulas gigantes
+43961000,hiperplasia linfoide
+43982006,degeneraciÃ³n solar
+43985008,"linfoma de Hodgkin, esclerosis nodular, grado 2"
+4399003,pancreatitis hemorrÃ¡gica aguda
+44015005,restos necrÃ³ticos
+440214006,deformidad por banda amniÃ³tica
+44085002,atipia que genera sospechas de malignidad
+44132006,absceso
+44155009,pilomatrixoma
+441815006,glomerulonefritis proliferativa
+44247006,feto prematuro
+44253006,miopatÃ­a nutricional
+44256003,eccema crÃ³nico
+44300000,columna vertebral
+443157008,adenoma serrado sÃ©sil
+44328006,granulomatosis
+443335006,categorÃ­a pN0(i-)
+443357004,categorÃ­a pT1a
+44342003,"papiloma de cÃ©lulas transicionales, benigno"
+443486002,categorÃ­a pN0(i+)
+443505003,categorÃ­a pT4d
+443506002,categorÃ­a pT1b
+443600004,categorÃ­a pT1mic
+443604008,categorÃ­a pT4a
+443642002,categorÃ­a pT1c
+443716008,categorÃ­a pN1a
+443736009,categorÃ­a pT4b
+443812002,categorÃ­a pT2a
+443824009,categorÃ­a pN1mi
+443866005,categorÃ­a pN3a
+443867001,categorÃ­a pN2a
+443875007,categorÃ­a pN0(mol+)
+443963003,categorÃ­a pN0(mol-)
+44462005,osteÃ­tis
+44524009,mesenquimoma
+44529004,glioblastoma de cÃ©lulas gigantes
+44551007,osificaciÃ³n de mÃºsculo
+44567001,trÃ¡quea
+44598004,leiomioma
+446023005,tumor triquilemal proliferativo
+44617003,vestigio del conducto paramesonÃ©frico
+446252004,glomeruloesclerosis difusa
+44653001,erisipela
+446581002,hamartoma quÃ­stico foliculosebÃ¡ceo
+446832006,quiste benigno de ovario
+44698007,efecto de cauterizaciÃ³n
+447084007,nÃ³dulo displÃ¡sico de alto grado
+447136001,granuloma necrobiÃ³tico
+447206002,nÃ³dulo displÃ¡sico de bajo grado
+447207006,hamartoma angiomiomatoso
+447420007,pÃ³lipo de glÃ¡ndulas fÃºndicas
+44769000,coriocarcinoma
+44782008,embarazo molar
+44785005,glomerulopatÃ­a con cambios mÃ­nimos
+44882003,balanitis
+449854009,pÃ³lipo serrado
+44995007,atipia severa de cÃ©lulas glandulares
+45048000,cuello
+45053005,tiroiditis crÃ³nica
+450595003,neoplasia intraepitelial escamosa de bajo grado
+45083001,papiloma urotelial
+450890000,neoplasia intraepitelial glandular de bajo grado
+450892008,neoplasia pancreatobiliar papilar no invasiva con
+450893003,neoplasia pancreatobiliar papilar no invasiva con
+450894009,carcinoma de tipo pancreatobiliar
+450895005,carcinoma micropapilar
+450896006,neoplasia mucinosa apendicular de bajo grado
+450897002,carcinoma mixto acinar-ductal
+450899004,tumor papilar de la regiÃ³n pineal
+450900009,glioma angiocÃ©ntrico
+450901008,pituicitoma
+450902001,tumor papilar glioneuronal
+450906003,enfermedad linfoproliferativa de la infancia asoci
+450909005,linfoma plasmablÃ¡stico
+450916006,leucemia aguda con fenotipo mixto mieloide y de li
+450917002,leucemia aguda de fenotipo mixto T/mieloide
+450929006,leucemia mieloide aguda con inv(3)(q21q26.2) o t(3
+450940003,neoplasia mieloide y linfoide con reordenamiento e
+450941004,neoplasias mieloides con reordenamiento en PDGFRA
+450942006,neoplasias mieloides y linfoides con anormalidades
+450943001,"trastorno linfoproliferativo postrasplante, no cla"
+450946009,neutropenia refractaria
+450947000,trombocitopenia refractaria
+450948005,adenocarcinoma serrado
+450949002,leucemia/linfoma linfoblÃ¡stica de cÃ©lulas B
+450958009,"linfoma maligno, difuso, de linfocitos B grandes,"
+450959001,linfoma de linfocitos B grandes rico en linfocitos
+45170000,encefalitis
+45187003,fibromatosis abdominal
+45203005,dermatitis actÃ­nica
+45206002,nariz
+4527007,estructura articular del miembro inferior
+45289007,glÃ¡ndula parÃ³tida
+45292006,vulva
+4532008,inflamaciÃ³n aguda
+45410002,carcinoma de cÃ©lulas acinares
+45486003,aplasia
+45490001,"carcinoma de cÃ©lulas escamosas, no queratinizante"
+4553004,subependimoma
+45552005,estadio pN1
+45559001,fibrosis focal
+4556007,gastritis
+45572000,"linfoma de Hodgkin, esclerosis nodular, grado 1"
+45647009,granuloma
+45682005,parametrio
+45710003,esputo
+45793000,glÃ¡ndula pineal
+45816000,pielonefritis
+45881000,carcinoma simple
+4590003,adenocarcinoma metastÃ¡sico
+4596009,laringe
+46014006,callo de dedo de pie
+46030003,vÃ¡lvula tricÃºspide
+46105003,cuerda vocal
+46199002,triquilemoma
+46212000,fibroadenoma juvenil
+46286007,vasculitis linfocÃ­tica de la piel
+4631006,carcinoma tubular
+4637005,colestasis intrahepÃ¡tica
+46371004,endometrio proliferativo
+46503001,resultado negativo para recidiva tumoral
+46585005,tumor de cÃ©lulas de la granulosa
+46701001,miocarditis aguda
+46720004,lipoma
+46732000,"linfoma maligno, linfocitos B grandes, difuso"
+46737006,anemia normocÃ­tica normocrÃ³mica
+46795000,queilitis actÃ­nica
+4686007,ampolla por degeneraciÃ³n de cÃ©lulas basales
+46862004,regiÃ³n glÃºtea
+46924001,artefacto por aglutinaciÃ³n
+46983009,pÃ³lipo de colesterol
+47002008,pÃºstula
+47109002,estructura de ganglio linfÃ¡tico del tÃ³rax
+47145004,estructura del tejido perirrenal
+4720007,distrofia
+47284001,tumor desmoide (fibromatosis agresiva)
+47351003,infiltraciÃ³n
+47382004,dermatofitosis
+47393002,fisura
+47396005,hipertrofia seudolipomatosa
+47488001,adenoma papilar intraquÃ­stico
+47538007,estructura del cuerpo vÃ­treo
+4754008,ginecomastia
+47598005,pinealoma
+47620003,cistadenoma
+47623001,tumor benigno de partes blandas
+47639008,quiste pilonidal
+47650006,reacciÃ³n de injerto versus huÃ©sped
+47669001,hemangiomatosis
+4776004,liquen plano
+4797003,adenocarcinoma papilar
+47990007,"arteria de la cabeza, el cuello Y/O el cerebro"
+48010006,melanosis
+48077000,estructura del maxilar inferior
+48087001,linfangiectasia
+48099008,poliploidÃ­a
+48218007,papiloma verrugoso
+48277006,impÃ©tigo
+48287005,complicaciÃ³n del cordÃ³n umbilical
+4830009,hiperpigmentaciÃ³n
+48319001,colesterolosis
+48333001,lesiÃ³n traumÃ¡tica por quemadura
+48345005,vena cava superior
+48391002,granuloma calcificado
+48430004,mola hidatiforme
+48434008,ateroma
+48446007,vestÃ­bulo nasal
+48477009,labio
+4851000135100,"carcinoma papilar in situ, tipo folicular"
+4857006,secuestro
+48611009,enfermedad de Darier (trastorno)
+48641000135101,categorÃ­a pN0 (ganglio centinela)
+48661000,peritonitis
+48681000135107,categorÃ­a pN1 (ganglio centinela)
+48713002,nefropatÃ­a amiloide
+48721000135102,categorÃ­a pN0(i-) (ganglio centinela)
+48761000135108,categorÃ­a pN0(i+) (ganglio centinela)
+48800003,estructura del lÃ³bulo de la oreja
+48801000135100,categorÃ­a pN0(mol-) (ganglio centinela)
+48841000135102,categorÃ­a pN0(mol+) (ganglio centinela)
+48883003,espÃ©cimen satisfactorio para diagnÃ³stico
+48897006,leiomioma atÃ­pico
+49049000,enfermedad de Parkinson
+49076000,estructura de la articulaciÃ³n de la rodilla
+49081000135109,categorÃ­a ypT0
+49084001,dermatitis por radiaciÃ³n
+49158009,enfisema
+49161000135101,categorÃ­a ypTis
+49182004,estadio pN3
+4919007,hernia congÃ©nita
+49241000135105,categorÃ­a ypT1a
+49263001,espermatocele
+49333008,feto inmaduro
+4935000,adenocarcinoma in situ en adenoma velloso
+49361000135104,categorÃ­a ypT1b
+49401003,procedimiento de aspiraciÃ³n de la mÃ©dula Ã³sea
+49409001,nevo compuesto
+4941000135105,"carcinoma papilar in situ, encapsulado"
+49417009,cuerno cutÃ¡neo
+49420001,pÃ©nfigo vulgar
+49428008,elastosis perforante serpiginosa
+49430005,liposarcoma
+49460000,paladar blando
+49481000135103,categorÃ­a ypT1c
+49494003,glÃ¡ndula suprarrenal ectÃ³pica
+4950009,sÃ­ndrome de SÃ©zary
+49521000135103,categorÃ­a ypT1mic
+49557009,protuberancia
+49561000135109,categorÃ­a ypT2
+49596003,Ã³rgano digestivo
+4971000135101,"carcinoma papilar in situ, cÃ©lulas columnares"
+49721000135106,categorÃ­a ypT3
+49769003,reacciÃ³n seudodecidua
+4977000,espiradenoma ecrino
+49782006,Mucor
+49872002,virus
+49937004,sarcoma de Kaposi
+49957000,cordÃ³n espermÃ¡tico
+50007008,cordoma
+50018008,arteria coronaria izquierda
+5014008,tumor benigno de cÃ©lulas de Leydig
+50150000,mastocitosis maligna
+50241000135103,categorÃ­a ypN0
+50281000135109,categorÃ­a ypN0(i-)
+50281001,molde endometrial
+50292000,conducto parotÃ­deo
+50321000135103,categorÃ­a ypN0(i+)
+50361000135109,categorÃ­a ypN0(mol-)
+50401000135102,categorÃ­a ypN0(mol+)
+50403003,estructura de la corteza del riÃ±Ã³n
+50408007,arteria pulmonar izquierda
+50441000135104,categorÃ­a ypN1
+50481000135105,categorÃ­a ypN1a
+5050001,angioma senil
+5052009,carcinoma de cÃ©lulas de Merkel
+50536004,arteria umbilical
+50540008,esteatonecrosis inflamatoria
+50563003,dermatitis seborreica
+50581000,sÃ­ndrome de Goodpasture
+50584008,enfermedad de Fordyce
+50601000135104,categorÃ­a ypN1mi
+50641000135101,categorÃ­a ypN2
+50673007,atipia citolÃ³gica
+50681000135107,categorÃ­a ypN2a
+50690001,invaginaciÃ³n congÃ©nita
+50707001,malacoplaquia
+50715003,eritroblastopenia
+50782009,nÃ³dulo reumatoideo
+50801000135100,categorÃ­a ypN3
+50841000135102,categorÃ­a ypN3a
+50894008,"papiloma transicional, invertido, benigno"
+50916005,adenosis fibrosante
+50960005,hemorragia
+50978000,leucoplaquia
+51071000,anemia hemolÃ­tica microangiopÃ¡tica
+51083003,pigmentaciÃ³n
+51092000,leucemia linfocÃ­tica crÃ³nica
+511008,meningioma fibroblÃ¡stico
+51114001,arteria
+51185008,tÃ³rax
+51206004,atipia citolÃ³gica leve
+51241000135106,inestabilidad de microsatÃ©lites: estable
+51271000135102,inestabilidad de micro satÃ©lites: inestable
+51282000,estructura Ã³sea de la columna vertebral
+51291001,resultado negativo para presencia de tumor residua
+51299004,estructura Ã³sea de la clavÃ­cula
+51342009,colon derecho
+51345006,glomus carotÃ­deo
+51391000135109,metÃ¡stasis de tumor maligno de ovario
+51398009,hamartoma
+51451000135108,metÃ¡stasis de tumor maligno de faringe
+5151000135109,"carcinoma endometrioide, in situ"
+51541000135109,metÃ¡stasis de tumor maligno de testÃ­culo
+51549004,leiomiosarcoma
+51571000135100,metÃ¡stasis de tumor maligno de pene
+51608009,cistadenoma seroso
+51611005,urticaria crÃ³nica
+51615001,fibrosis pulmonar
+51617009,adenocarcinoma preinvasor en adenoma tubulovelloso
+51631000135101,metÃ¡stasis de tumor maligno de vulva
+51642000,adenocarcinoma in situ
+51691000135100,estomatitis de interfaz
+51697005,hamartoma cutÃ¡neo
+51711001,fÃ­stula adquirida
+51747000,paraganglioma extradrenal
+51751000135104,lesiÃ³n de cÃ©lulas columnares sin atipia
+51757004,melanoma desmoplÃ¡sico maligno
+51781000135108,hiperplasia pseudoangiomatoide del estroma mamario
+51793002,mola hidatiforme parcial
+5181000135100,"adenofibroma endometrioide, in situ"
+51811000135106,ampliaciÃ³n de mÃ¡rgenes quirÃºrgicos
+51836001,neurotecoma
+51936002,depÃ³sito de material extraÃ±o
+52021000135104,glomerulonefritis inmunotactoide
+52042003,glomerulonefritis asociada con lupus eritematoso s
+52082005,ligamento
+52089001,arteritis
+52178006,carcinoma y colangiocarcinoma hepatocelular combin
+52205002,paraganglioma parasimpÃ¡tico
+52220008,leucemia megacarioblÃ¡stica aguda
+52230004,dermatitis psoriasiforme
+52248008,"enfermedad de Hodgkin, tipo esclerosis nodular"
+52276000,metallosis
+52298009,nevo sebÃ¡ceo de Jadassohn
+52299001,osteocondroma
+52316006,necrosis fibrinoide
+52393002,cavidad endometrial
+52399003,fibroma fascial
+5244003,papiloma intraductal
+52453001,coÃ¡gulo de fibrina
+52457000,ileÃ­tis
+52486002,fascitis necrosante
+52490000,tecoma
+52511000135100,espÃ©cimen obtenido de mama mediante PAAF
+5257006,carcinoma folicular
+52641009,linfocito atÃ­pico
+52674009,isquemia
+52731004,estructura de la cavidad abdominal
+52739002,necrosis focal
+52741000135106,lesiÃ³n papilar
+52756005,pÃ³lipo nasal
+52771000135102,extendido citolÃ³gico hemÃ¡tico
+52831000135108,extendido citolÃ³gico no valorable
+52921000135103,proliferaciÃ³n folicular indeterminada.
+52951000135106,cariotipo complejo
+52996001,atrofia neuropÃ¡tica
+53085002,ventrÃ­culo derecho
+53091000135106,biopsia peroperatoria
+53120007,extremidad superior
+53165003,anemia megaloblÃ¡stica
+53211000135109,citologÃ­a lÃ­quida
+53271000135101,citometrÃ­a
+53301000135103,hibridaciÃ³n
+53342003,cavidad nasal
+53350007,prÃ³tesis
+53381003,atipia citolÃ³gica severa
+53391000135108,inmunohistoquÃ­mica (3 marcadores)
+53421000135104,inmunohistoquÃ­mica (9 marcadores)
+53451000135107,autopsia adulto
+53461003,tamaÃ±o normal
+53491000135101,autopsia fetal
+53505006,ano
+53530009,carcinoma urotelial in situ
+53531000135101,autopsia perinatal
+5356000,papulosis bowenoide
+53571000135104,PAAF
+53583001,Schistosoma
+53597009,dermatitis fototÃ³xica
+53603007,vena pulmonar
+53611000135106,PAAF por ecoendoscopia
+53638009,aborto terapÃ©utico
+53651000135105,HPV (alto riesgo)
+53654007,fibrosarcoma
+53691000135104,HPV (bajo riesgo)
+53767003,biopsia endoscÃ³pica
+53773002,mucocele del apÃ©ndice
+53786006,categorÃ­a pT1
+53801007,ganglioneuroma
+53843000,fondo de saco de Douglas
+53880006,hemangiopericitoma benigno
+53891004,liquen simple crÃ³nico
+5391000135100,"hidroadenoma nodular, in situ"
+53912006,estructura de las fosas nasales
+53932007,cocobacilo gramnegativo
+54019009,glÃ¡ndula submaxilar
+54066008,faringe
+54087003,tricoleucemia
+54124005,hemangioendotelioma epitelioide maligno
+54214006,espacio subdural
+54249004,hemangioma intramuscular
+54268001,estructura de ganglio linfÃ¡tico de la pelvis
+54411001,sÃ­ndrome de Peutz - Jeghers
+54443001,mesotelioma fibroso maligno
+54444007,estructura de la pelvis renal derecha
+54597004,colitis crÃ³nica
+54666007,enfermedad de Paget y carcinoma intraductal de la
+54687002,embolia arterial
+54725001,metaplasia epitelial
+54727009,inflamaciÃ³n linfocÃ­tica crÃ³nica
+54734006,carcinoma sebÃ¡ceo
+54907003,lÃ³bulo derecho de la prÃ³stata [como un todo]
+54917008,obstrucciÃ³n crÃ³nica
+54944003,seno craneal
+55006001,nefropatÃ­a por cadenas livianas
+55020008,"linfoma folicular, grado 2"
+55021007,adenoma folicular
+55081009,enfermedad linfoproliferativa de linfocitos T - ga
+55150002,linfoma folicular
+55199003,hipoplasia
+55214000,bronquiolo
+55237006,displasia grave
+55301000135102,painted fluorescencia de hibridaciÃ³n in situ
+55320002,melanoma extensivo superficial
+55333008,osteoblastoma
+55341000135104,"anÃ¡lisis multicolor cromosÃ³mico, FISH"
+55353007,astrocitoma anaplÃ¡sico
+55464009,lupus eritematoso sistÃ©mico
+55465005,atipia de cÃ©lulas cilÃ­ndricas
+55470003,infarto agudo
+55519009,hiperpigmentaciÃ³n posinflamatoria
+55541000135107,resultado de FISH utilizando una sonda de enumerac
+55572008,"colon descendente y colon sigmoide, SC"
+55584005,Ã©mbolo
+5559008,citologÃ­a normal
+55603005,tejido adiposo
+55608001,prurigo simple
+55638007,displasia epitelial moderada
+55641003,infarto
+55661000135107,resultado de FISH utilizando una sonda de enumerac
+55681005,adenoma de los anexos cutÃ¡neos
+55714001,cuerpo hemorrÃ¡gico de ovario
+55775007,acantoma basal escamoso
+55781000135106,resultado de FISH utilizando una sonda de enumerac
+55818009,teratoma
+55850004,endosalpingiosis
+5587004,distrofia corneal
+55912009,glucogenosis por deficiencia de miofosforilasa
+55921005,mieloma de cÃ©lulas plasmÃ¡ticas
+55937004,carcinoma neuroendocrino
+55940004,adenoides
+56021002,seroma
+56101000135106,FISH para la detecciÃ³n de BCL6 locus en la banda
+56141000135109,FISH para la detecciÃ³n de BCL6 locus en la banda
+56208002,Ãºlcera
+56246009,hipertrofia
+56301000135108,FISH para la detecciÃ³n de EGR1 locus en la banda
+56317004,alopecia
+56329008,hipÃ³fisis
+56381000135100,FISH para la detecciÃ³n de EGR1 locus en la banda
+56381008,cÃ¡lculo
+56421000135107,FISH para la detecciÃ³n de EGR1 locus en la banda
+5645008,heterotopÃ­a glial nasal
+56457002,atresia
+56459004,pie
+56468002,hemangioma venoso
+56565002,condrosarcoma mesenquimal
+56580008,paniculitis septal
+5658009,adenocarcinoma en adenoma tubulovelloso
+56585003,paraqueratosis de la piel
+56591001,transposiciÃ³n
+5665001,retina
+56665009,carcinoma basocelular infiltrativo
+56696000,cÃ©lulas tumorales benignas
+56699007,endometrio atrÃ³fico
+56701000135107,FISH para la detecciÃ³n de ATM locus en la banda c
+56717001,tuberculosis
+56727007,vitiligo
+56732008,conducto hepÃ¡tico
+56763007,adamantinoma
+56781000135104,FISH para la detecciÃ³n de ATM locus en la banda c
+56819008,endocarditis
+56871000,amiloidosis localizada
+56873002,estructura Ã³sea del esternÃ³n
+5691000135109,"cistadenocarcinoma seroso, in situ"
+56981000135101,FISH para la detecciÃ³n de ATM locus en la banda c
+57019003,verruga viral
+57034009,cayado aÃ³rtico
+57045007,displasia moderada
+57130002,miopatÃ­a de los mÃºsculos extraoculares
+57141000,adenocarcinoma apocrino
+57184004,linfocito T
+57207003,queratopatÃ­a bullosa
+57222008,celdilla mastoidea
+57341000135109,FISH para la detecciÃ³n de IgH locus en la banda c
+57381000135103,FISH para la detecciÃ³n de IgH locus en la banda c
+57421000135105,FISH para la detecciÃ³n de IgH locus en la banda c
+57461000135104,FISH para la detecciÃ³n de IgH locus en la banda c
+57500000,tumor de cÃ©lulas gigantes Ã³seo
+575006,colesteatoma
+57541000135101,FISH para la detecciÃ³n de CBF-B locus en la banda
+57596004,adenocarcinoma oncocÃ­tico
+57597008,adenosis
+57606003,meningioma cordoide
+57671007,conducto deferente
+57699003,estructura de vaso linfÃ¡tico de la pelvis
+57706008,ependimoma
+57723004,angiomixoma
+57741000135108,FISH para la detecciÃ³n de P53 locus en la banda c
+57781000135102,FISH para la detecciÃ³n de P53 locus en la banda c
+57821000135108,FISH para la detecciÃ³n de P53 locus en la banda c
+57850000,estructura de la arteria celÃ­aca
+5785009,autopsia forense
+57901005,conducto sublingual
+57977008,fibrosis crÃ³nica
+57978003,Ã©mbolo de mÃ©dula Ã³sea
+5798000,diafragma
+57991002,embriÃ³n
+58160005,depÃ³sito de inmunoglobulinas
+58178000,pÃ©rdida del tejido durante el procesamiento
+58243007,fibromixolipoma
+58248003,carcinoma anaplÃ¡sico
+58371004,dilataciÃ³n congÃ©nita
+58398000,dermatitis de la uniÃ³n dermoepidÃ©rmica
+58405006,queloide
+5843004,carcinoma basaloide
+58477004,carcinoma ductular infiltrante
+58767000,eritema tÃ³xico
+58779000,bioensayo
+58872001,eritema elevatum diutinum
+5888003,queratitis
+58899004,sin evidencia de neoplasias
+58909005,estructura anatÃ³mica amputada
+58942006,eritema discrÃ³mico persistente
+59061000135104,determinaciÃ³n del gen de fusiÃ³n BCR-ABL
+5909007,asincronÃ­a glanduloestromal del endometrio
+59091000135108,resultado de gen de fusiÃ³n BCR-ABL: negativo
+59151000135101,resultado de gen de fusiÃ³n BCR-ABL: positivo isof
+59181000135105,resultado de gen de fusiÃ³n BCR-ABL: positivo isof
+59186007,tricoepitelioma
+59211000135106,resultado de gen de fusiÃ³n BCR-ABL: positivo isof
+59233003,sÃ­filis secundaria de la piel
+59238007,sarcoma epitelioide
+59241000135107,determinaciÃ³n del gen de fusiÃ³n PML-RAR (test)
+59271000135103,resultado de gen de fusiÃ³n PML-RAR: negativo
+5931000135102,"cistadenocarcinoma papilar mucinoso, in situ"
+59367005,carcinoma adenoescamoso
+59391000135105,resultado de gen de fusiÃ³n PML-RAR: seguimiento n
+59393003,hidrosadenitis supurativa
+59421000135101,resultado de gen de fusiÃ³n PML-RAR: seguimiento p
+59441001,ganglio linfÃ¡tico
+59529006,carcinoma in situ de cÃ©lulas escamosas
+59541000135105,patrÃ³n clonal en la regiÃ³n CDRIII
+59566000,oligoamnios
+59571000135101,patrÃ³n policlonal en la regiÃ³n CDRIII
+59583009,sarcoma embrionario
+59601000135106,patrÃ³n oligoclonal a la cadena gamma del receptor
+59652004,aurÃ­cula
+59674005,Nocardia
+59751000135100,reordenamiento de BCL-2/JH A LA REGION MBR: no det
+59781000135109,reordenamiento de BCL-2/JH A LA REGION MBR: detecc
+59811000135107,detecciÃ³n de reordenamiento AML-1/ETO
+59820001,vaso sanguÃ­neo
+59841000135108,reordenamiento AML-1/ETO: detecciÃ³n
+59857007,quiste de la hendidura branquial
+59863003,estructura del tendÃ³n y vaina tendinosa
+59871000135104,reordenamiento AML-1/ETO: no detecciÃ³n
+59931000135108,reordenamiento de BCL-2/JH A LA REGION MCR: detecc
+59961000135100,reordenamiento de BCL-2/JH A LA REGION MCR: no det
+60007006,infarto multifocal
+60109006,inflamaciÃ³n linfocÃ­tica subaguda
+60168000,osteomielitis
+60184004,colon sigmoide
+6021000135109,"adenocarcinoma mucinoso, in situ"
+60286009,adenocarcinoma in situ en pÃ³lipo adenomatoso
+60319009,glande
+60381000135107,detecciÃ³n de reordenamiento CBFB-MYH11(INV16)
+60392001,angiofibroma
+60401004,cÃ©lula gigante multinucleada
+60411000135109,reordenamiento CBFB-MYH11(INV16): no detecciÃ³n
+60441000135105,reordenamiento CBFB-MYH11(INV16): detecciÃ³n
+60456004,degeneraciÃ³n hidrÃ³pica
+60471000135101,receptor de mÃ©dula Ã³sea
+605004,atipia inflamatoria severa
+60555002,vasculitis leucocitoclÃ¡stica
+60561000135105,estudio inicial quimerismo
+60574005,placenta gemelar
+60591000135101,quimerismo total o completo
+60621000135103,quimerismo mixto
+60651000135106,quimerismo dividido
+60657004,histiocitosis
+60711000135103,quimera mixta linfoide
+60718004,disgerminoma
+60741000135102,quimera mixta granulocÃ­tica
+6085005,lÃ­quido sinovial
+60861000135108,trisomÃ­a 3
+60865004,estructura del esÃ³fago abdominal
+60926001,nefritis intersticial crÃ³nica
+60963005,calcificaciÃ³n distrÃ³fica
+60968001,bocio adenomatoso
+61003004,epidermÃ³lisis bullosa
+61098004,carcinoma basocelular multicÃ©ntrico
+61137005,granuloma facial
+6118003,enfermedad desmielinizante del sistema nervioso ce
+6120000,metaplasia oncocÃ­tica
+61217001,lÃ©ntigo maligno
+61261009,anemia hemolÃ­tica
+61313004,displasia epitelial
+61341000135108,deleciÃ³n del brazo corto del cromosoma 17
+61363009,tejido de granulaciÃ³n
+61371000135104,isocromosoma para brazo largo del cromosoma 7
+61401000135102,isocromosoma para brazo largo del cromosoma 17
+61419001,Giardia
+61563008,epiglotis
+61565001,colesterolosis de vesÃ­cula biliar
+61582004,rinitis alÃ©rgica
+61611000135102,inversiÃ³n pericÃ©ntrica inv(16)(p13q22)
+61635003,metaplasia glandular
+61685007,extremidad inferior
+61722000,adenoma tubulovelloso
+61814002,nevo displÃ¡sico
+61819007,raquisquisis
+61949005,Toxoplasma
+61962009,mesencÃ©falo
+62047007,pÃ³lipo hiperplÃ¡sico
+62064005,mesotelioma maligno
+6210001,dilataciÃ³n de ventrÃ­culo cardÃ­aco
+6215006,colangitis aguda
+6217003,seno piriforme
+62234006,proliferaciÃ³n epitelial
+62302004,anÃ¡lisis de ADN
+62312006,inflamaciÃ³n exudativa aguda
+62320008,formaciÃ³n de perlas de queratina
+62413002,radio
+6250003,mixofibrosarcoma
+6266001,inflamaciÃ³n granulomatosa
+62751000135100,fenotipo linfoide B
+62764002,atipia de cÃ©lulas de transiciÃ³n
+62781000135109,fenotipo linfoide T
+62811000135107,fenotipo linfoide natural killer ( NK )
+62818001,adenohipÃ³fisis
+62841000135108,fenotipo linfocitario normal
+62898002,cardias
+62914000,enfermedad cerebrovascular
+62931000135108,fenotipo peticiÃ³n externa de CD
+62944002,virus de la hepatitis C
+62961000135100,fenotipo de cÃ©lula plasmÃ¡tica normal
+63061000135107,fenotipo compatible con clon HPN
+63101000135109,fenotipo compatible con linfocitos B policlonal
+63130001,cicatriz quirÃºrgica
+63131000135100,fenotipo sin clon HPN
+63166000,nevo azul
+63171000135103,fenotipo mieloide puro
+63190004,vena yugular
+63201000135102,fenotipo mieloide con algÃºn antÃ­geno linfoide
+63211008,sarcoma sinovial
+63231000135106,fenotipo mieloide CD56+
+63261000135103,fenotipo con ausencia de enfermedad residual
+63264007,carcinosarcoma
+63291000135107,fenotipo de cÃ©lula plasmÃ¡tica al lÃ­mite
+63302006,pielonefritis crÃ³nica
+63321000135104,fenotipo linfocitario con disminuciÃ³n de CD4+
+63364005,leucemia mieloide crÃ³nica
+63370004,cÃ©lula de la sangre
+63404006,epiplÃ³n menor
+63411000135101,fenotipo: control de calidad externa
+63441000135100,fenotipo: estudio de enfermedad residual
+63449009,rabdomiosarcoma alveolar
+63451008,papiloma escamoso
+63471000135109,fenotipo: leucemia bifenotÃ­pica
+63501000,prurigo nodular
+63501000135104,fenotipo: leucemia biclonal
+6351000135103,"carcinoma ductular infiltrante, in situ"
+63531000135108,fenotipo con algÃºn antÃ­geno de lÃ­nea aberrante
+63561000135100,fenotipo: estudio no concluyente
+63561003,neuroma traumÃ¡tico (o de amputaciÃ³n)
+63603005,virus B19
+63634009,glioblastoma multiforme
+63638007,pÃ³lipo granulomatoso eosinofÃ­lico
+63651000135104,fenotipo ALK
+63691000135105,resultado de fenotipo ALK: negativo
+6379007,pÃ³lipos adenomatosos mÃºltiples
+6381009,enfermedad de cadenas pesadas
+63841001,congestiÃ³n pulmonar crÃ³nica
+63901000135107,resultado de PML: patrÃ³n macrogranular normal
+63922003,endometritis crÃ³nica
+63937004,cementoma gigantiforme
+64011000135107,determinaciÃ³n de ZAP-70
+64033007,riÃ±Ã³n
+64051000135106,resultado de ZAP-70: baja
+64067002,regeneraciÃ³n macronodular
+64091000135100,resultado de ZAP-70: alta
+64131000135102,fenotipo: cÃ©lula epitelial
+64131007,vena cava inferior
+64161000135105,persistencia fenotÃ­pica de enfermedad residual
+64163001,estructura de la cabeza del pÃ¡ncreas
+64168005,"glomerulonefritis aguda idiopÃ¡tica con semilunas,"
+64204000,carcinoma metastÃ¡sico de cÃ©lulas escamosas
+64212008,glomerulonefritis difusa con semilunas
+64226004,colitis
+64234005,estructura Ã³sea de la rÃ³tula
+64274004,estructura del ganglio nervioso
+64305001,roncha
+64331004,estructura de la membrana sinovial
+64344009,cuello vesical
+64425003,nevo de tejido nervioso
+64444005,citometrÃ­a de flujo
+64512009,tumor estromal esclerosante
+64524002,adenocarcinoma papilar intraductal con invasiÃ³n
+64540004,liquen plano folicular
+64667001,neumonÃ­a intersticial
+64739004,vesÃ­cula seminal
+64766004,colitis ulcerosa
+64770007,regeneraciÃ³n nodular
+64773009,cilindroma ecrino dÃ©rmico
+64778000,lÃ­quido mamario
+64832003,vasculitis neutrÃ³fila de la piel
+64859006,osteoporosis
+6492006,tumor de Klatskin
+64936001,neumonÃ­a eosinofÃ­lica aguda
+64956000,cistitis folicular
+64967004,meningioma transicional
+6501000135106,"enfermedad de Paget, mamaria, in situ"
+65068000,paraqueratosis
+65162001,alteraciÃ³n del cromosoma sexual XXY
+65172003,pÃ©nfigo
+65198009,trombosis arterial
+65216001,lÃ­quido cefalorraquÃ­deo
+65275009,colecistitis aguda
+65278006,mesotelioma epitelioide maligno
+6530003,valva de una vÃ¡lvula cardÃ­aca
+65363002,otitis media
+65396000,infiltrado histiocÃ­tico
+65483000,placenta de embarazo mÃºltiple
+65508009,granuloma anular
+65540008,acantoma de cÃ©lulas claras
+65553006,aspergilosis
+6561000135105,"enfermedad de Paget, extramamaria (excepto enferme"
+65636009,queratocono
+65692009,carcinoma fusocelular
+6574001,necrosis
+65787003,adenoma del pezÃ³n
+65832009,quiste mesotelial
+65877006,fibroadenoma
+6591000135101,enfermedad de Paget y carcinoma intraductal de la
+6595006,calcinosis
+66014000,estructura del aparato genitourinario femenino
+66019005,estructura de la extremidad
+66051006,antro gÃ¡strico
+66058000,litiasis
+6609001,espongiosis
+661005,regiÃ³n de la mandÃ­bula
+66142001,degeneraciÃ³n perivascular
+66146003,granuloma tipo sarcoide
+66229009,hemangioendotelioma compuesto
+6631009,trombocitosis
+66329006,gastritis eosinofÃ­lica
+66467005,osteocondromatosis
+66552009,no se recibiÃ³ muestra de tejido
+6660000,hiperplasia intraductal atÃ­pica
+66643007,piel de la espalda
+66696003,empiema
+66754008,apÃ©ndice
+6679002,espÃ©cimen subÃ³ptimo para diagnÃ³stico
+66891000135101,FISH para la detecciÃ³n de C-MYC locus en la banda
+66931000135109,FISH para la detecciÃ³n de C-MYC locus en la banda
+66952001,miopatÃ­a tÃ³xica
+66954000,quiste Ã³seo
+66999008,hiperparatiroidismo
+67011000135104,FISH para la detecciÃ³n de C-MYC locus en la banda
+67023009,linfocitosis
+67051000135100,FISH para la detecciÃ³n de CCND1 locus en la banda
+67073007,papiloma de superficie serosa
+67109009,ampolla de Vater
+67131000135109,FISH para la detecciÃ³n de CCND1 locus en la banda
+67182003,cistadenoma mucinoso
+67211000135109,FISH para la detecciÃ³n de CCND1 locus en la banda
+67217006,fenÃ³meno de Arias - Stella
+67232004,estructura del tejido peripancreÃ¡tico
+67280001,liposarcoma desdiferenciado
+67371000135109,neoplasia urotelial papilar de bajo potencial mali
+67401000135106,neoplasia urotelial papilar de bajo grado (Grado 1
+67461000135105,neoplasia urotelial papilar de alto grado (Grado 2
+67491000135101,neoplasia urotelial papilar de alto grado (Grado 3
+67521000135103,cambios miopÃ¡ticos
+67602004,peritonitis aguda
+67606001,estructura del divertÃ­culo infundibular
+67617000,hiperplasia intraductal
+67641000135107,disferlinopatÃ­a
+67736002,espÃ©cimen mal fijado
+67769002,tejido graso subcutÃ¡neo
+67830002,teratocarcinoma
+67867005,atrofia de la fibra muscular
+67986001,metaplasia gÃ¡strica
+68001000135100,miopatÃ­a central core
+68061000135101,miopatÃ­a miofibrilar
+68078001,miopatÃ­a congÃ©nita mixta
+68091000135105,miopatia miofibrilar-desminopatia
+6815003,bartolinitis
+68151000135103,miopatÃ­a miofibrilar-miotilinopatia
+68171009,estructura de ganglio linfÃ¡tico axilar
+68230005,estructura muscular del tronco
+68266006,liquen plano hipertrÃ³fico
+68271000135100,"BANFF 1, biopsia de injerto renal"
+68365008,estructura del sistema nervioso simpÃ¡tico
+68367000,muslo
+68409003,neumonÃ­a organizada
+6842002,fibroma desmoplÃ¡sico
+68426009,tabique nasal
+68453008,carcinoma
+68502009,estructura de la mucosa colÃ³nica
+68534000,estructura de la mucosa intestinal
+68560004,cuerpo del estÃ³mago
+68594002,corteza suprarrenal
+68703001,coroides
+6871001,epicardio
+68721000135105,"grado indeterminado, rechazo agudo de injerto panc"
+68737009,caracterÃ­sticas del embarazo
+68779003,nefropatÃ­a primaria por IgA
+68781000135106,"grado II (moderado), rechazo agudo de injerto panc"
+68786006,estructura de la orejuela auricular
+68790008,depÃ³sito de material amiloide
+68815009,glomerulonefritis asociada con lupus eritematoso s
+68871000135101,rechazo hiperagudo de injerto pancreÃ¡tico mediado
+68880006,cistadenocarcinoma papilar mucinoso
+68944005,meningioma meningoteliomatoso
+68956006,carcinoma in situ
+68959004,arco branquial
+69021000135104,"grado II (esclerosis moderada de injerto), rechazo"
+69044001,linfangioma
+69051000135107,"grado III (esclerosis severa de injerto), rechazo"
+69105007,arteria carÃ³tida
+69291002,mioepitelioma
+69310004,metaplasia intestinal
+69381000135101,"grado I (leve), rechazo agudo de injerto hepÃ¡tico"
+69471000135107,ganglio centinela axilar
+69501000135102,ganglio centinela OSNA
+6951000135102,"timoma, in situ"
+69515008,ganglioneuroblastoma
+69531000135106,hiperplasia fibroadenomatiode del estroma
+69536005,cabeza
+69561000135103,mastopatÃ­a diabÃ©tica
+69591000135107,adenosis nodular
+69681000135106,papiloma con atipia
+69694004,atipia severa de cÃ©lulas escamosas
+69695003,estÃ³mago
+69711000135105,papiloma con carcinoma intraductal
+69733000,estructura de raÃ­z de nervio espinal
+69740004,atipia de cÃ©lulas escamosas
+69741000,hidrosadenitis
+69741000135106,carcinoma lobular pleomÃ³rfico
+69748006,glÃ¡ndula tiroides
+69771000135102,carcinoma papilar infiltrante
+69801000135104,carcinoma microinfiltrante
+69825009,mucocele de la glÃ¡ndula salival
+69891000135109,fenotipo luminal A
+69896004,artritis reumatoide
+69921000135103,fenotipo luminal B HER2: negativo
+69930009,conducto pancreÃ¡tico
+69951000135106,fenotipo luminal B HER2: positivo
+69981000135102,fenotipo triple: negativo
+70011000135106,fenotipo HER2: positivo
+7010000,neoplasia maligna diseminada
+70129008,placenta acreta
+70153002,hemorroides
+70161000135109,"fibrosis perivenular leve, rechazo crÃ³nico precoz"
+70179006,colangiocarcinoma
+70191000135100,"arteriolas de los espacios porta, rechazo crÃ³nico"
+70341000135105,"conductos biliares perihiliares , rechazo crÃ³nico"
+70363001,inflamaciÃ³n exudativa
+70401000135104,cambios degenerativos en los conductos biliares re
+70450006,heterotopia gÃ¡strica
+70527002,endometrio de ciclo anovulatorio
+70555003,"sarcoma de estroma endometrial, alto grado"
+70594002,melanoma amelanÃ³tico
+70701000135106,enfermedad de Alzheimer con angiopatÃ­a amieloide
+70761000135105,"enfermedad de Alzheimer, estadio II de Braak"
+7078001,pigmentaciÃ³n por hemosiderina
+70791000135101,"enfermedad de Alzheimer, estadio III de Braak"
+70791007,arteria de la extremidad inferior
+70819003,eritema
+70821008,metaplasia endotelial
+70887009,piel de la cara palmar de la mano
+70921007,poliposis adenomatosa del colon
+70925003,estructura Ã³sea de la regiÃ³n maxilar
+7094008,poro dilatado de Winer
+70948008,riÃ±Ã³n trasplantado
+70971005,nÃ³dulo del estroma endometrial
+71072006,angiodisplasia
+71098000,glÃ¡ndula paratiroides inferior derecha
+71106006,cistoadenoma endometrioide
+71121000135105,tauopatÃ­a
+7117004,estructura del sitio de implantaciÃ³n fetal
+7119001,lupus eritematoso cutÃ¡neo
+71232009,"tumor filoide, borderline"
+71244007,siringoma
+7125002,meningoencefalitis
+71252005,cervix
+71282004,inflamaciÃ³n granulomatosa no necrosante
+71304002,osteoma cutÃ¡neo
+71307009,quiste mixoide
+71314006,astrocitoma fibrilar
+71341001,fÃ©mur
+714325007,estructura de glÃ¡ndula duodenal
+71440001,tumor del estroma de los cordones sexuales
+71447003,"enfermedad de Paget, extramamaria (excepto enferme"
+71568000,quimerismo
+71570009,displasia epitelial grave
+71616004,mÃºsculo
+71666005,osteoma osteoide
+71703005,sÃ­ndrome de trisomÃ­a 22 completa
+71708001,Ã©pulis
+71717001,coana
+7180009,meningitis
+71836000,nasofaringe
+71854001,colon
+71877001,inflamaciÃ³n necrosante aguda
+71912000,colangitis crÃ³nica
+71932004,dilataciÃ³n cardÃ­aca
+71966008,tejido subcutÃ¡neo
+71978007,inadecuado
+7199000,sÃ­ndrome de esclerosis tuberosa
+7200002,alcoholismo
+72007001,duodenitis
+72079004,dermatofibroma
+72100002,lÃ©ntigo senil
+72107004,vena Ã¡cigos
+72111000135106,isquemia focal: Ãºnico infarto
+72143005,estructura de la regiÃ³n sacrococcÃ­gea
+72166006,fibroelastosis
+72171000135103,encefalopatÃ­a por infarto multifocal
+72201000135102,enfermedad de vasos pequeÃ±os
+72222004,cistitis polipoide
+72231000135106,hemorragia extradural y subdural
+72237000,Ã©mbolo sÃ©ptico
+72261000135103,hemorragia intraparenquima
+72291000135107,aneurisma y malformaciones vasculares
+7231009,dermatosis ampollosa
+72381000135103,deficiencia de vitamina B12 y folato
+72410000,mediastino
+7244004,cilindro de decidua
+7246002,biopsia de riÃ±Ã³n
+72495009,adenocarcinoma mucinoso (anomalÃ­a morfolÃ³gica)
+72501000135104,enfermedad poliglucosano
+72587008,picadura
+72627004,rechazo de injerto
+72651009,uÃ±a
+72674008,estructura del segmento broncopulmonar
+72681000135108,enfermedad paraneoplÃ¡sica
+72696002,rodilla
+72704001,fractura
+72724002,morfologÃ­a
+72741000135108,esclerosis del hipocampo
+72746005,infertilidad por bloqueo incompleto de la espermat
+72801000135101,otros trastornos o lesiones neuropatolÃ³gicos
+72815004,cistitis glandular
+72889001,adenoma mesonÃ©frico
+72905006,fibroadenoma intracanalicular
+72914001,paladar
+72925005,enfermedad poliquÃ­stica congÃ©nita del hÃ­gado
+72951007,gastrosquisis
+7300000,carcinoma nasofarÃ­ngeo
+73017001,linfangiomiomatosis
+73056007,estructura de la mama derecha
+73179005,atipia inflamatoria moderada
+73211009,diabetes mellitus
+73219006,angiolipoma
+73226006,uncus del hipocampo
+73297009,distrofia muscular
+73305009,glomerulonefritis fibrilar
+73348003,oligodendroglioma
+73358004,reacciÃ³n a un injerto
+73442001,sÃ­ndrome de Stevens - Johnson
+73512001,microscopia electrÃ³nica
+73665001,enteritis isquÃ©mica
+73676002,sarcoma de Ewing /PNET
+73696005,estructura Ã³sea de falange de mano
+7372009,atipia celular inflamatoria
+73735000,procedimiento citogenÃ©tico
+73829009,estructura de la aurÃ­cula derecha
+73897004,piel del rostro
+73918009,meningioma angiomatoso
+7401000135109,"tumor de cÃ©lulas de Leydig, in situ"
+74035001,atrofia muscular por desnervaciÃ³n
+74135004,estructura del menisco articular
+74160004,piel del tÃ³rax
+74189002,granuloma de Hodgkin
+74262004,cavidad oral
+74281007,miocardio
+7429002,glomangioma
+74310003,infarto hemorrÃ¡gico
+74364000,carcinoma de cÃ©lulas pequeÃ±as
+74386004,hueso nasal
+74400008,apendicitis
+74409009,tumor de seno endodÃ©rmico
+74439004,estructura coriÃ³nica
+74532006,"glioma, maligno"
+74578003,piodermia gangrenosa
+74654000,linfoma de cÃ©lulas del manto
+74739000,tumor de Brenner
+74761005,estructura del pliegue ventricular de la laringe
+74862005,Ãºvea
+74937006,placa ateromatosa complicada
+74942003,enfermedad hidatÃ­dica
+75042008,aracnoides
+75072002,miopatÃ­a nemalÃ­nica
+75093004,piel abdominal
+75132008,quiste parasitario
+75210008,leiomiomatosis intravascular
+75235002,hiperplasia del estroma
+75307004,hiperplasia epitelial de la piel
+75320001,tumor trofoblÃ¡stico de sitio placentario
+75358002,estructura de la vena central del hÃ­gado
+75371000135105,nefritis causada por infecciÃ³n del virus polioma
+75401000135107,toxicidad por inhibidores de la calcineurina
+75491000135102,infecciÃ³n no viral
+75531005,arteria de la extremidad superior
+75535001,glÃ¡ndula salival
+75559006,estructura de las meninges espinales
+75573002,amÃ­gdala palatina
+75594004,xantoma
+75616009,fibrosis de reticulina
+7569003,dedo de la mano
+75753009,coÃ¡gulo sanguÃ­neo
+75798003,placenta gemelar diamniÃ³tica dicoriÃ³nica
+75823008,secreciÃ³n
+75889009,inflamaciÃ³n subaguda
+75934005,enfermedad metabÃ³lica
+75971000135109,hiperplasia melanocÃ­tica actÃ­nica
+75987005,"cistoadenoma endometrioide, malignidad incierta"
+76000001,quiste Ã³seo aneurismÃ¡tico
+76015000,arteria hepÃ¡tica
+76059009,glÃ¡ndula paratiroides inferior izquierda
+76060004,estesioneuroblastoma
+76091000135102,proliferaciÃ³n melanocÃ­tica atÃ­pica
+76121000135101,melanoma metastÃ¡sico tipo nevus azul
+76195004,estructura de la serosa del Ãºtero
+76197007,hiperplasia
+76235005,pÃ³lipo inflamatorio
+76272004,sÃ­filis
+76301000135105,nevus displÃ¡sico lentiginoso del anciano
+76312009,osteosarcoma condroblÃ¡stico
+76319000,necrosis difusa
+76331000135101,nevus recurrente / persistente (pseudomelanoma de
+76345009,microadenoma neuroendocrino de pÃ¡ncreas
+76361000135109,nevus esclerosante / nevus desmoplÃ¡sico
+76376003,adenomiosis
+76421000135109,tumor de spitz atÃ­pico
+76451000135101,nevus azul esclerosante
+76481000135105,nevus azul epitelioide
+76511000135101,nevus azul tipo placa
+76541000135100,nevus azul atÃ­pico
+76571000135109,nevus de spitz halo
+76581006,colecistitis
+76583009,condrodermatitis nodular helicoidal
+76631000135108,melanocitoma epitelioide pigmentado
+76670001,distrofia muscular de Duchenne
+76676007,extravasaciÃ³n
+76721000135102,adenoma neuroendocrino
+76751000135105,neuroma de la vaina epitelial
+76752008,mama
+76783007,hepatitis crÃ³nica
+76784001,vagina
+76817009,carcinoma de cÃ©lulas en grano de avena
+76841000135102,hemangioma papilar
+76848001,pericardio
+76871000135106,hemangioma elastÃ³tico adquirido
+76886005,polineuritis
+76901000135106,hemangioma capilar lobular
+76909002,sarcoma de Ewing
+77012006,lÃ­quido amniÃ³tico
+77027006,hibernoma
+77051000135106,hiperplasia angioplasmocelular
+77082002,cuerpo lÃºteo del embarazo
+77090002,penfigoide ampolloso
+77097004,distrofia muscular oculofarÃ­ngea
+77111000135108,angiohistiocitoma de cÃ©lulas multinucleadas
+77126004,carÃºncula anormal
+77158009,mÃ©dula Ã³sea trasplantada
+77182004,glomerulonefritis membranosa
+77231000135108,linfangioma superficial
+77252004,pitiriasis rosada
+77278008,inserciÃ³n velamentosa del cordÃ³n umbilical
+77284006,carcinoma lobulillar in situ
+77289001,material insuficiente para diagnÃ³stico
+77291000135109,poroma apocrino
+77321000135101,acantoma reticulado con diferenciaciÃ³n sebÃ¡cea
+77351000135109,hamartoma folicular
+77381001,linfoma de Burkitt
+774007,cabeza y cuello
+77411000135103,hamartoma folicular basaloide
+77418004,neurilemoma maligno
+77430005,leucemia/linfoma de linfocitos T en el adulto
+77465005,trasplante
+77489003,pterigiÃ³n
+77528005,colelitiasis con obstrucciÃ³n
+77568009,espalda
+77591000135106,tumor anexial combinado
+77653004,adenoma monomorfo
+77681000135105,tumores de las glÃ¡ndulas de tipo mamario anogenit
+77741000135105,matricoma melanocÃ­tico
+77763002,estructura de la mucosa duodenal
+77891000135108,nÃ³dulo fusocelular postoperatorio
+7791000135107,"melanoma extensivo superficial, in situ"
+77945009,quiste renal simple
+77956009,sÃ­ndrome de distrofia miotÃ³nica de Steinert
+77981000135101,pecoma incierto
+77986002,melanoma in situ
+78014005,orina
+78048006,candidiasis
+78058005,adenoma hepatocelular
+78067005,placenta
+78095005,hematosalpinge
+78129009,pÃºrpura trombocitopÃ©nica trombÃ³tica
+78131000135103,tumor mesenquimal fosfatÃºrico benigno
+78144005,hemorragia pulmonar
+78146007,mixedema pretibial
+78181009,Giardia lamblia
+7821000135104,"melanoma acral lentiginoso,in situ"
+78220002,estructura umbilical
+78236000,adenoma nefrogÃ©nico
+78277001,estructura del lÃ³bulo temporal
+78281000135108,lipoma esclerÃ³tico (fibroma-like)
+78303004,meningioma maligno
+7832008,arteria aorta abdominal
+78325005,nevo en halo
+78424008,adenoma sebÃ¡ceo
+78441005,osteopenia
+78453009,osteosarcoma telangiectÃ¡sico
+78475006,virus de la hepatitis E
+78480002,arteria pulmonar derecha
+78581000135105,condroma extraesquelÃ©tico
+78653002,mucosa gÃ¡strica
+7881000135103,"melanoma lentiginoso de mucosas, in situ"
+78821000135106,fibroma no osificante - defecto fibroso cortical
+78838008,xantoastrocitoma pleomorfo
+78851000135103,granuloma reparativo de cÃ©lulas gigantes
+78904004,pared torÃ¡cica
+78961009,bazo
+78971000135104,fibrosarcoma epitelioide esclerosante
+78989007,trisomÃ­a
+79001000135100,fibromatosis con cuerpos de inclusiÃ³n
+79031000135109,fibrosis retroperitoneal idiopÃ¡tica
+79074005,odontoma
+79108005,inflamaciÃ³n esclerosante
+79143006,cistadenocarcinoma mucinoso
+79163004,lÃ³bulo izquierdo de la glÃ¡ndula tiroides
+79181000135107,miofibroblastoma en empalizada intraganglionar
+792004,enfermedad de Jakob - Creutzfeldt
+79211000135108,rabdomiosarcoma embrionatio tipo botrioides
+79282002,carcinoma metastÃ¡sico
+79357004,Leishmania
+79494009,adenoma microquÃ­stico
+79521008,hiperplasia papilar
+79561009,lado derecho del corazÃ³n
+79607001,fibrosis hepÃ¡tica congÃ©nita
+79654002,edema
+79682009,esteatonecrosis
+7970006,aloinjerto
+79741001,colÃ©doco
+79909001,Pneumocystis jirovecii
+79984008,sistema de mÃºsculos esquelÃ©ticos
+80056000,aneuploidÃ­a
+80098002,enfermedad difusa de cuerpos de Lewy
+8012006,arteria comunicante anterior
+80146002,apendicectomÃ­a
+80169004,cÃ³clea
+80243003,pÃ¡rpado
+80248007,estructura de la mama izquierda
+80256005,trombosis intervellosa
+80297003,pÃ³lipo linfoide
+803009,paraganglioma
+80321008,glomerulonefritis mesangiocapilar
+80452005,fragmentos de la decidua
+805002,neumoconiosis causada por sÃ­lice
+80549000,hidrocistoma
+80570006,panmielosis aguda con mielofibrosis
+80595007,glomo yugular
+80612004,leishmaniasis
+80656004,hamartoma mesenquimatoso
+80727009,adenocarcinoma de cÃ©lulas claras acuosas
+80774000,Helicobacter pylori
+80801001,acrocordÃ³n
+80817007,vestigio cartilaginoso
+80891009,corazÃ³n
+80898003,categorÃ­a pT2
+8097004,adenoma alveolar
+810003,nevo de cÃ©lulas fusiformes
+81004002,lepra
+81018009,lesiÃ³n por radiaciÃ³n
+81037000,infarto lacunar
+81040000,arteria pulmonar
+81087007,estructura del sistema articular
+81091000135100,adenoma de tipo intestinal
+81105003,estructura de ganglio linfÃ¡tico de cuello
+81155006,tejido de granulaciÃ³n hipertrÃ³fico
+8116006,fenotipo
+81201000,hemangioblastoma
+81274009,metaplasia apocrina
+81325006,bacteria gramnegativa
+81407003,granuloma apical
+81409000,coartaciÃ³n
+81415000,neurogliosis
+81418003,eccema numular
+8145008,tumor mixto maligno
+81502006,hipofaringe
+81510007,corazÃ³n trasplantado
+81573002,enfermedad del colÃ¡geno
+81622000,carcinoide tÃ­pico
+81665004,virus de la hepatitis B
+81669005,neurofibromatosis
+81723002,amputaciÃ³n
+81745001,ojo
+81793007,polidactilia de dedos de la mano
+81920005,carcinoma sÃ³lido
+81939000,regiÃ³n anal
+81951003,Histoplasma
+8197001,acrodermatitis
+82025000,reacciÃ³n de cÃ©lulas gigantes tipo Langhans
+82035006,resecciÃ³n de un pÃ³lipo
+82037003,divertÃ­culo congÃ©nito
+82049002,papilomatosis
+8205005,muÃ±eca
+82077006,miopatÃ­a miotubular
+82082004,mucosa esofÃ¡gica
+82119001,tiroiditis
+82125002,tumor de cÃ©lulas gigantes de partes blandas
+82267002,tumor maligno de cÃ©lulas pequeÃ±as
+82275008,sÃ­ndrome de Churg - Strauss
+82334004,indeterminado
+82375006,pÃ³lipo adenomatoso
+82385007,sÃ­ndrome de Budd - Chiari
+82403002,colangitis
+82471001,aurÃ­cula izquierda
+82507003,hiperplasia mesotelial
+82513007,metaplasia mieloide
+82515000,vesÃ­cula
+82525005,poliquistosis renal
+82530009,estructura de la membrana de la placenta
+82646005,glomeruloesclerosis
+82711006,carcinoma ductal infiltrante
+82841003,estructura de la uretra masculina
+82849001,retroperitoneo
+82868003,mÃ¡rgenes de resecciÃ³n quirÃºrgica
+82985000,hemorroides sin complicaciÃ³n
+83022007,inflamaciÃ³n folicular
+83217000,meduloblastoma
+83343001,hemangioma capilar
+83397001,poliomavirus BK
+83414005,anemia macrocÃ­tica
+83418008,feto
+835009,linfoma angioinmunoblÃ¡stico de linfocitos T
+83577005,metaplasia escamosa
+8360001,tumor mixto
+83612000,osteoma
+83617006,virus de la hepatitis D
+83670000,estructura de la cavidad peritoneal
+83678007,cerebro
+83787007,placenta gemelar monocoriÃ³nica diamniÃ³tica
+83866005,glomerulonefritis proliferativa focal Y segmentari
+83901003,sÃ­ndrome de SjÃ¶gren
+83902005,hiperplasia fibroepitelial
+83908009,pared abdominal
+83918004,esclerosis segmentaria
+83942000,encefalomielitis diseminada aguda
+83944004,encondromatosis
+84114007,insuficiencia cardÃ­aca
+84167007,estructura Ã³sea del pie
+84182002,depÃ³sito de hierro
+84301002,conducto auditivo externo
+84357006,placenta gemelar monoamniÃ³tica monocoriÃ³nica
+84362007,tiroiditis fibrosa autoinmune
+84427001,tumor mixto mulleriano
+84449007,apÃ©ndice pequeÃ±o de piel accesoria congÃ©nito
+84499006,inflamaciÃ³n crÃ³nica
+84567002,espÃ©cimen enmascarado por presencia de sangre
+84568007,gastritis atrÃ³fica
+84625002,enfermedad de Sweet
+84631004,enfermedad linfoproliferativa
+84664004,hemangiopericitoma maligno
+84757009,epilepsia
+84782009,estructura de nervio perifÃ©rico
+84820005,fascia
+84828003,leucopenia
+84855007,dermatitis vesicular acantolÃ­tica
+84857004,hernia de nÃºcleo pulposo de disco intervertebral
+84863008,linfoblasto atÃ­pico
+84921008,categorÃ­a pTis
+8493009,gastritis crÃ³nica
+84999002,enfermedad de Bowen
+85050009,estructura Ã³sea del hÃºmero
+85189001,apendicitis aguda
+85461008,capilaritis
+8549006,neumonÃ­a intersticial descamativa
+85562004,mano
+85583005,feocromocitoma
+856006,queratosis actÃ­nica
+85607003,morfologÃ­a desconocida
+85616004,involuciÃ³n
+85654004,carcinoma medular con estroma linfÃ¡tico
+85659009,aneurisma
+8568009,estructura de ganglio linfÃ¡tico del abdomen
+8573003,hemorragia aguda
+85774003,estructura de la porciÃ³n distal del Ã­leon
+85777005,dacriocistitis
+85804007,congestiÃ³n
+85811006,autÃ³lisis
+85828009,enfermedad autoinmunitaria
+85898001,miocardiopatÃ­a
+8598002,estructura del nervio auditivo
+86044005,esclerosis lateral amiotrÃ³fica
+86049000,tumor maligno
+86142006,penfigoide
+86143001,adenoma papilar
+86217007,necrosis avascular
+86251006,tumor de comportamiento incierto benigno o maligno
+86277003,monosomÃ­a
+86299006,tetralogÃ­a de Fallot
+86391007,conducto submaxilar
+86406008,infecciÃ³n por VIH
+86415001,hiperplasia lobulillar
+86423004,pÃ³lipo de la laringe
+86487001,pitiriasis liquenoide aguda
+86514004,hepatitis granulomatosa
+86531006,inmadurez congÃ©nita
+86562005,mesotelioma quÃ­stico
+86570000,estructura de la arteria mesentÃ©rica
+86616005,carcinoma intraductal
+8664001,fibromixoma
+8672004,Coccidioides
+86732001,cicatriz hiperplÃ¡sica
+86762007,estructura del aparato digestivo
+86787000,condrocalcinosis por cristales de hidroxiapatita
+8691004,ictiosis adquirida
+86959002,angioleiomioma
+87100004,topografÃ­a desconocida
+87161003,degeneraciÃ³n de la tÃºnica media arterial
+87163000,leucemia
+87176006,estructura de la glÃ¡ndula de Bartolino
+87248009,necrosis hepÃ¡tica
+87252009,poliposis gÃ¡strica
+8729004,rechazo crÃ³nico del injerto
+87321005,estructura del humor acuoso
+8734000,coriocarcinoma combinado con elementos celulares g
+87342007,peronÃ©
+87364003,neuroblastoma
+87433001,enfisema de pulmÃ³n
+8745002,bacteria grampositiva
+87612001,sang periferica
+87612001,SANG PERIFERICA
+87614000,pinguÃ©cula
+87626005,glÃ¡ndula salival menor
+87628006,enfermedad infecciosa bacteriana
+87644002,epidÃ­dimo
+87737001,adenocarcinoma de cÃ©lulas en anillo de sello
+87784001,partes blandas
+87858002,trastorno medicamentoso
+87878005,ventrÃ­culo izquierdo
+87913009,"tumor filoides, maligno"
+87953007,urÃ©ter
+88000003,hiperplasia adenofibromiomatosa
+88006009,nevo azul celular
+88082008,nevo de Spitz
+88094004,criopreservaciÃ³n
+88120000,hemangiomatosis congÃ©nita
+88233000,parapsoriasis
+88400008,cÃ©lulas tumorales malignas
+88442005,cuerpo calloso
+88481005,glÃ¡ndula sublingual
+88518009,enfermedad de Wilson
+88544009,estructura del hueso esquelÃ©tico trasplantado
+88556005,arteria cerebral
+88569009,Enterobius
+88582001,deformidad en varo de origen congÃ©nito
+88594005,herpes simple
+88676009,diagnÃ³stico macroscÃ³pico
+88686005,fibroma odontÃ³geno
+88697005,dermatitis papulosa del embarazo
+88780007,membrana hialina
+88860002,neumocistosis
+88880001,necrosis hemorrÃ¡gica
+88928006,sinovia articular
+88948004,atipia leve de cÃ©lulas glandulares
+88996004,liquen
+89024000,tiroiditis de Riedel
+89084002,neurofibroma
+89096009,pineocitoma
+89112009,anemia arregenerativa
+8912009,salpingitis aguda
+89155008,esclerosis sistÃ©mica
+89180008,proliferaciÃ³n venosa congÃ©nita
+8928004,estructura de ganglio linfÃ¡tico de la ingle
+89282006,inflamaciÃ³n seudomembranosa aguda
+8934006,siringocistoadenoma papilÃ­fero
+89347008,congestiÃ³n pasiva crÃ³nica
+89369001,anencÃ©falo
+89413009,agujero de Bochdalek
+89439007,oncocitoma
+89534004,estructura Ã³sea de falange del pie
+89538001,gastritis asociada con Helicobacter
+89545001,cara
+89546000,estructura Ã³sea del crÃ¡neo
+89679009,mesenterio
+89740008,carcinoma lobulillar infiltrante
+89765005,sÃ­ndrome de dependencia del tabaco
+89791006,hidradenoma papilar
+89837001,vejiga urinaria
+89855005,hiperplasia de cÃ©lulas basales
+89859004,displasia fibrosa monostÃ³tica
+89880005,"ganglioglioma, no clasificado como subtipo en CIE-"
+89921006,infertilidad secundaria a bloqueo completo de la e
+89988002,quiste radicular
+900006,adenocarcinoma secretor de mucina
+9001003,condroblastoma
+90041007,alteraciÃ³n cÃ­clica del endometrio
+90120004,micosis fungoide
+90121000,papiloma invertido
+90140006,conducto biliar intrahepÃ¡tico
+9014002,psoriasis
+90228003,paladar duro
+90253000,gliosis subcortical progresiva
+90282004,cistoadenocarcinoma papilar seroso
+9040008,colon ascendente
+90402004,categorÃ­a pT3
+90470006,prostatectomÃ­a
+90493000,nefroesclerosis arteriolar
+90506004,degeneraciÃ³n granulovacuolar
+90558005,atipia de cÃ©lulas glandulares
+90560007,gota
+90597002,estructura del lÃ³bulo del cerebro
+90620000,calcificaciÃ³n de la tÃºnica media arterial
+90725004,cistadenocarcinoma seroso
+90769006,paraganglio aÃ³rtico
+90780006,hueso (Ã³rgano)
+90813009,degeneraciÃ³n mucoide
+90828009,miocardiopatÃ­a restrictiva primaria
+90891007,enterocolitis isquÃ©mica
+90893005,nevo vascular
+9092004,hiperplasia paratiroidea
+90955001,leiomioma celular
+91002001,leucoplasia de la lengua
+91134007,vÃ¡lvula mitral
+91207004,trompa de Eustaquio
+91302008,sepsis
+9138001,atipia leve de cÃ©lulas cilÃ­ndricas
+91381003,estructura de la cavidad pleural
+91397008,estructura Ã³sea de la cara
+91470000,estructura de la regiÃ³n axilar
+91532001,estructura de la glÃ¡ndula mamaria femenina
+91554004,condiloma plano
+91607008,estructura del ligamento uterosacro
+91609006,estructura Ã³sea de maxilar inferior
+91712004,cÃ¡psulas y ganglios basales
+91713009,mesencÃ©falo y protuberancia
+91715002,"mÃ©dula espinal, raÃ­ces y ganglios"
+9187004,leucoqueratosis
+9196004,cÃ¡lculo coraliforme
+9258009,estructura del Ãºtero grÃ¡vido
+9266000,condroma yuxtacortical
+9273005,sÃ­ndrome de poliposis juvenil
+92824003,"neurofibromatosis, tipo 1"
+93142004,leucemia en remisiÃ³n
+93923002,neoplasia maligna primaria del sistema nervioso
+9406001,aneurisma arterial disecante
+9418005,necrobiosis lipoidea
+9436005,adenoma basÃ³filo
+9471000135105,"carcinoma en adenoma pleomorfo, in situ"
+9482002,virus del papiloma humano
+95219002,disgenesia gonadal pura
+95323007,escleredema
+95326004,dermatosis tÃ³xica
+95329006,enfermedad autoinmunitaria de la piel
+95412009,sinovitis vellonodular pigmentada
+95413004,tenosinovitis nodular
+9550003,quiste broncÃ³geno
+955009,bronquio
+95556007,hepatitis colestÃ¡sica
+95578000,vasculitis renal
+95602007,galactoforitis
+95742008,rechazo de injerto corneal
+9618003,carcinoma epitelial - mioepitelial
+9671003,elastofibroma
+9801004,sarcoma fusocelular
+9831005,degeneraciÃ³n mixoide
+9846003,estructura del riÃ±Ã³n derecho
+985004,schwannoma
+9875009,timo
+9953008,hepatitis alcohÃ³lica aguda
+999000,adenocarcinoma mixto canalicular - endocrino

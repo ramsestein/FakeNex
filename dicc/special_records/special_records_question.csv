@@ -1,0 +1,993 @@
+question_ref,question_descr
+AAVV_CANUL,canulacion
+AAVV_TIPUS,tipo de asistencia
+ACCESSORIS,accesorios
+ACT_PR_CON,actuacion previa a la contencion
+AC_COMP_PO,acciones en caso de complicaciones
+AC_COMP_PR,acciones en caso de complicaciones (previo)
+AFE_DREN,drenajes en la herida
+ALIM_ANTE,conocimientos de alimentacion (anterior)
+ALIM_POSTE,conocimientos de alimentacion
+ALT_CONSE,otros (especificar)
+ALT_DES_FE,especificar desinfeccion
+ALT_EST_PU,especificar
+ALT_UB_INV,otros (especificar)
+AL_MUC_PO,conocer alteraciones mucosa
+AL_MUC_PR,conocer alteraciones mucosa (previo)
+AMPLADA,ancho (unidades en mm - milimetres)
+ANEURISME,aneurisma
+APC_ESPECI,especificar otra actuacion
+APOS_SUBJE,cambio aposito sujecion
+APO_QUIR,grado saturacion aposito quirurgico
+AP_QUIR,aposito quirurgico
+AREA_NAFRA,area de la lesion (unidades en cm2 - centimetres quadrats)
+ASPEC_ESP,especificar
+ASPEC_FER,aspecto de la herida
+AS_FERIDA,tipo herida
+AUT_ALTR,otras localizaciones autolesion
+AUT_ALT_N,numero lesiones otras
+AUT_CAP,localizacion cabe y cuello autolesion
+AUT_EEII,localizacion eeii autolesion
+AUT_EESS,localizacion eess autolesion
+AUT_EII_N,numero lesiones eeii
+AUT_ESQU,localizacion espalda autolesion
+AUT_ESS_N,numero lesiones eess
+AUT_LOC_GE,localizacion general autolesion
+AVIS_CENTR,aviso:
+AV_NO_APT,av_no_apt
+AV_NO_APT2,av_no_apt2
+AV_RE_CAI2,aviso:
+AV_RE_CAID,aviso:
+BACT_O,fecha cambio aposito
+BAKR_BAL,tipo de balon
+BAKR_BAL_E,especificar tipo de balon
+BAK_DATA,fecha colocacion
+BAK_OBS,observaciones
+BAK_QUANT,cantidad suero fisiologico (unidades en ml - mililitro)
+BAK_RE,retirada balon
+BAK_RE_P,cantidad sf retirada parcial (unidades en ml - mililitro)
+BAK_RE_P_D,fecha retirada parcial
+BANYS_TERA,banos terapeuticos
+BAT_CON,bateria conectada
+BIGOTERA,bigotera
+BOSSA_SV,cambio circuito bolsa colectora
+BOSSA_URET,frecuencia cambio de bolsa
+BUIT,vacio
+CAD_CANVI,cadencia cambio
+CALIBRE_AE,calibre (aereos)
+CALIBRE_DR,calibre (drenajes)
+CALIBRE_EN,calibre (enteral)
+CALIBRE_PI,calibre vascular
+CALIBRE_SC,calibre
+CALIBRE_VA,calibre vascular
+CALIBRE_VC,calibre vascular
+CALIBRE_VE,calibre (vesical - rectal)
+CALIBRE_VP,calibre vascular
+CAL_AGU,calibre aguja puncion
+CAL_CAT_IN,calibre cateter intermitente
+CAL_COLECT,calibre
+CAL_LINIA,calibre
+CAL_LINIA2,calibre
+CAL_NSG,calibre
+CAL_NSJ,calibre
+CAL_PIGTA,calibre pigtail
+CANAL_PAC,canalizado
+CANULA,canulacion
+CANVIS_CAI,ha habido cambios respecto a valoracion inicial?
+CANV_BIG,cambio bigotera
+CANV_CAN,fecha cambio canula traqueostomia
+CANV_DISC,fecha proximo cambio de disco
+CANV_TRAQ,fecha cambio canula traqueotomia
+CAN_BOSSA,frecuencia cambio de bolsa
+CAN_CIR_BO,cambio de circuito de bolsa
+CARAC_EXSU,caracteristica exudado
+CAR_PERD,caracteristicas exudado
+CASA_COM,prolongador
+CATDP_AB,estado del abdomen
+CATDP_DES,cura orificio entrada cateter
+CAT_HUMIT,categorizacion
+CAT_INT_IN,indicacion cateterismo intermitente
+CAT_PE_ASP,aspecto
+CAT_PE_SEG,sellado
+CAUSA,mecanismo de accion
+CAVITADA,cavitada
+CA_A_MU_PO,causas que desencadenan alteracion de la mucosa
+CA_A_MU_PR,causas que desencadenan alteracion de la mucosa (previo)
+CA_BOS_OS1,frecuencia cambio de bolsa
+CA_BOS_OS2,frecuencia cambio de bolsa
+CA_BOS_OS3,frecuencia cambio de bolsa
+CA_DIS_EST,fecha cambio de disco
+CIRASP_DAT,fecha cambio circuito cerrado
+CIRASP_DP,fecha proximo cambio circuito cerrado
+CIRC_ASPTA,circuito aspiracion cerrado
+CIR_ENDO_T,tipo endoscopia
+CLAMP,clamps aavv
+CM_FOR_CPC,cm fuera del punto
+COAMB_CONF,ha requerido contencion fisica?
+COAMB_CONS,consentimiento
+COAMB_EFEC,ha sido efectiva?
+COAMB_ESP,especificar otras indicaciones
+COAMB_INDI,indicacion contencion ambiental
+COAMB_LLOC,lugar de aplicacion
+COAMB_ORIE,paciente orientado?
+COD_ALT,otros codigos
+COD_NAC,codigo nacional bolsa
+COD_NAC_DI,codigo nacional disco
+COLOCA_DIF,dificultad en la colocacion
+COL_ESPEC,especificar
+COL_ETI,colocacion por eti
+COMPLICACI,complicaciones
+COMPL_FER,complicaciones de la herida
+COMP_ESTR,compromiso de estructuras no cutaneas
+COND_CO_PO,condiciones conservacion farmaco
+COND_CO_PR,condiciones conservacion farmaco (previo)
+CONSC_PAC,paciente consciente?
+CONSEN_CON,consentimiento
+CONS_ANTE,duda o problemas (anterior)
+CONS_POSTE,duda o problemas
+CONTAMINAC,contaminacion
+CONTAMIN_C,contaminacion
+CONTINEN,cantidad (unidades en ml - mililitro)
+CONTINEN_O,obturador
+CONT_ANIM,mejoria del estado de animo?
+CONT_COND,mejoria conductual?
+CONT_FI_PO,posicion del paciente
+CONT_MEDI,ha requerido medicacion?
+CON_DUB_PO,adquisicion farmaco y dudas
+CON_DUB_PR,adquisicion farmaco y dudas (previo)
+COVE_ESPEC,especificar otras indicaciones
+COVE_INDI,indicacion contencion verbal
+CRIO_CASQ,talla del gorro
+CRIO_CI,firma del consentimiento informado
+CRIO_COMP,aparicion de complicaciones?
+CRIO_COM_E,especificar complicacion
+CRIO_COM_T,tipo de complicaciones
+CRIO_DIP,entrega diptico informativo?
+CRIO_EDT,realizacion educacion terpeutica
+CRIO_INF,preparacion previa
+CRIO_INF_P,especificar otra preparacion previa
+CRIO_OBS,observaciones
+CRIO_POST,tiempo post-infusion
+CRIO_PREIN,tiempo pre-infusion
+CRIO_SUBCA,subtipo de cabello
+CRIO_TCT,tipo de tratamiento
+CRIO_TCT_E,especificar tratamiento
+CRIO_TIPCA,tipo de cabello
+CRIP_EDT_L,donde se realiza educacion terapeutica?
+CT_D_ABD_N,calibre
+CULTIU,cultivo
+CURA_PUNT,cura del punto de insercion
+CUR_CAN_EN,cura del punto de insercion canula entrada
+CUR_CAN_SO,cura del punto de insercion canula salida
+CUR_DREN,curas punto insercion
+CUR_DREN2,cura punto insercion
+CUR_FIX,cuidados de los pines
+CUR_NERV_P,curas punto insercion
+CUR_PEG,cuidados periestoma
+C_DI_SV_N,calibre
+C_P_NSG_N,calibre
+DATA_CAIG,fecha caida
+DATA_COL,fecha de colocacion
+DATA_CURA,fecha de proxima cura
+DATA_GRIPP,fecha de cambio de aguja
+DATA_HUMID,fecha de cambio de filtro de humidificacion
+DATA_INSER,fecha de inicio
+DATA_PR_HU,fecha de proximo cambio de filtro de humidificacion
+DATA_RETIR,fecha de retirada
+DATA_VAL,fecha de valoracion
+DAT_CO_OS1,fecha de colocacion
+DAT_CO_OS2,fecha de colocacion
+DAT_CO_OS3,fecha de colocacion
+DAT_GRI_PR,fecha de proximo cambio de aguja
+DC_P_OST_N,fecha de colocacion
+DESB_LESIO,desbridamiento de la lesion/herida
+DESB_LES_A,desbridamiento de la lesion
+DESHISCENC,grado dehiscencia
+DESINF_FER,desinfeccion de la herida
+DES_CATHD,cura orificio entrada cateter
+DES_ZP,desinfeccion zona de la puncion
+DIAB_ANTE,bases diabetes e insulina (anterior)
+DIAB_POSTE,bases diabetes e insulina
+DIAM_OS1,diametro (mm) (unidades en mm - milimetres)
+DIAM_OS2,diametro (mm) (unidades en mm - milimetres)
+DIAM_OS3,diametro (mm) (unidades en mm - milimetres)
+DIAM_OSTO,diametro (mm) (unidades en mm - milimetres)
+DIR_FAVI,indicaciones relacionadas con la puncion
+DISC_URETE,frecuencia cambio de disco
+DISP_FIX,cambio dispositivo de fijacion
+DIS_CATHD,disfuncion del cateter
+DN_D_ABD_N,numero de drenaje
+DN_D_TOR_N,numero de drenaje
+DOLOR_UPP,presencia de dolor
+DR_TO_ALT,especificar dispositivo
+DR_TO_DISP,dispositivo drenaje
+DSIC_OST,disco
+DURADA,duracion
+DUR_SR,duracion
+DUR_SRG,duracion
+DX_CAIG,requiere pruebas diagnosticas?
+DX_CAIG_2,requiere pruebas diagnosticas
+DX_CAI_AL,especificar otras pruebas
+DX_CAI_AL2,especificar otras pruebas
+D_CANV_ART,fecha de cambio de equipos arteriales
+D_P_OST_N,diametro (unidades en mm)
+ECMO_ALTRE,otras conexiones
+ECOGRAF,uso ecografo
+EF_IND_AN,efectos indeseables (previo)
+EF_IND_PO,efectos indeseables
+EF_QM_PO,conocer toxicidad/efectos indeseables que pueden producir estos farmacos y donde consultar con los primeros sintomas
+EF_QM_PRE,conocer toxicidad/efectos indeseables que pueden producir estos farmacos/donde consultar con primeros sintomas (previo)
+EQUIP,equipo arterial
+EQUIP_CAIG,valorado por equipo medico
+EQU_PERFU,equipo de perfusion
+ESP_CONS,especificar consentimiento
+ESP_CURA,especificar
+ESP_CURPEG,especificar
+ESP_DES_OR,especificar
+ESP_DREN,especificar
+ESP_ECMO_A,especificar
+ESP_FIX,especificar
+ESP_LO_CTU,especificar longitud
+ESP_TOL,especificar motivo no tolerancia
+ESTAT_ENT1,estado
+ESTAT_ENT2,estado
+ESTAT_ENT3,estado
+ESTAT_ENT4,estado
+ESTAT_ENT5,estado
+ESTAT_ENT6,estado
+ESTAT_ENT7,estado
+ESTAT_ENT8,estado
+ESTAT_ESTO,estado del estoma
+ESTAT_FAVI,estado
+ESTAT_OS1,estado del estoma
+ESTAT_OS2,estado del estoma
+ESTAT_OS3,estado del estoma
+ESTAT_PUNT,estado del punto de insercion
+EST_01,rosado
+EST_02,edematoso
+EST_03,isquemico
+EST_CAN_EN,estado del punto de insercion de la canula de entrada
+EST_CAN_SO,estado del punto de insercion de la canula de salida
+EST_CAR_BA,balon
+EST_CAR_EB,estado balon
+EST_CAR_TI,tipo
+EST_CISTOS,estado
+EST_CONTRO,seguimiento de la contencion
+EST_ESTOMA,estado del estoma
+EST_IDENTI,identificador dispositivo
+EST_OBSER,observaciones
+EST_TEMPOR,temporalidad
+EST_TIPUS,tipo traqueotomia/traqueostomia
+ES_D_TOR_N,estado
+ETIOL_FER,etiologia lesion/tratamiento
+ETIOL_NAFR,tipo lesiones
+ETIOL_PATO,etiologia lesion/patologia
+ETI_ALT_ES,especificar ahorro
+ETI_ALT_IN,especificar indicacion
+ETI_AL_DIA,especificar diagnostico
+ETI_CIANOC,cianocrilato post-insercion
+ETI_CULTIU,cultivo punta cateter
+ETI_CURA,cura punto insercion
+ETI_CUR_ES,especificar cura
+ETI_DESIN,desinfeccion punto
+ETI_DIAGNO,diagnostico
+ETI_ESP_PU,especificar punta
+ETI_ESTALV,ahorro
+ETI_INDICA,indicacion
+ETI_OCUPA,ocupacion de la vena (unidades en % - tant per cent)
+ETI_PETICI,fecha peticion
+ETI_PUNXAD,tipo de pinchazo
+ETI_RECO,recolocacion
+ETI_REFLU,luces refluents
+ETI_REF_ES,especificar luz/s
+ETI_SHERL,informe sherlock
+ETI_TROMBO,trombo
+ETI_UB_PUN,ubicacion punta
+ETI_UB_P_C,ubicacion punta cateter
+ETI_UROK,protocol urokinasa
+ET_FER_ES1,especificar
+ET_FER_ES2,especificar
+ET_FER_ES3,especificar
+ET_FER_ES4,especificar
+EVN_P,puntuacion escala evn
+EXSUDAT_N,exudado lesion
+EXUDAT,presencia de exudado
+FEN_AC_ANT,mecanismo accion parches y objetivos (previo)
+FEN_AC_POS,mecanismo accion parches y objetivos
+FE_OBS_CUR,precisa cura?
+FE_OBS_DAT,fecha proxima cura
+FE_OBS_DES,desinfeccion de la herida
+FE_OBS_ESQ,grado esguinces
+FE_OBS_EXS,exudado de la lesion
+FE_OBS_FEQ,frecuencia de las curas
+FE_OBS_IN1,signos de infeccion local
+FE_OBS_IN2,signos de infeccion local
+FE_OBS_IN3,signos de infeccion local
+FE_OBS_INC,tipo de incision
+FE_OBS_NET,limpieza de la herida
+FE_OBS_OBS,observaciones
+FE_OBS_PER,zona perilesional
+FE_OBS_SAT,grado saturacion aposito quirurgico
+FE_OBS_SUT,sutura
+FE_OBS_TIP,tipo de herida obstetrica
+FE_OBS_VUL,edema vulvar
+FIADOR_OST,fiador
+FISU_CARAC,caracteristica exudado/debito
+FISU_CA_ES,especificar caracteristicas
+FISU_DESBR,desbridamiento
+FISU_ET_ES,especificar otras etiologias
+FISU_EXSU,exudado/debito
+FISU_GRAU,grado saturacion aposito
+FISU_OBSE,observaciones
+FISU_TC_ES,especificar tratamiento
+FISU_TRACT,tratamiento
+FLEBITIS_P,puntuacion valoracion grado flebitis
+FREQ_CAIG,frecuencia de seguimiento
+FREQ_CAT_E,especificar frecuencia
+FREQ_CAT_I,frecuencia
+FREQ_DISC,frecuencia cambio de disco
+FR_CURES,frecuencia de las curas
+FR_DIS_OS1,frecuencia cambio de disco
+FR_DIS_OS2,frecuencia cambio de disco
+FR_DIS_OS3,frecuencia cambio de disco
+FUGA_AERIA,fuga aerea (unidades en ml/minut)
+FUGUES,fugas
+FUGUES_OS1,fugas
+FUGUES_OS2,fugas
+FUGUES_OS3,fugas
+F_CAN_ART,calibre canula que retorna del sistema al paciente
+F_CAN_VEN,calibre canula que drena del paciente al sistema
+GAS_ENDOS,tipo gastrostomia endoscopica
+GLOBUS_CC,globo (unidades en cc - centimetres cubics)
+GLOB_FS,globo (unidades en cc - centimetres cubics)
+GLOB_SR,globo (unidades en cc - centimetres cubics)
+GLOB_SRG,globo (unidades en cc - centimetres cubics)
+GLOB_SV,globo (unidades en cc - centimetres cubics)
+GLUC_ANTE,realizar glucemia capilar (anterior)
+GLUC_POSTE,realizar glucemia capilar
+GRAU_NAFRA,categorizacion
+G_DI_SV_N,globo (unidades en ml)
+HAB_AILLAM,habitacion aislamiento psiquiatria
+HEAR_ALTRE,especificar
+HEAR_BATER,baterias
+HEAR_CUR,cura punto de insercion driveline
+HEAR_MOTOR,motor externo manual
+HEAR_PUNT,estado punto de insercion driveline
+HEMATOMES,hematomas
+HEMOSTASIA,hemostasia
+HEPARIN,heparinizado?
+HIG_CO_PO,higiene bucal y cadencia correcta
+HIG_CO_PR,higiene bucal y cadencia correcta (previo)
+HIPERG_ANT,conocimientos hiperglucemia (anterior)
+HIPERG_POS,conocimientos hiperglucemia
+HIPOGRE_AN,hipoglucemia grave (anterior)
+HIPOGRE_PO,hipoglucemia grave
+HIPOG_ANTT,conocimientos hipoglucemia (anterior)
+HIPOG_POST,conocimientos hipoglucemia
+HIS_SOND_1,historia previa de sondajes
+H_TOL_TAP,horas tolerancia (unidades en h - hores)
+ID_CAIGUDA,identificador caida
+ID_CAT_NER,identificador dispositivo
+ID_CAT_URO,identificador dispositivo
+ID_ENTER,identificador dispositivo
+ID_FIXEXT,identificador dispositivo
+ID_GAS,identificador dispositivo
+ID_NASORO,identificador dispositivo
+ID_NASOYEY,identificador dispositivo
+ID_ORTESI,identificador dispositivo
+ID_PESARI,identificador dispositivo
+ID_SON_VES,identificador dispositivo
+ID_TAP_VAG,identificador dispositivo
+ID_TRACC,identificador dispositivo
+IMPEL_LOCA,localizacion
+IMPEL_MODE,modelo
+IMP_ESP_MO,especificar
+IM_PPT_AL,especificar otros dispositivos
+IM_PPT_DIS,dispositivos inmovilizaciones
+IM_PPT_IDE,identificador dispositivo
+INC_TRACT,incidencia durante el tratamiento
+IND,indicacion
+IND_4,indicacion
+IND_CATETE,indicacion
+IND_CAT_UR,indicacion
+IND_CISTO,indicacion
+IND_COLEC,indicacion
+IND_CONT,indicacion (contencion)
+IND_ESP,especificar
+INFUSOR_SC,infusor elastomerico
+INF_LOCAL,signos de infeccion locales
+INF_NERV_P,infusor
+INF_TIP2_E,especificar tipo infusor
+INF_TIPUS,tipo infusor
+INF_TIPU_2,tipo infusor
+INF_TIP_ES,especificar tipo infusor
+INSUL_ANTE,dosis insulina indicada (anterior)
+INSUL_POST,dosis insulina indicada
+INTRAD_DAT,fecha limite llenado
+INTRA_TIP,tipo dispositivo
+INTR_ACCES,tipo de acceso
+INTR_LOC,localizacion
+INTR_LOC_E,especificar localizacion
+INTR_TIP_E,especificar tipo dispositivo
+INTR_VO_TP,volumen total perfusor (unidades en ml)
+INT_CAIG,requiere intervencionismo?
+INT_CAIG2,requiere intervencionismo?
+INT_CAI_A,especificar intervencionismo
+INT_CAI_A2,especificar intervencionismo
+INT_DATA,proximo recambio
+IRRIGACIO,irrigaciones
+ITB_DRET,itb derecho
+ITB_ESQUE,itb izquierdo
+I_DI_SV_N,indicacion
+LACT_AGARR,agarre
+LACT_ML,cantidad (ml)
+LACT_ML_ES,especificar cantidad
+LACT_TIPSU,tipo suplemento
+LAC_ANQU,anquiloglosia
+LAC_DESIG,deseo de lactancia en gestacion actual
+LAC_DESIG2,deseo de lactancia en gestacion actual
+LAC_DES_A1,especificar otras contraindicaciones
+LAC_DES_A2,especificar otras contraindicaciones
+LAC_DES_C1,contraindicacion lactancia
+LAC_DES_C2,contraindicacion lactancia
+LAC_DOL,dolor en las mamas
+LAC_ESQ,grietas en los pezones
+LAC_ESTI,estimulacion lactancia complementaria
+LAC_FILL,lactancia materna actual en hijo previo
+LAC_FORMES,formas administracion suplemento
+LAC_GRADO,tipo de grado
+LAC_INIC_1,inicio de lactancia/estimulacion manual la primera hora de vida
+LAC_INIC_6,inicio de lactancia/extraccion manual las 6 primeras horas de vida
+LAC_INTED,intervencion educativa
+LAC_INTERV,ultima intervencion hospitalaria
+LAC_INT_AL,lactancia al alta
+LAC_MUG,uso de pezonera
+LAC_SUPL,necesidad de suplementacion
+LAC_SUP_AL,especificar otras necesidades
+LAC_SUP_ES,especificar necesidad suplementacion
+LAC_TXT_1,lac_txt_1
+LAC_TXT_2,lac_txt_2
+LAC_TXT_3,lac_txt_3
+LAC_TXT_4,lac_txt_4
+LARING_CAL,calibre
+LARING_FIL,filtro laringectomia
+LARIT_CALI,calibre
+LARIT_FILT,filtro provox
+LARYTU_OBS,observaciones
+LARY_TIPUS,tipo de canula
+LATER,lateralidad
+LATER_N,lateralidad
+LES4_CLASI,clasificacion lesiones rel. dependencia
+LES6_CLASI,etiologia lesiones
+LESIO_CAI2,tipo de lesion
+LESIO_CAIG,tipo de lesion
+LES_VASCU,tipo lesiones
+LLUMS,luces
+LLUMS_FS,luces
+LLUM_CVCP,luces
+LLUM_HEMOD,luces
+LLUM_LINI2,luces
+LLUM_LINIA,luces
+LLUM_SWANG,luces
+LOCAL_ESP,especificar
+LOC_1,localizacion
+LOC_ARTE,localizacion
+LOC_BALO,localizacion
+LOC_CAN_P,localizacion canulas perifericas
+LOC_CAR_TE,localizacion dispositivo transitorio
+LOC_CONT,localizacion contencion fisica
+LOC_CVCP,localizacion
+LOC_CVCP_E,especificar localizacion
+LOC_EMB,localizacion anatomica
+LOC_EMB_GU,localizacion anatomica
+LOC_ESP_AB,localizacion abdominal
+LOC_ESP_AU,localizacion esp. fistula autologa
+LOC_ESP_C2,localizacion cabeza y cuello
+LOC_ESP_CA,localizacion cabeza y cuello
+LOC_ESP_EI,localizacion eeii
+LOC_ESP_EQ,localizacion espalda
+LOC_ESP_ES,localizacion eess
+LOC_ESP_PT,localizacion esp. protesis ptfe
+LOC_ESP_TO,localizacion torax
+LOC_ESP_ZS,localizacion zona sacra/genital
+LOC_ESTENT,localizacion
+LOC_ESTGAS,localizacion
+LOC_FAVI,localizacion
+LOC_FER,localizacion
+LOC_FIXADO,localizacion anatomica
+LOC_FLEXIS,localizacion flexi-seal
+LOC_GEN,localizacion general
+LOC_GEN2,localizacion general
+LOC_GEN_TR,localizacion general
+LOC_HICK,localizacion
+LOC_LARING,localizacion traqueotomia
+LOC_LAT,localizacion/lateralidad
+LOC_MCP,localizacion
+LOC_ME_CAT,especificar localizacion
+LOC_NASOGA,localizacion nasogastrica
+LOC_NASOJE,localizacion nasoyeyunal
+LOC_NERV_P,localizacion nervio periferico
+LOC_ORTESI,localizacion anatomica
+LOC_OS1,localizacion
+LOC_OS2,localizacion
+LOC_OS3,localizacion
+LOC_OST_1,localizacion
+LOC_PICC,localizacion
+LOC_RESER,localizacion
+LOC_SORECG,localizacion sonda rectal globo
+LOC_SORECT,localizacion sonda rectal
+LOC_SUB,localizacion
+LOC_SW_GZ,localizacion
+LOC_S_PIC,localizacion sensor pic
+LOC_S_VES,localizacion sonda vesical
+LOC_TNASOT,localizacion tubo nasotraqueal
+LOC_TOROTR,localizacion tubo orotraqueal
+LOC_TOR_AS,localizacion tubo orotraqueal aspiracion subglotica
+LOC_TRACCI,localizacion anatomica
+LOC_TRAQUE,localizacion traqueostomia
+LOC_UPP,localizacion upp
+LOC_VDP,localizacion
+LOC_VIA_C,localizacion
+LOC_VIA_EP,localizacion
+LOC_VIA_IN,localizacion
+LOC_VIA_PA,localizacion
+LOC_VIA_PE,localizacion
+LONGITUD,longitud (unidades en mm - milimetres)
+LONG_CA_IN,longitud cateter intermitente
+LONG_HEMO,longitud
+LONG_INTR,longitud introducida (unidades en cm - centimetres)
+LONG_INTR_,longitud
+LONG_IN_SO,longitud introducida canula salida (cm) (unidades en cm - centimetres)
+LO_GE_SIST,localizacion general
+LO_GE_SI_E,especificar localizacion
+LO_P_OST_N,localizacion
+L_P_NSG_N,lateralidad
+MARC_PREVI,marcaje previo
+MATERIAL,material
+MATERIAL_A,tipo de canula
+MEC_ESP,especificar
+MED_CAD_PO,conocer como tomar la medicacion e importancia de la cadencia
+MED_CAD_PR,conocer como tomar la medicacion e importancia de la cadencia (previo)
+ME_A_CI_PO,conocer mecanismo accion inmunosupr. y objetivo tratamiento
+ME_A_CI_PR,conocer mecanismo accion inmunosupr. y objetivo tratamiento (previo)
+ML_TIP,modelo
+MORF_GUIX,morfologia del yeso
+MOT_EXT,motor externo manual aavv
+MPNEU_LOCA,localizacion medias neumaticas
+MUCOSI_P,puntuacion escala mucositis
+NEO_TIP_LE,tipo lesiones
+NER_CA_NAS,calibre
+NER_CM_NA,cm a comisura (unidades en cm)
+NER_LO_NAS,localizacion
+NER_LO_ORO,localizacion
+NER_OR_OBS,observaciones
+NER_TETX_N,especificar tet
+NER_TET_NA,tipo tet
+NER_TO_CAL,calibre
+NER_TO_CUR,curas del punto de insercion
+NER_TO_C_E,especificar calibre
+NER_TO_L_E,especificar localizacion
+NER_TO_PUN,estado del punto de insercion
+NET_ESP,especificar
+NET_FER,limpieza de la herida
+NET_LESIO,limpieza de la lesion
+NEUR_SERIE,numero de serie dispositivo y modelo
+NE_P_OST_N,nivel estoma
+NIV_01,protruido
+NIV_02,nivelado
+NIV_03,recesivo
+NIV_04,prolapsado
+NIV_ESTOM,nivel del estoma
+NIV_OS1,nivel del estoma
+NIV_OS2,nivel del estoma
+NIV_OS3,nivel del estoma
+NNT_A_FREQ,frecuencia de las curas
+NNT_COMFER,complicaciones de la herida
+NNT_DESB,desbridamiento de la lesion/herida
+NNT_DESESP,especificar desinfeccion
+NNT_DESIN,desinfeccion de la herida
+NNT_FERESP,especificar herida
+NNT_GEN,localizacion zona sacra/genital
+NNT_INFLOC,signos de infeccion locales
+NNT_MECA,mecanismo de accion
+NNT_MECESP,especificar mecanismo
+NNT_NETESP,especificar limpieza
+NNT_NETFER,limpieza de la herida
+NNT_P_ARE,area de la lesion (unidades en mm2 - milimetres al quadrat)
+NNT_P_CAP,localizacion cabeza y cuello
+NNT_P_CAT,categorizacion lesion
+NNT_P_DES,desbridamiento de la lesion/herida
+NNT_P_NAS,localizacion nariz
+NNT_P_TRAC,tratamiento local
+NNT_P_VOR,tratamiento local bordes de la herida
+NNT_TRAESP,especificar tratamiento
+NNT_TRALOC,tratamiento local herida
+NNT_TRVOR,tratamiento local bordes de la herida
+NNT_T_TRFE,tratamiento local herida
+NNT_UB_P_C,ubicacion punta cateter
+NUMER_FER,numero de heridas
+NUM_CLAMP,numero clamps aavv
+NUM_DIAL,identificador dispositivo
+NUM_DR_AB,numero de drenaje
+NUM_DR_AX,numero de drenaje
+NUM_DR_CFA,numero de drenaje
+NUM_DR_CRA,numero de drenaje
+NUM_DR_ING,numero de drenaje
+NUM_DR_LUM,numero de drenaje
+NUM_DR_MUS,numero de drenaje
+NUM_DR_PEL,numero de drenaje
+NUM_DR_TOR,numero de drenaje
+NUM_D_SENS,identificador dispositivo
+NUM_EMB,identificador dispositivo
+NUM_ESTOMA,identificador dispositivo
+NUM_FAVI,identificador dispositivo
+NUM_FER_A,identificador herida
+NUM_FER_F,identificador herida
+NUM_FER_N,identificador herida
+NUM_FER_Q,identificador herida
+NUM_FER_T,identificador herida
+NUM_GUIX,identificador dispositivo
+NUM_INC,numero d incisions
+NUM_INTRAU,identificador dispositivo
+NUM_OS1,identificador dispositivo
+NUM_OS2,identificador dispositivo
+NUM_OS3,identificador dispositivo
+NUM_PECES,numero de piezas
+NUM_PORT,numero de puerto
+NUM_VIA_S,identificador dispositivo
+NUM_V_ART,identificador dispositivo
+NUM_V_CENP,identificador dispositivo
+NUM_V_CENT,identificador dispositivo
+NUM_V_INTR,identificador dispositivo
+NUM_V_PERI,identificador dispositivo
+N_P_OST_N,identificador dispositivo
+OBER_GUIX,apertura de yeso
+OBS,observaciones
+OBS_ALTRES,observaciones
+OBS_CAIG,observaciones
+OBS_ED_AL2,otros documentos
+OBS_ED_ALT,otros documentos
+OBS_ED_AT1,otros documentos (especificar)
+OBS_ED_AT2,otros documentos (especificar)
+OBS_ED_OB1,otros documentos obstetricos (especificar)
+OBS_ED_OB2,educacion obstetrica
+OBS_ED_OBS,educacion obstetrica
+OBS_ED_P2E,otros documentos pediatricos (especificar)
+OBS_ED_PE1,otros documentos pediatricos (especificar)
+OBS_ED_PE2,educacion pediatrica
+OBS_ED_PED,educacion pediatrica
+OBS_ED_REF,es necesario reforzar la informacion proporcionada previamente?
+OBS_ED_TXT,observaciones
+OB_CAT_PER,observaciones
+OB_DRE_AB,observaciones
+OB_DRE_AX,observaciones
+OB_DRE_CFA,observaciones
+OB_DRE_CRA,observaciones
+OB_DRE_ING,observaciones
+OB_DRE_LUM,observaciones
+OB_DRE_MUS,observaciones
+OB_DRE_PEL,observaciones
+OB_DRE_TOR,observaciones
+OB_D_ABD_N,observaciones
+OB_D_TOR_N,observaciones
+OB_ECMO,observaciones ecmo
+OB_NERV_P,observaciones
+OB_SEN_PIC,observaciones
+ORIE_PAC,paciente orientado?
+OT_SEL_CAL,calibre
+PATO_MUCOC,patologias mucocutaneas
+PECES_OS1,numero de piezas
+PECES_OS2,numero de piezas
+PECES_OS3,numero de piezas
+PEG_CAD_A,saber aplicar parche y cadencia (previo)
+PEG_CAD_P,saber aplicar parche y cadencia
+PELL_PERIS,piel periestomal
+PEL_PE_OS1,piel peristoma
+PEL_PE_OS2,piel peristoma
+PEL_PE_OS3,piel peristoma
+PERD_SUBS,perdida de sustancia
+PERINEAL,perineal
+PFC,valorado por programa heridas complejas
+PICO_CALEN,fecha de cambio de maquina
+PICO_CAL_P,proximo cambio maquina (7 dias)
+PNEUMOTAP,pneumotaponamiento (unidades en mm hg - milimetros de mercurio)
+PP_P_OST_N,piel periestomal
+PRESS_NEG,presion negativa (unidades en cm h2o)
+PROF,profundidad
+PUNT_FIX,punto fijacion
+PUSH_P,escala push
+P_BACT_O,fecha de cambio de equipos de perfusion
+P_CANV_AP,proximo cambio de aposito
+P_CANV_ART,proximo cambio de equipo arterial
+P_CANV_CAN,fecha de proximo cambio de canula traqueostomia
+P_CANV_EQ,proximo cambio de equipos de perfusion
+P_CANV_TRA,fecha de proximo cambio de canula traqueotomia
+QMT_ADQ_PO,conocer como adquirir el farmaco y que hacer en caso de olvidar tomarlo
+QMT_ADQ_PR,conocer como adquirir el farmaco y que hacer en caso de olvidar tomarlo (previo)
+RECU_LOCAL,localizacion
+RECU_OBSER,observaciones
+RECU_QUAN,cantidad administrada (solo entre 100 y 500 ml)
+RENT_POSIQ,lavado de la herida con suero post intervencion
+RESP_1,respuestas
+RESP_10,respuestas
+RESP_11,respuestas
+RESP_12,respuestas
+RESP_16,respuestas
+RESP_17,respuestas
+RESP_18,respuestas
+RESP_19,respuestas
+RESP_2,respuestas
+RESP_20,respuestas
+RESP_21,respuestas
+RESP_22,respuestas
+RESP_23,respuestas
+RESP_24,respuestas
+RESP_3,respuestas
+RESP_4,respuestas
+RESP_5,respuestas
+RESP_6,respuestas
+RESP_7,respuestas
+RESP_8,respuestas
+RESP_9,respuestas
+REST_PR_AU,el enfermo/cuidador gestiona el autocuidado del estoma (previo)
+REST_PR_CO,conocer complicaciones y signos de alerta (previo)
+REST_PR_D,conocer dieta e hidratacion (previo)
+REST_PR_DE,conocer cantidad y aspecto del debito (previo)
+REST_PR_DI,entrenamiento del manejo del dispositivo (previo)
+REST_PR_FU,conocer tipos y funcionalidad estoma (previo)
+REST_PR_HI,entrenamiento de la tecnica de higiene (previo)
+RESVECH_P,puntuacion escala resvech
+RES_TUNE,reservorio tunelizado
+REV_COLECT,revision colector
+RE_ALTA,registro activo al alta
+RE_CF_ALTR,especificar otra indicacion
+RE_EST_AUT,el enfermo/cuidador gestiona el autocuidado del estoma (educacional)
+RE_EST_COM,conocer complicaciones y signos de alerta (educacional)
+RE_EST_DEB,conocer cantidad y aspecto del debito (educacional)
+RE_EST_DIE,conocer dieta e hidratacion (educacional)
+RE_EST_DIS,entrenamiento del manejo del dispositivo (educacional)
+RE_EST_FUN,conocer tipos y funcionalidad estoma (educacional)
+RE_EST_HIG,entrenamiento de la tecnica de higiene (educacional)
+RE_INTRO_T,tipo introductor
+RE_SV_ASSO,sintomas asociados a sondaje
+RE_SV_SIMP,presenta sintomas de infeccion urinaria o fiebre previos al sondaje?
+RE_SV_TIRA,tira reactiva positiva en leucos o nitratos
+SAEC_LOCA,localizacion del dispositivo
+SAEC_LO_ES,especficar localizacion
+SAEC_MCP,tipo mcp
+SAEC_TIP,tipo de dispositivo
+SEGELLAT,sellado de las luces
+SEG_ALTRE,otros (especificar)
+SIST_CONNE,sistema conector
+SOLICITUD,solicitud
+SOND_TUTOR,sonda tutor
+SUB_DU_INF,duracion infusor
+SUSP_MED,talla
+TAPO_TIP,tipo de taponamiento
+TC_VORA_FQ,tratamiento local bordes de la herida
+TC_VOR_ESP,especificar tratamiento bordes
+TD_D_ABD_N,tipo de drenaje
+TEMPORALI,temporalidad
+TEMPS_HEM,tiempo hemostasia
+TEMPS_MIN,temps_min
+TEMPS_PER,temps_per
+TEMP_EC,temporalidad
+TEMP_OS1,temporalidad
+TEMP_OS2,temporalidad
+TEMP_OS3,temporalidad
+TEMP_S_VES,temporalidad
+TE_P_OST_N,tipo estoma
+THRILL_FAV,thrill
+TIPUS_AAVV,tipo
+TIPUS_BANY,tipo de banos terapeuticos
+TIPUS_CA_I,tipo cateterismo intermitente
+TIPUS_CICA,tipo cicatrizacion
+TIPUS_HUMI,tipo lesiones
+TIPUS_PUNT,tipo de punta
+TIP_ASS,tipo asistencia
+TIP_CATDP,tipo cateter
+TIP_CIRUR,tipo de cirugia
+TIP_COMBIN,tipo lesiones combinadas
+TIP_CONT,dispositivo de contenciones
+TIP_EMBEN,tipo vendaje
+TIP_ENTER,tipo
+TIP_ESTENT,tipo
+TIP_ESTGAS,tipo
+TIP_FAVI,tipo favi
+TIP_FERIDA,tipo de herida
+TIP_FER_GU,tipo de ferula de yeso
+TIP_FRICCI,tipo y categorizacion
+TIP_GUIX,tipo de yeso circular
+TIP_HEMATO,tipo hematoma
+TIP_HMD,tipo de cateter
+TIP_NASOG,tipo
+TIP_ORT,tipo de ortesis
+TIP_OS1,tipo de estoma
+TIP_OS2,tipo de estoma
+TIP_OS3,tipo de estoma
+TIP_OSTOM,tipo de estoma
+TIP_SUT,tipo de sutura
+TIP_SU_ALT,especificar
+TIP_TEIXIT,tipo de tejido predominante
+TIP_TRACC,tipo de traccion
+TI_DRE_ABD,tipo de drenaje
+TI_DRE_AX,tipo de drenaje
+TI_DRE_CFA,tipo de drenaje
+TI_DRE_CRA,tipo de drenaje
+TI_DRE_ING,tipo de drenaje
+TI_DRE_LUM,tipo de drenaje
+TI_DRE_MUS,tipo de drenaje
+TI_DRE_PEL,tipo de drenaje
+TI_DRE_TOR,tipo de drenaje
+TOL_TAP,tolerancia tapon
+TOT_FILTRE,filtro humidificacion
+TPN_1SOLUS,tpn un solo uso
+TPN_APOSIT,talla aposito tpn
+TPN_ASP,tipo de aspiracion
+TPN_CONTEN,contenedor tpn
+TPN_DAT_CU,fecha de ultima cura tpn
+TPN_INICI,fecha de inicio tpn
+TPN_MIDES,talla aposito tpn 1 solo uso
+TPN_PRESSI,presion negativa tpn (unidades en mmhg - milimetros de mercurio)
+TRACTAMENT,tratamiento
+TRACT_ALTR,tratamiento local herida
+TRACT_ESP,especificar
+TRAC_FQ,tratamiento local herida
+TRAC_LOCAL,tratamiento local
+TRAC_NPP,tratamiento local
+TRC_PEL_PE,tratamiento local piel perilesional
+TR_DOLOR,presencia dolor relacionado con la cura
+TR_SIST,tratamiento sistemico
+TT_D_TOR_N,tipo de drenaje
+TXT_ACCESO,especificar
+TXT_AF_DR,atencion:
+TXT_AJUT,especificar
+TXT_ALT_DR,especificar
+TXT_ASP_FE,especificar
+TXT_BOSSA,aviso:
+TXT_CALIBR,especificar
+TXT_CARFER,especificar
+TXT_CAT_UR,especificar otras
+TXT_CAU_FE,especificar
+TXT_COLECT,observaciones
+TXT_CUT,traccion cutanea
+TXT_DOLOR,puntuacion escala evn
+TXT_DRENAT,especificar
+TXT_ETIOL,especificar etiologia
+TXT_FIXAD,especificar
+TXT_FRCURE,especificar
+TXT_HIST_P,especificar
+TXT_LARING,observaciones
+TXT_LOC_3,especificar localizacion
+TXT_LOC_DR,especificar
+TXT_MATERI,especificar
+TXT_MORF,especificar
+TXT_NASOTR,observaciones
+TXT_NETLES,especificar
+TXT_ORO_AS,observaciones
+TXT_ORO_TR,observaciones
+TXT_OST_DI,observaciones
+TXT_OST_PE,observaciones
+TXT_OST_PG,observaciones
+TXT_PERDU,especificar
+TXT_TEMBE,especificar
+TXT_TFGUI,especificar
+TXT_TGCIRC,especificar
+TXT_TIPORT,especificar tipo de ortesis
+TXT_TIP_EN,especificar
+TXT_TIP_NS,especificar
+TXT_TPENTE,especificar
+TXT_TPGAS,especificar
+TXT_TP_ORT,especificar
+TXT_TRANS,traccion transesqueletica
+TXT_TRAQUE,observaciones
+TXT_TR_LOC,especificar
+T_P_NSG_N,tipo
+UB_DIS_INV,servicio/unidad de colocacion de dispositivo
+UB_DIS_RES,servicio/unidad de colocacion de dispositivo
+UB_DRE_ABD,localizacion del drenaje
+UB_DRE_AX,localizacion del drenaje
+UB_DRE_CFA,localizacion del drenaje
+UB_DRE_CRA,localizacion del drenaje
+UB_DRE_ING,ubicacion del drenaje
+UB_DRE_LUM,localizacion del drenaje
+UB_DRE_MUS,localizacion del drenaje
+UB_DRE_PEL,localizacion del drenaje
+UB_DRE_TOR,localizacion del drenaje
+UB_D_ABD_N,localizacion del drenaje
+UB_D_TOR_N,localizacion del drenaje
+UB_MUS_ESQ,ubicacio
+ULCERADA,ulcerada
+VALOR_CAIG,fecha valoracion caida
+VALPR_CAI,fecha proxima valoracion
+VD100,tipo de sonda
+VOLU_BCPIA,volumen
+VORES,bordes
+VORES_LESI,bordes de la lesion
+WB_P,puntuacion escala wong baker - eva
+ZONA_PERIL,zona perilesional
+Z_ABD_CURE,curas del punto de insercion
+Z_ABD_ESTA,estado
+Z_ABD_PUNT,estado del punto de insercion
+Z_ABD_PU_E,especificar estado punto insercion
+Z_ABD_TI_E,especificar tipo de drenaje
+Z_CAU_CALI,calibre
+Z_CAU_CA_E,especificar calibre
+Z_CAU_IDEN,identificador dispositivo
+Z_CAU_LLUM,luces
+Z_CAU_OBS,observaciones
+Z_CAU_POP,fecha de cambio de pops
+Z_CAU_PR_P,fecha de proximo cambio de pops
+Z_CAU_SE_E,especificar servicio/unidad
+Z_CCP_CALI,calibre
+Z_CCP_CA_E,especificar calibre
+Z_CCP_CURA,cura punto insercion
+Z_CCP_CU_E,especificar cura punto
+Z_CCP_ESTA,estado punto de insercion
+Z_CCP_ES_E,especificar estat punt insercio
+Z_CCP_IDEN,identificador dispositivo
+Z_CCP_LOCA,localizacion
+Z_CEN_CALI,calibre
+Z_CEN_CA_E,especificar calibre
+Z_CEN_IDEN,identificador dispositivo
+Z_CEN_LLUM,luces
+Z_CEN_LOCA,localizacion
+Z_CEN_OBSE,observaciones
+Z_CM_INTRO,cm introducidos
+Z_CVU_IDEN,identificador dispositivo
+Z_CVU_OBSE,observaciones
+Z_EMB_TI_E,especificar tipos de vendaje
+Z_EPE_COMP,complicaciones
+Z_EPE_ESTA,estado del estoma
+Z_EPE_FUG,fugas
+Z_EPE_OBSE,observaciones
+Z_EPE_TEMP,temporalidad
+Z_EPI_CALI,calibre
+Z_EPI_CA_E,especificar calibre
+Z_EPI_CR_E,especificar craneal
+Z_EPI_IDEN,identificador dispositivo
+Z_EPI_LOCA,localizacion
+Z_FER_TR,tipo de herida
+Z_GUI_EMB,tipo vendaje
+Z_GUI_LOCA,localizacion
+Z_LONG_FER,longitud (unidades en cm - centimetres)
+Z_LONG_IN,longitud introducida (unidades en cm - centimetres)
+Z_NAS_CA_E,especificar calibre
+Z_NAS_LOCA,localizacion
+Z_NAS_OBSE,observaciones
+Z_NAS_TI_E,especificar tipo
+Z_NUM_GUIX,identificador dispositivo
+Z_NUM_VESI,identificador dispositivo
+Z_OBS_ALT,observaciones
+Z_OBS_LPP,observaciones
+Z_OBS_QUIR,observaciones
+Z_OBS_TRA,observaciones
+Z_PER_CALI,calibre
+Z_PER_CA_E,especificar calibre
+Z_PER_IDEN,identificador dispositivo
+Z_PER_LOCA,localizacion
+Z_PER_LO_E,especificar localizacion
+Z_PER_OBSE,observaciones
+Z_PLM_CALI,calibre
+Z_PLM_CA_E,especificar calibre
+Z_PLM_IDEN,identificador dispositivo
+Z_PLM_LLUM,luces
+Z_PLM_LOCA,localizacion
+Z_PLM_OBSE,observaciones
+Z_REC_CALI,calibre
+Z_REC_DUR,duracion
+Z_REC_LOCA,localizacion
+Z_REC_OBSE,observaciones
+Z_TRAN_CAL,calibre
+Z_TRAN_C_E,especificar calibre
+Z_TRAN_LOC,localizacion
+Z_TRAN_OBS,observaciones
+Z_TRAN_TIP,tipo
+Z_TRAN_T_E,especificar tipo
+Z_UNITAT_2,servicio/unidad de colocacion de dispositivo
+Z_UNITAT_C,servicio/unidad de colocacion de dispositivo
+Z_VES_CA_E,especificar calibre
+Z_VES_IN_E,especificar indicacion
+Z_VES_LOC,localizacion
+Z_VES_OBSE,observaciones
+Z_VES_SOND,tipo de sonda

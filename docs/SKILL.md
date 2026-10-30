@@ -107,8 +107,9 @@ JDBC y `trino-cli`. Con cualquiera de ellos hay que indicar https y el puerto 44
 ## 3. Qué hay dentro
 
 Datos sintéticos generados con un simulador de trayectorias de pacientes (semilla fija 42), clínicamente plausibles pero **sin
-imitar las proporciones de ningún hospital**. Los códigos (CIE-10, ATC, LOINC, SNOMED, GRD) son plausibles pero **no están
-validados** contra catálogos oficiales.
+imitar las proporciones de ningún hospital**. El **laboratorio habla el vocabulario real de DataNex**: los códigos SAP, sus
+descripciones y su LOINC salen del diccionario `dic_lab_loinc` real, así que `labs` y `dic_lab_loinc` encajan entre sí. Los
+demás códigos (CIE-10, ATC, SNOMED, GRD) son plausibles pero **no están validados** contra catálogos oficiales.
 
 - **Cohorte:** 2.124 pacientes; episodios de 2018-01 a 2025-11; 453 fallecidos.
 - **Episodios (`episodes.episode_type_ref`):** AM 19.269 (ambulatorio), EM 7.213 (urgencias), HOSP 2.538, HOSP_IQ 578 (ingreso
@@ -130,7 +131,7 @@ Filas por tabla: `labs` 385.988 · `rc` 640.222 · `administrations` 165.536 · 
 `care_levels` 10.940 · `special_records` 6.224 · `health_issues` 5.280 · `antibiograms` 4.215 · `diagnostic_related_groups` 3.355 ·
 `surgery_team` 3.282 · `lab_microbiologia` 2.709 · `micro` 2.067 · `demographics` 2.124 · `surgery_timestamps` 1.734 ·
 `perfusions` 1.400 · `procedures` 1.164 · `tags` 825 · `surgery` 578 · `pathology_diagnostic` 532 · `exitus` 453 · `pathology_sample` 266 ·
-`surgery_waiting_list` 212 · `dic_lab_loinc` 29 · y `clinical_reports_gestor` 7.910.
+`surgery_waiting_list` 212 · `dic_lab_loinc` 5.114 (el diccionario real completo) · y `clinical_reports_gestor` 7.910.
 
 Estas cifras son las del despliegue recién arrancado; cambian si se regenera el generador (el servidor reconstruye siempre los mismos datos con la misma semilla) y **crecen en cuanto algún filtro dispara el crecimiento automático de la base** (ver abajo): para comparar con ellas excluye `patient_ref ≥ 1000000000`.
 

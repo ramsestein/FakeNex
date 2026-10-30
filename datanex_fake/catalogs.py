@@ -1,7 +1,12 @@
-"""Illustrative clinical catalogues. Codes are plausible but NOT validated against
-official catalogues (ICD-10, ICD-10-PCS, ATC, LOINC, SNOMED, DRG). Local codes
-(ou_*, LAB*, MIC*, Q*, prov_ref) are invented, except those quoted in the context file.
+"""Clinical catalogues for the synthetic warehouse.
+
+Laboratory parameters are **not** invented: their SAP reference, description and LOINC code are
+read from the DataNex dictionary ``dic_lab_loinc`` (see ``dictionaries.py``), so the synthetic
+``labs`` rows and the real ``dic_lab_loinc`` table speak the same vocabulary. The remaining codes
+(ICD-10, ICD-10-PCS, ATC, SNOMED, DRG and the local ou_*/MIC*/Q*/prov_ref values) are plausible
+but NOT validated against official catalogues yet.
 """
+from . import dictionaries as D
 
 # ---------------------------------------------------------------- organisational units
 # key -> (ou_med_ref, ou_med_descr, ward ou_loc_ref, ward ou_loc_descr)
@@ -48,39 +53,44 @@ CHRONIC = {
 }
 
 # ---------------------------------------------------------------- laboratory
-# key: (lab_sap_ref, descr, units, loinc, mean, sd, lo_clip, hi_clip, decimals, group)
-LABS = {
-    "urea": ("LAB110", "Urea", "mg/dL", "3094-0", 34, 9, 10, 400, 0, "G_BIOQ"),
-    "crea": ("LAB120", "Creatinina", "mg/dL", "2160-0", 0.85, 0.2, 0.3, 15, 2, "G_BIOQ"),
-    "na": ("LAB130", "Sodio", "mmol/L", "2951-2", 140, 2.2, 110, 170, 0, "G_BIOQ"),
-    "k": ("LAB131", "Potasio", "mmol/L", "2823-3", 4.2, 0.35, 2.2, 8, 1, "G_BIOQ"),
-    "glu": ("LAB140", "Glucosa", "mg/dL", "2345-7", 98, 14, 30, 900, 0, "G_BIOQ"),
-    "alt": ("LAB150", "Alanina aminotransferasa (ALT)", "U/L", "1742-6", 24, 9, 5, 3000, 0, "G_HEP"),
-    "ast": ("LAB151", "Aspartato aminotransferasa (AST)", "U/L", "1920-8", 23, 7, 5, 3000, 0, "G_HEP"),
-    "bili": ("LAB152", "Bilirrubina total", "mg/dL", "1975-2", 0.7, 0.25, 0.1, 30, 1, "G_HEP"),
-    "alb": ("LAB153", "Albúmina", "g/dL", "1751-7", 4.2, 0.35, 1.5, 5.5, 1, "G_HEP"),
-    "crp": ("LAB160", "Proteína C reactiva", "mg/L", "1988-5", 3, 2, 0.3, 500, 1, "G_INF"),
-    "pct": ("LAB161", "Procalcitonina", "ng/mL", "33959-8", 0.05, 0.03, 0.02, 100, 2, "G_INF"),
-    "lact": ("LAB162", "Lactato", "mmol/L", "2524-7", 1.1, 0.3, 0.4, 20, 1, "G_GAS"),
-    "hb": ("LAB1200", "Hemoglobina", "g/dL", "718-7", 13.8, 1.3, 4, 20, 1, "G_HEM"),
-    "wbc": ("LAB1300", "Leucocitos recuento", "10^9/L", "6690-2", 7.0, 1.8, 0.3, 80, 1, "G_HEM"),
-    "plt": ("LAB1301", "Plaquetas recuento", "10^9/L", "777-3", 250, 50, 5, 900, 0, "G_HEM"),
-    "pt": ("LAB1100", "Tiempo de protrombina segundos", "seg", "5902-2", 12.0, 0.8, 9, 60, 1, "G_COAG"),
-    "ttpa": ("LAB1101", "Tiempo de tromboplastina parcial", "seg", "3173-2", 30, 3, 20, 150, 1, "G_COAG"),
-    "fib": ("LAB1102", "Fibrinogeno", "mg/dL", "3255-7", 320, 60, 60, 900, 0, "G_COAG"),
-    "inr": ("LAB1173", "INR", "N.D.", "6301-6", 1.0, 0.07, 0.8, 8, 2, "G_COAG"),
-    "ddim": ("LAB1180", "Dímero D", "ng/mL", "48065-7", 250, 120, 50, 20000, 0, "G_COAG"),
-    "tnt": ("LAB170", "Troponina T ultrasensible", "ng/L", "67151-1", 6, 3, 3, 20000, 0, "G_CARD"),
-    "ntbnp": ("LAB171", "NT-proBNP", "pg/mL", "33762-6", 90, 60, 10, 35000, 0, "G_CARD"),
-    "hba1c": ("LAB180", "Hemoglobina glicosilada (HbA1c)", "%", "4548-4", 5.3, 0.3, 4, 15, 1, "G_ENDO"),
-    "ph": ("LAB190", "pH arterial", "N.D.", "2744-1", 7.40, 0.025, 6.8, 7.7, 2, "G_GAS"),
-    "pco2": ("LAB191", "pCO2 arterial", "mmHg", "2019-8", 40, 3, 15, 120, 0, "G_GAS"),
-    "po2": ("LAB192", "pO2 arterial", "mmHg", "2703-7", 90, 8, 30, 500, 0, "G_GAS"),
-    "hco3": ("LAB193", "Bicarbonato", "mmol/L", "1960-4", 24, 1.8, 5, 45, 1, "G_GAS"),
+# key: (lab_sap_ref, reported units, mean, sd, lo_clip, hi_clip, decimals, group)
+# `reported units` is what the LIS prints (and what `labs.units` carries); the canonical unit and
+# the LOINC code always come from the DataNex dictionary, so they cannot drift from dic_lab_loinc.
+_LAB_MODEL = {
+    "urea": ("LAB110", "mg/dL", 34, 9, 10, 400, 0, "G_BIOQ"),
+    "crea": ("LAB2467", "mg/dL", 0.85, 0.2, 0.3, 15, 2, "G_BIOQ"),
+    "na": ("LABNASV", "mmol/L", 140, 2.2, 110, 170, 0, "G_BIOQ"),
+    "k": ("LABRPAK", "mmol/L", 4.2, 0.35, 2.2, 8, 1, "G_BIOQ"),
+    "glu": ("LAB2422", "mg/dL", 98, 14, 30, 900, 0, "G_BIOQ"),
+    "alt": ("LAB2405", "U/L", 24, 9, 5, 3000, 0, "G_HEP"),
+    "ast": ("LAB2404", "U/L", 23, 7, 5, 3000, 0, "G_HEP"),
+    "bili": ("LAB2407", "mg/dL", 0.7, 0.25, 0.1, 30, 1, "G_HEP"),
+    "alb": ("LAB1782", "g/L", 42, 3.5, 15, 55, 0, "G_HEP"),
+    "crp": ("LAB2575", "mg/L", 3, 2, 0.3, 500, 1, "G_INF"),
+    "pct": ("LAB3040", "ng/mL", 0.05, 0.03, 0.02, 100, 2, "G_INF"),
+    "lact": ("LABRPALAC", "mmol/L", 1.1, 0.3, 0.4, 20, 1, "G_GAS"),
+    "hb": ("LABHBST", "g/dL", 13.8, 1.3, 4, 20, 1, "G_HEM"),
+    "wbc": ("LAB1300", "10^9/L", 7.0, 1.8, 0.3, 80, 1, "G_HEM"),
+    "plt": ("LAB1301", "10^9/L", 250, 50, 5, 900, 0, "G_HEM"),
+    "pt": ("LAB1100", "seg", 12.0, 0.8, 9, 60, 1, "G_COAG"),
+    "ttpa": ("LAB1101", "seg", 30, 3, 20, 150, 1, "G_COAG"),
+    "fib": ("LAB1102", "g/L", 3.2, 0.6, 0.6, 9, 1, "G_COAG"),
+    "inr": ("LAB1173", "N.D.", 1.0, 0.07, 0.8, 8, 2, "G_COAG"),
+    "ddim": ("LABDDCC", "ng/mL", 250, 120, 50, 20000, 0, "G_COAG"),
+    "tnt": ("LABTROPSU", "ng/L", 6, 3, 3, 20000, 0, "G_CARD"),
+    "ntbnp": ("LABNTBNPU", "pg/mL", 90, 60, 10, 35000, 0, "G_CARD"),
+    "hba1c": ("LABHG3", "mmol/mol", 34, 3.3, 20, 140, 0, "G_ENDO"),
+    "ph": ("LAB3070", "N.D.", 7.40, 0.025, 6.8, 7.7, 2, "G_GAS"),
+    "pco2": ("LAB3071", "mmHg", 40, 3, 15, 120, 0, "G_GAS"),
+    "po2": ("LAB3072", "mmHg", 90, 8, 30, 500, 0, "G_GAS"),
+    "hco3": ("LAB3073", "mmol/L", 24, 1.8, 5, 45, 1, "G_GAS"),
 }
-CATEGORICAL_LABS = [  # sap_ref, descr, loinc, values
-    ("LAB1111", "Grup ABO", "882-1", ["A", "B", "AB", "0"], [0.40, 0.10, 0.04, 0.46]),
-    ("LAB1112", "Rh (D)", "10331-7", ["Positiu", "Negatiu"], [0.85, 0.15]),
+# key: (lab_sap_ref, descr, units, loinc, mean, sd, lo_clip, hi_clip, decimals, group)
+LABS = {key: (ref, D.lab(ref)[0], units, D.lab(ref)[2]) + tuple(rest)
+        for key, (ref, units, *rest) in _LAB_MODEL.items()}
+CATEGORICAL_LABS = [  # sap_ref, descr, loinc, values, weights
+    ("LAB1111", D.lab("LAB1111")[0], D.lab("LAB1111")[2], ["A", "B", "AB", "0"], [0.40, 0.10, 0.04, 0.46]),
+    ("LAB1112", D.lab("LAB1112")[0], D.lab("LAB1112")[2], ["Positiu", "Negatiu"], [0.85, 0.15]),
 ]
 PANELS = {
     "basic": ["urea", "crea", "na", "k", "glu", "crp", "hb", "wbc", "plt"],

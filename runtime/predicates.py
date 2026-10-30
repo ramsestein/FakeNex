@@ -591,15 +591,18 @@ def _check_contradictions(preds, negs):
 # Absolute limits of what a living (or just deceased) patient can show: much wider than normal ranges, so rare extremes a clinician may
 # legitimately look for (K 9, Na 105, T 33) are accepted, and impossible ones (creatinine < 0, K 50, T 60) are not.
 LAB_LIMITS = {
-    "LAB110": ("urea", 0, 1000), "LAB120": ("creatinina", 0, 40), "LAB130": ("sodio", 80, 220), "LAB131": ("potasio", 0.5, 15),
-    "LAB140": ("glucosa", 0, 3000), "LAB150": ("alanina aminotransferasa (alt)", 0, 50000), "LAB151": ("aspartato aminotransferasa (ast)", 0, 50000),
-    "LAB152": ("bilirrubina total", 0, 80), "LAB153": ("albúmina", 0, 10), "LAB160": ("proteína c reactiva", 0, 1000),
-    "LAB161": ("procalcitonina", 0, 1000), "LAB162": ("lactato", 0, 40), "LAB1200": ("hemoglobina", 0, 30),
-    "LAB1300": ("leucocitos recuento", 0, 1000), "LAB1301": ("plaquetas recuento", 0, 5000), "LAB1100": ("tiempo de protrombina segundos", 0, 300),
-    "LAB1101": ("tiempo de tromboplastina parcial", 0, 500), "LAB1102": ("fibrinogeno", 0, 2000), "LAB1173": ("inr", 0, 30),
-    "LAB1180": ("dímero d", 0, 200000), "LAB170": ("troponina t ultrasensible", 0, 200000), "LAB171": ("nt-probnp", 0, 300000),
-    "LAB180": ("hemoglobina glicosilada (hba1c)", 2, 25), "LAB190": ("ph arterial", 6.3, 8.0), "LAB191": ("pco2 arterial", 5, 250),
-    "LAB192": ("po2 arterial", 0, 800), "LAB193": ("bicarbonato", 0, 80),
+    "LAB110": ("urea", 0, 1000), "LAB2467": ("creatinina sangre", 0, 40), "LABNASV": ("sodio, sangre", 80, 220),
+    "LABRPAK": ("potasio, sangre", 0.5, 15), "LAB2422": ("glucosa", 0, 3000),
+    "LAB2405": ("alat alanin aminotransferasa", 0, 50000), "LAB2404": ("asa aspartat aminotransferasa", 0, 50000),
+    "LAB2407": ("bilirrubina adulto total", 0, 80), "LAB1782": ("albumina", 0, 100), "LAB2575": ("pcr", 0, 1000),
+    "LAB3040": ("procalcitonina serum", 0, 1000), "LABRPALAC": ("lactato, sangre", 0, 40), "LABHBST": ("hemoglobina sangre", 0, 30),
+    "LAB1300": ("leucocitos recuento", 0, 1000), "LAB1301": ("plaquetas recuento", 0, 5000),
+    "LAB1100": ("tiempo de protombina segundos", 0, 300), "LAB1101": ("tiempo de tromboplastina parcial", 0, 500),
+    "LAB1102": ("fibrinogeno", 0, 12), "LAB1173": ("inr", 0, 30), "LABDDCC": ("dimero d cuantitativo", 0, 200000),
+    "LABTROPSU": ("troponina alta sensibilidad", 0, 200000), "LABNTBNPU": ("nt-probnp plasma", 0, 300000),
+    "LABHG3": ("hemoglobina glicada ifcc", 0, 250), "LAB3070": ("ph arterial", 6.3, 8.0),
+    "LAB3071": ("pco2 sangre arterial", 5, 250), "LAB3072": ("po2 sangre arterial", 0, 800),
+    "LAB3073": ("bicarbonato actual, sangre arterial", 0, 80),
 }
 RC_LIMITS = {
     "FC": ("frecuencia cardíaca", 0, 350), "TAS": ("tensión arterial sistólica", 0, 350), "TAD": ("tensión arterial diastólica", 0, 250),

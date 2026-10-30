@@ -69,10 +69,20 @@ def validate_dir(path, schema, cfg=None):
 
     # ---- 2. primary keys
     for table, col in (("episodes", "episode_ref"), ("care_levels", "care_level_ref"), ("demographics", "patient_ref"),
-                       ("exitus", "patient_ref"), ("dic_lab_loinc", "lab_sap_ref")):
+                       ("exitus", "patient_ref")):
         dup = T[table][col].duplicated().sum()
         if dup:
             rep.err("%s.%s: %d duplicate primary keys" % (table, col, dup))
+    # dic_lab_loinc is the real DataNex dictionary; some SAP parameters map to two LOINC codes,
+    # so its key is (lab_sap_ref, loinc_code) and not lab_sap_ref alone
+    dl = T["dic_lab_loinc"]
+    dup = dl.duplicated(subset=["lab_sap_ref", "loinc_code"]).sum()
+    if dup:
+        rep.err("dic_lab_loinc: %d duplicate (lab_sap_ref, loinc_code) pairs" % dup)
+    shared = int(dl.lab_sap_ref.duplicated(keep=False).sum())
+    if shared:
+        rep.note("dic_lab_loinc: %d rows share lab_sap_ref with another row (the production dictionary maps some "
+                 "parameters to two LOINC codes)" % shared)
 
     # ---- 3/4. foreign keys
     pats, eps = set(T["demographics"].patient_ref), set(T["episodes"].episode_ref)

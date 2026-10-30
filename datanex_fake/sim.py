@@ -9,6 +9,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from . import catalogs as C
+from . import dictionaries as DICT
 from .modules import ADM_MOTIVES, DRG_NAMES, HOME_MEDS, MODULES, TAGS
 
 H = lambda h: dt.timedelta(hours=h)
@@ -203,7 +204,7 @@ class SimBase:
             base["hb"] -= 1.2
         if "DM2" in p.chronic:
             base["glu"] = self.norm(150, 30, 80, 320)
-            base["hba1c"] = self.norm(7.3, 0.9, 5.5, 11)
+            base["hba1c"] = self.norm(56.3, 9.8, 36.8, 96.7)  # mmol/mol (IFCC): 7.3 % +/- 0.9 %, 5.5-11 %
         if "HF" in p.chronic:
             base["ntbnp"] = self.norm(900, 600, 150, 5000)
         if "OBES" in p.chronic:
@@ -362,10 +363,15 @@ class SimBase:
         for p in self.patients:
             if p.death and p.death <= self.end:
                 self.add("exitus", patient_ref=p.pid, exitus_date=p.death.date(), load_date=self.load_cap)
-        for key, (ref, descr, units, loinc, *_r) in C.LABS.items():
-            self.add("dic_lab_loinc", lab_sap_ref=ref, lab_descr=descr, units=units, loinc_code=loinc)
-        for ref, descr, loinc, *_r in C.CATEGORICAL_LABS:
-            self.add("dic_lab_loinc", lab_sap_ref=ref, lab_descr=descr, units="N.D.", loinc_code=loinc)
+        # the dictionary table ships the real DataNex content, not a subset of the parameters used
+        seen = set()
+        for row in DICT.rows("dic_lab_loinc_descr"):
+            key = (row["lab_sap_ref"], row["lab_descr"], row["units"], row["loinc_code"])
+            if key in seen:  # the export repeats one row verbatim (LABWILSF), which would break the key
+                continue
+            seen.add(key)
+            self.add("dic_lab_loinc", lab_sap_ref=row["lab_sap_ref"], lab_descr=row["lab_descr"],
+                     units=row["units"], loinc_code=row["loinc_code"])
 
     # ------------------------------------------------------------- outpatient episodes
     def process_am(self, p, t, spec=None, reason=None, block=True):

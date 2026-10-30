@@ -53,9 +53,19 @@ fallecimiento ni antes del nacimiento; rangos plausibles de laboratorio y peso; 
 
 ## Decisiones y límites (leer antes de confiar en un resultado)
 
-- **Códigos ilustrativos**: ICD-10, ICD-10-PCS, ATC, LOINC, SNOMED, DRG, y códigos locales (`LAB*`, `MIC*`, `Q*`,
-  unidades `ou_*`, `prov_ref`) son plausibles pero **no validados** contra catálogos oficiales; solo se respetan los
-  citados en el contexto (p. ej. `LAB110`, `LAB1300`, `LAB1301`, `LAB1173`, `Q01972`…).
+- **Diccionarios de DataNex (`dicc/`)**: los `*_ref`/`*_descr` de laboratorio **no son inventados**. `dicc/` contiene
+  47 exportaciones de los diccionarios reales y `datanex_fake/dictionaries.py` las lee; en concreto, la tabla
+  `dic_lab_loinc` es el diccionario real completo (5.114 filas, no la treintena de parámetros que usa el generador) y
+  cada fila de `labs` referencia un `lab_sap_ref` que existe en ella, con su `lab_descr` y su `loinc_code` reales.
+  El código de laboratorio y su descripción no se escriben a mano: `catalogs.py` los resuelve del diccionario, así que
+  no pueden desviarse (`tests/test_dictionaries.py` lo comprueba).
+- **Unidad informada vs unidad canónica**: `dic_lab_loinc.units` es la unidad canónica del parámetro (lo que dice el
+  contexto) y `labs.units` la que informa el laboratorio. Coinciden salvo en PCR (`mg/L` en `labs`, `mg/dL` canónico) y
+  lactato (`mmol/L` en `labs`, `mg/dL` canónico): el diccionario real no ofrece esos parámetros en la unidad que se
+  informa, y convertirla contradeciría el texto ya versionado en `data/text/`.
+- **Códigos ilustrativos (resto)**: ICD-10, ICD-10-PCS, ATC, SNOMED, DRG y los códigos locales (`MIC*`, `Q*`, unidades
+  `ou_*`, `prov_ref`) siguen siendo plausibles pero **no validados** contra catálogos oficiales; solo se respetan los
+  citados en el contexto (p. ej. `Q01972`).
 - `adm_disch.mot_type`: el contexto dice `ST`/`END` pero sus filas de ejemplo muestran `START`; se usa `ST`/`END`.
 - `movements` no tiene `mov_ref`; `surgery.mov_ref` se rellena con el índice (1-based) del movimiento de quirófano dentro del episodio.
 - `labs.care_level_ref` se informa mientras el episodio está activo pero, como en el contexto, no es clave de `care_levels` de forma fiable.
@@ -65,9 +75,9 @@ fallecimiento ni antes del nacimiento; rangos plausibles de laboratorio y peso; 
 
 ## Estructura
 
-`schema.py` (parser) · `catalogs.py` (unidades, analítica, fármacos, micro…) · `modules.py` (enfermedades) ·
-`sim.py` (pacientes, eventos, ambulatorio) · `inpatient.py` (urgencias→ingreso→cirugía→codificación) ·
-`clinical.py` (emisores de filas) · `writer.py` · `validate.py` · `cli.py` · `tests/`.
+`schema.py` (parser) · `catalogs.py` (unidades, analítica, fármacos, micro…) · `dictionaries.py` (lector de `dicc/`) ·
+`modules.py` (enfermedades) · `sim.py` (pacientes, eventos, ambulatorio) · `inpatient.py` (urgencias→ingreso→cirugía→
+codificación) · `clinical.py` (emisores de filas) · `writer.py` · `validate.py` · `cli.py` · `tests/`.
 
 ## Fase 2 – informes de texto (`clinical_reports_gestor`)
 

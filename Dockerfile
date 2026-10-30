@@ -8,6 +8,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY datanex_fake datanex_fake
+COPY dicc dicc
 COPY context_2026-09-09.txt .
 COPY data/text data/text
 RUN python -m datanex_fake --patients 2000 --seed 42 --out /gen/csv
@@ -55,6 +56,7 @@ COPY runtime/predicates.py /opt/predicates.py
 COPY runtime/cohort.py /opt/cohort.py
 COPY runtime/grow.py /opt/grow.py
 COPY datanex_fake /opt/datanex_fake
+COPY dicc /opt/dicc
 COPY --chown=65532:65532 jupyter/startup.py /home/app/.ipython/profile_default/startup/00-datanex.py
 COPY jupyter/notebooks/ /opt/notebooks/
 WORKDIR /opt/trino
