@@ -15,6 +15,7 @@ import pyarrow.parquet as pq  # noqa: E402
 
 import grow  # noqa: E402
 import predicates as P  # noqa: E402
+from datanex_fake import dictionaries as D  # noqa: E402
 from datanex_fake.generator import generate  # noqa: E402
 from datanex_fake.schema import parse_schema, tabular_schema  # noqa: E402
 from datanex_fake.sim import Config  # noqa: E402
@@ -114,6 +115,24 @@ class GrowTests(unittest.TestCase):
         self.assertGreaterEqual(len(hit), 8)
         cl = [r["care_level_ref"] for r in self.table("care_levels")]
         self.assertEqual(len(cl), len(set(cl)))
+
+    def test_a_forced_lab_name_or_code_never_mixes_two_parameters(self):
+        cases = [  # a name the dictionary does not have keeps no code; a real one brings its code and units
+            ([P.Pred("labs", "lab_descr", "eq", "Hemoglobina glicosilada")], None, "Hemoglobina glicosilada", None),
+            ([P.Pred("labs", "lab_descr", "eq", "Metahemoglobina, sangre")], "LAB1475", "Metahemoglobina, sangre", "%"),
+            ([P.Pred("labs", "lab_sap_ref", "eq", "LAB1468")], "LAB1468", "Hemoglobina A2", "N.D."),
+            ([P.Pred("rc", "rc_descr", "eq", "distension abdominal")], "ABDOMEN_DIST", "distension abdominal", None),
+        ]
+        for i, (preds, ref, descr, units) in enumerate(cases):
+            grow.grow(self.client, self.columns, self.ctypes, preds, [], 3, 700 + i, self.wh)
+            value = preds[0].value
+            rows = [r for r in self.table(preds[0].table) if r["patient_ref"] >= grow.ID_BASE and value in (r[preds[0].column], r.get("lab_descr"), r.get("rc_descr"))]
+            self.assertEqual({r["lab_sap_ref"] if preds[0].table == "labs" else r["rc_sap_ref"] for r in rows}, {ref})
+            self.assertTrue(rows and all(r.get("units") == units for r in rows))
+        dictionary = {r["lab_sap_ref"]: r["lab_descr"] for r in D.rows("dic_lab_loinc_descr")}
+        for r in self.table("labs"):
+            if r["patient_ref"] >= grow.ID_BASE and r["lab_sap_ref"] in dictionary:
+                self.assertEqual(r["lab_descr"], dictionary[r["lab_sap_ref"]], r)  # no row mixes two parameters
 
     def test_two_instances_of_one_table_get_different_rows(self):
         preds = [P.Pred("diagnostics", "code", "regex", "^N1[01]", alias="a@1"), P.Pred("diagnostics", "code", "regex", "^J1[2-8]", alias="b@2"),

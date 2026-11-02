@@ -40,6 +40,10 @@ NO_WRITE = {"dic_lab_loinc"}
 NULL_EPISODE = {"rc"}  # documented: rc.episode_ref is always NULL
 PATIENT_LEVEL = {"demographics", "exitus", "health_issues"}
 SIBLINGS = {"drug_descr": ("drug_ref", "atc_ref", "atc_descr"), "atc_descr": ("atc_ref",), "atc_ref": ("atc_descr",)}
+# A forced laboratory / vital name or code cannot keep the code, units (or panel) of a different parameter: the row is completed
+# from the DataNex vocabulary (dic_lab_loinc for labs, dicc/rc/rc_sap.csv for rc) and, when the name is not in it, the row keeps
+# no code at all. Same idea as SIBLINGS for drugs.
+MEASURE_SYNC = {"labs": ("lab_sap_ref", "lab_descr", "lab_group_ref"), "rc": ("rc_sap_ref", "rc_descr", None)}
 INT_KEYS = ("care_level_ref", "treatment_ref", "surgery_ref")
 STR_KEYS = ("case_ref", "sample_ref", "antibiogram_ref", "accession_number")
 KEEP_COLUMNS = {"patient_ref", "episode_ref", *INT_KEYS, *STR_KEYS, "id"}
@@ -230,6 +234,35 @@ def coerce(v, t):
     return v
 
 
+def _norm(value):
+    return " ".join(str(value).split()).casefold()
+
+
+_MEASURE_VOCAB = {}
+
+
+def measure_vocab(table):
+    """``(by_ref, by_descr)`` for ``labs`` / ``rc``: ref -> (descr, units, group), norm(descr) -> (ref, units, group).
+
+    The vocabulary is the exported DataNex dictionary; the parameters the simulator models keep the units the warehouse
+    reports (``catalogs``), and the rest of the dictionary is used as exported, without a panel.
+    """
+    if table not in _MEASURE_VOCAB:
+        from datanex_fake import catalogs as C, dictionaries as D
+        ref_col, descr_col, _ = MEASURE_SYNC[table]
+        modeled = C.LABS if table == "labs" else C.VITALS
+        by_ref = {}
+        for row in D.rows("dic_lab_loinc_descr" if table == "labs" else "rc_sap"):
+            by_ref[row[ref_col]] = (row[descr_col], row.get("units"), None)
+        for ref, descr, units, *_rest in modeled.values():
+            by_ref[ref] = (descr, units, _rest[-1] if table == "labs" else None)
+        by_descr = {}
+        for ref, (descr, units, group) in by_ref.items():
+            by_descr.setdefault(_norm(descr), (ref, units, group))
+        _MEASURE_VOCAB[table] = (by_ref, by_descr)
+    return _MEASURE_VOCAB[table]
+
+
 class Grower:
     def __init__(self, client, columns, ctypes, warehouse, rng, log=print):
         self.client, self.columns, self.ctypes, self.rng, self.log = client, columns, ctypes, rng, log
@@ -380,6 +413,24 @@ class Grower:
             if e.get("episode_ref") == row["episode_ref"] and e.get("end_date") is not None and P._to_dt(e["end_date"]) < end:
                 e["end_date"] = end
 
+    def sync_measure(self, t, r, cols):
+        """Completes a forced name/code of `labs` / `rc` from the dictionary, so the row never mixes two parameters."""
+        ref_col, descr_col, group_col = MEASURE_SYNC[t]
+        by_ref, by_descr = measure_vocab(t)
+        if ref_col in cols and r.get(ref_col) in by_ref:  # a real code is the key: the description follows it
+            r[descr_col], units, group = by_ref[r[ref_col]]
+        elif descr_col in cols:
+            ref, units, group = by_descr.get(_norm(r.get(descr_col)), (None, None, None))
+            r[ref_col] = ref
+        elif ref_col in cols:  # a code the dictionary does not know: no description or units can be claimed for it
+            r[descr_col] = "%s %s (sintético)" % ("Parámetro" if t == "labs" else "Constante", r.get(ref_col))
+            units, group = None, None
+        else:
+            return
+        r["units"] = units
+        if group_col:
+            r[group_col] = group
+
     def force(self, new, pid, ep, win, prefs):
         rng = self.rng
         claimed = set()  # a row can only satisfy one instance of the table (a self-join needs two different rows)
@@ -431,6 +482,8 @@ class Grower:
                         self.extend_episode(new, tt, r, r.get(p.column))
                 if tt == "diagnostics" and not seeds and "code" in cols and "diag_descr" not in cols and r.get("code"):
                     r["diag_descr"] = "Diagnóstico %s (sintético)" % r["code"]  # never keep another diagnosis' description on a forced code
+                if tt in MEASURE_SYNC:
+                    self.sync_measure(tt, r, cols)
 
     # -- text
     def text_pool(self):

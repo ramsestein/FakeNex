@@ -161,7 +161,10 @@ añade a la base**; después ejecuta tu consulta tal cual, sin modificarla. Así
   elige el que ya cumple más filtros; lo que aún falta (un fármaco, un valor de laboratorio, un código que ningún módulo emite) se fuerza sobre filas
   de ese mismo paciente. Ejemplo: «diagnóstico de neumonía y tratamiento con tazocel» genera ingresos por neumonía con su tratamiento. Si hay filas
   reales que cumplen los filtros categóricos, se copia su contenido para que el valor forzado sea coherente; si el valor no existe en la base (un código
-  inventado), se fuerza tal cual.
+  inventado), se fuerza tal cual. Un **nombre o código de laboratorio** (o de constantes, `rc`) forzado se completa siempre con el diccionario real
+  (`dic_lab_loinc`, `dicc/rc/rc_sap.csv`): si el nombre existe, la fila toma su código, su unidad y su grupo; si no existe, la fila conserva el nombre
+  pedido pero queda **sin código**; y un código inventado se marca como `Parámetro <código> (sintético)` / `Constante <código> (sintético)`. Así ninguna
+  fila mezcla dos parámetros (el nombre de uno con el código de otro).
 - **Texto:** cada paciente nuevo recibe **un curso clínico y cuatro informes elegidos al azar** de otros pacientes (si filtras por `cr.type`,
   cinco del tipo pedido), re-etiquetados con sus claves. Si la consulta filtra por el **contenido** del texto (`regexp_like`/`LIKE` sobre
   `section_text`), **no se genera nada** y devuelve su resultado real (un 0 ahí es legítimo: esa expresión no aparece en los informes).
@@ -319,7 +322,8 @@ instala `trino[sqlalchemy]` y `pandas` y usa los datos de conexión de la secci�
   diagnóstico, fármaco, laboratorio, constantes, edad, fechas y duraciones (estancia de más de 30 días en UCI); autouniones (pielonefritis **y** neumonía);
   `INTERSECT`; negaciones (`NOT EXISTS`, `NOT IN`, anti-unión con `LEFT JOIN ... IS NULL`, `NOT LIKE`) con verificación de que el paciente
   generado no tiene lo prohibido; rechazo de lo imposible (30000 años, año 9999, fechas futuras, creatinina negativa, parto en hombres, Alzheimer
-  en niños); cuatro consultas idénticas a la vez generan una sola vez.
+  en niños); cuatro consultas idénticas a la vez generan una sola vez; y coherencia del vocabulario forzado: un nombre o código de laboratorio/constantes
+  fuera de los diccionarios deja la fila sin código y uno real arrastra su descripción, unidad y grupo (`tests/test_grow.py`).
 - **No se valida a propósito:** las **dosis** (p. ej. «paracetamol 100 g en una dosis» se genera): es contenido clínico y queda fuera de alcance.
 - **Sin comprobar:** cómo se comporta el patrón `UNNEST ... AS u(sec)` en un Athena real; el uso desde Claude Code, Codex o la extensión de
   Jupyter de VSCode en concreto; la calidad clínica de los textos más allá de una auditoría automática de formato, fugas y coherencia con las tablas;
