@@ -79,6 +79,10 @@ fallecimiento ni antes del nacimiento; rangos plausibles de laboratorio y peso; 
 `modules.py` (enfermedades) · `sim.py` (pacientes, eventos, ambulatorio) · `inpatient.py` (urgencias→ingreso→cirugía→
 codificación) · `clinical.py` (emisores de filas) · `writer.py` · `validate.py` · `cli.py` · `tests/`.
 
+Cómo funciona cada pieza y cómo se encadenan (generador, validación, imagen, proxy SQL, crecimiento de la base, texto):
+[docs/ARQUITECTURA.md](docs/ARQUITECTURA.md). Problemas conocidos de la revisión de noviembre de 2026, por prioridad:
+[docs/REVISION_2026-11.md](docs/REVISION_2026-11.md).
+
 ## Fase 2 – informes de texto (`clinical_reports_gestor`)
 
 ```powershell
