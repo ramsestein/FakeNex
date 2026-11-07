@@ -114,15 +114,22 @@ class ImageAndCiTests(unittest.TestCase):
         for p in ("**/.env", "**/.env.*", ".env"):
             self.assertIn(p, patterns)
 
+    # The two YAML files are read as text (comment lines dropped), not parsed: PyYAML is not a dependency of the project
+    # (requirements.txt), and the CI tests job installs only that file.
+    @staticmethod
+    def _yaml_lines(path):
+        return [ln for ln in path.read_text(encoding="utf-8").splitlines() if not ln.lstrip().startswith("#")]
+
     def test_compose_publishes_on_loopback_only(self):
-        import yaml
-        compose = yaml.safe_load((ROOT / "docker-compose.yml").read_text(encoding="utf-8"))
-        self.assertEqual(compose["services"]["trino"]["ports"], ["127.0.0.1:8080:8080"])
+        lines = self._yaml_lines(ROOT / "docker-compose.yml")
+        # every port mapping in the file (a list item such as - "127.0.0.1:8080:8080" or - "8080:8080") is on loopback
+        items = [m.group(1) for m in (re.match(r'\s*-\s*"?((?:[\d.]+:)?\d+:\d+)"?\s*$', ln) for ln in lines) if m]
+        self.assertEqual(items, ["127.0.0.1:8080:8080"])
 
     def test_ci_fetch_loop_fails_the_step(self):
-        import yaml
-        ci = yaml.safe_load((ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8"))
-        script = "\n".join(s.get("run", "") for s in ci["jobs"]["image"]["steps"])
+        lines = self._yaml_lines(ROOT / ".github" / "workflows" / "ci.yml")
+        start = lines.index("  image:")  # the image job is the last one: it runs to the end of the file
+        script = "\n".join(lines[start:])
         self.assertIn('curl -fsS "http://localhost:8080/$p" -o "/tmp/$p.txt" || exit 1', script)
         self.assertNotRegex(script, r"curl -fs\S* [^|\n]*&& test -s")
 
