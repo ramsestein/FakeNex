@@ -26,8 +26,9 @@ exactly the documented types (datanex_fake/trino_check.py compares them); the ex
 copies the files (/data/warehouse) and where runtime/grow.py appends grow_NNNN.parquet files (it reuses the schema of these files).
 """
 import argparse
+import csv
 import json
-import re  # not used in this module
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -138,30 +139,76 @@ def reports_to_parquet(jsonl_path, cols, dest):
     return tbl.num_rows
 
 
+# creation_date of a report: the context's varchar date, exactly "YYYY-MM-DD".
+_ISO_DAY = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
+def _rows(path):
+    """csv.DictReader rows of one writer.py CSV (newline="" so quoted values with line breaks, e.g. prov_descr, stay whole)."""
+    with open(path, encoding="utf-8", newline="") as fh:
+        yield from csv.DictReader(fh)
+
+
 def check_text_refs(data_dir, jsonl_path):
     """Fails loudly if the versioned text reports do not belong to the tabular data generated with this code/seed.
 
     The text is generated once (it costs LLM calls) and versioned, while the tabular data are regenerated at every image build;
-    a change in the generator or the seed would leave reports pointing at other patients. For every report line it checks that
-    patient_ref exists in demographics.csv, that episode_ref exists in episodes.csv and belongs to that patient, and that
-    demographic_data.birth_date equals the patient's birth_date. Sex, nationality and dates are not compared.
-    Raises SystemExit (status 1, which fails the Docker build) with the number of mismatching reports. Every line must be JSON:
-    a blank line raises json.JSONDecodeError here (reports_to_parquet would skip it).
+    a change in the generator or the seed would leave reports pointing at other patients. For every report line (blank lines are
+    skipped, as in reports_to_parquet) it checks, in this order, and records the first failure:
+      unknown patient                        patient_ref exists in demographics.csv;
+      episode missing or of another patient  episode_ref exists in episodes.csv and belongs to that patient;
+      birth date / sex / nation              demographic_data.birth_date, .sex and .nation equal the patient's birth_date
+                                             (ISO, as stored in the JSONL; only reports_to_parquet writes dd.MM.yyyy), sex code
+                                             and natio_ref;
+      creation_date not YYYY-MM-DD           the context's varchar date format;
+      date outside its episode               the date lies between the episode's start and end days (no upper bound for an open
+                                             episode); for IR_IMAGE instead:
+      date of no imaging request             the date is the start day of one of the episode's imaging provisions (category 6):
+                                             that is where datanex_fake/text/facts.py takes it from, and the generator can place
+                                             that row outside the episode (pre-operative CT, tests after an emergency discharge).
+    Raises SystemExit (status 1, which fails the Docker build) with the number of mismatching reports, the count per reason and
+    the first offending report id.
     """
-    import csv
-    # patient_ref -> birth_date and episode_ref -> patient_ref, all as the strings written in the CSV.
-    demo = {r["patient_ref"]: r["birth_date"] for r in csv.DictReader(open(Path(data_dir) / "demographics.csv", encoding="utf-8"))}
-    eps = {r["episode_ref"]: r["patient_ref"] for r in csv.DictReader(open(Path(data_dir) / "episodes.csv", encoding="utf-8"))}
-    bad = 0
+    d = Path(data_dir)
+    # All values are compared as the strings written in the CSV; episode and provision dates are reduced to their day.
+    demo = {r["patient_ref"]: (r["birth_date"], r["sex"], r["natio_ref"]) for r in _rows(d / "demographics.csv")}
+    eps = {r["episode_ref"]: (r["patient_ref"], r["start_date"][:10], (r["end_date"] or "")[:10]) for r in _rows(d / "episodes.csv")}
+    imaging = None  # {(episode_ref, day)} of the category-6 rows of provisions.csv, read only if an IR_IMAGE report needs it
+    reasons, first = {}, None
     for ln in Path(jsonl_path).read_text(encoding="utf-8").splitlines():
+        if not ln.strip():
+            continue
         r = json.loads(ln)
+        dd = r.get("demographic_data") or {}
         # The JSON holds numbers; str() makes them comparable with the CSV strings (a null would become "None" and not match).
-        p, e = str(r["patient_ref"]), str(r["episode_ref"])
-        ok = p in demo and eps.get(e) == p and demo[p] == r["demographic_data"]["birth_date"]
-        bad += not ok
-    if bad:
-        raise SystemExit("ERROR: %d text reports do not match the generated tabular data (different seed/code version?). "
-                         "Regenerate data/text or restore the matching generator." % bad)
+        p, e, day = str(r.get("patient_ref")), str(r.get("episode_ref")), str(r.get("creation_date"))
+        reason = None
+        if p not in demo:
+            reason = "unknown patient"
+        elif e not in eps or eps[e][0] != p:
+            reason = "episode missing or of another patient"
+        elif demo[p][0] != dd.get("birth_date"):
+            reason = "birth date"
+        elif demo[p][1] != str(dd.get("sex")):
+            reason = "sex"
+        elif demo[p][2] != dd.get("nation"):
+            reason = "nation"
+        elif not _ISO_DAY.fullmatch(day):
+            reason = "creation_date not YYYY-MM-DD"
+        elif r.get("type") == "IR_IMAGE":
+            if imaging is None:
+                imaging = {(x["episode_ref"], x["start_date"][:10]) for x in _rows(d / "provisions.csv") if x["category"] == "6"}
+            if (e, day) not in imaging:
+                reason = "date of no imaging request"
+        elif not (eps[e][1] <= day and (not eps[e][2] or day <= eps[e][2])):
+            reason = "date outside its episode"
+        if reason:
+            reasons[reason] = reasons.get(reason, 0) + 1
+            first = first or "report id %s (%s)" % (r.get("id"), reason)
+    if reasons:
+        raise SystemExit("ERROR: %d text reports do not match the generated tabular data (%s; first: %s). Different seed/code "
+                         "version? Regenerate data/text or restore the matching generator."
+                         % (sum(reasons.values()), ", ".join("%s: %d" % kv for kv in sorted(reasons.items())), first))
 
 
 def export(context, data_dir, text_dir, out_dir):
@@ -201,13 +248,13 @@ def export(context, data_dir, text_dir, out_dir):
 def main(argv=None):
     """Command-line entry point (python -m datanex_fake.trino_export); prints the row count of every table and returns 0.
 
-    Defaults: --data out (the generator's default output), --text out_text_full (a local, git-ignored directory; the Dockerfile
-    passes --text data/text, the versioned copy), --out trino/data (git-ignored).
+    Defaults: --data out (the generator's default output), --text data/text (the versioned reports, as the Dockerfile passes;
+    a freshly generated text directory can be given instead), --out trino/data (git-ignored).
     """
     ap = argparse.ArgumentParser(prog="datanex_fake.trino_export")
     ap.add_argument("--context", default="context_2026-09-09.txt")
     ap.add_argument("--data", default="out")
-    ap.add_argument("--text", default="out_text_full")
+    ap.add_argument("--text", default="data/text")
     ap.add_argument("--out", default="trino/data")
     a = ap.parse_args(argv)
     counts = export(a.context, a.data, a.text, a.out)

@@ -38,10 +38,15 @@ Invariants and assumptions
   text in ``data/text/`` depend on the exact sequence for ``--patients 2000 --seed 42``).
 * Time: ``self.start`` is ``cfg.start`` at 00:00 and ``self.end`` is ``cfg.end`` at 23:59; no new event is processed after
   ``self.end - 45 days`` (room for a stay to finish inside the period); load dates never exceed
-  ``self.load_cap = self.end + 2 days``. ``cfg.start <= cfg.end`` is assumed and not checked.
+  ``self.load_cap = self.end + 2 days``. ``SimBase.__init__`` rejects ``cfg.start > cfg.end`` (ValueError).
 * Ages are measured at ``cfg.start`` when a patient is created and at the middle of each calendar year when events are
   sampled. The chronic set drawn at creation drives event rates for the whole period; conditions acquired later
   (``add_chronic``) only affect what is emitted afterwards (coding, home medication, outpatient specialty).
+* Children grow: ``run`` refreshes the height and weight of patients younger than 18 at creation before each of their
+  events (``update_body``); adults keep the body size drawn at creation.
+* Outpatient blocks never hide acute events: ``process_am`` looks at the patient's queued events and ends the block
+  before the next acute one (``next_acute``), so ``p.busy`` set by a block can only make ``run`` drop other outpatient
+  events, not acute ones; outpatient visits are also never placed inside a stay or after the death.
 """
 import datetime as dt
 import heapq
@@ -49,12 +54,13 @@ import math
 import random
 from collections import defaultdict
 from dataclasses import dataclass
+from statistics import NormalDist
 
 import numpy as np
 
 from . import catalogs as C
 from . import dictionaries as DICT
-from .modules import ADM_MOTIVES, DRG_NAMES, HOME_MEDS, MODULES, TAGS
+from .modules import MODULES
 
 # timedelta shorthands shared with inpatient.py / clinical.py (they import them from here); fractional values are allowed,
 # e.g. D(2.5) is two and a half days.
@@ -67,17 +73,26 @@ M = lambda m: dt.timedelta(minutes=m)
 #              primary diagnosis (ICD-10, description), DRG (drg_ref, base cost weight, mdc_ref)).
 # DRG 560 / 540 with MDC 14 are the values of the context file's diagnostic_related_groups example rows.
 # The dict fields have the meaning described in modules.py; for these two modules:
-#   inc70=0, k=0   -> sample_events skips them in the generic per-module loop; deliveries come from its own birth draw.
+#   inc70=0, k=0   -> sample_events skips them in the generic per-module loop; deliveries come from its own birth draw
+#                     (women aged 17-45, at most one per calendar year and at least 365 days after the previous one).
 #   age=(14, 50)   -> not read by sample_events (which uses 17-45); runtime/grow.py draws the mother's age from it.
-#   mode="direct"  -> no ED episode before the admission; inpatient.process_acute then calls newborn(), and the
-#                     admission motive is "ed_walkin" (start_key for mode "direct").
+#   mode="direct"  -> admitted straight to the obstetric ward, without an ED episode. inpatient.process_acute writes the
+#                     ST row of the admission's adm_disch with ADM_MOTIVES["birth"] (13 "Nacimiento"; the END row is
+#                     exitus / voluntary / transfer_out / home as for any stay), draws the birth time once (t_birth:
+#                     10-35 min after the caesarean incision, or 3-9 h after a vaginal-delivery admission and no later
+#                     than 30 min before its end) and then calls inpatient.newborn, whose HOSP_RN episode starts at
+#                     t_birth with the same "birth" ST motive. The newborn is created whatever happens to the mother.
 #   surgery        -> "cesarean" makes the stay HOSP_IQ with surgery/surgery_team/surgery_timestamps rows; vaginal births
-#                     are HOSP. The vaginal module emits one ICD-10-PCS procedure at place_ref "6" (Bloque obstétrico);
-#                     the caesarean module emits no `procedures` row (the operation only exists in the surgery tables).
-#   los            -> inpatient.process_acute multiplies every module's lognormal LOS by (1 + 0.012 * (age - 70)), so for
-#                     mothers aged 20-45 the stay is 0.40-0.70 times these means (a 1500-patient run gave medians of
-#                     1.2 days vaginal and 1.8 days caesarean, and about a quarter of the stays shorter than 1 day, which
-#                     build_levels labels SHORT).
+#                     are HOSP (hah=0.0, so never HAH). The vaginal module emits one ICD-10-PCS procedure at place_ref
+#                     "6" (Bloque obstétrico), dated at t_birth, the same instant as the newborn's birth; the caesarean
+#                     module emits no `procedures` row (the operation only exists in the surgery tables). A caesarean
+#                     that could not end before the stay does (background death or end of the window) is cancelled by
+#                     process_acute: the stay is then HOSP and the newborn is coded as a vaginal birth (Z38.00).
+#   los            -> (mean, sd) in days of the lognormal length of stay. inpatient.process_acute does not apply its age
+#                     factor (1 + 0.012 x (age - 70)) to mode "direct", since it would be 0.40-0.70 for mothers aged
+#                     20-45 and halve these stays: the drawn length is used as is, with the common 0.5-day floor and
+#                     x0.75 for an in-hospital death; a caesarean stay also lasts at least 32 h after OR entry, and any
+#                     stay is cut at a background death (no earlier than 6 h after admission) and at the window end.
 #   icu / mort     -> base probabilities of ICU and in-hospital death, rescaled by age/comorbidity in process_acute.
 #   dx_s           -> (ICD-10, description, probability, poa) secondary diagnoses; proc -> (ICD-10-PCS, description,
 #                     place_ref, probability); labs_peak -> haemoglobin (g/dL) reached at full severity.
@@ -91,13 +106,17 @@ for _n, _surg, _los, _p, _drg in (("birth_vaginal", None, (2.4, 0.8), ("O80", "P
                        labs_peak={"hb": 10.6}, vit_peak={}, panel="basic", images=[], micro=[], labmicro=[], drg=_drg, tag=None)
 
 # acute module -> catalogs.CHRONIC key added to the patient after a survived stay (inpatient.after_stay -> add_chronic).
-# modules.py also carries a `new_chronic` field on ami / stroke / colorectal_ca with the same values; that field is not read
-# anywhere, this dict is the one in use.
+# This dict is the only source of that mapping (the module dicts of modules.py carry no such field).
 NEW_CHRONIC = {"heart_failure": "HF", "ami": "CAD", "stroke": "CVA", "colorectal_ca": "CANCER", "copd_exac": "COPD", "af": "AF"}
-# acute module -> (SNOMED CT code, description) of the time-limited health_issues row written by inpatient.hospital_coding
-# (start = admission day, end = 20-60 days after discharge, end_motive "03"). The stroke code 230690007 is also the code of
-# catalogs.CHRONIC["CVA"] ("Ictus previo"), so a patient who survives a stroke has two health_issues rows with the same
-# snomed_ref and two different snomed_descr.
+# acute module -> (SNOMED CT code, description) of the time-limited health_issues row that inpatient.acute_problem writes
+# for an admitted stay of that module (an ED visit without admission writes none; modules not listed write none), after
+# the in-hospital death and after_stay are known. start = midnight of the admission day, end_motive "03". The end is
+# midnight 20-60 days after discharge, or midnight of the day of death when the patient dies before that (in hospital,
+# after discharge, or in a later stay: inpatient.close_acute_problems re-closes the patient's earlier rows); a closure
+# after the end of the simulated window is not known at extraction, so end_date stays NULL. load_date follows end_date
+# (or the discharge for an open row). Every code differs from the chronic-condition codes of catalogs.CHRONIC, so a
+# snomed_ref has a single snomed_descr in health_issues: the acute stroke is 230690007 "Accidente cerebrovascular", the
+# history of stroke (CHRONIC["CVA"], added after a survived stroke) 275526006, as in the real health_issues dictionary.
 ACUTE_SNOMED = {"pneumonia": (233604007, "Neumonía"), "urosepsis": (68566005, "Infección del tracto urinario"),
                 "covid": (840539006, "COVID-19"), "hip_fracture": (5913000, "Fractura de cuello de fémur"),
                 "appendicitis": (74400008, "Apendicitis"), "ami": (22298006, "Infarto de miocardio"),
@@ -115,9 +134,31 @@ ED_HOUR_W = [2, 1.5, 1.2, 1, 1, 1, 1.5, 2.5, 4, 5.5, 6.5, 7, 7, 6.5, 6, 6.5, 7, 
 # Centres of the COVID-19 module's arrival dates: sample_time picks one uniformly and adds N(0, 28 days).
 COVID_WAVES = [dt.datetime(2020, 4, 5), dt.datetime(2020, 11, 10), dt.datetime(2021, 1, 20), dt.datetime(2021, 8, 1),
                dt.datetime(2022, 1, 15)]
-# Period in which the covid module can fire (sample_events) and in which inpatient.pcr_positive uses the 12 % positivity.
-# Both ends are datetimes at 00:00 compared inclusively, so 2022-06-30 itself (after midnight) is already outside.
-COVID_WINDOW = (dt.datetime(2020, 3, 1), dt.datetime(2022, 6, 30))
+# Period in which the covid module can fire (sample_events) and in which inpatient.pcr_positive uses the 12 % positivity:
+# 2020-03-01 00:00 to the last instant of 2022-06-30, both compared inclusively, so both end days are inside. Outside it
+# the COVID-19 PCR of another module (pneumonia, COPD exacerbation) is never positive (pcr_positive makes no draw there),
+# and inpatient.ed_episode does not even request it before the window starts (no COVID-19 PCR rows before 2020-03-01);
+# after the window it is still requested and always negative. The covid module's own PCR is always positive
+# (force_positive).
+COVID_WINDOW = (dt.datetime(2020, 3, 1), dt.datetime(2022, 6, 30, 23, 59, 59, 999999))
+# Chronic conditions whose prevalence is boosted by other conditions: key -> (conditions that trigger the boost, factor).
+# make_patient draws every other condition first and these afterwards, so a trigger is seen wherever it sits in
+# catalogs.CHRONIC (CAD is listed after HF). Triggers must not themselves be keys of this dict.
+CHRONIC_BOOST = {"CKD": ({"DM2", "HTN"}, 1.6), "HF": ({"HTN", "CAD"}, 1.8)}
+# Population pyramid at cfg.start: (age band in years, weight). Ages are uniform inside a band; the bands touch, so every age
+# from 0 to 96 can be drawn.
+AGE_BANDS = [((0, 18), 0.10), ((18, 40), 0.22), ((40, 65), 0.33), ((65, 80), 0.21), ((80, 96), 0.14)]
+# Growth curves for patients younger than 18 (set_body / update_body): age knots in years, share of the adult mean height
+# (176 cm men, 163 cm everyone else) and BMI at each knot; values between knots are interpolated linearly, ages past 18 keep
+# the last value.
+GROWTH_AGES = [0, 1, 2, 5, 10, 14, 17, 18]
+GROWTH_HEIGHT = [0.29, 0.44, 0.52, 0.64, 0.80, 0.95, 0.99, 1.0]
+GROWTH_BMI = [16.5, 17, 16, 15.5, 17, 20, 21.5, 22]
+# Adult BMI: N(27.5, 4.6) clipped to 16.5-52; for a patient who drew OBES it is the same normal truncated to [30.1, 52]
+# (30.1 so that the BMI recomputed from the rounded height and weight stays >= 30).
+ADULT_BMI = NormalDist(27.5, 4.6)
+# Minimum time between two deliveries of the same woman (birth-to-birth intervals under a year are very rare).
+MIN_BIRTH_GAP = dt.timedelta(days=365)
 
 
 @dataclass
@@ -127,13 +168,16 @@ class Config:
     n_patients: size of the initial population (int >= 0). Newborns of in-period deliveries are added on top, so
         ``demographics`` ends with more rows than this (``manifest.json`` calls it ``n_patients_initial``).
     start, end: first and last day of the simulated period (``dt.date``, both inclusive; ``end`` is taken up to 23:59).
-        Ages at creation are measured at ``start``. ``start <= end`` is assumed, not checked: with them swapped the
-        run produces only demographics, health_issues and dic_lab_loinc rows, with load dates earlier than the problem
-        start dates.
+        Ages at creation are measured at ``start``. ``SimBase.__init__`` raises ValueError when ``start > end``. No event
+        starts in the last 45 days, so a period of 46 days or less has demographics and problem lists but no episodes.
     seed: seed of the single ``random.Random`` behind every draw.
-    rate_scale: multiplies the yearly probability of every module with ``inc70 > 0`` (acute modules and the two elective
-        surgery modules) and the delivery probability; not the outpatient follow-up rate. It is a plain multiplier only
-        while the per-year probability stays below the 0.6 cap of ``sample_events``.
+    rate_scale: (>= 0) multiplies the per-year probability ``lam`` of every module that ``sample_events`` samples
+        (``inc70 > 0``: the ED modules, COVID-19 and the two elective-surgery modules) and the per-year delivery
+        probability. It does not touch outpatient blocks, post-discharge follow-ups, chronic prevalence, background
+        mortality or what happens during an event. ``lam`` is used as a probability with caps, so the number of events is
+        proportional to ``rate_scale`` only while ``lam`` is small: per patient, module and calendar year at most 3
+        events (each drawn with probability ``min(lam, 0.6)``, ``lam`` x 0.6 after each one), deliveries at most one per
+        year and 365 days apart. Large values therefore saturate instead of multiplying the counts.
     mojibake: reproduce the double encoding of accented text in ``micro`` / ``lab_microbiologia`` (``SimBase.enc``).
     quirks: reproduce the data-quality quirks listed in the README (duplicated accession numbers, NULL surgery start,
         monitor artefacts, PES = 0, noradrenaline as 'N.D.' ...); read by the emitters in clinical.py.
@@ -153,16 +197,20 @@ class Patient:
 
     pid: patient_ref (int). birth: date of birth (``dt.date``). sex: demographics code, 1 male, 2 female, 3 other,
     -1 not reported. chronic: set of ``catalogs.CHRONIC`` keys (grows during the run through ``add_chronic``).
-    height: cm (whole number stored as float); weight: kg (1 decimal); both fixed for the whole run.
+    height: cm (whole number stored as float); weight: kg (1 decimal); the current body size, read by the emitters
+    (anthropometry forms, rc weight, perfusion doses). growth: None for a patient created as an adult (height and weight
+    then stay fixed), else (height z-score, BMI offset) from which ``SimBase.update_body`` recomputes height and weight at
+    each event of a child.
     death: datetime of death or None; it may lie after ``cfg.end`` (then no exitus row is written). Set at creation by
     ``sample_death`` and moved earlier by in-hospital or post-discharge deaths (inpatient.py).
     busy: datetime until which the patient is occupied (end of the last stay or outpatient block); ``SimBase.run`` drops
-    events that start before it. base: lab key -> baseline value in ``catalogs.LABS`` units. vbase: vital key -> baseline
-    value (``catalogs.VITALS`` keys except FIO2). nation: natio_ref. seen_spec: specialties already visited (decides
-    first visit "PV" vs follow-up "VS"). mdr: colonised by a multidrug-resistant organism (set by clinical.icu_screen;
-    raises antibiogram resistance and the chance of meropenem). abo: (ABO group, Rh) strings reported as LAB1111/LAB1112.
+    events that start before it (an outpatient block is always cut before the next acute event, see ``process_am``).
+    base: lab key -> baseline value in ``catalogs.LABS`` units. vbase: vital key -> baseline value (``catalogs.VITALS``
+    keys except FIO2). nation: natio_ref. seen_spec: specialties already visited (decides first visit "PV" vs follow-up
+    "VS"). mdr: colonised by a multidrug-resistant organism (set by clinical.icu_screen; raises antibiogram resistance and
+    the chance of meropenem). abo: (ABO group, Rh) strings reported as LAB1111/LAB1112.
     """
-    __slots__ = ("pid", "birth", "sex", "chronic", "height", "weight", "death", "busy", "base", "vbase", "nation",
+    __slots__ = ("pid", "birth", "sex", "chronic", "height", "weight", "growth", "death", "busy", "base", "vbase", "nation",
                  "seen_spec", "mdr", "abo")
 
     def age_at(self, t):
@@ -190,7 +238,12 @@ class SimBase:
         30 physicians, 5-digit ids, duplicates possible). case_counter: last pathology case number.
         mod_count: module name -> times ``process_acute`` was entered (``manifest.json`` "module_counts").
         ``cur_heap`` / ``seq`` (the current patient's event queue) only exist once ``run`` has started.
+        Raises ValueError, before any draw, when ``cfg.start > cfg.end``, ``cfg.n_patients < 0`` or ``cfg.rate_scale < 0``.
         """
+        if cfg.start > cfg.end:
+            raise ValueError("Config.start (%s) is after Config.end (%s)" % (cfg.start, cfg.end))
+        if cfg.n_patients < 0 or cfg.rate_scale < 0:
+            raise ValueError("Config.n_patients and Config.rate_scale must be >= 0 (got %r, %r)" % (cfg.n_patients, cfg.rate_scale))
         self.cfg = cfg
         self.r = random.Random(cfg.seed)
         self.t = defaultdict(list)
@@ -309,111 +362,141 @@ class SimBase:
         return day
 
     # ------------------------------------------------------------- patients
-    def make_patient(self, age=None, birth=None, sex=None, pid=None):
+    def make_patient(self, age=None, birth=None, sex=None):
         """Create one patient with demographics, chronic conditions, body size, baselines and a background death date.
 
         age: age in years at ``cfg.start`` (float); birth: date of birth (``dt.date``, takes precedence over ``age``);
-        with neither, the age is drawn from the population pyramid below. sex: 1/2/3/-1, drawn when not given.
-        pid: patient_ref to use (falsy -> a new ``uid("p")``; no caller passes it).
-        Returns the ``Patient``; it is NOT appended to ``self.patients`` and no row is emitted (``emit_patient`` does
-        that). Consumes RNG draws and one patient id. Callers: ``run`` (initial population), inpatient.newborn and
-        runtime/grow.py, which both reset ``death`` afterwards.
-        A given ``sex`` is still replaced by 3 or -1 with probability 1.2 % (the draw below runs for every patient), so
-        ``make_patient(sex=2)`` returns sex 3 or -1 for about 1 in 90 calls (115 + 112 of 20,000 in a test run).
+        with neither, the age is drawn from the population pyramid ``AGE_BANDS``. sex: demographics code (1/2/3/-1); a
+        given sex is used as is. Only when it is None is it drawn: 1.2 % "other" (3) or "not reported in SAP" (-1), half
+        each, otherwise 1 (49 %) or 2.
+        Returns the ``Patient`` with a new ``uid("p")``; it is NOT appended to ``self.patients`` and no row is emitted
+        (``emit_patient`` does that). Consumes RNG draws and one patient id. Callers: ``run`` (initial population),
+        inpatient.newborn and runtime/grow.py, which both reset ``death`` afterwards.
         """
         r = self.r
         p = Patient()
-        p.pid = pid or self.uid("p")
+        p.pid = self.uid("p")
         if birth is None:
             if age is None:
-                # population pyramid at cfg.start: (age band in years, weight). Ages are uniform inside a band, and the
-                # bands do not touch (uniform(0, 17) then uniform(18, 39)...), so nobody is 17-18, 39-40, 64-65 or 79-80
-                # years old at cfg.start.
-                band = self.choice_w([(0, 17), (18, 39), (40, 64), (65, 79), (80, 96)], [0.10, 0.22, 0.33, 0.21, 0.14])
+                band = self.choice_w([b for b, _w in AGE_BANDS], [w for _b, w in AGE_BANDS])
                 age = r.uniform(*band)
             # date - timedelta ignores the fractional day, so this floors to whole days
             birth = self.cfg.start - D(age * 365.25)
         p.birth = birth
-        p.sex = sex or (1 if r.random() < 0.49 else 2)  # the draw only happens when no sex is given
-        if r.random() < 0.012:  # 1.2 % "other" (3) or "not reported in SAP" (-1), half each; overrides a given sex
-            p.sex = 3 if r.random() < 0.5 else -1
+        if sex is None:
+            if r.random() < 0.012:
+                sex = 3 if r.random() < 0.5 else -1
+            else:
+                sex = 1 if r.random() < 0.49 else 2
+        p.sex = sex
         a = (self.cfg.start - p.birth).days / 365.25  # age at cfg.start; negative for a newborn born later in the run
         p.nation = self.choice_w(NATIONS, [n[2] for n in NATIONS])[0]
-        # chronic conditions
-        # Iterates catalogs.CHRONIC in its insertion order; each condition is drawn once, independently except for the
-        # two interactions below, which only see the conditions already drawn earlier in that order.
+        # chronic conditions: each drawn once, independently except for the boosts of CHRONIC_BOOST. Pass 1 draws the
+        # conditions without a boost in catalogs.CHRONIC order, pass 2 the boosted ones (CKD, HF, in catalogs order),
+        # so each boost sees all of its triggers whatever their position in the catalogue.
         p.chronic = set()
-        for key, (_s, _d, _i, _id, base_age, prev80, male_bias, _sp) in C.CHRONIC.items():
-            if a < base_age:
-                continue
-            # prevalence curve: 0 at base_age, prev80 at age 80, rising as ((a - base_age)/(80 - base_age))^1.2 and
-            # capped at 1.4 * prev80 for the oldest ages
-            pr = prev80 * min(1.4, ((a - base_age) / (80 - base_age)) ** 1.2)
-            # sex bias split symmetrically: men x sqrt(bias), everyone else (women, sex 3 and -1) / sqrt(bias)
-            pr *= math.sqrt(male_bias) if p.sex == 1 else 1 / math.sqrt(male_bias)
-            if key == "CKD" and ({"DM2", "HTN"} & p.chronic):
-                pr *= 1.6
-            # CAD comes after HF in catalogs.CHRONIC, so when HF is drawn p.chronic cannot contain CAD yet: only HTN
-            # triggers this multiplier.
-            if key == "HF" and ({"HTN", "CAD"} & p.chronic):
-                pr *= 1.8
-            if key == "CANCER":
-                pr *= 0.6
-            if r.random() < min(pr, 0.9):  # no condition is drawn with more than 90 % probability
-                p.chronic.add(key)
+        for boosted in (False, True):
+            for key, (_s, _d, _i, _id, base_age, prev80, male_bias, _sp) in C.CHRONIC.items():
+                if (key in CHRONIC_BOOST) != boosted or a < base_age:
+                    continue
+                # prevalence curve: 0 at base_age, prev80 at age 80, rising as ((a - base_age)/(80 - base_age))^1.2 and
+                # capped at 1.4 * prev80 for the oldest ages
+                pr = prev80 * min(1.4, ((a - base_age) / (80 - base_age)) ** 1.2)
+                # sex bias split symmetrically: men x sqrt(bias), everyone else (women, sex 3 and -1) / sqrt(bias)
+                pr *= math.sqrt(male_bias) if p.sex == 1 else 1 / math.sqrt(male_bias)
+                if boosted and (CHRONIC_BOOST[key][0] & p.chronic):
+                    pr *= CHRONIC_BOOST[key][1]  # CKD x1.6 with DM2 or HTN, HF x1.8 with HTN or CAD
+                if key == "CANCER":
+                    pr *= 0.6
+                if r.random() < min(pr, 0.9):  # no condition is drawn with more than 90 % probability
+                    p.chronic.add(key)
         self.set_body(p, a)  # may add OBES from the BMI
         self.set_baselines(p)
         p.death = self.sample_death(p)
         p.busy = self.start
         p.seen_spec = set()
         p.mdr = False
-        # (ABO group, Rh) reported by clinical.emit_lab_set as LAB1111 / LAB1112. Same values and weights as
-        # catalogs.CATEGORICAL_LABS, which keeps its own copy that the generator does not read.
-        p.abo = (self.choice_w(["A", "B", "AB", "0"], [0.40, 0.10, 0.04, 0.46]), self.choice_w(["Positiu", "Negatiu"], [0.85, 0.15]))
+        # (ABO group, Rh) reported by clinical.emit_lab_set as LAB1111 / LAB1112, drawn with the values and weights of
+        # catalogs.CATEGORICAL_LABS (group first, then Rh).
+        p.abo = tuple(self.choice_w(vals, w) for _ref, _descr, _loinc, vals, w in C.CATEGORICAL_LABS)
         return p
 
     def set_body(self, p, a):
-        """Set ``p.height`` (cm) and ``p.weight`` (kg) for age ``a`` (years at cfg.start); add OBES when adult BMI >= 30.
+        """Set ``p.height`` (cm), ``p.weight`` (kg) and ``p.growth`` for age ``a`` (years at cfg.start).
 
-        Adults (a >= 18): height N(176 men / 163 everyone else, 7) clipped to 145-205 cm, independent of age; BMI
-        N(27.5, 4.6) clipped to 16.5-52, then +3 for DM2 (added after the clip). Children: height = adult mean x a growth
-        fraction interpolated on the age knots below, + N(0, 3) cm; BMI interpolated on the same knots + N(0, 1.5).
-        A newborn (a < 0) is treated as age 0 (about 47-51 cm, 3.5-4.5 kg). Body size is never updated as the patient
-        ages. The OBES chronic draw in make_patient is independent of this BMI, so a patient can carry OBES with a
-        BMI below 30 (112 of 524 OBES patients in a 1500-patient run).
+        Adults (a >= 18, ``p.growth`` None, body size fixed for the run): height N(176 men / 163 everyone else, 7) clipped
+        to 145-205 cm, independent of age; BMI N(27.5, 4.6) clipped to 16.5-52, or, when OBES was drawn in make_patient,
+        the same normal truncated to [30.1, 52] (``ADULT_BMI``); then +3 for DM2. The weight is computed from the rounded
+        height, and OBES is added when the BMI recomputed from the stored height and weight is >= 30. So for adults OBES
+        and a stored BMI >= 30 always go together.
+        Children (a < 18; a newborn, a < 0, is treated as age 0): two per-patient draws, a height z-score z ~ N(0, 1) and a
+        BMI offset ~ N(0, 1.5), stored in ``p.growth``; ``child_body`` turns them into height and weight at any age, so
+        ``update_body`` can make the child grow. No OBES is derived for children.
         """
         if a >= 18:
+            p.growth = None
             h = self.norm(176 if p.sex == 1 else 163, 7, 145, 205)
-            bmi = self.norm(27.5, 4.6, 16.5, 52) + (3 if "DM2" in p.chronic else 0)
+            if "OBES" in p.chronic:
+                lo, hi = ADULT_BMI.cdf(30.1), ADULT_BMI.cdf(52)
+                bmi = ADULT_BMI.inv_cdf(lo + (hi - lo) * self.r.random())
+            else:
+                bmi = self.norm(27.5, 4.6, 16.5, 52)
+            bmi += 3 if "DM2" in p.chronic else 0
+            p.height = round(h, 0)
+            p.weight = round(bmi * (p.height / 100) ** 2, 1)
+            if p.weight / (p.height / 100) ** 2 >= 30:
+                p.chronic.add("OBES")
         else:
-            ages = [0, 1, 2, 5, 10, 14, 17, 18]  # interpolation knots (years) for the two curves below
-            frac = float(np.interp(max(a, 0), ages, [0.29, 0.44, 0.52, 0.64, 0.80, 0.95, 0.99, 1.0]))  # share of adult height
-            h = (176 if p.sex == 1 else 163) * frac + self.norm(0, 3)
-            bmi = float(np.interp(max(a, 0), ages, [16.5, 17, 16, 15.5, 17, 20, 21.5, 22])) + self.norm(0, 1.5)
+            p.growth = (self.r.gauss(0, 1), self.norm(0, 1.5))
+            self.child_body(p, a)
+
+    def child_body(self, p, a):
+        """Set the height and weight of a patient with ``p.growth`` for age ``a`` (years; < 0 is treated as 0).
+
+        Height = adult mean (176 cm men, 163 cm everyone else) x ``GROWTH_HEIGHT`` share at that age x (1 + 0.04 z), i.e.
+        the child keeps its height percentile and ends near N(adult mean, 7 cm) at 18; BMI = ``GROWTH_BMI`` at that age +
+        the patient's offset; weight from the rounded height. After 18 both stay at their 18-year values. No draws.
+        """
+        z, bmi_dev = p.growth
+        a = max(a, 0)
+        h = (176 if p.sex == 1 else 163) * float(np.interp(a, GROWTH_AGES, GROWTH_HEIGHT)) * (1 + 0.04 * z)
+        bmi = float(np.interp(a, GROWTH_AGES, GROWTH_BMI)) + bmi_dev
         p.height = round(h, 0)
-        p.weight = round(bmi * (h / 100) ** 2, 1)  # from the unrounded height
-        if bmi >= 30 and a >= 18:
-            p.chronic.add("OBES")
+        p.weight = round(bmi * (p.height / 100) ** 2, 1)
+
+    def update_body(self, p, t):
+        """Bring the body size of a growing patient up to datetime ``t`` (``run`` calls it before each event).
+
+        Patients created as children (``p.growth`` set) get the height and weight of their age at ``t``; adults are left
+        unchanged. No random draws, so it does not alter the RNG stream.
+        """
+        if p.growth is not None:
+            self.child_body(p, p.age_at(t))
 
     def set_baselines(self, p):
         """Set ``p.base`` (lab key -> baseline in catalogs.LABS units) and ``p.vbase`` (vital key -> baseline).
 
-        Labs: N(mean, sd) clipped to [lo, hi] from catalogs.LABS, then shifted by condition:
-        CKD creatinine N(1.7, 0.4) clipped 1.1-3.2 mg/dL, urea = 28 x creatinine + N(0, 6) mg/dL (unclipped),
-        haemoglobin -1.2 g/dL; DM2 glucose N(150, 30) clipped 80-320 mg/dL and HbA1c in mmol/mol; HF NT-proBNP
-        N(900, 600) clipped 150-5000 pg/mL; OBES CRP +3 mg/L; women (sex 2 only) haemoglobin -1.3 g/dL and creatinine
-        x 0.82. The sex adjustment runs after the CKD draw, so a woman with CKD can have a baseline creatinine down to
-        0.90 mg/dL, while her urea keeps the unscaled creatinine.
-        Vitals: TAS (systolic, mmHg) N(125, +12 with HTN, 11) clipped 95-175; TAD N(76, 7) 50-105; FC (bpm) N(76, +4 with
-        AF, 8) 52-105; TEMP N(36.5, 0.2) degrees C, unclipped; PULSIOX (%) N(97, -3 with COPD, 1) 88-100; FR (rpm)
-        N(16, 1.5) 11-22. These are the "calm day" values: clinical.emit_lab_set / vitals_set move them towards a
-        module's peak in proportion to severity and add measurement noise.
+        Labs: N(mean, sd) clipped to [lo, hi] from catalogs.LABS; women (sex 2 only) then get haemoglobin -1.3 g/dL and
+        creatinine x 0.82. Then shifted by condition: CKD replaces creatinine with N(1.7 f, 0.4 f) clipped to
+        [1.1, 3.2 f] mg/dL, with f = 0.82 for women and 1 otherwise (so a CKD creatinine is never below 1.1 mg/dL, whatever
+        the sex), sets urea = 28 x that creatinine + N(0, 6) mg/dL (unclipped) and takes haemoglobin -1.2 g/dL; DM2
+        glucose N(150, 30) clipped 80-320 mg/dL and HbA1c in mmol/mol; HF NT-proBNP N(900, 600) clipped 150-5000 pg/mL;
+        OBES CRP +3 mg/L.
+        Vitals: the population mean is catalogs.VITALS's ``mean`` field (TAS 125, TAD 76, FC 76, TEMP 36.5, PULSIOX 97,
+        FR 16), shifted +12 mmHg TAS with HTN, +4 bpm FC with AF and -3 % PULSIOX with COPD; between-patient sd and clip:
+        TAS 11, 95-175; TAD 7, 50-105; FC 8, 52-105; TEMP 0.2, unclipped; PULSIOX 1, 88-100; FR 1.5, 11-22. These are
+        the "calm day" values: clinical.emit_lab_set / vitals_set move them towards a module's peak in proportion to
+        severity and add measurement noise (the VITALS sd).
         """
         base = {}
         for key, (_ref, _d, _u, _l, mean, sd, lo, hi, _dec, _g) in C.LABS.items():
             base[key] = self.norm(mean, sd, lo, hi)
+        f = 0.82 if p.sex == 2 else 1.0  # women's creatinine factor
+        if p.sex == 2:
+            base["hb"] -= 1.3
+            base["crea"] *= f
         if "CKD" in p.chronic:
-            base["crea"] = self.norm(1.7, 0.4, 1.1, 3.2)
+            base["crea"] = self.norm(1.7 * f, 0.4 * f, 1.1, 3.2 * f)
             base["urea"] = base["crea"] * 28 + self.norm(0, 6)
             base["hb"] -= 1.2
         if "DM2" in p.chronic:
@@ -423,35 +506,33 @@ class SimBase:
             base["ntbnp"] = self.norm(900, 600, 150, 5000)
         if "OBES" in p.chronic:
             base["crp"] += 3
-        if p.sex == 2:
-            base["hb"] -= 1.3
-            base["crea"] *= 0.82
         p.base = base
-        vb = {"TAS": self.norm(125 + (12 if "HTN" in p.chronic else 0), 11, 95, 175), "TAD": self.norm(76, 7, 50, 105),
-              "FC": self.norm(76 + (4 if "AF" in p.chronic else 0), 8, 52, 105), "TEMP": self.norm(36.5, 0.2),
-              "PULSIOX": self.norm(97 - (3 if "COPD" in p.chronic else 0), 1, 88, 100), "FR": self.norm(16, 1.5, 11, 22)}
+        mean = {k: v[3] for k, v in C.VITALS.items()}  # (rc_sap_ref, descr, units, mean, sd, lo, hi, decimals)
+        vb = {"TAS": self.norm(mean["TAS"] + (12 if "HTN" in p.chronic else 0), 11, 95, 175),
+              "TAD": self.norm(mean["TAD"], 7, 50, 105),
+              "FC": self.norm(mean["FC"] + (4 if "AF" in p.chronic else 0), 8, 52, 105), "TEMP": self.norm(mean["TEMP"], 0.2),
+              "PULSIOX": self.norm(mean["PULSIOX"] - (3 if "COPD" in p.chronic else 0), 1, 88, 100),
+              "FR": self.norm(mean["FR"], 1.5, 11, 22)}
         p.vbase = vb
 
     def sample_death(self, p):
-        """Background (non-event) mortality: Gompertz hazard, inflated by comorbidity.
+        """Background (non-event) mortality: Gompertz hazard, inflated by comorbidity at every age.
 
-        Walks from ``self.start`` in 365-day steps while before ``self.end``. Yearly hazard at the age reached:
-        1.2e-5 x exp(0.095 x min(age, 100)) x (1 + 0.18 x number of chronic conditions), doubled with CANCER; below age 40
-        a flat 0.0002/year replaces it (comorbidity and cancer then play no part). The death happens in a step with
-        probability 1 - exp(-hazard), on a uniform day 0-364 of that step, so it can fall after ``self.end`` (censored:
-        ``finish`` writes no exitus row). Returns a datetime or None. Uses the chronic set at creation. For a patient born
-        after ``self.start`` the walk still starts at ``self.start`` (age clamped to 0); both such callers
-        (inpatient.newborn, runtime/grow.py) overwrite the result with None.
+        Walks in 365-day steps from ``self.start`` (or from the birth, for a patient born later) while before
+        ``self.end``. Yearly hazard at the age reached: a base of 1.2e-5 x exp(0.095 x min(age, 100)) from age 40 and a
+        flat 0.0002 below 40, multiplied by (1 + 0.18 x number of chronic conditions) and doubled with CANCER. The death
+        happens in a step with probability 1 - exp(-hazard), on a uniform day 0-364 of that step, so it can fall after
+        ``self.end`` (censored: ``finish`` writes no exitus row). Returns a datetime or None. Uses the chronic set at
+        creation. inpatient.newborn and runtime/grow.py overwrite the result with None.
         """
         r = self.r
-        t = self.start
+        t = max(self.start, dt.datetime.combine(p.birth, dt.time(0)))
         while t < self.end:
             age = max(0, (t.date() - p.birth).days / 365.25)
-            h = 1.2e-5 * math.exp(0.095 * min(age, 100)) * (1 + 0.18 * len(p.chronic))
+            h = 0.0002 if age < 40 else 1.2e-5 * math.exp(0.095 * min(age, 100))
+            h *= 1 + 0.18 * len(p.chronic)
             if "CANCER" in p.chronic:
                 h *= 2
-            if age < 40:
-                h = 0.0002
             if r.random() < 1 - math.exp(-h):
                 return t + D(r.uniform(0, 364))
             t += D(365)
@@ -511,10 +592,11 @@ class SimBase:
           lam = inc70/1000 x exp(k x (min(age, 100) - 70)) x rate_scale x product of risk[c] over the chronic conditions
           x sex_w[sex] x (fraction of the year covered; for covid: of the year's overlap with COVID_WINDOW).
           Up to 3 events: draw with probability min(lam, 0.6), multiply lam by 0.6 after each success, stop at the first
-          failure. lam is used as a probability, so the expected count is below a Poisson mean of lam.
+          failure. lam is used as a probability, so the expected count is below a Poisson mean of lam and only
+          proportional to rate_scale while lam is small (see ``Config.rate_scale``).
         * a delivery for women (sex 2 only) aged 17-45: probability 0.055 x 2.2 x frac x exp(-((age - 32)/6)^2 / 2) x
-          rate_scale (0.121 per full year at age 32), at most one per calendar year and with no spacing rule relative
-          to the previous delivery (two deliveries 87 days apart occur in a 1500-patient run); 27 % caesarean.
+          rate_scale (0.121 per full year at age 32), at most one per calendar year; a delivery drawn less than
+          ``MIN_BIRTH_GAP`` (365 days) after the woman's previous one is discarded; 27 % caesarean.
         * outpatient blocks: repeated draws with probability min(lam_am, 0.8), lam_am starting at
           (0.25 + 0.55 x number of chronic conditions) x frac and multiplied by 0.78 after each success.
         Patients not yet born at mid-year are skipped. Consumes RNG draws in a fixed order (years, then modules in
@@ -522,6 +604,7 @@ class SimBase:
         """
         r = self.r
         ev = []
+        last_birth = None  # time of the woman's previous accepted delivery
         y0, y1 = self.cfg.start.year, self.cfg.end.year
         for year in range(y0, y1 + 1):
             ys = max(self.start, dt.datetime(year, 1, 1))
@@ -558,9 +641,13 @@ class SimBase:
                     lam *= 0.6
             # births
             # Gaussian fertility bump centred at 32 years (sd 6). The base passed to when() has a random time of day.
+            # A delivery too close to the previous one is discarded after its type and time have been drawn.
             if p.sex == 2 and 17 <= age <= 45 and r.random() < 0.055 * frac * math.exp(-((age - 32) / 6) ** 2 / 2) * 2.2 * self.cfg.rate_scale:
                 nm = "birth_cesarean" if r.random() < 0.27 else "birth_vaginal"
-                ev.append((self.when(ys + D(r.uniform(0, (ye - ys).days)), "ed"), nm))
+                tb = self.when(ys + D(r.uniform(0, (ye - ys).days)), "ed")
+                if last_birth is None or tb - last_birth >= MIN_BIRTH_GAP:
+                    ev.append((tb, nm))
+                    last_birth = tb
             # outpatient follow-up
             # The event time only orders the queue: process_am re-times the visit to 08:00-16:59 of that day.
             lam_am = (0.25 + 0.55 * len(p.chronic)) * frac
@@ -609,9 +696,10 @@ class SimBase:
            ``seq`` is unique, so ties never compare payloads, and follow-ups pushed during processing
            (``schedule_followup``) join the same heap. An event is dropped (not postponed) when it starts before
            ``p.busy`` (inside a previous stay or outpatient block), after ``end - 45 days`` or at/after the death; an
-           acute event is also dropped when death falls within the next 36 hours. Because an outpatient block keeps
-           ``p.busy`` up to its last visit (up to ~80 days), acute events in between are lost as well (136 acute events
-           dropped this way against 2,884 processed in an 800-patient run).
+           acute event is also dropped when death falls within the next 36 hours (``next_acute`` applies the same
+           tests). An outpatient block keeps ``p.busy`` up to its last visit, but ``process_am`` ends the block before
+           the patient's next acute event, so outpatient blocks never swallow acute events; only stays (and the death)
+           do. Before an event is processed, ``update_body`` brings a child's height and weight up to its date.
            "am_visit" -> ``process_am`` (blocking); "followup" -> ``process_am`` with the given specialty/reason,
            single visit, non-blocking; anything else -> ``InpatientMixin.process_acute`` (counted in ``mod_count``).
         3. ``finish``.
@@ -629,6 +717,7 @@ class SimBase:
                 t, _i, name, payload = heapq.heappop(heap)
                 if t < p.busy or t > self.end - D(45) or (p.death and t >= p.death):
                     continue
+                self.update_body(p, t)
                 if name == "am_visit":
                     self.process_am(p, t)
                 elif name == "followup":
@@ -644,11 +733,29 @@ class SimBase:
         """Queue an outpatient follow-up visit at ``t`` for the patient being processed (inpatient.after_stay).
 
         spec: SPECIALTIES key (must be in OUTPATIENT_LOC), reason: (ICD-10, description) for the class A diagnosis.
-        Pushes into ``self.cur_heap``, which only exists inside ``run`` (runtime/grow.py sets an empty one, so its
-        follow-ups are never processed). A follow-up after ``end - 45 days`` is dropped by ``run``.
+        Pushes into ``self.cur_heap``, which only exists inside ``run`` and in runtime/grow.py (which sets an empty one
+        per generated patient and turns what was pushed into outpatient visits with ``grow.Grower.follow_ups``). A
+        follow-up after ``end - 45 days`` is dropped by ``run``.
         """
         self.seq += 1
         heapq.heappush(self.cur_heap, (t, self.seq, "followup", (spec, reason)))
+
+    def next_acute(self, p, after):
+        """Start of the earliest queued acute event of ``p`` at or after ``after`` that ``run`` will process, or None.
+
+        Looks at ``self.cur_heap`` (the queue of the patient being processed; absent outside ``run``, and holding only
+        follow-ups, which it skips, in runtime/grow.py) and skips what ``run`` would drop anyway: outpatient events ("am_visit", "followup"), events
+        after ``end - 45 days`` and events at or within 36 hours before the death. ``process_am`` stops an outpatient
+        block before this time so that the acute event is not lost. Linear in the queue length; no random draws.
+        """
+        lim = self.end - D(45)
+        best = None
+        for t, _i, name, _payload in getattr(self, "cur_heap", None) or ():
+            if name in ("am_visit", "followup") or t < after or t > lim or (p.death and p.death < t + H(36)):
+                continue
+            if best is None or t < best:
+                best = t
+        return best
 
     def finish(self):
         """Emit the run-level rows: ``exitus`` and the ``dic_lab_loinc`` dictionary table.
@@ -691,11 +798,12 @@ class SimBase:
         with probability 0.25; an oncology day-hospital encounter (HD/UAC/FIMP, the context's example) for cancer
         patients seen in ONC (40 %); an outpatient lab set 55 % of the time; ECG (CAR, 40 %), spirometry (NML, 30 %) and
         anthropometry (30 %).
-        Timing: the first visit is re-timed to 08:00-16:59 of the event's calendar day (moved to Monday from a weekend).
-        That can be earlier than ``t`` itself, so it is neither rechecked against ``p.busy`` nor against death; a visit can
-        therefore start inside a stay that ended later the same day (4 of 14,474 AM episodes in a 1500-patient run).
-        ``replace`` keeps the microseconds of ``t``; the writer drops them.
-        Returns (episode_ref, datetime of the last visit), or None when the patient is already dead at ``t``.
+        Timing: the first visit is re-timed to 08:00-16:59 of the event's calendar day (moved to Monday from a weekend),
+        and the checks run on that re-timed visit: None is returned, and nothing is drawn after the re-timing, when it
+        falls before ``p.busy`` (inside or before the end of a previous stay), at or after the death, or at or after the
+        patient's next acute event (``next_acute``). Later visits of a block stop at the death and before that acute
+        event, so a block ends early instead of hiding the acute event from ``run``. Visit times have no seconds.
+        Returns (episode_ref, datetime of the last visit), or None when no visit was written.
         """
         r = self.r
         if p.death and t >= p.death:
@@ -705,14 +813,17 @@ class SimBase:
             key = r.choice(ch) if ch and r.random() < 0.85 else None  # the 0.85 draw only happens if there is a condition
             spec = C.CHRONIC[key][7] if key else r.choice(["MIN", "CAR", "NML", "DIG", "TRA", "END"])
             reason = reason or (key and (C.CHRONIC[key][2], C.CHRONIC[key][3])) or ("R53.83", "Otros tipos de fatiga")
-        t = self.weekday_day(t.replace(hour=0, minute=0, second=0)) + H(r.randint(8, 16)) + M(r.randint(0, 59))
+        limit = self.next_acute(p, t)  # the block must end before this acute event (None: no acute event queued)
+        t = self.weekday_day(t.replace(hour=0, minute=0, second=0, microsecond=0)) + H(r.randint(8, 16)) + M(r.randint(0, 59))
+        if t < p.busy or (p.death and t >= p.death) or (limit and t >= limit):
+            return None
         # parsed as 1 + ((a + b) if block else 0): blocks get 1-3 visits, non-blocking calls exactly 1
         n_vis = 1 + ((r.random() < 0.28) + (r.random() < 0.08) if block else 0)
         times = [t]
         for _ in range(n_vis - 1):
-            # next visit 3-40 days later, on a weekday, at a whole hour 08-16 (seconds/microseconds carried over)
+            # next visit 3-40 days later, on a weekday, at a whole hour 08:00-16:00
             nxt = self.weekday_day((times[-1] + D(r.randint(3, 40))).replace(hour=0, minute=0)) + H(r.randint(8, 16))
-            if p.death and nxt >= p.death:
+            if (p.death and nxt >= p.death) or (limit and nxt >= limit):
                 break
             times.append(nxt)
         n_vis = len(times)
@@ -720,7 +831,7 @@ class SimBase:
         end = times[-1]
         self.add("episodes", patient_ref=p.pid, episode_ref=ep, episode_type_ref="AM", start_date=t, end_date=end, load_date=self.load(end))
         med, _d, _wl, _wd = C.SPECIALTIES[spec]
-        loc = C.OUTPATIENT_LOC.get(spec, "CONS1")  # every specialty reaching here has an entry; "CONS1" is never used
+        loc = C.OUTPATIENT_LOC[spec]  # every specialty that reaches here has an outpatient clinic (KeyError otherwise)
         for i, tv in enumerate(times):
             first = spec not in p.seen_spec and i == 0
             p.seen_spec.add(spec)
@@ -748,10 +859,13 @@ class SimBase:
             if "AF" in p.chronic and r.random() < 0.5:
                 keys += ["inr"]
             # drawn 0-6 days and 0-3 hours before the first visit and attached to this episode, so extrac_date usually
-            # precedes the episode start; it can fall before cfg.start or inside an earlier stay. Severity 0, no peaks:
-            # the values are the patient's baselines plus noise, without care_level_ref.
+            # precedes the episode start. It is moved forward to at least 1 hour after the end of the previous stay or
+            # block (p.busy) and to cfg.start, and never past the first visit, so it never falls inside an earlier stay
+            # or before the period. Severity 0, no peaks: the values are the patient's baselines plus noise, without
+            # care_level_ref.
             lt = t - D(r.randint(0, 6)) - H(r.randint(0, 3))
-            self.emit_lab_set(p, ep, keys, lt, None, {}, 0.0, med, groups=None)
+            lt = min(t, max(lt, p.busy + H(1), self.start))
+            self.emit_lab_set(p, ep, keys, lt, {}, 0.0, med, groups=None)
         if spec == "CAR" and r.random() < 0.4:
             self.provision(p, ep, "ecg", t, med, exec_unit="CAR")
         if spec == "NML" and r.random() < 0.3:

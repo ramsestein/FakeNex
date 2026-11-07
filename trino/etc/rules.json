@@ -6,6 +6,17 @@
   "schemas": [
     {"owner": false}
   ],
+  "tables": [
+    {"catalog": "awsdatacatalog", "privileges": ["SELECT", "OWNERSHIP"]},
+    {"catalog": "system", "schema": "(jdbc|metadata|information_schema)", "privileges": ["SELECT"]},
+    {"privileges": []}
+  ],
+  "system_session_properties": [
+    {"allow": false}
+  ],
+  "catalog_session_properties": [
+    {"allow": false}
+  ],
   "queries": [
     {"allow": ["execute"]}
   ],

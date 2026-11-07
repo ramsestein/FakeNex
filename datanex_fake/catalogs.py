@@ -14,8 +14,8 @@ and ``text/facts.py`` (SPECIALTIES, LABS descriptions for the report prompts).
 Invariants:
 * The tuples are unpacked by position in those modules, so the field order documented above each catalogue is part of
   the interface.
-* Dict insertion order is relied on: ``sim.make_patient`` draws CHRONIC in this order (the HF and CKD interactions only
-  see conditions listed before them) and the order of draws is part of the seeded output.
+* Dict insertion order is relied on: ``sim.make_patient`` draws CHRONIC in this order (the conditions boosted by
+  ``sim.CHRONIC_BOOST``, CKD and HF, after all the others) and the order of draws is part of the seeded output.
 * Importing this module reads ``dicc/dic_lab_loinc/dic_lab_loinc_descr.csv`` (``dictionaries.lab``) and raises
   ``KeyError`` if a laboratory code below is not in it, or ``RuntimeError`` if the dictionaries are missing.
 """
@@ -65,9 +65,12 @@ OUTPATIENT_LOC = {"MIN": "MINCE", "CAR": "CARCE", "NML": "NMLCE", "NEU": "NEUCE"
 #             ((age - base_age) / (80 - base_age))^1.2, capped at 1.4x, and caps the final probability at 0.9.
 #   sex_bias_male: > 1 more frequent in men; men get x sqrt(bias), everyone else / sqrt(bias).
 #   spec: SPECIALTIES key that follows the condition (health_issues.ou_med_ref, outpatient clinic, coding).
-# The order matters (see module docstring): HF is drawn before CAD, so make_patient's "HTN or CAD" boost of HF only ever
-# sees HTN. OBES is also added outside this draw when the adult BMI is >= 30 (sim.set_body). CANCER's prevalence is
-# further multiplied by 0.6 in make_patient.
+# The order matters (see module docstring). make_patient draws CKD and HF after every other condition, so their boosts
+# (sim.CHRONIC_BOOST: CKD x1.6 with DM2 or HTN, HF x1.8 with HTN or CAD) see all of their triggers. OBES is also added
+# outside this draw when the adult BMI is >= 30, and a drawn OBES gets a BMI >= 30 (sim.set_body). CANCER's prevalence is
+# further multiplied by 0.6 in make_patient. The SNOMED codes are distinct from those of sim.ACUTE_SNOMED: CVA ("Ictus
+# previo", ICD-10 Z86.73 personal history) is 275526006, the real health_issues dictionary's "antecedente de accidente
+# cerebrovascular", while the acute stroke problem uses 230690007.
 CHRONIC = {
     "HTN": (38341003, "Hipertensión arterial", "I10", "Hipertensión esencial", 35, 0.65, 1.0, "MIN"),
     "DM2": (44054006, "Diabetes mellitus tipo 2", "E11.9", "Diabetes mellitus tipo 2 sin complicaciones", 40, 0.28, 1.1, "END"),
@@ -79,7 +82,7 @@ CHRONIC = {
     "CKD": (709044004, "Enfermedad renal crónica", "N18.3", "Enfermedad renal crónica estadio 3", 50, 0.18, 1.0, "NEF"),
     "HYPOT": (40930008, "Hipotiroidismo", "E03.9", "Hipotiroidismo no especificado", 30, 0.10, 0.4, "END"),
     "DEPR": (35489007, "Trastorno depresivo", "F32.9", "Trastorno depresivo mayor", 25, 0.12, 0.5, "MIN"),
-    "CVA": (230690007, "Ictus previo", "Z86.73", "Antecedente personal de ictus", 55, 0.08, 1.1, "NEU"),
+    "CVA": (275526006, "Ictus previo", "Z86.73", "Antecedente personal de ictus", 55, 0.08, 1.1, "NEU"),
     "OBES": (414916001, "Obesidad", "E66.9", "Obesidad no especificada", 30, 0.25, 0.9, "END"),
     "CANCER": (363346000, "Neoplasia maligna", "C80.1", "Neoplasia maligna no especificada", 45, 0.14, 1.2, "ONC"),
 }
@@ -130,38 +133,35 @@ _LAB_MODEL = {
 LABS = {key: (ref, D.lab(ref)[0], units, D.lab(ref)[2]) + tuple(rest)
         for key, (ref, units, *rest) in _LAB_MODEL.items()}
 # Blood group results, emitted by clinical.emit_lab_set (cat=True) as result_txt with units "N.D." and group "G_IMH".
-# The values written are the patient's own p.abo (drawn in sim.make_patient with the same values and weights); the
-# `values` and `weights` fields here are not read by the generator.
+# sim.make_patient draws the patient's p.abo from `values` with `weights` (group first, then Rh); emit_lab_set then
+# reports p.abo, so the result is constant per patient.
 CATEGORICAL_LABS = [  # sap_ref, descr, loinc, values, weights
     ("LAB1111", D.lab("LAB1111")[0], D.lab("LAB1111")[2], ["A", "B", "AB", "0"], [0.40, 0.10, 0.04, 0.46]),
     ("LAB1112", D.lab("LAB1112")[0], D.lab("LAB1112")[2], ["Positiu", "Negatiu"], [0.85, 0.15]),
 ]
 # panel name -> LABS keys requested together. "basic", "full", "icu" are the modules' `panel` values and are also named
-# directly in inpatient.py ("preop" for the pre-anaesthesia visit); "infection", "cardiac" and "coag" are not referenced
-# by any module. Outpatient visits use their own list (sim.process_am).
+# directly in inpatient.py ("preop" for the pre-anaesthesia visit). Outpatient visits use their own list (sim.process_am).
 PANELS = {
     "basic": ["urea", "crea", "na", "k", "glu", "crp", "hb", "wbc", "plt"],
     "full": ["urea", "crea", "na", "k", "glu", "alt", "ast", "bili", "alb", "crp", "hb", "wbc", "plt",
              "pt", "inr", "ttpa", "fib"],
     "icu": ["urea", "crea", "na", "k", "glu", "lact", "crp", "pct", "hb", "wbc", "plt", "inr", "ph", "pco2",
             "po2", "hco3"],
-    "infection": ["pct", "lact"],
-    "cardiac": ["tnt", "ntbnp"],
-    "coag": ["pt", "inr", "ttpa", "fib"],
     "preop": ["crea", "glu", "hb", "wbc", "plt", "inr", "ttpa"],
 }
 
 # ---------------------------------------------------------------- vitals / rc
 # key: (rc_sap_ref, descr, units, mean, sd, lo, hi, decimals) -- 8 fields; there is no meas_type field (rc.meas_type_ref
 # is decided in clinical.vitals_set).
-#   mean: not read by the generator (the per-patient baseline comes from sim.set_baselines).
+#   mean: population mean of the per-patient baseline (sim.set_baselines draws it with its own between-patient sd and
+#   condition shifts; FIO2's 21 is not drawn).
 #   sd: measurement noise added to each reading (clinical.vitals_set). lo, hi: clip of each reading, also the range
 #   outside which validate.py reports a monitor artefact (the TAS=1 / SpO2=4 quirk). decimals: rounding of result_num.
 #   FIO2 is not drawn: vitals_set derives it from PULSIOX (ICU or SpO2 < 92 %), hence sd 0. FIO2 and PULSIOX are in %
 #   (README quirk). runtime/grow.py uses rc_sap_ref / descr / units as the modelled rc vocabulary.
 VITALS = {
     "TAS": ("TAS", "Tensión arterial sistólica", "mmHg", 125, 12, 40, 260, 0),
-    "TAD": ("TAD", "Tensión arterial diastólica", "mmHg", 75, 8, 20, 160, 0),
+    "TAD": ("TAD", "Tensión arterial diastólica", "mmHg", 76, 8, 20, 160, 0),
     "FC": ("FC", "Frecuencia cardíaca", "lpm", 76, 9, 25, 220, 0),
     "TEMP": ("TEMP", "Temperatura", "ºC", 36.5, 0.3, 33, 42, 1),
     "PULSIOX": ("PULSIOX", "Saturación de oxígeno (pulsioximetría)", "%", 97, 1.3, 50, 100, 0),
@@ -189,7 +189,8 @@ FREQ = {"DE-0-0": [9], "C/24H": [9], "C/12H": [9, 21], "C/8H": [8, 16, 0], "C/6H
 #   furosemida_iv 40 MG from a 20 MG ampoule, salbutamol 400 MCG from a 100 MCG aerosol); freq: FREQ key;
 #   prn: as-needed -> prescriptions.prn "X" and, in clinical.prescribe, a single dose at 07-22 h on about half the days
 #   instead of the FREQ schedule.
-# Keys are referenced by the modules' `drugs` lists and modules.HOME_MEDS; "acenocumarol" is referenced by neither.
+# Keys are referenced by the modules' `drugs` lists, modules.HOME_MEDS and the coherence tables of inpatient.py
+# (EXCLUSIVE_ABX, EXCLUSIVE_DRUGS, IV_TO_ORAL, AFTER_INSULIN_DRIP), which hospital_drugs applies to the planned drugs.
 DRUGS = {
     "ceftriaxona": ("MED000101", "CEFTRIAXONA 2 G VIAL", "J01DD04", "Ceftriaxona", "IV", "INY", "G", 2, "C/24H", False),
     "azitro": ("MED000102", "AZITROMICINA 500 MG COMP", "J01FA10", "Azitromicina", "ORAL", "COMP", "MG", 500, "C/24H", False),
@@ -218,7 +219,6 @@ DRUGS = {
     "metamizol": ("MED000151", "METAMIZOL 575 MG CAPSULA", "N02BB02", "Metamizol", "ORAL", "CAPS", "UND", 1, "C/8H", True),
     "cefazolina": ("MED000152", "CEFAZOLINA 2 G VIAL", "J01DB04", "Cefazolina", "IV", "INY", "G", 2, "C/8H", False),
     "ondansetron": ("MED000153", "ONDANSETRON 4 MG AMPOLLA", "A04AA01", "Ondansetron", "IV", "INY", "MG", 4, "C/8H", True),
-    "acenocumarol": ("MED000160", "ACENOCUMAROL 4 MG COMP", "B01AA07", "Acenocumarol", "ORAL", "COMP", "MG", 2, "C/24H-N", False),
     "apixaban": ("MED000161", "APIXABAN 5 MG COMP", "B01AF02", "Apixaban", "ORAL", "COMP", "MG", 5, "C/12H", False),
     "citalopram": ("MED000162", "CITALOPRAM 20 MG COMP", "N06AB04", "Citalopram", "ORAL", "COMP", "MG", 20, "DE-0-0", False),
     "levotiroxina": ("MED000163", "LEVOTIROXINA 75 MCG COMP", "H03AA01", "Levotiroxina", "ORAL", "COMP", "MCG", 75, "DE-0-0", False),
@@ -232,11 +232,15 @@ DRUGS = {
 #    noradrenaline dose range in ug/kg/min, or None for insulin, whose rate is derived from 0.1 U/kg/h)
 # There is no separate unit or rate-unit field: perfuse uses "MG" or "UI" depending on whether a dose range is present.
 # Each perfusion gets two prescriptions rows: enum "0" the bag, filed under the diluent's ATC (README quirk), and enum "1"
-# the ampoule (drug_ref + "A") under its own ATC. With quirks on, noradrenaline bags from 2022-11-23 are 'N.D.' without
-# ATC. The noradrenaline bag description says SG5% (5 % glucose) while the diluent ATC given is B05BB91 "Sodio cloruro";
-# the insulin bag (SF, saline) matches that code.
+# the ampoule (drug_ref + "A") under its own ATC; the bag administrations repeat the bag's description and ATC. With
+# quirks on, a noradrenaline perfusion started on or after 2022-11-23 (clinical.NORAD_QUIRK_DATE) has drug_descr 'N.D.'
+# and NULL atc_ref / atc_descr on all of those rows (bag prescription, ampoule prescription and bag administrations), so
+# neither ATC C01CA03 nor a text search finds it; only drug_ref and the perfusions rows identify it (clinical.perfuse).
+# The diluent ATC matches the bag text, with the codes and descriptions of the real DataNex ATC dictionary
+# (dicc/prescriptions/prescriptions_atc.csv): the noradrenaline bag in SG5% (5 % glucose, the context file's example
+# description) is B05BA91 "Suero glucosado", the insulin bag in SF (saline) B05BB91 "Sodio cloruro, solucion parenteral".
 PERFUSIONS = {
-    "noradrenalina": ("MED000201", "NORADRENALINA 20 MG + SG5% / 250 ML", "B05BB91", "Sodio cloruro, solucion parenteral",
+    "noradrenalina": ("MED000201", "NORADRENALINA 20 MG + SG5% / 250 ML", "B05BA91", "Suero glucosado",
                       "NORADRENALINA 10 MG/10 ML AMPOLLA", "C01CA03", 20.0, 250.0, (0.05, 0.6)),
     "insulina_perf": ("MED000202", "INSULINA REGULAR 50 UI + SF / 50 ML", "B05BB91", "Sodio cloruro, solucion parenteral",
                       "INSULINA REGULAR 100 UI/ML VIAL", "A10AB01", 50.0, 50.0, None),
@@ -245,21 +249,16 @@ PERFUSIONS = {
 # ---------------------------------------------------------------- microbiology
 # sample key -> (mue_ref, mue_descr, method_descr). micro rows use all three (method_descr through SimBase.enc, i.e.
 # double-encoded when mojibake is on; mue_descr is written clean, as the context says). lab_microbiologia takes
-# mue_ref / mue_descr from here and replaces the method per determination (clinical.lab_micro). With the default modules
-# only blood, urine, resp and stool are ever sampled: "serum" is only reachable through the "hcv" determination, which no
-# module requests, and "wound", "skin" and "bone" are never requested.
+# mue_ref / mue_descr from here and replaces the method per determination (clinical.lab_micro). Only the samples that
+# some module, clinical.py or inpatient.py requests are listed (blood, urine, respiratory, stool).
 SAMPLES = {
     "blood": ("MICMHEM", "Hemocultiu", "Hemocultiu aerobi/anaerobi"),
     "urine": ("MICMORI", "Orina", "Orina de micció espontània"),
     "resp": ("MICMMRE", "Mostra respiratòria", "Esput"),
     "stool": ("MICMFEM", "Femta", "Femta"),
-    "wound": ("MICMAEX", "Aspirats, Exudats, Biòpsies, Drenatges", "Abscés/pus/exudat"),
-    "serum": ("MICMPSA", "Sang, serum", "Sèrum"),
-    "skin": ("MICMPFA", "Teixit epitelial, dermis", "Biòpsia"),
-    "bone": ("MICMMOS", "Material osteoarticular", "Material osteoarticular"),
 }
 # organism key -> (micro_ref, micro_descr, ANTIBIOTIC_PANELS key). Keys are referenced by the modules' `micro` lists and by
-# clinical.py (coagulase-negative staphylococcus contaminants, ICU screening, mixed urine/wound cultures).
+# clinical.py (coagulase-negative staphylococcus contaminants, ICU screening, mixed urine cultures).
 ORGANISMS = {
     "ecoli": ("MICECOL", "Escherichia coli", "gn"),
     "kpneu": ("MICKPNE", "Klebsiella pneumoniae", "gn"),
@@ -297,7 +296,7 @@ ANTIBIOTIC_PANELS = {
 # Result kind (clinical.lab_micro): "count_uL" -> "<n> eri/µL" / "<n> cel/µl", or Negatiu / "10 <unit>" when negative;
 # "negpos" -> Positiu / POSITIVO or Negatiu / NEGATIVO; "pcr" -> Detectat or Indetectable / No detectat (plus a few NULL
 # and "No procedeix" results). Keys are referenced by the modules' `labmicro` lists and by inpatient.hospital_extras
-# ("cdiff"); "hcv" is referenced nowhere.
+# ("cdiff").
 MICRO_DETERMINATIONS = {
     "urine_ery": ("urine", "MICERIO", "Eritròcits orina", "count_uL"),
     "urine_nit": ("urine", "MICNITO", "Nitrits orina", "negpos"),
@@ -305,7 +304,6 @@ MICRO_DETERMINATIONS = {
     "covid": ("resp", "MICNCOVA", "Detecció virus Covid-19, mostra genèrica", "pcr"),
     "flu": ("resp", "MICNFLUA", "Detecció virus Influenza A/B", "pcr"),
     "cdiff": ("stool", "MICFCD", "Toxina C. difficile", "negpos"),
-    "hcv": ("serum", "MICVHCAC", "Anticossos anti-Virus Hepatitis C", "negpos"),
 }
 
 # ---------------------------------------------------------------- provisions
@@ -332,19 +330,23 @@ PROVISIONS = {
 }
 
 # ---------------------------------------------------------------- surgery
-# key: (Q-code, descr, specialty)
-#   Q-code: surgery.surgery_code, the hospital's local "Q codes" (context: e.g. Q01972 "injeccio intravitria"; the codes
-#           below are not from the context); descr: surgery_code_descr. Keys are the modules' `surgery` values.
-#   specialty: not read by the generator (clinical.surgery unpacks and ignores it; the module's spec decides the ward).
+# key: (Q-code, descr) -- 2 fields
+#   Q-code: surgery.surgery_code (clinical.surgery) and surgery_waiting_list.proc_ref (inpatient.elective_prelude), the
+#           hospital's local "Q codes" (context: e.g. Q01972 "injeccio intravitria"; the codes below are not from the
+#           context); descr: surgery_code_descr. Keys are the modules' `surgery` values and clinical.SURGERY_MINUTES keys.
+#   There is no specialty field: the module's `spec` decides the ward and the waiting list, and surgery.ou_med_ref is
+#   always the operating theatre (CIR / BQUIR).
 SURGERY = {
-    "appendectomy": ("Q01801", "apendicectomia laparoscopica", "CGD"),
-    "cholecystectomy": ("Q01822", "colecistectomia laparoscopica", "CGD"),
-    "hip_fixation": ("Q02310", "osteosintesis fractura de cadera (clavo intramedular)", "TRA"),
-    "colectomy": ("Q01950", "colectomia | hemicolectomia", "CGD"),
-    "tka": ("Q02344", "artroplastia total de rodilla", "TRA"),
-    "cesarean": ("Q03105", "cesarea", "OBS"),
+    "appendectomy": ("Q01801", "apendicectomia laparoscopica"),
+    "cholecystectomy": ("Q01822", "colecistectomia laparoscopica"),
+    "hip_fixation": ("Q02310", "osteosintesis fractura de cadera (clavo intramedular)"),
+    "colectomy": ("Q01950", "colectomia | hemicolectomia"),
+    "tka": ("Q02344", "artroplastia total de rodilla"),
+    "cesarean": ("Q03105", "cesarea"),
 }
 # (task_ref, task_descr) of the surgery_team rows written for every operation; clinical.surgery adds ("AY2", "Ayudante 2")
-# for colectomy, hip fixation, knee arthroplasty and caesarean, and draws each employee from SimBase.staff by role.
+# for colectomy, hip fixation, knee arthroplasty and caesarean. Each employee is drawn from the SimBase.staff pool of the
+# task's role (surgeon for CI / AY1 / AY2, anest for AN, nurse for EC, tech for TCDI) among the employees not yet on
+# that team (clinical.staff_id exclude), so nobody fills two roles of one operation.
 SURGERY_TASKS = [("CI", "Cirujano principal"), ("AY1", "Ayudante 1"), ("AN", "Anestesista"),
                  ("EC", "Enfermera circulante"), ("TCDI", "Tecnico cuidados de enfermeria")]

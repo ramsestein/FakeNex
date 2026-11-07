@@ -56,7 +56,7 @@ class GrowTests(unittest.TestCase):
         with open(cls.tmp / "text" / "clinical_reports_gestor.jsonl", "w", encoding="utf-8") as fh:
             for i, e in enumerate(eps):
                 d = demo[e["patient_ref"]]
-                fh.write(json.dumps({"id": 100 + i, "version": 1, "creation_date": "2020-01-0%d" % (i + 1), "type": "NOTA_CLIN" if i % 3 == 0 else "IA_ALTA",
+                fh.write(json.dumps({"id": 100 + i, "version": 1, "creation_date": e["start_date"].date().isoformat(), "type": "NOTA_CLIN" if i % 3 == 0 else "IA_ALTA",
                                      "patient_ref": e["patient_ref"], "episode_ref": e["episode_ref"],
                                      "demographic_data": {"birth_date": d["birth_date"].isoformat(), "sex": str(d["sex"]), "nation": d["natio_ref"]},
                                      "sections": [{"section_id": "MOTIV_CONS", "section_index": 1, "section_text": "texto %d" % i}]}) + "\n")
@@ -200,9 +200,10 @@ class GrowTests(unittest.TestCase):
     def test_demographic_filters_shape_the_patient(self):
         preds = [P.Pred("demographics", "sex", "eq", 2), P.Pred("episodes", "start_date", "ge", dt.datetime(2025, 6, 1)),
                  P.Pred("episodes", "start_date", "lt", dt.datetime(2025, 7, 1))]
-        grow.grow(self.client, self.columns, self.ctypes, preds, [], 3, 9, self.wh)
-        new = {r["patient_ref"]: r for r in self.table("demographics") if r["patient_ref"] >= grow.ID_BASE}
-        eps = {r["patient_ref"] for r in self.table("episodes") if dt.datetime(2025, 6, 1) <= r["start_date"] < dt.datetime(2025, 7, 1) and r["patient_ref"] >= grow.ID_BASE}
+        before = {r["patient_ref"] for r in self.table("demographics")}  # the warehouse is shared with the other tests, whose
+        grow.grow(self.client, self.columns, self.ctypes, preds, [], 3, 9, self.wh)  # follow-up visits can fall in June 2025 too
+        new = {r["patient_ref"]: r for r in self.table("demographics") if r["patient_ref"] >= grow.ID_BASE and r["patient_ref"] not in before}
+        eps = {r["patient_ref"] for r in self.table("episodes") if dt.datetime(2025, 6, 1) <= r["start_date"] < dt.datetime(2025, 7, 1) and r["patient_ref"] in new}
         self.assertGreaterEqual(len(eps), 3)
         self.assertTrue(all(new[p]["sex"] == 2 for p in eps))
 

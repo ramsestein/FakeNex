@@ -4,10 +4,20 @@
       "name": "global",
       "softMemoryLimit": "80%",
       "hardConcurrencyLimit": 4,
-      "maxQueued": 30
+      "maxQueued": 30,
+      "schedulingPolicy": "fair",
+      "subGroups": [
+        {
+          "name": "u_${last}",
+          "softMemoryLimit": "80%",
+          "hardConcurrencyLimit": 2,
+          "maxQueued": 10
+        }
+      ]
     }
   ],
   "selectors": [
-    {"group": "global"}
+    {"user": ".*(?<last>[0-9A-Za-z])", "group": "global.u_${last}"},
+    {"user": "(?<last>).*", "group": "global.u_${last}"}
   ]
 }

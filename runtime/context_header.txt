@@ -11,15 +11,17 @@ escritos. Diferencias con lo que dice el documento:
    por sí solo rechazaría esa lista de un solo alias; FakeNex la adapta internamente antes de ejecutar la consulta y deja sin
    tocar las demás formas, como AS sec o la lista con los tres campos.)
 2. Volúmenes y cobertura: los recuentos, rangos de fechas y porcentajes que cita el documento describen el hospital real. En
-   FakeNex hay unos 2.100 pacientes, episodios de 2018 a 2025 e informes de texto solo para unos 1.580 pacientes. No uses las
+   FakeNex hay unos 2.100 pacientes, episodios de 2018 a 2025 e informes de texto solo para unos 1.570 pacientes. No uses las
    cifras del documento como valores esperados.
-3. Solo lectura: DROP, INSERT, CREATE, etc. dan "Access Denied". Límites: 384 MB por consulta, 10 min, 4 consultas a la vez.
-4. Cómo consultar: POST https://fakenex.sliplane.app/v1/statement con la cabecera X-Trino-User (cualquier valor) y el SQL en el
-   cuerpo, siguiendo los nextUri; o descarga el cliente con GET https://fakenex.sliplane.app/tool (un solo fichero Python, sin
-   dependencias) y úsalo: python fakenex_query.py "SELECT ...". La guía completa está en GET /guide.
+3. Solo lectura: DROP, INSERT, CREATE, etc. dan "Access Denied". Límites: 384 MB por consulta, 10 min, 4 consultas a la vez (2 por
+   usuario); SET SESSION y las propiedades de sesión dan "Access Denied".
+4. Cómo consultar: POST https://fakenex.sliplane.app/v1/statement con la cabecera X-Trino-User (un nombre propio: quien use el mismo
+   ve y puede cancelar tus consultas) y el SQL en el cuerpo, siguiendo los nextUri; o descarga el
+   cliente con GET https://fakenex.sliplane.app/tool (un solo fichero Python, sin dependencias) y úsalo: python fakenex_query.py "SELECT ...".
+   La guía completa está en GET /guide.
 5. Usa siempre el prefijo datascope_gestor_prod.<tabla>, añade LIMIT o agrega para no devolver miles de filas, y descubre el
    esquema con SHOW TABLES / DESCRIBE datascope_gestor_prod.<tabla> en lugar de suponer columnas.
-6. Crecimiento de la base: si una consulta con filtros (WHERE / JOIN ... ON sobre columnas de las tablas) la cumplen menos de 5
+6. Crecimiento de la base: si una consulta con filtros (WHERE / JOIN ... ON sobre columnas de las tablas) la cumplen menos de 10
    pacientes, FakeNex genera 10 pacientes nuevos que cumplen esos filtros (con el mismo simulador que creó la base, en todas las
    tablas, con el resto de características generadas con normalidad) y los AÑADE a la base; después ejecuta tu consulta tal cual. Los
    pacientes añadidos quedan para todos los usuarios y consultas hasta que el servicio se redespliegue, y tienen patient_ref y
@@ -30,7 +32,7 @@ escritos. Diferencias con lo que dice el documento:
    contenido del texto de los informes (section_text), no se genera nada y devuelve su resultado real. Cuando un filtro nombra un parámetro de
    laboratorio o una constante que no está en los diccionarios reales (dic_lab_loinc, rc_sap), las filas generadas conservan el nombre pedido pero
    quedan sin código: ninguna fila mezcla el nombre de un parámetro con el código de otro. Tampoco se generan pacientes para filtros imposibles (edad de más de 120 años,
-   fechas fuera de 1880-2100, valores numéricos absurdos, pacientes del futuro, combinaciones clínicamente imposibles como un parto en un
+   fechas que ningún dato real puede tener, como el año 3000, valores numéricos absurdos, pacientes del futuro, combinaciones clínicamente imposibles como un parto en un
    hombre o Alzheimer en un niño, valores fisiológicamente imposibles como creatinina negativa o temperatura de 60 ºC, duraciones negativas)
    ni para condiciones sobre agregados (HAVING): ahí la consulta devuelve su resultado real. Las dosis no se validan (es contenido clínico).
 7. Ejecuta de verdad: todo resultado que des debe salir de haber ejecutado la consulta contra FakeNex en esta sesión; no inventes, estimes ni

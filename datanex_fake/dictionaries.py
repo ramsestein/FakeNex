@@ -1,17 +1,18 @@
 """The real DataNex dictionaries (``dicc/``).
 
 Each CSV under ``dicc/`` is a code -> description lookup exported from DataNex. The synthetic
-warehouse has to speak the same vocabulary as production: ``dic_lab_loinc`` ships the exported
-dictionary verbatim and every laboratory result is generated from it, so codes, descriptions and
-LOINC codes cannot drift from the real ones.
+warehouse has to speak the same vocabulary as production: the ``dic_lab_loinc`` table holds the rows of the
+exported dictionary (same rows, same order, cells normalised as described below) and every laboratory result
+is generated from it, so codes, descriptions and LOINC codes cannot drift from the real ones.
 
 Layout: ``dicc/<section>/<section>_<entity>.csv``; the lookup key is the file stem, so
 ``dicc/prescriptions/prescriptions_drug.csv`` is ``"prescriptions_drug"``.
 
-"Verbatim" means the same rows in the same order, not byte-identical cells: every cell goes through ``_clean``, which
-collapses each run of whitespace (spaces, tabs, line breaks, non-breaking spaces) to one space, strips the ends and drops a
-trailing backslash. In ``dic_lab_loinc_descr.csv`` this changes 57 cells; for example a LOINC cell holding two codes
-separated by a line break ("13926-1\\n56540-8") becomes "13926-1 56540-8", and "GLU  1" becomes "GLU 1".
+The cells are normalised, not copied byte for byte: every cell goes through ``_clean``, which collapses each run of
+whitespace (spaces, tabs, line breaks, non-breaking spaces) to one space, strips the ends and drops a trailing backslash
+(export noise). In ``dic_lab_loinc_descr.csv`` this changes 57 cells; for example a LOINC cell holding two codes
+separated by a line break ("13926-1\\n56540-8") becomes "13926-1 56540-8", and "GLU  1" becomes "GLU 1". Every consumer
+(catalogs, the ``dic_lab_loinc`` table, runtime/grow.py, the tests) sees the same normalised text.
 
 Consumers: ``catalogs`` (``lab`` at import, for every modelled laboratory code), ``sim.SimBase.finish`` (the
 ``dic_lab_loinc`` table), ``runtime/grow.py`` (``rows`` of ``dic_lab_loinc_descr`` and ``rc_sap`` as the measure
@@ -61,7 +62,7 @@ def _read(key):
     Requires ``_index`` to have run (``rows`` does it). The file is read as UTF-8 (a byte-order mark would stay in the
     first header name; none of the shipped files has one). Blank rows are skipped. A row is zipped with the header, so a
     row with fewer cells silently lacks the trailing keys and extra cells are dropped (all shipped files have one width
-    per file). The dicts are shared by every caller and must not be modified.
+    per file). Internal: the cached dicts are only handed out as copies (``rows``).
     """
     path = Path(dicc_dir()) / _KEY_PATH[key]
     text = path.read_text(encoding="utf-8")
@@ -94,25 +95,27 @@ def keys():
 
 
 def rows(key):
-    """All rows of a dictionary as an ordered list of dicts (cells whitespace-normalised).
+    """All rows of a dictionary as a new list of new dicts (header -> whitespace-normalised cell), in file order.
 
-    Actually returns the cached tuple from ``_read`` (file order); the row dicts are shared, read-only by convention.
-    Raises KeyError naming the known keys when ``key`` is not a file stem under ``dicc/``.
+    The file is parsed once per process (``_read``); each call returns fresh copies, so a caller may modify what it gets
+    without affecting other callers. Raises KeyError naming the known keys when ``key`` is not a file stem under ``dicc/``.
     """
     _index()
     if key not in _KEY_PATH:
         raise KeyError("unknown DataNex dictionary %r (known: %s)" % (key, ", ".join(keys())))
-    return _read(key)
+    return [dict(row) for row in _read(key)]
 
 
 @lru_cache(maxsize=None)
 def _lab_index():
-    """lab_sap_ref -> row of dic_lab_loinc_descr. A reference listed twice (two LOINC codes) keeps its LAST row.
+    """lab_sap_ref -> row of dic_lab_loinc_descr. A reference listed twice (two LOINC codes) keeps its FIRST row.
 
-    tests/test_dictionaries.py indexes the same file keeping the FIRST row; none of the codes catalogs.py uses is
-    listed twice, so the two agree today.
+    Same rule as tests/test_dictionaries.py, which indexes the file with ``setdefault``. Built once per process.
     """
-    return {row["lab_sap_ref"]: row for row in rows("dic_lab_loinc_descr")}
+    index = {}
+    for row in rows("dic_lab_loinc_descr"):
+        index.setdefault(row["lab_sap_ref"], row)
+    return index
 
 
 def lab(ref):

@@ -24,8 +24,8 @@ def fmt(value, btype):
     None -> "" (NULL). timestamp: datetime -> TS_FMT, date -> midnight, other -> str(). date: datetime -> its date, date ->
     ISO, other -> str(). int: ``str(int(value))`` (a float would be truncated toward zero; the generator passes ints, and
     bools would become "1"/"0"). float: ``format(float(value), ".10g")``, i.e. up to 10 significant digits, no trailing
-    ".0", exponent notation for very large/small magnitudes (which validate.RX accepts). Anything else (varchar, row,
-    array, unknown families) -> ``str(value)``.
+    ".0", exponent notation for very large/small magnitudes (which validate.RX accepts). varchar, row, array ->
+    ``str(value)``. Any other ``btype`` raises ValueError (``schema.base_type`` already rejects unknown context types).
     """
     if value is None:
         return ""
@@ -43,7 +43,28 @@ def fmt(value, btype):
         return str(int(value))
     if btype == "float":
         return format(float(value), ".10g")
-    return str(value)
+    if btype in ("varchar", "row", "array"):
+        return str(value)
+    raise ValueError("no CSV format for type family %r" % (btype,))
+
+
+def _plan(table, keys, names):
+    """Positions in a row of one key tuple for every schema column, or raise ValueError for a key outside the schema.
+
+    keys: the row's keys in insertion order (Python-keyword columns carry one trailing "_", e.g. "class_" -> "class").
+    Returns a list aligned with ``names``: the index of the column's value in ``tuple(row.values())``, or None when the
+    row lacks the column (written as NULL). Two keys naming the same column ("class" and "class_") are rejected too.
+    """
+    pos = {}
+    for i, k in enumerate(keys):
+        col = k[:-1] if k.endswith("_") else k
+        if col in pos:
+            raise ValueError("%s: column %r given twice in one row (%r)" % (table, col, keys))
+        pos[col] = i
+    unknown = set(pos) - set(names)
+    if unknown:
+        raise ValueError("%s: columns not in schema: %s" % (table, sorted(unknown)))
+    return [pos.get(n) for n in names]
 
 
 def write_all(sim, schema, out_dir):
@@ -52,28 +73,35 @@ def write_all(sim, schema, out_dir):
     sim: a finished simulator (needs ``.t``, ``.cfg``, ``.mod_count``). out_dir: created if missing; existing files of the
     same names are overwritten, other files are left in place. A schema table with no rows still gets a header-only
     CSV. Rows are written in emission order with the schema's column order; a column missing from a row is NULL.
-    Checks: only the FIRST row of each table is checked for column names not in the schema (ValueError); keys of later
-    rows that are not schema columns are silently ignored, and tables present in ``sim.t`` but absent from the schema are
-    not written. Returns {table: row count} in schema order (also stored in the manifest).
+    Checks, all raising ValueError before anything is written: every row's keys must be schema columns of its table (the
+    check runs once per distinct key tuple, so it costs one tuple per row); ``sim.t`` must not hold rows for a table the
+    schema does not list; and every column type must be a known family (``schema.base_type``).
+    Returns {table: row count} in schema order (also stored in the manifest).
     """
-    out = Path(out_dir)
-    out.mkdir(parents=True, exist_ok=True)
-    counts = {}
+    extra = sorted(t for t, rows in sim.t.items() if rows and t not in schema)
+    if extra:
+        raise ValueError("rows for tables that are not in the schema: %s" % extra)
+    plans = {}  # table -> (names, types, {key tuple: positions})
     for table, cols in schema.items():
         names = [c[0] for c in cols]
         types = [base_type(c[1]) for c in cols]
+        seen = {}
+        for row in sim.t.get(table, []):
+            keys = tuple(row)
+            if keys not in seen:
+                seen[keys] = _plan(table, keys, names)
+        plans[table] = (names, types, seen)
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    counts = {}
+    for table, (names, types, seen) in plans.items():
         rows = sim.t.get(table, [])
-        for row in rows[:1] or []:
-            # "class_" -> "class" (rstrip removes every trailing "_"; the rename below removes exactly one)
-            unknown = {k.rstrip("_") if k.endswith("_") else k for k in row} - set(names)
-            if unknown:
-                raise ValueError("%s: columns not in schema: %s" % (table, sorted(unknown)))
         with open(out / (table + ".csv"), "w", newline="", encoding="utf-8") as fh:  # newline="": csv controls line ends
             w = csv.writer(fh)
             w.writerow(names)
             for row in rows:
-                row = {(k[:-1] if k.endswith("_") else k): v for k, v in row.items()}
-                w.writerow([fmt(row.get(n), t) for n, t in zip(names, types)])
+                vals = tuple(row.values())
+                w.writerow([fmt(None if i is None else vals[i], t) for i, t in zip(seen[tuple(row)], types)])
         counts[table] = len(rows)
     # manifest.json: run parameters plus rows per table and module_counts (times each module's admission pathway was
     # entered, sim.mod_count, in first-occurrence order). No timestamp or host data, so it is reproducible too.

@@ -18,7 +18,8 @@ jobs:
           python-version: "3.11"
           # Cache pip downloads keyed on requirements.txt.
           cache: pip
-      # Lower bounds only (numpy, pandas, pyarrow, sqlglot): each run installs the newest releases available that day.
+      # Exact versions (numpy, pandas, pyarrow, sqlglot), the same ones the image installs, so the tests exercise the cohort growth
+      # with the sqlglot release that runs in production.
       - run: pip install -r requirements.txt
       # FULL=1 also checks that the default dataset still reproduces data/expected_row_counts.json
       # and that the versioned text in data/text matches it
@@ -42,20 +43,28 @@ jobs:
       # trino_check imports datanex_fake.schema and datanex_fake.trino_export (pyarrow), hence the requirements.
       - run: pip install -r requirements.txt
       - name: wait for Trino and run the Athena-dialect checks
-        # The default shell of a run step is "bash -e -o pipefail". A command that fails on the left of "&&" does not stop the
-        # script under -e, and a failing for-loop iteration does not either, so the loops below do not fail the step by themselves.
+        # The default shell of a run step is "bash -e -o pipefail". A command that fails on the left of "&&" or inside an "if"
+        # condition does not stop the script under -e, so every check below ends with an explicit "exit 1" when it fails.
         run: |
-          # Poll /v1/info through Caddy for up to 60 x 2 s until Trino reports "starting":false. If it never does, the loop ends
-          # silently and the next command reports the problem.
-          for i in $(seq 1 60); do curl -fs http://localhost:8080/v1/info | grep -q '"starting":false' && break; sleep 2; done
+          # Poll /v1/info through Caddy for up to 60 x 2 s until Trino reports "starting":false; fail the step if it never does.
+          for i in $(seq 1 60); do
+            if curl -fs http://localhost:8080/v1/info | grep -q '"starting":false'; then break; fi
+            if [ "$i" -eq 60 ]; then echo "Trino did not finish starting within 2 minutes"; exit 1; fi
+            sleep 2
+          done
           # Table list, row counts, column types, the Athena-dialect battery (through the shim and the cohort growth) and the
-          # read-only checks; exits 1 on any problem, which fails the step.
+          # access-control checks; exits 1 on any problem, which fails the step.
           python -m datanex_fake.trino_check
-          # Fetch the three public text endpoints. A curl failure here is not fatal by itself (it is left of "&&"): /context and
-          # /tool are verified again by the next two commands, /guide only here.
-          for p in tool context guide; do curl -fs "http://localhost:8080/$p" -o "/tmp/$p.txt" && test -s "/tmp/$p.txt"; done
+          # Fetch the three public text endpoints; an HTTP error (curl -f) or an empty file fails the step.
+          for p in tool context guide; do
+            curl -fsS "http://localhost:8080/$p" -o "/tmp/$p.txt" || exit 1
+            test -s "/tmp/$p.txt" || { echo "/$p is empty"; exit 1; }
+          done
           # /context must start with the environment note from runtime/context_header.txt.
           head -1 /tmp/context.txt | grep -q "NOTA DE ENTORNO FAKENEX"
           # The client downloaded from /tool must run as-is against the container; its output (the episode count) is printed
           # but not compared with an expected value.
           python /tmp/tool.txt "SELECT count(*) FROM datascope_gestor_prod.episodes" --url http://localhost:8080
+      # On any failure above, show the end of the container log (Trino refusing its configuration, Caddy errors, launch.py lines).
+      - if: failure()
+        run: docker logs fakenex 2>&1 | tail -n 200

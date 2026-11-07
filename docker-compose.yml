@@ -7,10 +7,11 @@ services:
     # Tag of the built image and fixed container name, used by README's "docker exec -it datanex-trino-lite ..." CLI example.
     image: datanex-trino-lite
     container_name: datanex-trino-lite
-    # Publish the container's public port (Caddy, default PORT 8080) as host port 8080. The short form binds every host interface,
-    # so the service (and Jupyter, when enabled) is reachable from other machines on the network, not only from localhost.
+    # Publish the container's public port (Caddy, default PORT 8080) as host port 8080 on the loopback interface only, so the
+    # service (and Jupyter, when enabled) is reachable from this machine but not from others on the network. To share it on the
+    # local network on purpose, write "8080:8080" instead.
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     # Compose reads these from the local .env (only these two reach the container, not the API keys).
     # DEBUG=true + a strong JUPYTER_PASSWORD (12+ chars) opens JupyterLab at http://localhost:8080/jupyter
     # ${VAR:-default} is Compose interpolation from the shell environment or the .env next to this file; the .env file itself is

@@ -1,6 +1,9 @@
-﻿# Secrets and local data must never reach the image or the repo
+# Secrets and local data must never reach the image or the repo. The .env patterns also match nested files (subdir/.env),
+# like .gitignore does; every COPY in the Dockerfile names explicit paths anyway.
 .env
 .env.*
+**/.env
+**/.env.*
 .git
 .github
 docs_seed

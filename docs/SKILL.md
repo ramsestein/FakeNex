@@ -62,9 +62,9 @@ Hay también `https://fakenex.sliplane.app/guide`, la guía de conexión para hu
 | ------------------------- | ------------------------------------------------------------------------- |
 | Host / puerto / protocolo | `fakenex.sliplane.app` / `443` / **https**                                |
 | Catálogo / esquema        | `awsdatacatalog` / `datascope_gestor_prod`                                |
-| Usuario                   | cualquiera (cabecera `X-Trino-User`, p. ej. `alumno`); **sin contraseña** |
+| Usuario                   | cualquiera (cabecera `X-Trino-User`), pero propio (p. ej. `alumno-tunombre`): quien use el mismo nombre ve y cancela tus consultas; **sin contraseña** |
 | Permisos                  | solo lectura: `DROP`, `INSERT`, `CREATE`... → `Access Denied`             |
-| Límites                   | 384 MB por consulta, 10 min, 4 consultas a la vez                         |
+| Límites                   | 384 MB por consulta, 10 min, 4 consultas a la vez (2 por usuario); `SET SESSION` bloqueado |
 | Interfaz web de Trino     | desactivada                                                               |
 
 Usa **siempre el prefijo** `datascope_gestor_prod.<tabla>`.
@@ -88,7 +88,7 @@ El SQL va en el cuerpo de `POST /v1/statement` y se siguen los `nextUri` hasta q
 
 ```python
 import json, time, urllib.request
-H = {"X-Trino-User": "alumno", "X-Trino-Catalog": "awsdatacatalog", "X-Trino-Schema": "datascope_gestor_prod"}
+H = {"X-Trino-User": "alumno-tunombre", "X-Trino-Catalog": "awsdatacatalog", "X-Trino-Schema": "datascope_gestor_prod"}
 def call(req): return json.load(urllib.request.urlopen(req, timeout=120))
 r = call(urllib.request.Request("https://fakenex.sliplane.app/v1/statement", b"SELECT 1 AS uno", H))
 rows = []
@@ -100,8 +100,8 @@ while True:
 print(rows)
 ```
 
-También sirven `trino-python-client` (`trino.dbapi.connect(host="fakenex.sliplane.app", port=443, http_scheme="https", user="alumno", catalog="awsdatacatalog", schema="datascope_gestor_prod")`),
-SQLAlchemy (`trino://alumno@fakenex.sliplane.app:443/awsdatacatalog/datascope_gestor_prod` con `connect_args={"http_scheme": "https"}`),
+También sirven `trino-python-client` (`trino.dbapi.connect(host="fakenex.sliplane.app", port=443, http_scheme="https", user="alumno-tunombre", catalog="awsdatacatalog", schema="datascope_gestor_prod")`),
+SQLAlchemy (`trino://alumno-tunombre@fakenex.sliplane.app:443/awsdatacatalog/datascope_gestor_prod` con `connect_args={"http_scheme": "https"}`),
 JDBC y `trino-cli`. Con cualquiera de ellos hay que indicar https y el puerto 443.
 
 ## 3. Qué hay dentro
@@ -111,34 +111,34 @@ imitar las proporciones de ningún hospital**. El **laboratorio habla el vocabul
 descripciones y su LOINC salen del diccionario `dic_lab_loinc` real, así que `labs` y `dic_lab_loinc` encajan entre sí. Los
 demás códigos (CIE-10, ATC, SNOMED, GRD) son plausibles pero **no están validados** contra catálogos oficiales.
 
-- **Cohorte:** 2.124 pacientes; episodios de 2018-01 a 2025-11; 453 fallecidos.
-- **Episodios (`episodes.episode_type_ref`):** AM 19.269 (ambulatorio), EM 7.213 (urgencias), HOSP 2.538, HOSP_IQ 578 (ingreso
-  quirúrgico), HOSP_RN 124 (recién nacido), HAH 115 (hospitalización a domicilio). Solo EM, HAH y HOSP\* tienen `care_levels` y `movements`.
+- **Cohorte:** 2.133 pacientes; episodios de 2018-01 a 2025-11; 481 fallecidos.
+- **Episodios (`episodes.episode_type_ref`):** AM 19.310 (ambulatorio), EM 7.429 (urgencias), HOSP 2.664, HOSP_IQ 598 (ingreso
+  quirúrgico), HOSP_RN 133 (recién nacido), HAH 134 (hospitalización a domicilio). Solo EM, HAH y HOSP\* tienen `care_levels` y `movements`.
 - **Patologías simuladas:** insuficiencia cardiaca, neumonía, sepsis (urinaria), ictus, infarto, EPOC, fracturas de cadera,
   colecistitis, apendicitis, hemorragia digestiva, cetoacidosis, fallo renal, FA, COVID-19, cáncer colorrectal, prótesis de
-  rodilla, partos... Diagnósticos principales más frecuentes: I50.9 (540), J18.9 (508), A41.9 (299), I63.9 (290), J44.1 (211).
-- **Texto (`clinical_reports_gestor`):** 7.910 informes de **1.582 pacientes** (5 por paciente, y como máximo 1 de curso clínico),
+  rodilla, partos... Diagnósticos principales más frecuentes: I50.9 (540), J18.9 (517), A41.9 (336), I63.9 (326), I21.4 (242).
+- **Texto (`clinical_reports_gestor`):** 7.830 informes de **1.566 pacientes** (5 por paciente, y como máximo 1 de curso clínico),
   todos con `version = 1`, escritos por un LLM a partir de los datos del propio episodio y pasados por una auditoría de fugas y de
-  coherencia. 36.120 secciones. `creation_date` va de 2017-12 a 2025-12.
-  - Tipos (`cr.type`): `IA_INTR` 2.725, `IR_IMAGE` 1.362, `IA_VAL_INI` 1.186, `IA_ALTA` 1.170, `NOTA_CLIN` 1.036, `IQ` 431.
+  coherencia. 35.902 secciones. `creation_date` va de 2018-01 a 2025-11.
+  - Tipos (`cr.type`): `IA_INTR` 2.532, `IR_IMAGE` 1.348, `IA_VAL_INI` 1.224, `IA_ALTA` 1.215, `NOTA_CLIN` 1.100, `IQ` 411.
   - Secciones (`section_id`) por tipo: `IA_ALTA` → MOTIV_CONS, ANTEC, PROC_ACTL, EXP_COMPL, TXT_DIAGN, PLAN_TER, IND_ALTA, SEGUIMN ·
     `IQ` → ANTEC, MOTIV_CONS, OBSR, IN_FDRENAT, CONCL, PLAN_TER · `IR_IMAGE` → CLIN, RESL, CONCL · `IA_VAL_INI` → MOTIV_CONS, ANTEC,
     PROC_ACTL, ZEXPFIS, ORI_DIAG, PLAN_TERA · `NOTA_CLIN` → NOTA_CLN, PLAN_TER · `IA_INTR` → MOTIV_CON2, PROC_ACTL2, CONCL, PLAN_TERA.
     Compruébalo siempre con `SELECT DISTINCT` antes de filtrar: no des por hechos otros códigos.
 
-Filas por tabla: `labs` 385.988 · `rc` 640.222 · `administrations` 165.536 · `diagnostics` 42.254 · `provisions` 40.707 ·
-`encounters` 38.729 · `episodes` 29.837 · `dynamic_forms` 25.268 · `adm_disch` 21.136 · `prescriptions` 18.893 · `movements` 12.096 ·
-`care_levels` 10.940 · `special_records` 6.224 · `health_issues` 5.280 · `antibiograms` 4.215 · `diagnostic_related_groups` 3.355 ·
-`surgery_team` 3.282 · `lab_microbiologia` 2.709 · `micro` 2.067 · `demographics` 2.124 · `surgery_timestamps` 1.734 ·
-`perfusions` 1.400 · `procedures` 1.164 · `tags` 825 · `surgery` 578 · `pathology_diagnostic` 532 · `exitus` 453 · `pathology_sample` 266 ·
-`surgery_waiting_list` 212 · `dic_lab_loinc` 5.114 (el diccionario real completo) · y `clinical_reports_gestor` 7.910.
+Filas por tabla: `labs` 396.248 · `rc` 657.611 · `administrations` 161.841 · `diagnostics` 43.420 · `provisions` 40.618 ·
+`encounters` 39.011 · `episodes` 30.268 · `dynamic_forms` 26.036 · `adm_disch` 21.916 · `prescriptions` 19.581 · `movements` 12.541 ·
+`care_levels` 11.364 · `special_records` 8.482 · `health_issues` 5.616 · `antibiograms` 4.373 · `diagnostic_related_groups` 3.529 ·
+`surgery_team` 3.394 · `lab_microbiologia` 2.673 · `micro` 2.254 · `demographics` 2.133 · `surgery_timestamps` 1.794 ·
+`perfusions` 1.108 · `procedures` 1.209 · `tags` 840 · `surgery` 598 · `pathology_diagnostic` 520 · `exitus` 481 · `pathology_sample` 260 ·
+`surgery_waiting_list` 195 · `dic_lab_loinc` 5.114 (el diccionario real completo) · y `clinical_reports_gestor` 7.830.
 
 Estas cifras son las del despliegue recién arrancado; cambian si se regenera el generador (el servidor reconstruye siempre los mismos datos con la misma semilla) y **crecen en cuanto algún filtro dispara el crecimiento automático de la base** (ver abajo): para comparar con ellas excluye `patient_ref ≥ 1000000000`.
 
 ### Crecimiento automático de la base (completado de cohortes)
 
 Cuando una consulta **selecciona una cohorte con filtros** (condiciones en `WHERE` o `JOIN ... ON` sobre columnas de las tablas) y la
-**cumplen menos de 5 pacientes**, FakeNex **llama al generador de pacientes con esos filtros, crea 10 pacientes nuevos en todas las tablas y los
+**cumplen menos de 10 pacientes**, FakeNex **llama al generador de pacientes con esos filtros, crea 10 pacientes nuevos en todas las tablas y los
 añade a la base**; después ejecuta tu consulta tal cual, sin modificarla. Así una consulta realista sobre una relación que esta base no tiene
 (o tiene poca) devuelve resultados en vez de un vacío engañoso. Pensado para practicar y ensayar llamadas antes de lanzarlas en real, no para evaluar un asistente.
 
@@ -152,9 +152,10 @@ añade a la base**; después ejecuta tu consulta tal cual, sin modificarla. Así
   se respetan: lo que la subconsulta o el `ON` filtra es lo que el paciente generado **no** puede tener. Ejemplo: «neumonía sin antibiótico»
   (`NOT EXISTS (... atc_ref LIKE 'J01%')`) genera pacientes con neumonía y con sus demás tratamientos, pero sin ningún antibiótico; «pacientes vivos»
   (`NOT IN (SELECT patient_ref FROM exitus)`) genera pacientes sin fila de exitus. Se eliminan del paciente generado las filas que incumplirían la
-  negación (nunca episodios ni demografía: si eso hiciera falta, ese paciente se descarta). Límites: una negación sobre una CTE
-  (`NOT IN (SELECT ... FROM mi_cte)`) se trata como positiva, y varias tablas dentro de un mismo `NOT EXISTS` se prohíben cada una por separado
-  (más estricto de lo pedido, nunca menos). Si los filtros se contradicen (`code = 'A' AND code NOT LIKE 'A%'`, un rango de fechas vacío, «tiene X y no tiene X»)
+  negación (nunca episodios ni demografía: si eso hiciera falta, ese paciente se descarta). La negación se respeta también a través de
+  paréntesis (`NOT (EXISTS ...)`), CTE (`NOT IN (SELECT ... FROM mi_cte)`), subconsultas en `FROM`, `UNION` y `EXCEPT`. Cuando una negación
+  depende de la consulta externa (casos incidentes: `NOT EXISTS (... d2.diag_date < d.diag_date)`) o abarca varias tablas, se aplica de forma
+  parcial: se quita lo prohibido sin tocar las filas que exigen los filtros positivos. Si los filtros se contradicen (`code = 'A' AND code NOT LIKE 'A%'`, un rango de fechas vacío, «tiene X y no tiene X»)
   no se genera nada: la consulta devuelve su resultado real.
 - **Cómo se generan:** con el mismo simulador que construyó la base (episodios, niveles de cuidado, laboratorio, constantes, administraciones,
   microbiología, cirugía, diagnósticos...). Para cada paciente se prueban los módulos clínicos (neumonía, sepsis, fractura de cadera, parto...) y se
@@ -165,31 +166,37 @@ añade a la base**; después ejecuta tu consulta tal cual, sin modificarla. Así
   (`dic_lab_loinc`, `dicc/rc/rc_sap.csv`): si el nombre existe, la fila toma su código, su unidad y su grupo; si no existe, la fila conserva el nombre
   pedido pero queda **sin código**; y un código inventado se marca como `Parámetro <código> (sintético)` / `Constante <código> (sintético)`. Así ninguna
   fila mezcla dos parámetros (el nombre de uno con el código de otro).
-- **Texto:** cada paciente nuevo recibe **un curso clínico y cuatro informes elegidos al azar** de otros pacientes (si filtras por `cr.type`,
-  cinco del tipo pedido), re-etiquetados con sus claves. Si la consulta filtra por el **contenido** del texto (`regexp_like`/`LIKE` sobre
+- **Texto:** cada paciente nuevo recibe **hasta cinco informes elegidos al azar, sin repetir,** de otros pacientes (un curso clínico y cuatro
+  más; si filtras por `cr.type`, cinco del tipo pedido, y si ese tipo no existe no se genera nada), re-etiquetados con sus claves. Si la consulta filtra por el **contenido** del texto (`regexp_like`/`LIKE` sobre
   `section_text`), **no se genera nada** y devuelve su resultado real (un 0 ahí es legítimo: esa expresión no aparece en los informes).
 - **Cómo reconocerlos:** los pacientes y episodios generados tienen `patient_ref` y `episode_ref` **≥ 1.000.000.000** (la base original usa menos de
-  9.000.000) y la respuesta del `POST /v1/statement` lleva la cabecera `X-FakeNex-Generated-Cases: 10` en la consulta que los disparó.
+  9.000.000) y la respuesta del `POST /v1/statement` que los disparó lleva la cabecera `X-FakeNex-Generated-Cases` con el número de pacientes
+  añadidos (normalmente 10; menos si algún paciente no se pudo construir).
   Para ver solo la base original añade `AND <alias>.patient_ref < 1000000000`.
 - **La base crece y es efímera:** los pacientes quedan en la base (los ven todos los usuarios y todas las consultas siguientes) hasta que el servicio
   se redespliega: entonces se reconstruye desde la imagen y desaparecen. Los usuarios siguen sin poder escribir; solo el propio sistema añade pacientes.
-  Los mismos filtros generan siempre el mismo tipo de pacientes, pero no se repiten: una vez hay 5 o más, la consulta ya no genera más.
+  Los mismos filtros (también con negaciones) generan siempre el mismo tipo de pacientes, pero no se repiten: una vez hay 10 o más, la
+  consulta ya no genera más, y si los filtros no llegan a 10 pacientes ni generando, se recuerda y no se vuelve a intentar.
+  **Límites:** como mucho 30 crecimientos por hora y 500 por despliegue; al superarlos la consulta devuelve su resultado real y la respuesta
+  lleva la cabecera `X-FakeNex-Notice` con el motivo (el cliente lo muestra como `NOTICE from FakeNex: ...` en stderr). Un paciente que no
+  puede quedar coherente se descarta, así que un crecimiento puede añadir menos de 10. Ninguna fila generada tiene fecha posterior a ahora.
 - **Cuándo NO actúa (la consulta se ejecuta tal cual):** sin filtros (`SELECT count(*) FROM episodes`); filtros por `patient_ref`/`episode_ref`
-  concretos; cuando la cohorte ya tiene 5 o más pacientes; filtros con **acento sobre las columnas doble-codificadas** (`micro.method_descr`,
+  concretos; cuando la cohorte ya tiene 10 o más pacientes; filtros con **acento sobre las columnas doble-codificadas** (`micro.method_descr`,
   `micro.result_text`, `lab_microbiologia.method_descr/micro_descr/result`: ahí el cero es el comportamiento real documentado y se conserva);
   y condiciones que no se pueden construir (funciones no invertibles, comparaciones entre columnas, un `OR` sin ramas utilizables).
 - **Valores absurdos, rechazados:** si los filtros piden algo que no puede existir —edad superior a 120 años o fecha de nacimiento futura
   (`date_diff('year', birth_date, current_date) > 30000`), **pacientes del futuro** (fechas posteriores a hoy en un `>=`, `>` o `=`; los generados nunca
-  tienen fechas posteriores a hoy), fechas fuera de 1880–2100 o magnitudes no clínicas en valores numéricos
+  tienen fechas posteriores a hoy), fechas que ninguna fecha real cumple (`= DATE '3000-01-01'`; una cota lejana que todas cumplen, como `< DATE '9999-12-31'`, se ignora) o magnitudes no clínicas en valores numéricos
   (`result_num > 1e12`)— no se genera nada y la consulta devuelve su resultado real (normalmente vacío). También se rechazan las
   **combinaciones clínicamente imposibles**: diagnósticos de embarazo/parto o genitales femeninos en hombres, de próstata o genitales masculinos
-  en mujeres, Alzheimer antes de los 30 años, partos fuera de 9–60 años, patología perinatal (`P*`) en adultos; **valores fisiológicamente
-  imposibles** de laboratorio y constantes (creatinina negativa, potasio > 15, temperatura > 47 ºC, TAS negativa; cualquier resultado negativo) y
+  en mujeres, Alzheimer antes de los 30 años, partos fuera de 9–60 años; **valores fisiológicamente
+  imposibles** de laboratorio y constantes cuando la consulta nombra el parámetro exacto (creatinina negativa, potasio > 15,
+  temperatura > 47 ºC, TAS negativa, pH arterial > 9; un resultado negativo sin parámetro concreto) y
   **duraciones negativas** (`date_diff('day', start_date, end_date) < 0`). Los extremos raros pero reales (potasio 9, sodio 105, cáncer de mama en
   hombres) sí se generan. Una rama imposible de un `OR` se descarta
   y se generan las demás. Los filtros de edad con `date_diff('year', ...)` o `year(current_date) - year(birth_date)` sí se entienden
   (se traducen a `birth_date`), también la edad en el momento del evento (`date_diff('year', p.birth_date, d.diag_date) > 80`). Las condiciones sobre agregados (`HAVING count(*) > 40`) no se generan.
-- **Efectos que debes tener en cuenta:** un vacío casi nunca aparece (cualquier filtro razonable con menos de 5 pacientes obtiene 10, aunque
+- **Efectos que debes tener en cuenta:** un vacío casi nunca aparece (cualquier filtro razonable con menos de 10 pacientes obtiene 10 más, aunque
   el valor no exista en la base real); los recuentos y agregados posteriores incluyen los pacientes generados (`patient_ref ≥ 1000000000`); y la
   consulta que genera tarda más (varios segundos) que las siguientes.
 
@@ -240,32 +247,33 @@ El diccionario completo está en `/context`; esto es lo esencial (extraído de e
 
 ## 5. Pruebas de humo (con resultado esperado)
 
-Úsalas para comprobar que la conexión y el servicio funcionan. Los valores corresponden al despliegue actual (semilla 42).
+Úsalas para comprobar que la conexión y el servicio funcionan. Los valores corresponden a la imagen construida con el código de
+la revisión de noviembre de 2026 (semilla 42 y el texto regenerado entonces); hasta que se despliegue, producción da los anteriores.
 
 ```sql
--- T1 esperado: 29837
+-- T1 esperado: 30268
 SELECT count(*) FROM datascope_gestor_prod.episodes;
--- T2 esperado: 2124
+-- T2 esperado: 2133
 SELECT count(*) FROM datascope_gestor_prod.demographics;
--- T3 esperado: AM 19269, EM 7213, HOSP 2538, HOSP_IQ 578, HOSP_RN 124, HAH 115
+-- T3 esperado: AM 19310, EM 7429, HOSP 2664, HOSP_IQ 598, HAH 134, HOSP_RN 133
 SELECT episode_type_ref, count(*) AS n FROM datascope_gestor_prod.episodes GROUP BY 1 ORDER BY n DESC;
 -- T4 esperado: I50.9 540
 SELECT code, count(*) AS n FROM datascope_gestor_prod.diagnostics WHERE "class" = 'P' GROUP BY 1 ORDER BY n DESC LIMIT 1;
--- T5 esperado: 7910
+-- T5 esperado: 7830
 SELECT count(*) FROM datascope_gestor_prod.clinical_reports_gestor;
--- T6 esperado: 1582
+-- T6 esperado: 1566
 SELECT count(DISTINCT patient_ref) FROM datascope_gestor_prod.clinical_reports_gestor;
--- T7 esperado: 36120 (patrón del documento: UNNEST ... AS u(sec))
+-- T7 esperado: 35902 (patrón del documento: UNNEST ... AS u(sec))
 SELECT count(*) FROM datascope_gestor_prod.clinical_reports_gestor cr CROSS JOIN UNNEST(cr.sections) AS u(sec);
--- T8 esperado: 2356 (WITH ORDINALITY del documento)
+-- T8 esperado: 2439 (WITH ORDINALITY del documento)
 SELECT count(*) FROM datascope_gestor_prod.clinical_reports_gestor cr CROSS JOIN UNNEST(cr.sections) WITH ORDINALITY AS u(sec, section_pos) WHERE sec.section_id = 'MOTIV_CONS' AND section_pos = 1;
--- T9 esperado: 640222 0 0 (rc sin episode_ref ni care_level_ref)
+-- T9 esperado: 657611 0 0 (rc sin episode_ref ni care_level_ref)
 SELECT count(*), count(episode_ref), count(care_level_ref) FROM datascope_gestor_prod.rc;
 -- T10 esperado: un número mayor que 0 (comodín) y 0 (acento exacto: la trampa documentada)
 SELECT count_if(micro_descr LIKE '%Eritr%cits%'), count_if(micro_descr LIKE '%Eritròcits%') FROM datascope_gestor_prod.lab_microbiologia;
 -- T11 esperado: Access Denied (solo lectura)
 DROP TABLE datascope_gestor_prod.tags;
--- T12 esperado: 10 y true (completado de cohortes: código inventado + fecha reciente -> se añaden 10 pacientes a la base; la consulta genera y se ejecuta)
+-- T12 esperado: 10 y true (completado de cohortes: código inventado + fecha reciente -> se añaden hasta 10 pacientes a la base; la consulta genera y se ejecuta)
 SELECT count(DISTINCT patient_ref), min(patient_ref) >= 1000000000 FROM datascope_gestor_prod.diagnostics WHERE code = 'ZZZ99.9' AND diag_date >= timestamp '2026-02-01 00:00:00';
 -- T13 esperado: 0 (la base original no tiene ese diagnóstico; los 10 pacientes añadidos tienen patient_ref >= 1000000000)
 SELECT count(DISTINCT patient_ref) FROM datascope_gestor_prod.diagnostics WHERE code = 'ZZZ99.9' AND diag_date >= timestamp '2026-02-01 00:00:00' AND patient_ref < 1000000000;
@@ -276,7 +284,7 @@ Si T1 a T10 dan lo esperado, la conexión, los datos y el patrón de `UNNEST` de
 ## 6. Qué puedes hacer con FakeNex
 
 - **Practicar SQL de Athena** sobre datos clínicos con las trampas reales (claves que no unen, `rc` sin episodio, acentos rotos, duplicados).
-- **Probar un asistente text-to-SQL de DataNex:** lanzarle preguntas en lenguaje natural, ejecutar el SQL que genera aquí y compararlo con una consulta de referencia. Ejemplos de preguntas con solución comprobable: «¿cuántos ingresos con paso por UCI hay por año?» (`episodes` + `care_levels` con `care_level_type_ref = 'ICU'`), «mediana de creatinina en pacientes con insuficiencia cardiaca», «informes de alta que mencionan neumonía y sus otros diagnósticos» (texto + `diagnostics`), «ingresos con exitus» (`adm_disch`, `mot_descr = 'Exitus'`).
+- **Probar un asistente text-to-SQL de DataNex:** lanzarle preguntas en lenguaje natural, ejecutar el SQL que genera aquí y compararlo con una consulta de referencia. Ejemplos de preguntas con solución comprobable: «¿cuántos ingresos con paso por UCI hay por año?» (`episodes` + `care_levels` con `care_level_type_ref = 'ICU'`; ojo: en el DataNex real `care_levels` está incompleto y el documento de contexto advierte que no se use para construir cohortes de ingresos, mientras que FakeNex lo tiene completo, así que aquí esa consulta funciona aunque allí no), «mediana de creatinina en pacientes con insuficiencia cardiaca», «informes de alta que mencionan neumonía y sus otros diagnósticos» (texto + `diagnostics`), «ingresos con exitus» (`adm_disch`, `mot_descr = 'Exitus'`).
 - **Probar la búsqueda en texto libre:** negaciones («sin diabetes»), variantes en catalán y castellano, sinónimos, secciones concretas.
 - **Probar trampas del documento:** que no se invente columnas, que use el prefijo del esquema, que acote fechas, que deduplique `provisions`, que no
   filtre `procedures.catalog` ni use `labs.care_level_ref` como clave.
@@ -289,7 +297,7 @@ Al comparar resultados recuerda que **los números cambian respecto al hospital 
 - **No des ningún resultado que no hayas ejecutado** contra FakeNex ni lo sustituyas por otra base de datos (sección 0).
 - **No te quedes en «el sandbox no deja»:** pide al usuario acceso a `fakenex.sliplane.app:443` (sección 0).
 - No intentes escribir ni crear objetos (está bloqueado, y no hay usuario administrador).
-- No lances consultas sin `LIMIT` ni agregación sobre `labs` o `rc` (385.988 y 640.222 filas) ni `CROSS JOIN` sin condición: el servidor corta a 384 MB.
+- No lances consultas sin `LIMIT` ni agregación sobre `labs` o `rc` (396.248 y 657.611 filas) ni `CROSS JOIN` sin condición: el servidor corta a 384 MB.
 - No uses ni pidas claves de API, contraseñas ni el _deploy hook_ del servicio: para consultar no hacen falta y no deben circular.
 - No inventes columnas, códigos `cr.type` ni `section_id`: descúbrelos con `SHOW TABLES`, `DESCRIBE` y `SELECT DISTINCT`.
 
@@ -305,7 +313,7 @@ Al comparar resultados recuerda que **los números cambian respecto al hospital 
 | `Table ... does not exist`                                                                           | Falta el prefijo `datascope_gestor_prod.` o el nombre está mal: `SHOW TABLES`.                                                                                         |
 | `Column alias list has N entries but 'u' has 3 columns`                                              | Alias de `UNNEST` fuera de los patrones del documento: nombra los tres campos (`AS u(section_id, section_index, section_text)`) o usa `AS sec`.                        |
 | 0 filas buscando texto con acento en `micro`/`lab_microbiologia`                                     | Acentos doble-codificados: usa comodín (`'%Eritr%cits%'`). Con acento el cero es el comportamiento real y no se completa.                                              |
-| Aparecen pacientes con `patient_ref` ≥ 1000000000                                                    | Son pacientes que FakeNex añadió a la base porque un filtro lo cumplían menos de 5 (desaparecen al redesplegar). Añade `AND patient_ref < 1000000000` para excluirlos. |
+| Aparecen pacientes con `patient_ref` ≥ 1000000000                                                    | Son pacientes que FakeNex añadió a la base porque un filtro lo cumplían menos de 10 (desaparecen al redesplegar). Añade `AND patient_ref < 1000000000` para excluirlos. |
 | La raíz del sitio redirige a `/jupyter/` o muestra una página de aterrizaje                          | Jupyter integrado activado o no; no afecta a la API.                                                                                                                   |
 
 ## 9. Jupyter (opcional)
@@ -324,6 +332,9 @@ instala `trino[sqlalchemy]` y `pandas` y usa los datos de conexión de la secci�
   generado no tiene lo prohibido; rechazo de lo imposible (30000 años, año 9999, fechas futuras, creatinina negativa, parto en hombres, Alzheimer
   en niños); cuatro consultas idénticas a la vez generan una sola vez; y coherencia del vocabulario forzado: un nombre o código de laboratorio/constantes
   fuera de los diccionarios deja la fila sin código y uno real arrastra su descripción, unidad y grupo (`tests/test_grow.py`).
+- **Revisión de noviembre de 2026:** sus arreglos (negaciones y crecimiento de la base, coherencia del simulador, texto, límites
+  del servicio, usuario por defecto) están cubiertos por tests unitarios y por la CI, pero no se han comprobado aún contra el servicio
+  desplegado; lo de arriba se verificó con la versión anterior. Detalle en `docs/REVISION_2026-11.md` del repositorio.
 - **No se valida a propósito:** las **dosis** (p. ej. «paracetamol 100 g en una dosis» se genera): es contenido clínico y queda fuera de alcance.
 - **Sin comprobar:** cómo se comporta el patrón `UNNEST ... AS u(sec)` en un Athena real; el uso desde Claude Code, Codex o la extensión de
   Jupyter de VSCode en concreto; la calidad clínica de los textos más allá de una auditoría automática de formato, fugas y coherencia con las tablas;

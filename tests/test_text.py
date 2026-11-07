@@ -10,7 +10,6 @@ SEED = ("Paciente ingresado por cuadro de disnea progresiva con edemas en miembr
         "Referencia interna ZX9981234 del archivo.")
 META = {"birth_date": "1950-03-04", "sex": "2"}
 FACTS = {"episodio": {"exitus": False, "ingreso": "2022-01-10"}, "diagnostico_principal": {"codigo": "I50.9", "descripcion": "Insuficiencia cardiaca"}}
-KEYS = ["MOTIV_CONS", "PROC_ACTL"]
 
 
 def seeds(n):
@@ -38,7 +37,7 @@ class TextAuditTests(unittest.TestCase):
         with seeds(2) as d:
             idx = SeedIndex(d)
             secs = {"MOTIV_CONS": SEED, "PROC_ACTL": "Insuficiencia cardiaca I50.9."}
-            fails, _ = audit.audit_report(secs, KEYS, FACTS, META, idx)
+            fails, _ = audit.audit_report(secs, FACTS, META, idx)
             self.assertTrue(any(f.startswith("seed_overlap") for f in fails))
             self.assertTrue(any(f.startswith("seed_rare_tokens") for f in fails))
 
@@ -47,20 +46,20 @@ class TextAuditTests(unittest.TestCase):
             idx = SeedIndex(d)
             secs = {"MOTIV_CONS": "Dr. García. Tel 612 345 678. Nacida el 04/03/1950. Hospital Clínic. Varón de edad.",
                     "PROC_ACTL": "Exitus. Insuficiencia cardiaca I50.9."}
-            fails, _ = audit.audit_report(secs, KEYS, FACTS, META, idx)
+            fails, _ = audit.audit_report(secs, FACTS, META, idx)
             for k in ("pii:person_title", "pii:phone", "pii:birth_date", "pii:real_centre", "sex_contradiction", "death_contradiction"):
                 self.assertIn(k, fails)
 
     def test_clean_report_passes(self):
         with seeds(1) as d:
             secs = {"MOTIV_CONS": "Ingresa por descompensación de insuficiencia cardiaca I50.9.", "PROC_ACTL": "Evolución favorable."}
-            fails, _ = audit.audit_report(secs, KEYS, FACTS, META, SeedIndex(d))
+            fails, _ = audit.audit_report(secs, FACTS, META, SeedIndex(d))
             self.assertEqual(fails, [])
 
     def test_negated_death_is_not_a_contradiction(self):
         with seeds(1) as d:
             secs = {"MOTIV_CONS": "Insuficiencia cardiaca I50.9. No exitus.", "PROC_ACTL": "Sin fallecimiento durante el ingreso."}
-            fails, _ = audit.audit_report(secs, KEYS, FACTS, META, SeedIndex(d))
+            fails, _ = audit.audit_report(secs, FACTS, META, SeedIndex(d))
             self.assertNotIn("death_contradiction", fails)
 
     def test_new_grounding_rules(self):
@@ -69,13 +68,13 @@ class TextAuditTests(unittest.TestCase):
         with seeds(1) as d:
             secs = {"MOTIV_CONS": "Insuficiencia cardiaca I50.9. Sin alergias conocidas. Afebril.",
                     "PROC_ACTL": "Furosemida 40 mg y 180 mg de otro fármaco. Fecha 2022-01-10."}
-            fails, warns = audit.audit_report(secs, KEYS, facts, META, SeedIndex(d))
+            fails, warns = audit.audit_report(secs, facts, META, SeedIndex(d))
             self.assertIn("ungrounded_allergy", fails)
-            self.assertTrue(any(f.startswith("number_not_in_facts") and "180" in f for f in fails))
+            self.assertIn("number_not_in_facts:1", fails)  # a count: the code quotes no report text
             self.assertTrue(any(f.startswith("afebrile_but_tmax") for f in fails))
             self.assertIn("iso_date_in_text", warns)
             ok = {"MOTIV_CONS": "Insuficiencia cardiaca I50.9. Temperatura máxima 38,4 ºC.", "PROC_ACTL": "Furosemida 40 mg."}
-            self.assertEqual(audit.audit_report(ok, KEYS, facts, META, SeedIndex(d))[0], [])
+            self.assertEqual(audit.audit_report(ok, facts, META, SeedIndex(d))[0], [])
 
     def test_prompt_with_seed_text_is_blocked(self):
         with seeds(1) as d:

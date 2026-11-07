@@ -1,4 +1,5 @@
 """The laboratory vocabulary must be the real DataNex dictionary, not an invented one."""
+import collections
 import unittest
 
 from datanex_fake import catalogs as C
@@ -50,6 +51,31 @@ class LaboratoryDictionaryTests(unittest.TestCase):
             if units.lower() != canonical.lower():
                 differs[key] = (units, canonical)
         self.assertEqual(differs, {"crp": ("mg/L", "mg/dL"), "lact": ("mmol/L", "mg/dL")})
+
+    def test_rows_returns_fresh_lists_of_fresh_dicts(self):
+        """rows() is documented as a list of dicts the caller may modify: changing one must not leak into the cache."""
+        a = D.rows("dic_lab_loinc_descr")
+        self.assertIsInstance(a, list)
+        a[0]["lab_descr"] = "changed"
+        a.pop()
+        b = D.rows("dic_lab_loinc_descr")
+        self.assertEqual(len(b), len(self.dict_rows))
+        self.assertNotEqual(b[0]["lab_descr"], "changed")
+
+    def test_cells_are_whitespace_normalised(self):
+        """The module docstring promises normalised cells (no line breaks, no double spaces, no trailing backslash)."""
+        for row in self.dict_rows:
+            for v in row.values():
+                self.assertEqual(v, " ".join(v.split()))
+                self.assertFalse(v.endswith("\\"))
+
+    def test_lab_lookup_keeps_the_first_row_of_a_repeated_code(self):
+        """dictionaries.lab and this test file index a repeated lab_sap_ref the same way (first row)."""
+        repeated = [ref for ref, n in collections.Counter(r["lab_sap_ref"] for r in self.dict_rows).items() if n > 1]
+        self.assertTrue(repeated)
+        for ref in repeated:
+            first = self.by_ref[ref]
+            self.assertEqual(D.lab(ref), (first["lab_descr"], first["units"], first["loinc_code"]))
 
 
 if __name__ == "__main__":

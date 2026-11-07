@@ -7,23 +7,26 @@ Settings come from the environment first and then from a .env file, if one is pr
 Process and port layout inside the container (everything runs as uid 65532, cwd /opt/trino):
 
     client --https--> Sliplane proxy --http--> Caddy :$PORT (default 8080)
-        POST /v1/statement          -> SQL shim 127.0.0.1:8082 (thread of this process; sqlshim.py + cohort.py) -> Trino :8081
+        POST /v1/statement[/]       -> SQL shim 127.0.0.1:8082 (thread of this process; sqlshim.py + cohort.py) -> Trino :8081
         GET  /tool /context /guide  -> static text files in /opt/public (built by the Dockerfile)
         /                           -> landing page (Jupyter off) or a 302 redirect to /jupyter/ (Jupyter on)
         /jupyter*                   -> JupyterLab 127.0.0.1:8888 (only when Jupyter is on)
         anything else               -> Trino 127.0.0.1:8081 (nextUri polling, DELETE cancel, /v1/info health check, ...)
 
-Settings read here: DEBUG, JUPYTER_PASSWORD, FAKENEX_COMPLETE (environment first, then /app/.env or ./.env), PORT and
-TRINO_JAVA_OPTS (environment only). In the image there is no /app directory and no .env in /opt/trino, so only the environment
+Settings read here: DEBUG, JUPYTER_PASSWORD, FAKENEX_COMPLETE, FAKENEX_USER (environment first, then /app/.env or ./.env), PORT
+and TRINO_JAVA_OPTS (environment only). In the image there is no /app directory and no .env in /opt/trino, so only the environment
 counts unless a .env file is mounted.
 
 Lifecycle: start the shim thread, then Trino, then (optionally) Jupyter, then write /tmp/Caddyfile and start Caddy; then poll the
 children once a second. If Trino or Caddy exits, everything is stopped and the container exits (what follows depends on the
 platform's restart policy; a redeploy starts from the image, without the patients added by the cohort growth). If Jupyter
 exits, Trino keeps serving. The shim thread is not monitored.
-tests/test_launch.py covers the password gate, the settings lookup and the generated Caddyfile / Jupyter config.
+tests/test_launch.py covers the password gate, the settings lookup, the generated Caddyfile / Jupyter config and the kernels'
+environment.
 """
 import os
+import re
+import secrets
 import signal
 import subprocess
 import sys
@@ -48,12 +51,30 @@ WORK = Path(os.environ.get("HOME", "/home/app")) / "work"
 DOTENV_PATHS = (Path("/app/.env"), Path(".env"))
 
 
+# "export" (followed by blanks) in front of a key, as in a shell script; docker compose accepts it too.
+_EXPORT = re.compile(r"^export\s+")
+# In an unquoted value, "#" preceded by whitespace starts a comment (docker compose's rule); "a#b" keeps its "#".
+_INLINE_COMMENT = re.compile(r"\s+#.*$")
+
+
+def _dotenv_value(raw):
+    """Value part of one .env line: '"x # y" # c' -> 'x # y', "'y'" -> 'y', 'abc # c' -> 'abc', 'p#q' -> 'p#q'.
+
+    A value that starts with a quote ends at the next identical quote (what follows is ignored; an unterminated quote runs to the
+    end of the line); there are no escape sequences. An unquoted value loses a trailing comment and surrounding whitespace."""
+    raw = raw.strip()
+    if raw[:1] in ("'", '"'):
+        end = raw.find(raw[0], 1)
+        return raw[1:end] if end > 0 else raw[1:]
+    return _INLINE_COMMENT.sub("", raw).strip()
+
+
 def read_dotenv(paths=DOTENV_PATHS):
     """Parses KEY=VALUE lines from the given .env files into a dict (the first file that defines a key wins).
 
-    Blank lines and lines starting with "#" are skipped; the value is everything after the first "=", stripped of surrounding
-    whitespace and of any leading/trailing quote characters. There is no other syntax: an "export " prefix stays part of the
-    key and a trailing "# comment" stays part of the value. Missing files are ignored; unreadable bytes are replaced.
+    Blank lines and lines starting with "#" are skipped. The key is the text before the first "=", without an "export " prefix;
+    the value is read by _dotenv_value (quotes removed, a trailing " # comment" of an unquoted value removed), the same way
+    docker compose reads the .env next to docker-compose.yml. Missing files are ignored; unreadable bytes are replaced.
     Returns: {name: value}. Only the names that setting() is asked for are ever used, so other keys in the file (API keys)
     are read into this dict but not used or printed.
     """
@@ -64,7 +85,7 @@ def read_dotenv(paths=DOTENV_PATHS):
                 line = line.strip()
                 if line and not line.startswith("#") and "=" in line:
                     k, v = line.split("=", 1)
-                    values.setdefault(k.strip(), v.strip().strip("\"'"))
+                    values.setdefault(_EXPORT.sub("", k.strip()), _dotenv_value(v))
     return values
 
 
@@ -141,7 +162,8 @@ def caddyfile(port, jupyter, public_dir=PUBLIC_DIR):
     peer is in a private range (the platform proxy), so Trino builds https:// nextUri links; from other peers Caddy replaces
     those headers with its own view of the request.
     Site routes (Caddy's "handle" blocks are mutually exclusive; the one without a matcher is the fallback):
-      @statement  POST with path exactly /v1/statement -> shim on SHIM_PORT, body buffered up to 1 MB first;
+      @statement  POST with path exactly /v1/statement or /v1/statement/ (Trino serves both) -> shim on SHIM_PORT, body buffered
+                  up to 1 MB first;
       /tool, /context, /guide -> static files (public_routes);
       /  -> 302 to /jupyter/ (Jupyter on) or the LANDING page (Jupyter off); /jupyter* -> JupyterLab (Jupyter on only);
       everything else -> Trino on TRINO_PORT. That includes the nextUri GET/DELETE requests and every other Trino REST resource
@@ -151,7 +173,7 @@ def caddyfile(port, jupyter, public_dir=PUBLIC_DIR):
     # POST /v1/statement goes through the SQL compatibility shim (sqlshim.py); every other request goes straight to Trino
     # request_buffers 1MB: Caddy reads up to 1 MB of the body before forwarding, so chunked uploads usually reach the shim with a
     # known length; the shim itself rejects bodies above 1 MB (MAX_BODY) with 413.
-    statement = ("\t@statement {\n\t\tmethod POST\n\t\tpath /v1/statement\n\t}\n\thandle @statement {\n"
+    statement = ("\t@statement {\n\t\tmethod POST\n\t\tpath /v1/statement /v1/statement/\n\t}\n\thandle @statement {\n"
                  "\t\treverse_proxy 127.0.0.1:%d {\n\t\t\trequest_buffers 1MB\n\t\t}\n\t}\n" % SHIM_PORT)
     if jupyter:
         # "redir *" needs the explicit "*" matcher: a first argument starting with "/" would be read as a path matcher.
@@ -212,6 +234,25 @@ def trino_command():
         "-cp", "/opt/trino/lib/*", "io.trino.server.TrinoServer"])
 
 
+def jupyter_env(public_port, environ=None, dotenv=None):
+    """Environment of JupyterLab and its kernels: this process's environment without JUPYTER_PASSWORD, plus the connection
+    settings read by jupyter/startup.py.
+
+    TRINO_HOST/TRINO_PORT/TRINO_SCHEME point at Caddy's public port (127.0.0.1:<public_port>, http), so notebook queries go through
+    the SQL shim like external ones. FAKENEX_USER (the X-Trino-User of q() and %sql) is the configured setting, or else a random
+    "alumno-" + 8 hex digits chosen once per container start: Trino lets every user list and cancel the queries sent under the
+    same name, so the kernels must not share a fixed name with the outside clients. `environ` / `dotenv` replace os.environ and
+    the .env lookup (tests).
+    """
+    environ = os.environ if environ is None else environ
+    # The variable is removed from the environment given to Jupyter and its kernels. The kernels run as the same uid as this
+    # process (PID 1), whose own environment still contains it when it was set as an environment variable.
+    env = {k: v for k, v in environ.items() if k != "JUPYTER_PASSWORD"}  # kernels must not see the password
+    env.update(TRINO_HOST="127.0.0.1", TRINO_PORT=str(public_port), TRINO_SCHEME="http",
+               FAKENEX_USER=setting("FAKENEX_USER", environ, dotenv) or "alumno-" + secrets.token_hex(4))
+    return env
+
+
 def start_jupyter(password, public_port):
     """Prepares the work directory and the config, then starts "jupyter lab"; returns its Popen.
 
@@ -219,8 +260,9 @@ def start_jupyter(password, public_port):
     the kernels use to reach Trino through the shim.
     Side effects: creates WORK and copies the example notebooks from /opt/notebooks into it (an existing file with the same name
     is kept, so user edits survive a Jupyter restart within the container); writes the hashed password into
-    ~/.jupyter/jupyter_server_config.py (overwritten on every start). Exceptions (for example jupyter_server missing) propagate to
-    main(), which then keeps Jupyter off. The import is local so the module stays importable without Jupyter (tests).
+    ~/.jupyter/jupyter_server_config.py (overwritten on every start); logs the kernels' X-Trino-User (jupyter_env). Exceptions
+    (for example jupyter_server missing) propagate to main(), which then keeps Jupyter off. The import is local so the module
+    stays importable without Jupyter (tests).
     """
     from jupyter_server.auth import passwd
 
@@ -231,11 +273,8 @@ def start_jupyter(password, public_port):
     cfg = Path.home() / ".jupyter"
     cfg.mkdir(parents=True, exist_ok=True)
     (cfg / "jupyter_server_config.py").write_text(jupyter_config(passwd(password)), encoding="utf-8")
-    # The variable is removed from the environment given to Jupyter and its kernels. The kernels run as the same uid as this
-    # process (PID 1), whose own environment still contains it when it was set as an environment variable.
-    env = {k: v for k, v in os.environ.items() if k != "JUPYTER_PASSWORD"}  # kernels must not see the password
-    # notebooks query through the proxy (not Trino directly) so they get the same SQL compatibility as external clients
-    env.update(TRINO_HOST="127.0.0.1", TRINO_PORT=str(public_port), TRINO_SCHEME="http")
+    env = jupyter_env(public_port)
+    print("[launch] jupyter kernels query as user %s" % env["FAKENEX_USER"], flush=True)
     return subprocess.Popen(["jupyter", "lab"], env=env, cwd=str(WORK))
 
 
@@ -255,8 +294,8 @@ def main():
     # Public port: PORT from the platform if set (Sliplane can set it), else 8080 (the Dockerfile's EXPOSE). Environment only.
     public_port = os.environ.get("PORT") or "8080"
     hook = None
-    # Cohort completion (growth of the base for queries that select fewer than 5 patients) is on unless FAKENEX_COMPLETE is set
-    # to something outside TRUE_VALUES (for example "false"). Any import or construction error leaves it off.
+    # Cohort completion (growth of the base for queries that select fewer than 10 patients, cohort.MIN_RESULTS) is on unless
+    # FAKENEX_COMPLETE is set to something outside TRUE_VALUES (for example "false"). Any import or construction error leaves it off.
     if str(setting("FAKENEX_COMPLETE") or "true").strip().lower() in TRUE_VALUES:
         try:
             import cohort  # needs sqlglot; without it queries simply run as written

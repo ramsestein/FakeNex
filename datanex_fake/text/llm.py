@@ -4,9 +4,12 @@ Both backends expose the duck-typed interface that pipeline._work relies on:
 
   * ``name``   class attribute, written as ``backend`` to every audit record and to run_manifest.json;
   * ``model``  attribute, written as ``model`` to the same places;
+  * ``deterministic``  class attribute: True when the same prompt always gets the same reply.  pipeline.main makes
+    extra --passes only for a backend that is not deterministic (retrying a deterministic one cannot change a result);
   * ``complete(messages) -> (raw_text, usage)`` where ``messages`` is the [system, user] list produced by
     prompts.build_messages, ``raw_text`` is the model's reply (expected to be a JSON object keyed by section_id;
-    pipeline parses and validates it) and ``usage`` is a token-usage dict ({} when unknown).
+    pipeline parses and validates it; a reply that is not a str, such as None, counts as unparsable) and ``usage`` is
+    a token-usage dict ({} when unknown; pipeline adds up the usage of every call of a job).
 
 Privacy role: this is the only module that sends data off the machine.  DeepSeek.complete posts exactly the
 ``messages`` it is given (plus the model parameters) to URL and nothing else; it performs no checks of its own.
@@ -58,6 +61,8 @@ class DeepSeek:
     The request carries no sampling seed, so LLM output is not reproducible between runs even with the same --seed.
     """
     name = "deepseek"
+    # Sampling at temperature 0.7 without a seed: a retry can give a different reply.
+    deterministic = False
 
     def __init__(self, model="deepseek-flash", env_path=".env", temperature=0.7, max_tokens=3000, thinking=False):
         """Store the request parameters and load the API key immediately.
@@ -78,8 +83,9 @@ class DeepSeek:
 
         The request asks for ``response_format = {"type": "json_object"}`` so the model answers with a JSON object;
         ``content`` is returned unparsed (pipeline._work strips code fences, parses and validates it).  ``content`` can
-        be None when the API returns ``"content": null``; it is passed through as is (pipeline then raises on
-        ``sha(None)`` and the job ends with status "error").  ``usage`` is the API's usage dict, or {} if absent.
+        be None when the API returns ``"content": null``; it is passed through as is and pipeline._work treats it like
+        any unparsable reply (another call, up to 3 per job; response hash None).  ``usage`` is the API's usage dict, or
+        {} if absent.
 
         Retries: at most 7 attempts.  HTTP 429/500/502/503/504 and network-level failures (URLError, TimeoutError,
         ConnectionError) are retried after sleeping 2, 4, 8, 16, 32 and 60 s (``min(60, 2 ** attempt * 2)``, about
@@ -124,11 +130,13 @@ class Mock:
     """Offline backend for tests/dry runs: deterministic text built from the facts only.
 
     No network access and no randomness: the same prompt always gives the same reply, so mock runs are reproducible
-    and an audit rejection is reproduced by every --resume pass.  The reply is shaped like a real one (a JSON object
-    keyed by section_id), so the whole pipeline, audit included, runs unchanged.
+    and an audit rejection would be reproduced by every retry (hence ``deterministic`` and no extra --passes).  The
+    reply is shaped like a real one (a JSON object keyed by section_id), so the whole pipeline, audit included, runs
+    unchanged.
     """
     name = "mock"
     model = "mock"
+    deterministic = True
 
     def complete(self, messages):
         """Return ``(json_text, {})`` with one identical body per section key.
@@ -139,7 +147,7 @@ class Mock:
         so it is never picked up).  The body is "<codigo> <descripcion>." of diagnostico_principal, or of
         diagnostico_clinico for IR_IMAGE / IA_INTR.  IA_VAL_INI names its diagnosis diagnostico_orientacion, which is
         not looked up, so its body is " sin diagnóstico.".  " Exitus durante el ingreso." is appended when
-        episodio.exitus is true (IA_ALTA and IQ facts), which satisfies the audit's death rule.
+        episodio.exitus is true (only IA_ALTA facts carry it), which satisfies the audit's death rule.
         """
         user = messages[-1]["content"]
         # Everything after the marker is the facts JSON (prompts.build_messages puts it last).

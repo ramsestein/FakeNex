@@ -22,8 +22,9 @@ dimensionless severity (0 = patient baseline, 1 = module peak) or its trajectory
 
 Documented quirks reproduced here (README "Rarezas documentadas", switched off with --no-quirks / --no-mojibake):
 trailing newline in prov_descr, ``_inferido`` level_1_ref, duplicated accession numbers, monitor artefacts (TAS = 1,
-SpO2 = 4), PES = 0.0, noradrenaline bag as 'N.D.' without ATC since 2022-11-23, perfusion bag filed under the diluent
-ATC, surgery with NULL start/end and mov_ref = 0, double-encoded text in micro / lab_microbiologia, rc keys always NULL.
+SpO2 = 4), PES = 0.0, noradrenaline as 'N.D.' without ATC since 2022-11-23 (bag and ampoule prescriptions and the bag
+administrations alike), perfusion bag filed under the diluent ATC, surgery with NULL start/end and mov_ref = 0,
+double-encoded text in micro / lab_microbiologia, rc keys always NULL.
 Because ``self.cfg.quirks and self.r.random() < x`` short-circuits, switching quirks off also removes those draws and
 changes the rest of the random stream.
 """
@@ -32,9 +33,19 @@ import datetime as dt
 from . import catalogs as C
 from .sim import D, H, M
 
-# from this date on (quirks on) the noradrenaline bag is prescribed with drug_descr 'N.D.' and atc_ref NULL
-# (context file, prescriptions caveat)
+# from this date on (quirks on) noradrenaline arrives with drug_descr 'N.D.' and atc_ref / atc_descr NULL on every row
+# that names the drug (both prescriptions rows and the bag administrations), so neither an ATC filter (C01CA03) nor a
+# text search on drug_descr finds it: the context file's prescriptions caveat ("invisible to both"). Only drug_ref
+# (MED000201 / MED000201A) and the perfusions rows still tie the treatment to noradrenaline.
 NORAD_QUIRK_DATE = dt.datetime(2022, 11, 23)
+# LABS keys that reflect the last weeks or months, not the acute episode (HbA1c ~ 3 months of glycaemia): when a module
+# peaks them, emit_lab_set applies the full peak whatever the severity, and inpatient.hospital_monitoring measures them
+# only once per stay (in the ED or the admission panel), never in the repeated ICU / ward sets.
+SLOW_LABS = frozenset({"hba1c"})
+# catalogs.SURGERY key -> nominal duration of the operation in minutes (incision to suture). ``surgery`` draws the real
+# duration as N(nominal, 22 %) clipped to [25, 2 x nominal]; inpatient.process_acute uses the 2 x nominal bound to cancel
+# an operation that could not finish before the stay ends.
+SURGERY_MINUTES = {"appendectomy": 55, "cholecystectomy": 75, "hip_fixation": 85, "colectomy": 190, "tka": 105, "cesarean": 45}
 
 
 class ClinicalMixin:
@@ -59,12 +70,17 @@ class ClinicalMixin:
         """New unique treatment_ref (8-digit integer) linking prescriptions, administrations and perfusions."""
         return self.uid("tr", 20_000_000, 89_999_999)
 
-    def staff_id(self, role):
+    def staff_id(self, role, exclude=()):
         """Random employee id from the pool of ``role`` (surgeon, anest, nurse, tech, path, physician; sim.SimBase).
 
-        Draws with replacement, so two tasks of the same surgery can get the same employee.
+        exclude: ids that must not be returned (``surgery`` passes the employees already on the team, so nobody fills
+        two roles of one operation). One ``choice`` draw either way; the pool is assumed to keep at least one id
+        outside ``exclude`` (the smallest pool, 5 pathologists, is never used with an exclusion).
         """
-        return self.r.choice(self.staff[role])
+        pool = self.staff[role]
+        if exclude:
+            pool = [e for e in pool if e not in exclude]  # list order kept, so the draw stays deterministic
+        return self.r.choice(pool)
 
     # ------------------------------------------------------------- diagnostics / provisions
     def diag_row(self, p, ep, code, descr, cls, poa, catalog, t):
@@ -112,21 +128,21 @@ class ClinicalMixin:
                      ou_loc_ref=None, encounter_type="PR", agen_ref="TCP1" if key == "ct" else "RXP1", act_type_ref="CNRL")
 
     # ------------------------------------------------------------- laboratory
-    def emit_lab_set(self, p, ep, keys, t, _unused, peaks, sev, ou_med, groups=None, cat=False):
+    def emit_lab_set(self, p, ep, keys, t, peaks, sev, ou_med, groups=None, cat=False):
         """Append one extraction's worth of labs rows (one per parameter, all with the same times).
 
-        keys: list of catalogs.LABS keys. t: extrac_date. _unused: always passed as None, never read. peaks:
-        {LABS key: value at severity 1} (a module's labs_peak, or {} for baseline sets). sev: severity at t (float,
-        normally 0-1.3). ou_med: ordering unit. groups: care-level groups used for care_level_ref (None outside
-        EM/HOSP*/HAH). cat: also write the blood group (LAB1111) and Rh (LAB1112) text results.
+        keys: list of catalogs.LABS keys. t: extrac_date. peaks: {LABS key: value at severity 1} (a module's labs_peak, or {} for baseline sets). sev: severity at t (float, normally 0-1.3).
+        ou_med: ordering unit. groups: care-level groups used for care_level_ref (None outside EM/HOSP*/HAH). cat:
+        also write the blood group (LAB1111) and Rh (LAB1112) text results.
 
-        Value model: baseline p.base[key] (fixed per patient, sim.set_baselines); with a peak, the value moves
-        toward peak * U(0.85, 1.15) in proportion to sev; then Gaussian noise with 30% of the population sd, clipped
-        to the catalogue's plausible range and rounded. Because the +-15% jitter is multiplicative, it is wide for
-        parameters with a narrow physiological range: a pH peak of 7.12 can be drawn as up to 8.19, which then moves
-        the value above the baseline (alkalaemia) instead of below it. result_date: 25 min - 8 h after extraction
-        (lognormal, mean 110 min), shared by the whole set. Blood group and Rh come from p.abo, so they are constant
-        per patient.
+        Value model: baseline p.base[key] (fixed per patient, sim.set_baselines); with a peak, the value moves from
+        the baseline by (peak - baseline) * U(0.85, 1.15) * sev, i.e. the +-15% jitter scales the distance to the
+        peak, not the peak itself, so a parameter with a narrow range keeps its direction (a pH peak of 7.12 always
+        pulls below the 7.40 baseline: at most 7.40 - 0.28 * 1.15 * 1.3 = 6.98 at the top severity). SLOW_LABS
+        (HbA1c) take the full shift whatever ``sev``: they describe the months before the event, not its course.
+        Then Gaussian noise with 30% of the population sd, clipped to the catalogue's plausible range and rounded.
+        result_date: 25 min - 8 h after extraction (lognormal, mean 110 min), shared by the whole set. Blood group and
+        Rh come from p.abo, so they are constant per patient.
         """
         res = t + M(min(480, max(25, self.lognorm(110, 70))))
         cl = self.cl_at(groups, t)
@@ -134,15 +150,21 @@ class ClinicalMixin:
             ref, descr, units, loinc, mean, sd, lo, hi, dec, grp = C.LABS[key]
             base = p.base[key]
             pk = peaks.get(key)
-            v = base if pk is None else base + (pk * self.r.uniform(0.85, 1.15) - base) * sev
+            if pk is None:
+                v = base
+            else:
+                jitter = self.r.uniform(0.85, 1.15)
+                v = base + (pk - base) * jitter * (1.0 if key in SLOW_LABS else sev)
             v += self.r.gauss(0, sd * 0.3)
             v = round(min(max(v, lo), hi), dec)
             self.add("labs", patient_ref=p.pid, episode_ref=ep, extrac_date=t, result_date=res, load_date=self.load(res),
                      ou_med_ref=ou_med, care_level_ref=cl, lab_sap_ref=ref, lab_descr=descr, result_num=v, result_txt=None,
                      units=units, lab_group_ref=grp)
         if cat:
-            # the catalogue's value lists / weights are not used here: the patient's own ABO / Rh is reported
-            for ref, descr, _loinc, vals, w in C.CATEGORICAL_LABS:
+            # only the code and description of each CATEGORICAL_LABS entry are read here: the value is the patient's own
+            # ABO / Rh (p.abo, which sim.make_patient draws from the catalogue's value lists and weights)
+            for row in C.CATEGORICAL_LABS:
+                ref, descr = row[0], row[1]
                 v = p.abo[0] if ref == "LAB1111" else p.abo[1]
                 self.add("labs", patient_ref=p.pid, episode_ref=ep, extrac_date=t, result_date=res, load_date=self.load(res),
                          ou_med_ref=ou_med, care_level_ref=cl, lab_sap_ref=ref, lab_descr=descr, result_num=None, result_txt=v,
@@ -168,9 +190,11 @@ class ClinicalMixin:
             if pk is None and key == "TAD" and "TAS" in peaks:
                 pk = base + (peaks["TAS"] - vb["TAS"]) * 0.45  # diastolic follows 45% of the systolic shift
             v = base if pk is None else base + (pk - base) * sev
-            spec = C.VITALS[key]  # (rc_sap_ref, descr, units, mean, sd, lo, hi, decimals)
-            v = min(max(v + self.r.gauss(0, spec[4]), spec[5]), spec[6])
-            vals[key] = round(v, spec[7])
+            # (rc_sap_ref, descr, units, mean, sd, lo, hi, decimals): sd / lo / hi / decimals are read from the end of the
+            # tuple; `mean` is the population mean that sim.SimBase.set_baselines starts each patient's vitals from
+            spec = C.VITALS[key]
+            v = min(max(v + self.r.gauss(0, spec[-4]), spec[-3]), spec[-2])
+            vals[key] = round(v, spec[-1])
         # oxygen: FIO2 (%) recorded in ICU and whenever SpO2 < 92%: 21% + 3.2 points per SpO2 point below 94, +10 in ICU
         if icu or vals["PULSIOX"] < 92:
             vals["FIO2"] = round(min(100, max(21, 21 + max(0, 94 - vals["PULSIOX"]) * 3.2 + (10 if icu else 0))), 0)
@@ -203,7 +227,8 @@ class ClinicalMixin:
     def rc_weight(self, p, t, loc, med):
         """Append one manual weight row to rc (rc_sap_ref PESO, kg): p.weight + N(0, 0.4) kg, rounded to 0.1 kg.
 
-        p.weight is set once by sim.set_body at the start of the simulation and not updated with age afterwards.
+        p.weight is the patient's current weight: sim.set_body sets it at creation and sim.update_body updates a
+        child's size before each event, so a growing child weighs more in later stays.
         """
         self.add("rc", patient_ref=p.pid, episode_ref=None, result_date=t, meas_type_ref="0", ou_loc_ref=loc, ou_med_ref=med,
                  rc_sap_ref="PESO", rc_descr="Peso", result_num=round(p.weight + self.r.gauss(0, 0.4), 1), result_txt=None,
@@ -219,9 +244,9 @@ class ClinicalMixin:
         Administrations: for each calendar day from t0's day while the day starts <= t1, one slot per hour in
         catalogs.FREQ[freq] (jittered -10..+25 min); PRN drugs instead get one dose on 50% of the days at a random
         hour 07-22. Only slots inside [t0, t1] are written, so nothing is given before the prescription starts or
-        after it ends. At most 21 calendar days are scheduled: prescriptions longer than that have no
-        administrations after day 21. 3.5% of the doses are "not given": given = 'X' (in DataNex 'X' means NOT
-        administered), a reason 1/3/7 and quantity 0.0; otherwise reason 0 and the full dose.
+        after it ends, and doses continue for as long as the prescription runs (however long the stay). 3.5% of the
+        doses are "not given": given = 'X' (in DataNex 'X' means NOT administered), a reason 1/3/7 and quantity 0.0;
+        otherwise reason 0 and the full dose.
         """
         ref, descr, atc, atcd, route, ph, unit, dose, freq, prn = C.DRUGS[key]
         rref, rdescr = C.ROUTES[route]
@@ -234,8 +259,7 @@ class ClinicalMixin:
                  drug_ref=ref, drug_descr=descr, enum="0", dose=float(dose), unit=unit, care_level_ref=self.cl_at(groups, t0))
         hours = C.FREQ[freq]  # clock hours of the scheduled doses (hour 0 = midnight at the start of the day)
         day = t0.replace(hour=0, minute=0, second=0, microsecond=0)
-        n_days = 0
-        while day <= t1 and n_days < 21:
+        while day <= t1:
             # scheduled slots are always drawn (keeping the random stream), then replaced for PRN drugs
             slots = [day + H(h) + M(self.r.randint(-10, 25)) for h in hours]
             if prn:
@@ -250,7 +274,6 @@ class ClinicalMixin:
                          atc_ref=atc, atc_descr=atcd, enum=0, quantity=0.0 if notgiven else float(dose), quantity_planing=float(dose),
                          quantity_unit=unit, load_date=self.load(ts), care_level_ref=self.cl_at(groups, ts))
             day += D(1)
-            n_days += 1
         return treat
 
     def perfuse(self, p, ep, key, t0, t1, groups, loc, med, sev_fn):
@@ -260,16 +283,19 @@ class ClinicalMixin:
         trajectory, which drives the noradrenaline dose.
 
         Rows: two prescriptions rows sharing the treatment_ref (enum "0" = the pharmacy bag, dose in mL, filed under
-        the ATC of the diluent B05BB91 as the context file describes; enum "1" = the active ampoule, with its own ATC
+        the ATC of its diluent as the context file describes, from catalogs.PERFUSIONS: B05BA91 glucose for the
+        noradrenaline SG5% bag, B05BB91 saline for insulin; enum "1" = the active ampoule, with its own ATC
         and dose in mg / UI); perfusions rows, one per rate period of 1-4 h (infusion_rate in mL/h, a new
         rate_change_counter per period even when the rate does not change, always with an end_date); and an
         administrations row (quantity = bag volume in mL) at the start and whenever a bag would be empty at the
         current rate.
 
-        Quirk (quirks on): noradrenaline started on or after NORAD_QUIRK_DATE gets drug_descr 'N.D.' and atc_ref NULL,
-        but only on the bag prescription row. The ampoule prescription row (atc_ref C01CA03, "NORADRENALINA ...
-        AMPOLLA") and the bag administrations (original bag description, diluent ATC) are unchanged, so the drug stays
-        findable by ATC C01CA03 and by text in this data, before and after the quirk date.
+        Quirk (quirks on): noradrenaline started on or after NORAD_QUIRK_DATE is 'N.D.' with atc_ref and atc_descr NULL
+        on every row that names the drug: the bag prescription, the ampoule prescription and the bag administrations
+        (README / SKILL "noradrenalina como 'N.D.' sin ATC desde 2022-11-23"). From that date the treatment is found
+        neither by ATC C01CA03 nor by a text search for "NORADRENALINA"; drug_ref, the dose columns and the perfusions
+        rows (joined by treatment_ref) are left as they are. Before the date the ampoule row carries C01CA03 and the
+        texts name the drug, so the usual ATC + text search finds every treatment.
         """
         ref, bag, atc, atcd, amp, amp_atc, mg, vol, rng = C.PERFUSIONS[key]  # rng: noradrenaline dose range, None for insulin
         rref, rdescr = C.ROUTES["PERF"]
@@ -277,18 +303,20 @@ class ClinicalMixin:
         treat = self.new_treat()
         conc = mg * 1000 / vol if rng else mg / vol          # ug/mL (noradrenaline) or U/mL (insulin)
         unit_amp = "MG" if rng else "UI"
-        bag_descr, bag_atc = bag, atc
+        # (drug_descr, atc_ref, atc_descr) of the bag rows (prescription enum "0" and administrations) and of the ampoule
+        bag_cols = (bag, atc, atcd)
+        amp_cols = (amp, amp_atc, "Norepinefrina" if rng else "Insulina humana")
         if self.cfg.quirks and key == "noradrenalina" and t0 >= NORAD_QUIRK_DATE:
-            bag_descr, bag_atc = "N.D.", None
+            bag_cols = amp_cols = ("N.D.", None, None)
         common = dict(patient_ref=p.pid, episode_ref=ep, treatment_ref=treat, prn=None, freq_ref="PERF", phform_ref=phref,
                       phform_descr=phdescr, prescr_env_ref=4, adm_route_ref=rref, route_descr=rdescr, ou_loc_ref=loc, ou_med_ref=med,
                       start_drug_date=t0, end_drug_date=t1, load_date=self.load(t0), care_level_ref=self.cl_at(groups, t0))
-        self.add("prescriptions", atc_ref=bag_atc, atc_descr=atcd if bag_atc else None, drug_ref=ref, drug_descr=bag_descr, enum="0",
+        self.add("prescriptions", drug_descr=bag_cols[0], atc_ref=bag_cols[1], atc_descr=bag_cols[2], drug_ref=ref, enum="0",
                  dose=vol, unit="ML", **common)
-        self.add("prescriptions", atc_ref=amp_atc, atc_descr="Norepinefrina" if rng else "Insulina humana", drug_ref=ref + "A",
-                 drug_descr=amp, enum="1", dose=mg, unit=unit_amp, **common)
+        self.add("prescriptions", drug_descr=amp_cols[0], atc_ref=amp_cols[1], atc_descr=amp_cols[2], drug_ref=ref + "A",
+                 enum="1", dose=mg, unit=unit_amp, **common)
         t, n, bag_t = t0, 1, t0  # n: rate_change_counter (1-based); bag_t: time the current bag was hung
-        d0 = self.r.uniform(*rng) if rng else 0.1  # noradrenaline starting dose (ug/kg/min); the 0.1 for insulin is unused
+        d0 = self.r.uniform(*rng) if rng else None  # noradrenaline starting dose (ug/kg/min); insulin has no dose range
         while t < t1:
             step = M(self.r.randint(60, 240))
             tn = min(t + step, t1)
@@ -309,24 +337,25 @@ class ClinicalMixin:
                 bag_t = t
                 self.add("administrations", patient_ref=p.pid, episode_ref=ep, treatment_ref=treat, administration_date=t,
                          route_ref=rref, route_descr=rdescr, prn=None, given=None, not_given_reason_ref=0, drug_ref=ref,
-                         drug_descr=bag, atc_ref=atc, atc_descr=atcd, enum=0, quantity=vol, quantity_planing=None,
-                         quantity_unit="ML", load_date=self.load(t), care_level_ref=self.cl_at(groups, t))
+                         drug_descr=bag_cols[0], atc_ref=bag_cols[1], atc_descr=bag_cols[2], enum=0, quantity=vol,
+                         quantity_planing=None, quantity_unit="ML", load_date=self.load(t), care_level_ref=self.cl_at(groups, t))
             n += 1
             t = tn
 
     # ------------------------------------------------------------- microbiology
-    def culture(self, p, ep, skey, t_draw, org_key, groups, med, icu=False, extra=None):
+    def culture(self, p, ep, skey, t_draw, org_key, groups, med, icu=False):
         """Write one culture to micro (and its antibiograms when positive).
 
-        skey: catalogs.SAMPLES key (blood, urine, resp, stool, wound...). t_draw: extrac_date. org_key:
+        skey: catalogs.SAMPLES key (blood, urine, resp, stool). t_draw: extrac_date. org_key:
         catalogs.ORGANISMS key of the isolate, or None for a negative culture. groups: care-level groups. med:
-        ordering unit. icu: ICU context (raises resistance in ``antibiogram``). extra: not used.
+        ordering unit. icu: ICU context (raises resistance in ``antibiogram``).
 
         Result time: 36-100 h after the draw for blood, 22-70 h for other samples. A negative culture is one micro row
         with positive NULL and a "no growth" text. A positive one gets one row per organism (num_micro 1, 2...), each
-        with positive = 'X', its own antibiogram_ref and an antibiogram; urine / wound samples get a second organism
-        15% of the time, drawn from a fixed list that can repeat the first one. method_descr and result_text go
-        through ``enc`` (documented double encoding); mue_descr and micro_descr stay clean.
+        with positive = 'X', its own antibiogram_ref and an antibiogram; urine samples get a second organism
+        15% of the time, drawn from a fixed list without the first organism (a sample never reports the same organism
+        twice). method_descr and result_text go through ``enc`` (documented double encoding); mue_descr and
+        micro_descr stay clean.
         """
         mref, mdescr, method = C.SAMPLES[skey]
         res = t_draw + H(self.r.uniform(36, 100) if skey == "blood" else self.r.uniform(22, 70))
@@ -338,8 +367,8 @@ class ClinicalMixin:
                      result_text=self.enc(self.r.choice([" Negatiu", " Sense creixement", " No es detecta creixement"])), **base)
             return
         orgs = [org_key]
-        if skey in ("urine", "wound") and self.r.random() < 0.15:
-            orgs.append(self.r.choice(["efae", "ecoli", "kpneu", "pmirab"]))  # may equal org_key: same organism twice
+        if skey == "urine" and self.r.random() < 0.15:
+            orgs.append(self.r.choice([o for o in ("efae", "ecoli", "kpneu", "pmirab") if o != org_key]))
         for i, ok in enumerate(orgs, 1):
             oref, oname, panel = C.ORGANISMS[ok]
             ab = str(self.uid("su", 40_000_000, 89_999_999))  # antibiogram_ref (varchar); "su" pool, range disjoint from surgery_ref
@@ -358,13 +387,12 @@ class ClinicalMixin:
         Gram-negatives: ESBL with probability 0.07 (+0.08 when MDR-prone) -> resistant to cefotaxime / ceftazidime,
         and ampicillin / amoxicillin-clavulanate are resistant if ESBL or by their own probability. Every other
         antibiotic is resistant with its panel probability (+0.08 when MDR-prone, capped at 0.85). The MIC printed
-        is the panel's S or R value. result_date is 6-20 h after the culture result, but load_date is computed from
-        the culture result time, so it usually precedes result_date.
+        is the panel's S or R value. result_date is 6-20 h after the culture result and load_date follows it
+        (``load`` of result_date), so a row is never loaded before its result exists.
         """
         mdr = icu or p.mdr
         res_ab = res + H(self.r.uniform(6, 20))
         esbl = panel == "gn" and self.r.random() < (0.07 + 0.08 * mdr)
-        amc_r = None  # not used
         for aref, adescr, rp, mic_s, mic_r in C.ANTIBIOTIC_PANELS[panel]:
             if panel == "gn" and aref in ("MICCTX", "MICCAZ"):
                 resistant = esbl
@@ -375,19 +403,20 @@ class ClinicalMixin:
             self.add("antibiograms", patient_ref=p.pid, episode_ref=ep, extrac_date=t_draw, result_date=res_ab,
                      sample_ref=sref, sample_descr=sdescr, antibiogram_ref=ab, micro_ref=oref, micro_descr=oname, antibiotic_ref=aref,
                      antibiotic_descr=adescr, result=mic_r if resistant else mic_s, sensitivity="R" if resistant else "S",
-                     load_date=self.load(res), care_level_ref=cl)
+                     load_date=self.load(res_ab), care_level_ref=cl)
 
-    def micro_for_module(self, p, ep, m, t_draw, groups, med, icu):
+    def micro_for_module(self, p, ep, m, t_draw, groups, med, icu, scale=1.0):
         """Draw the cultures listed in a module's ``micro`` entry (called from the ED of admitted patients).
 
         m: module dict; each m["micro"] item is (sample key, P(sample drawn), P(positive), organism keys). t_draw:
-        reference time (ED arrival); each sample is drawn 5-90 min later. Negative blood cultures are reported as
-        coagulase-negative staphylococcus (contaminant) 3% of the time.
+        reference time (ED arrival); each sample is drawn 5-90 min later, times ``scale`` (inpatient.ed_episode
+        passes the factor that compresses the work-up of a short ED visit into the visit). Negative blood cultures
+        are reported as coagulase-negative staphylococcus (contaminant) 3% of the time.
         """
         for skey, p_s, p_pos, orgs in m["micro"]:
             if self.r.random() > p_s:
                 continue
-            td = t_draw + M(self.r.randint(5, 90))
+            td = t_draw + M(self.r.randint(5, 90) * scale)
             if self.r.random() < p_pos:
                 self.culture(p, ep, skey, td, self.r.choice(orgs), groups, med, icu)
             elif skey == "blood" and self.r.random() < 0.03:
@@ -395,16 +424,19 @@ class ClinicalMixin:
             else:
                 self.culture(p, ep, skey, td, None, groups, med, icu)
 
-    def icu_screen(self, p, ep, t, groups, med):
+    def icu_screen(self, p, ep, t, groups, med, t_end=None):
         """Multidrug-resistance screen on ICU admission: one stool and one respiratory culture.
 
-        t: ICU entry; each sample is drawn 30-300 min later. Each is positive (K. pneumoniae, S. aureus or E. coli)
-        with probability 0.08, which also sets ``p.mdr = True`` for the rest of the patient's life (later empiric
-        antibiotic choice in hospital_drugs and resistance in antibiogram). The context file notes that these screens
-        show colonisation, not infection.
+        t: ICU entry; each sample is drawn 30-300 min later, but never after the midpoint of the ICU stay when its
+        end ``t_end`` is given (a short ICU stay still has its screen inside the ICU). Each is positive
+        (K. pneumoniae, S. aureus or E. coli) with probability 0.08, which also sets ``p.mdr = True`` for the rest of
+        the patient's life (later empiric antibiotic choice in hospital_drugs and resistance in antibiogram). The
+        context file notes that these screens show colonisation, not infection.
         """
         for skey in ("stool", "resp"):
             td = t + M(self.r.randint(30, 300))
+            if t_end is not None:
+                td = min(td, t + (t_end - t) / 2)
             if self.r.random() < 0.08:
                 p.mdr = True
                 self.culture(p, ep, skey, td, self.r.choice(["kpneu", "saur", "ecoli"]), groups, med, True)
@@ -419,13 +451,14 @@ class ClinicalMixin:
         units ("200 eri/µL", "cel/µl"), Positiu / POSITIVO, Negatiu / NEGATIVO, Detectat / Indetectable / No
         detectat; 3% NULL and ~1% "No procedeix" / "Prova no realitzada" regardless of ``positive``. Result 2-30 h
         after extraction. method_descr, micro_descr and result go through ``enc``; mue_descr stays clean. The table
-        has no load_date column. The "hcv" method text is only reached if a module lists "hcv" (none does).
+        has no load_date column. Determinations without a method text of their own here take the sample's method
+        from catalogs.SAMPLES.
         """
         skey, dref, ddescr, kind = C.MICRO_DETERMINATIONS[key]
         sref, sdescr, method = C.SAMPLES[skey]
         res_t = t + H(self.r.uniform(2, 30))
-        method = {"covid": "Detecció PCR Covid-19", "flu": "Detecció PCR virus respiratoris", "cdiff": "Femta. PCR enteropatògens",
-                  "hcv": "Perfil donant teixits. Sèrum."}.get(key, method)
+        method = {"covid": "Detecció PCR Covid-19", "flu": "Detecció PCR virus respiratoris",
+                  "cdiff": "Femta. PCR enteropatògens"}.get(key, method)
         if key.startswith("urine") and self.r.random() < 0.1:
             method = "Ori. miccio espontania"  # spelling variant of the same method (context file)
         if kind == "count_uL":
@@ -441,9 +474,9 @@ class ClinicalMixin:
             result = None
         elif self.r.random() < 0.01:
             result = self.r.choice(["No procedeix", "Prova no realitzada"])
-        self.add("lab_microbiologia", patient_ref=p.pid, episode_ref=ep, extrac_date=t, res_date=res_t,         ou_med_ref=med, mue_ref=sref,
-                         mue_descr=sdescr, method_descr=self.enc(method), micro_ref=dref, micro_descr=self.enc(ddescr),
-                         result=self.enc(result))
+        self.add("lab_microbiologia", patient_ref=p.pid, episode_ref=ep, extrac_date=t, res_date=res_t, ou_med_ref=med, mue_ref=sref,
+                 mue_descr=sdescr, method_descr=self.enc(method), micro_ref=dref, micro_descr=self.enc(ddescr),
+                 result=self.enc(result))
 
     # ------------------------------------------------------------- forms
     def dyn(self, p, ep, loc, med, t, cls, cls_d, form, form_d, tab, tab_d, sec, sec_d, q, q_d, num=None, text=None, descr=None,
@@ -466,8 +499,8 @@ class ClinicalMixin:
 
         Note the argument order (med before loc), the reverse of ``dyn``; every caller passes them in this order.
         Weight is p.weight + N(0, 0.5) kg; with quirks on, 0.5% of the forms record PES = 0.0 (README quirk). Height
-        and weight are the values set by sim.set_body at the start of the simulation, not updated with age, so a
-        child keeps its starting size in later years.
+        and weight are the patient's current size (p.height / p.weight: set by sim.set_body at creation and updated
+        for children by sim.update_body before each event), so a child's forms follow its growth.
         """
         w = round(p.weight + self.r.gauss(0, 0.5), 1)
         if self.cfg.quirks and self.r.random() < 0.005:
@@ -523,16 +556,16 @@ class ClinicalMixin:
         """Pressure-ulcer nursing record (special_records REGISTRES / ESP_FERID): four question rows at time t.
 
         Questions: wound number (value_text zero-padded, value_descr plain), start date (dd/mm/YYYY in value_descr),
-        general location (sacrum / heel / trochanter) and stage. Each row has its own end_date 0.2-1.5 h after t.
-        The stage's value_text and value_descr come from two independent draws, so they usually disagree
-        (e.g. value_text "2" with value_descr "Estadio 3").
+        general location (sacrum / heel / trochanter) and stage 1-3 (value_text "2" with value_descr "Estadio 2": one
+        draw feeds both columns). Each row has its own end_date 0.2-1.5 h after t.
         """
         loc_gen = self.r.choice([("70", "Sacro"), ("71", "Talón"), ("72", "Trocánter")])
         n = str(self.r.randint(1, 3))  # wound number 1-3
+        stage = str(self.r.randint(1, 3))
         for q, qd, text, descr in (("NUM_FER_N", "identificador herida", "%03d" % int(n), n),
                                    ("DATA_INSER", "fecha de inicio", None, t.strftime("%d/%m/%Y")),
                                    ("LOC_GEN", "localizacion general", loc_gen[0], loc_gen[1]),
-                                   ("ESTADI", "estadio", str(self.r.randint(1, 3)), "Estadio " + str(self.r.randint(1, 3)))):
+                                   ("ESTADI", "estadio", stage, "Estadio " + stage)):
             self.add("special_records", patient_ref=p.pid, episode_ref=ep, ou_loc_ref=loc, ou_med_ref=med, status="CO", class_ref="RE",
                      class_descr="Formularios de registros especiales", form_ref="REGISTRES", form_descr="Registros de enfermería",
                      tab_ref="ESP_FERID", tab_descr="Heridas", section_ref="NAFRES", section_descr="Valoración de heridas",
@@ -540,42 +573,50 @@ class ClinicalMixin:
                      value_text=text, value_descr=descr, load_date=self.load(t))
 
     def special_balance(self, p, ep, start, end, loc, med):
-        """ICU fluid balance (special_records BALANC_HID): diuresis and intake per 8-hour shift, in mL.
+        """ICU fluid balance (special_records BALANC_HID): diuresis and intake per nursing shift, in mL.
 
-        start / end: ICU stay limits. Shifts start at the hour of ``start`` (truncated, so the first shift begins up
-        to 59 min before ICU entry) and continue while the shift start is before ``end``; the last shift therefore
-        ends up to 8 h after ``end`` (after discharge from ICU, or after the death). Per shift: diuresis
-        N(1500, 450) clipped 100-4000, divided by 3; intake N(2200, 500) clipped 500-5000, divided by 3
-        (daily-volume draws split into three shifts).
+        start / end: ICU stay limits (end = the death for patients who die in the ICU). Shifts are the nursing shifts
+        07-15, 15-23 and 23-07 h, cut to the ICU stay: the first record starts at ICU entry and the last one ends at
+        ICU discharge, so no record lies outside the ICU (nor after a death). Per shift: diuresis N(1500, 450) clipped
+        100-4000 and intake N(2200, 500) clipped 500-5000 (daily volumes), divided by 3 and prorated to the part of
+        the 8-hour shift actually spent in the ICU; a piece shorter than 30 min (ICU entry or exit just before a
+        shift change) is not recorded. load_date follows the end of the shift.
         """
-        t = start.replace(minute=0, second=0, microsecond=0)
+        t = start
         while t < end:
-            for q, qd, v in (("DIURESI", "diuresis", self.norm(1500, 450, 100, 4000) / 3), ("INGRESSOS", "aportes", self.norm(2200, 500, 500, 5000) / 3)):
-                self.add("special_records", patient_ref=p.pid, episode_ref=ep, ou_loc_ref=loc, ou_med_ref=med, status="CO",
-                         class_ref="RE", class_descr="Formularios de registros especiales", form_ref="BALANC_HID",
-                         form_descr="Balance hídrico", tab_ref="BH", tab_descr="Balance", section_ref="BH_TORN", section_descr="Turno",
-                         question_ref=q, question_descr=qd, start_date=t, end_date=t + H(8), value_num=round(v), value_text=None,
-                         value_descr="mL", load_date=self.load(t + H(8)))
-            t += H(8)
+            day = t.replace(hour=0, minute=0, second=0, microsecond=0)
+            nxt = next(day + H(h) for h in (7, 15, 23, 31) if day + H(h) > t)  # next shift change (31 h = 07:00 tomorrow)
+            te = min(nxt, end)
+            if te - t >= M(30):
+                frac = (te - t) / H(8)  # share of a full shift
+                for q, qd, v in (("DIURESI", "diuresis", self.norm(1500, 450, 100, 4000) / 3 * frac),
+                                 ("INGRESSOS", "aportes", self.norm(2200, 500, 500, 5000) / 3 * frac)):
+                    self.add("special_records", patient_ref=p.pid, episode_ref=ep, ou_loc_ref=loc, ou_med_ref=med, status="CO",
+                             class_ref="RE", class_descr="Formularios de registros especiales", form_ref="BALANC_HID",
+                             form_descr="Balance hídrico", tab_ref="BH", tab_descr="Balance", section_ref="BH_TORN",
+                             section_descr="Turno", question_ref=q, question_descr=qd, start_date=t, end_date=te,
+                             value_num=round(v), value_text=None, value_descr="mL", load_date=self.load(te))
+            t = te
 
     # ------------------------------------------------------------- surgery & pathology
-    def surgery(self, p, ep, skey, t_in, mov_seq, units):
+    def surgery(self, p, ep, skey, t_in, mov_seq):
         """Write one surgical intervention: surgery, surgery_team and surgery_timestamps rows.
 
         skey: catalogs.SURGERY key. t_in: OR entry (ENTRADAQ). mov_seq: value for surgery.mov_ref (process_acute
-        passes -1 and patches it to the OR movement index after emit_levels). units: not used.
+        passes -1 and patches it to the OR movement index after emit_levels).
 
-        Timeline: incision (surgery.start_date) 20 min after OR entry; duration N(nominal, 22%) minutes with a 25-min
-        floor (nominal 45-190 min per procedure); SUTURA = surgery.end_date; SORTIDAQ 8-20 min after the suture.
+        Timeline: incision (surgery.start_date) 20 min after OR entry; duration N(nominal, 22%) minutes clipped to
+        [25, 2 x nominal] (nominal 45-190 min per procedure, SURGERY_MINUTES); SUTURA = surgery.end_date; SORTIDAQ
+        8-20 min after the suture. The OR movement therefore never lasts more than 2 x nominal + 40 min.
         With quirks on, 2% of the surgeries have NULL start/end and mov_ref = 0 (README quirk), while the timestamps
         keep the real times. Team: the five catalogs.SURGERY_TASKS roles plus a second assistant (AY2) for colectomy,
-        hip fixation, knee arthroplasty and caesarean; employees drawn with replacement from the staff pools (the same
-        surgeon can appear in two roles).
+        hip fixation, knee arthroplasty and caesarean; each employee is drawn from the staff pool of the role among
+        those not yet on this team, so nobody fills two roles of one operation.
         Returns (incision time, OR movement end = suture + 20 min, i.e. after SORTIDAQ, surgery_ref).
         """
-        qcode, qdescr, spec = C.SURGERY[skey]  # spec is not used (ou_med_ref is always the OR unit CIR)
-        dur = {"appendectomy": 55, "cholecystectomy": 75, "hip_fixation": 85, "colectomy": 190, "tka": 105, "cesarean": 45}[skey]
-        dur = max(25, int(self.norm(dur, dur * 0.22)))  # minutes
+        qcode, qdescr = C.SURGERY[skey]  # local Q code and its description (surgery.ou_med_ref is always CIR)
+        nominal = SURGERY_MINUTES[skey]
+        dur = int(min(2 * nominal, max(25, self.norm(nominal, nominal * 0.22))))  # minutes
         t_start = t_in + M(20)
         t_end = t_start + M(dur)
         sref = self.uid("su", 30_000_000, 39_999_999)
@@ -588,9 +629,12 @@ class ClinicalMixin:
         if skey in ("colectomy", "hip_fixation", "tka", "cesarean"):
             roles.append(("AY2", "Ayudante 2"))
         pool = {"CI": "surgeon", "AY1": "surgeon", "AY2": "surgeon", "AN": "anest", "EC": "nurse", "TCDI": "tech"}  # task -> staff pool
+        team = []  # employees already on this operation, in role order (also guards against ids shared by two pools)
         for task, tdescr in roles:
+            emp = self.staff_id(pool[task], exclude=team)
+            team.append(emp)
             self.add("surgery_team", patient_ref=p.pid, episode_ref=ep, surgery_ref=sref, task_ref=task, task_descr=tdescr,
-                     employee=str(self.staff_id(pool[task])))
+                     employee=str(emp))
         # ENTRADAQ < SUTURA < SORTIDAQ (checked by validate.py)
         for lab, descr, ts in (("ENTRADAQ", "Entrada a quirófano", t_in), ("SUTURA", "Sutura", t_end),
                                ("SORTIDAQ", "Salida de quirófano", t_end + M(self.r.randint(8, 20)))):
@@ -598,16 +642,16 @@ class ClinicalMixin:
                      event_timestamp=ts, surgery_ref=sref)
         return t_start, t_end + M(20), sref
 
-    def pathology(self, p, ep, spec, t_surg, n_samples=1):
+    def pathology(self, p, ep, path, t_surg, n_samples=1):
         """Write one pathology case: pathology_sample rows and two pathology_diagnostic rows (L and M) per sample.
 
-        spec: not a specialty but the module's ``path`` tuple (location key for snomed_loc, location name,
-        morphology name). t_surg: case_date (incision or endoscopy time). n_samples: samples A, B... (always 1 from
-        the callers). Case number "Byy-nnnnnn" from the increasing self.case_counter. Each sample gets a location
-        (diag_type L) and a morphology (M) SNOMED code, as the context file describes, validated 2-9 days later
-        (08-17 h) by one pathologist.
+        path: the module's ``path`` tuple (location key for snomed_loc, location name, morphology name). t_surg:
+        case_date (incision or endoscopy time). n_samples: samples A, B... (always 1 from the callers). Case number
+        "Byy-nnnnnn" from the increasing self.case_counter. Each sample gets a location (diag_type L) and a
+        morphology (M) SNOMED code, as the context file describes, validated 2-9 days later (08-17 h) by one
+        pathologist.
         """
-        loc_name, morph_name = spec[1], spec[2]
+        loc_name, morph_name = path[1], path[2]
         self.case_counter += self.r.randint(1, 30)  # case numbers grow with gaps, in generation order
         case = "B%02d-%06d" % (t_surg.year % 100, self.case_counter)
         val = self.staff_id("path")
@@ -616,7 +660,7 @@ class ClinicalMixin:
             self.add("pathology_sample", patient_ref=p.pid, episode_ref=ep, case_ref=case, case_date=t_surg, sample_ref=sample,
                      sample_descr=loc_name.lower(), validated_by=val)
             dd = t_surg + D(self.r.randint(2, 9)) + H(self.r.randint(8, 17))  # diagnosis date (whole hours are added)
-            for typ, code, descr in (("L", str(self.snomed_loc(spec[0])), loc_name.lower()), ("M", str(self.snomed_morph(morph_name)), morph_name.lower())):
+            for typ, code, descr in (("L", str(self.snomed_loc(path[0])), loc_name.lower()), ("M", str(self.snomed_morph(morph_name)), morph_name.lower())):
                 self.add("pathology_diagnostic", patient_ref=p.pid, episode_ref=ep, case_ref=case, case_date=t_surg, sample_ref=sample,
                          diag_type=typ, diag_code=code, diag_date=dd, diag_descr=descr, validated_by=val)
 

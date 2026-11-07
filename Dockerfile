@@ -5,13 +5,15 @@
 # Only stage 3 ends up in the published image; stages 1 and 2 (their pip caches, CSV files, the full official Trino image, the
 # data/text audit files) are discarded after their outputs are copied. Every COPY names explicit paths, so nothing else of the
 # build context (for example .env or docs_seed/, which .dockerignore also excludes) can reach any stage.
-# Base images are referenced by tag (python:3.11-slim, trinodb/trino:483, python:3.11-slim-trixie, caddy:2), not by digest, and the
-# pip installs use version ranges, so two builds of the same commit can resolve different upstream versions.
+# Reproducibility: the Python packages shared by the generator, the tests and the cohort growth (requirements.txt) are pinned to
+# exact versions and installed in both Python stages, and the Jupyter-only packages are pinned or bounded to one major version.
+# The base images are still referenced by tag (python:3.11-slim, trinodb/trino:483, python:3.11-slim-trixie, caddy:2), not by
+# digest, so their OS packages (and Caddy's 2.x release) can differ between two builds of the same commit.
 
 # ---------------------------------------------------------------- 1. data generation (deterministic: seed 42)
 FROM python:3.11-slim AS gen
 WORKDIR /app
-# Generator dependencies (numpy, pandas, pyarrow, sqlglot; lower bounds only). Installed first so the layer is cached across code changes.
+# Generator dependencies (numpy, pandas, pyarrow, sqlglot; exact versions). Installed first so the layer is cached across code changes.
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 # The generator package, the real DataNex dictionaries it reads, the schema source of truth and the versioned clinical text.
@@ -42,10 +44,14 @@ COPY trino/etc /tmp/etc
 COPY trino/build-metastore.sh /tmp/build-metastore.sh
 # Strip CR characters so a Windows checkout with CRLF line endings still yields valid properties/JSON files and a runnable script.
 RUN find /tmp/etc -type f -exec sed -i 's/\r$//' {} + && sed -i 's/\r$//' /tmp/build-metastore.sh
-# Build a reduced Java runtime with jlink from the JDK shipped in the official image (its path, including the exact JDK version,
-# is hard-coded). Only the modules Trino and its Hive connector need are kept; debug attributes, man pages and headers are dropped.
-# jdk.incubator.vector matches --add-modules=jdk.incubator.vector in runtime/launch.py and trino/build-metastore.sh.
-RUN /usr/lib/jvm/jdk-25.0.3+9/bin/jlink --add-modules java.base,java.logging,java.management,java.naming,java.security.jgss,java.security.sasl,java.sql,java.xml,java.xml.crypto,java.instrument,java.net.http,java.prefs,java.compiler,java.rmi,java.scripting,java.transaction.xa,java.management.rmi,jdk.incubator.vector,jdk.unsupported,jdk.management,jdk.management.agent,jdk.zipfs,jdk.crypto.ec,jdk.net,jdk.naming.dns,jdk.security.auth,jdk.attach --strip-java-debug-attributes --no-man-pages --no-header-files --compress=zip-9 --output /opt/jre
+# Build a reduced Java runtime with jlink from the JDK shipped in the official image. The JDK is found through JAVA_HOME (set by
+# the official image) or, failing that, as the first /usr/lib/jvm/*/bin/jlink, so a Trino image with another JDK build still works;
+# the step fails with a message if there is none. Only the modules Trino and its Hive connector need are kept; debug attributes,
+# man pages and headers are dropped. jdk.incubator.vector matches --add-modules=jdk.incubator.vector in runtime/launch.py and
+# trino/build-metastore.sh.
+RUN for j in "${JAVA_HOME:-/nonexistent}/bin/jlink" /usr/lib/jvm/*/bin/jlink; do [ -x "$j" ] && break; done; \
+    [ -x "$j" ] || { echo "jlink not found (JAVA_HOME=${JAVA_HOME:-unset}, /usr/lib/jvm)" >&2; exit 1; }; \
+    echo "using $j"; "$j" --add-modules java.base,java.logging,java.management,java.naming,java.security.jgss,java.security.sasl,java.sql,java.xml,java.xml.crypto,java.instrument,java.net.http,java.prefs,java.compiler,java.rmi,java.scripting,java.transaction.xa,java.management.rmi,jdk.incubator.vector,jdk.unsupported,jdk.management,jdk.management.agent,jdk.zipfs,jdk.crypto.ec,jdk.net,jdk.naming.dns,jdk.security.auth,jdk.attach --strip-java-debug-attributes --no-man-pages --no-header-files --compress=zip-9 --output /opt/jre
 # Keep only Trino's core libraries, the Hive connector and the resource-group managers (the official image ships every connector,
 # about 2.4 GB); the CLI is an executable jar, copied for build-metastore.sh and for "docker exec" sessions at runtime.
 RUN mkdir -p /opt/trino/plugin && cp -r /usr/lib/trino/lib /opt/trino/lib && cp -r /usr/lib/trino/plugin/hive /opt/trino/plugin/hive && cp -r /usr/lib/trino/plugin/resource-group-managers /opt/trino/plugin/resource-group-managers && cp /usr/bin/trino /opt/trino-cli.jar
@@ -68,13 +74,19 @@ RUN bash /tmp/build-metastore.sh
 FROM python:3.11-slim-trixie
 # No pip cache in the image, no pip self-update check, unbuffered stdout so launch.py's log lines appear immediately.
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONUNBUFFERED=1
-# Runtime Python packages, installed independently of requirements.txt (ranges, resolved at build time):
-#   jupyterlab, trino[sqlalchemy], sqlalchemy, pandas, matplotlib, jupysql  for the optional JupyterLab (DEBUG=true);
-#   sqlglot, pyarrow (and pandas/numpy)  for the cohort growth (runtime/cohort.py, grow.py, predicates.py and datanex_fake).
+# Runtime Python packages:
+#   requirements.txt (numpy, pandas, pyarrow, sqlglot at the exact versions of stage 1 and of the CI tests)  for the cohort growth
+#     (runtime/cohort.py, grow.py, predicates.py and datanex_fake), so the patients added at runtime come from the same library
+#     versions as the base data, and a new sqlglot release cannot silently switch the growth off (cohort.py catches its errors);
+#   jupyterlab, trino[sqlalchemy], sqlalchemy, matplotlib, jupysql  for the optional JupyterLab (DEBUG=true): sqlalchemy and
+#     matplotlib pinned, the other three bounded to their current major version (no offline way to choose exact releases).
 # They are installed even when Jupyter stays off.
-RUN pip install "jupyterlab>=4.2,<5" "trino[sqlalchemy]>=0.330" "sqlalchemy>=2,<3" "pandas>=2.1" "matplotlib>=3.8" "jupysql>=0.10" "sqlglot>=25" "pyarrow>=14"
-# Hide JupyterLab's news/announcements prompt; any failure of this cosmetic step is ignored ("|| true").
-RUN jupyter labextension disable "@jupyterlab/apputils-extension:announcements" || true
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install -r /tmp/requirements.txt "jupyterlab>=4.2,<5" "trino[sqlalchemy]>=0.330,<0.400" "sqlalchemy==2.0.44" "matplotlib==3.10.7" "jupysql>=0.10,<0.12" \
+    && rm /tmp/requirements.txt
+# Hide JupyterLab's news/announcements prompt (JupyterLab 4.x plugin id; written to the sys-prefix page_config.json). A failure
+# fails the build, so a renamed plugin is noticed instead of the setting silently not applying.
+RUN jupyter labextension disable "@jupyterlab/apputils-extension:announcements"
 # Unprivileged user "app" (uid 65532, no login shell) that runs every process: launch.py, Caddy, Trino, the shim and Jupyter.
 # /home/app/work is Jupyter's root directory; the IPython startup directory receives jupyter/startup.py below.
 RUN useradd -m -u 65532 -s /usr/sbin/nologin app && mkdir -p /home/app/work /home/app/.ipython/profile_default/startup && chown -R 65532:65532 /home/app
