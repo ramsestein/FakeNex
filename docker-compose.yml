@@ -1,13 +1,24 @@
+# Local run only (docker compose up -d --build). Sliplane does not use this file: it builds the root Dockerfile directly.
+# One service = the whole image: Caddy on 8080 in front of Trino (8081), the SQL shim (8082) and, optionally, JupyterLab (8888).
 services:
   trino:
+    # Build the root Dockerfile with the repository as context (.dockerignore keeps .env, docs_seed, out*, tests... out of it).
     build: .
+    # Tag of the built image and fixed container name, used by README's "docker exec -it datanex-trino-lite ..." CLI example.
     image: datanex-trino-lite
     container_name: datanex-trino-lite
+    # Publish the container's public port (Caddy, default PORT 8080) as host port 8080 on the loopback interface only, so the
+    # service (and Jupyter, when enabled) is reachable from this machine but not from others on the network. To share it on the
+    # local network on purpose, write "8080:8080" instead.
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     # Compose reads these from the local .env (only these two reach the container, not the API keys).
     # DEBUG=true + a strong JUPYTER_PASSWORD (12+ chars) opens JupyterLab at http://localhost:8080/jupyter
+    # ${VAR:-default} is Compose interpolation from the shell environment or the .env next to this file; the .env file itself is
+    # not mounted. Other settings read by runtime/launch.py (PORT, FAKENEX_COMPLETE, TRINO_JAVA_OPTS) keep their image defaults.
     environment:
       DEBUG: ${DEBUG:-false}
       JUPYTER_PASSWORD: ${JUPYTER_PASSWORD:-}
+    # Memory cap for the container. The JVM alone may take about 1.5 GB (768 MB heap + 256 MB direct + 256 MB metaspace + code cache);
+    # README asks for at least 4 GB on the server when Jupyter is enabled, more than this limit.
     mem_limit: 3g

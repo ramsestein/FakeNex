@@ -129,8 +129,9 @@ class PlausibilityTests(unittest.TestCase):
     def test_age_filters_become_birth_date_bounds(self):
         preds, _, _ = extract(f"SELECT 1 FROM {D}.demographics p WHERE date_diff('year', p.birth_date, current_date) > 100")
         self.assertEqual([(p.column, p.op, p.value.year) for p in preds], [("birth_date", "le", NOW.year - 101)])
+        # a difference of calendar years: born from Jan 1 of NOW.year - 80 to Dec 31 of NOW.year - 65 (exact, not an age in years)
         preds, _, _ = extract(f"SELECT 1 FROM {D}.demographics p WHERE year(current_date) - year(p.birth_date) BETWEEN 65 AND 80")
-        self.assertEqual(sorted((p.op, p.value.year) for p in preds), [("gt", NOW.year - 81), ("le", NOW.year - 65)])
+        self.assertEqual(sorted((p.op, p.value) for p in preds), [("ge", dt.datetime(NOW.year - 80, 1, 1)), ("lt", dt.datetime(NOW.year - 64, 1, 1))])
 
     def test_absurd_values_are_rejected(self):
         for sql in (f"SELECT 1 FROM {D}.demographics p WHERE date_diff('year', p.birth_date, current_date) > 30000",
@@ -164,8 +165,9 @@ class PlausibilityTests(unittest.TestCase):
         preds, _, _ = extract(f"SELECT 1 FROM {dem} WHERE d.code LIKE 'G30%' AND date_diff('year', p.birth_date, d.diag_date) >= 90")
         b = next(p for p in preds if p.column == "birth_date")
         self.assertEqual((b.op, b.value.year), ("le", NOW.year - 90 - P.DATA_YEARS))
+        # born in NOW.year - 17 or later: the year difference is below 18 at every diagnosis up to today
         preds, _, _ = extract(f"SELECT 1 FROM {dem} WHERE year(d.diag_date) - year(p.birth_date) < 18")
-        self.assertEqual([(p.column, p.op, p.value.year) for p in preds], [("birth_date", "gt", NOW.year - 18)])
+        self.assertEqual([(p.column, p.op, p.value) for p in preds], [("birth_date", "ge", dt.datetime(NOW.year - 17, 1, 1))])
 
     def test_clinically_impossible_combinations_are_rejected(self):
         dem = f"{D}.diagnostics d JOIN {D}.demographics p ON p.patient_ref = d.patient_ref"
@@ -173,9 +175,9 @@ class PlausibilityTests(unittest.TestCase):
                     f"SELECT 1 FROM {dem} WHERE p.sex = 2 AND d.code LIKE 'C61%'",
                     f"SELECT 1 FROM {dem} WHERE date_diff('year', p.birth_date, current_date) < 5 AND d.code LIKE 'G30%'",
                     f"SELECT 1 FROM {dem} WHERE date_diff('year', p.birth_date, current_date) > 80 AND regexp_like(d.code, '^O8[0-4]')",
-                    f"SELECT 1 FROM {dem} WHERE date_diff('year', p.birth_date, current_date) > 40 AND d.code LIKE 'P07%'",
+                    f"SELECT 1 FROM {dem} WHERE date_diff('year', p.birth_date, current_date) > 40 AND d.code LIKE 'Z38%'",
                     f"SELECT 1 FROM {D}.labs WHERE lab_sap_ref = 'LAB2467' AND result_num < 0",
-                    f"SELECT 1 FROM {D}.labs WHERE lower(lab_descr) LIKE '%potasio%' AND result_num > 50",
+                    f"SELECT 1 FROM {D}.labs WHERE lab_descr = 'Potasio, sangre' AND result_num > 50",
                     f"SELECT 1 FROM {D}.labs WHERE result_num < -1",
                     f"SELECT 1 FROM {D}.care_levels c WHERE date_diff('day', c.start_date, c.end_date) < 0",
                     f"SELECT 1 FROM {dem} WHERE p.sex = 1 AND (regexp_like(d.code, '^O8') OR d.code LIKE 'C56%')"):
@@ -188,9 +190,11 @@ class PlausibilityTests(unittest.TestCase):
                     f"SELECT 1 FROM {dem} WHERE p.sex = 1 AND d.code LIKE 'C50%'",  # male breast cancer exists
                     f"SELECT 1 FROM {dem} WHERE date_diff('year', p.birth_date, current_date) > 85 AND d.code LIKE 'G30%'",
                     f"SELECT 1 FROM {dem} WHERE date_diff('year', p.birth_date, current_date) < 3 AND d.code LIKE 'P07%'",
+                    f"SELECT 1 FROM {dem} WHERE date_diff('year', p.birth_date, current_date) > 40 AND d.code LIKE 'P07%'",  # chapter P: for life
                     f"SELECT 1 FROM {D}.labs WHERE lab_sap_ref = 'LABRPAK' AND result_num > 9",
                     f"SELECT 1 FROM {D}.labs WHERE lower(lab_descr) LIKE '%sodio%' AND result_num < 110",
-                    f"SELECT 1 FROM {D}.labs WHERE lab_descr = 'Troponina I' AND result_num > 50000",  # unknown lab: only sign is checked
+                    f"SELECT 1 FROM {D}.labs WHERE lower(lab_descr) LIKE '%potasio%' AND result_num > 50",  # a pattern also matches urine potassium: no limits
+                    f"SELECT 1 FROM {D}.labs WHERE lab_descr = 'Troponina I' AND result_num > 50000",  # a parameter without limits: not checked
                     f"SELECT 1 FROM {D}.care_levels c WHERE date_diff('day', c.start_date, c.end_date) <= 0"):
             self.assertTrue(extract(sql)[0], sql)
         preds, _, alts = extract(f"SELECT 1 FROM {dem} WHERE p.sex = 1 AND (regexp_like(d.code, '^O8') OR d.code LIKE 'J18%')")
@@ -365,6 +369,20 @@ class AugmenterTests(unittest.TestCase):
             r = a.augment(sql)
             self.assertEqual((r.sql, r.generated), (sql, 0), sql)
             self.assertIn(why, r.note)
+
+    def test_negated_filters_that_never_reach_the_threshold_grow_once(self):
+        # C3: the canonical form of a query with negations is the same on every request, so the "already tried" memo matches and
+        # the same SQL does not add NEW_CASES patients again on every run
+        a = self.aug(probe=0)
+        seeds = []
+        orig = cohort.grow.grow
+        cohort.grow.grow = lambda *args, **kw: seeds.append(args[6]) or {"patients": 10, "rows": {}}
+        self.addCleanup(lambda: setattr(cohort.grow, "grow", orig))
+        sql = (f"SELECT count(*) FROM {D}.diagnostics d WHERE d.code LIKE 'J18%' AND NOT EXISTS (SELECT 1 FROM {D}.exitus x "
+               f"WHERE x.patient_ref = d.patient_ref) AND d.patient_ref NOT IN (SELECT patient_ref FROM {D}.labs WHERE lab_sap_ref = 'LAB2467')")
+        self.assertEqual(a.augment(sql).note, "generated")
+        self.assertIn("already tried", a.augment(sql).note)
+        self.assertEqual(len(seeds), 1)
 
     def test_internal_failure_never_breaks_the_query(self):
         a = self.aug(raises=RuntimeError("boom"))

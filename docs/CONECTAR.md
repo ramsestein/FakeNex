@@ -8,9 +8,9 @@ FakeNex expone un Trino con el mismo dialecto SQL que Athena. Se consulta por la
 | Puerto / protocolo | `443` / **https** |
 | Catálogo | `awsdatacatalog` |
 | Esquema | `datascope_gestor_prod` |
-| Usuario | cualquiera (por ejemplo `alumno`); **sin contraseña** |
+| Usuario | cualquiera, pero **propio** (por ejemplo `alumno-tunombre`); **sin contraseña**. Quien use el mismo nombre ve tus consultas y puede cancelarlas |
 | Permisos | solo lectura (`DROP`, `INSERT`, `CREATE`... dan «Access Denied») |
-| Límites | 384 MB por consulta, 10 min, 4 consultas a la vez |
+| Límites | 384 MB por consulta, 10 min, 4 consultas a la vez en total y 2 por usuario (más en cola); `SET SESSION` y las propiedades de sesión están bloqueadas |
 
 Usa siempre el prefijo `datascope_gestor_prod.` en las tablas y limita los resultados con `LIMIT`.
 
@@ -32,7 +32,7 @@ pip install "trino[sqlalchemy]" pandas "sqlalchemy>=2" jupysql
 import pandas as pd
 import trino
 
-conn = trino.dbapi.connect(host="fakenex.sliplane.app", port=443, http_scheme="https", user="alumno",
+conn = trino.dbapi.connect(host="fakenex.sliplane.app", port=443, http_scheme="https", user="alumno-tunombre",
                            catalog="awsdatacatalog", schema="datascope_gestor_prod")
 
 def q(sql):
@@ -50,7 +50,7 @@ q("SELECT episode_type_ref, count(*) AS n FROM datascope_gestor_prod.episodes GR
 ```python
 from sqlalchemy import create_engine, text
 
-engine = create_engine("trino://alumno@fakenex.sliplane.app:443/awsdatacatalog/datascope_gestor_prod",
+engine = create_engine("trino://alumno-tunombre@fakenex.sliplane.app:443/awsdatacatalog/datascope_gestor_prod",
                        connect_args={"http_scheme": "https"})
 with engine.connect() as c:
     df = pd.read_sql(text("SELECT count(*) AS n FROM datascope_gestor_prod.demographics"), c)
@@ -76,7 +76,7 @@ Sin librerías de Trino: se envía el SQL con `POST` y se siguen los `nextUri` h
 ```python
 import time, requests
 
-H = {"X-Trino-User": "alumno", "X-Trino-Catalog": "awsdatacatalog", "X-Trino-Schema": "datascope_gestor_prod"}
+H = {"X-Trino-User": "alumno-tunombre", "X-Trino-Catalog": "awsdatacatalog", "X-Trino-Schema": "datascope_gestor_prod"}
 r = requests.post("https://fakenex.sliplane.app/v1/statement", data="SELECT 1 AS uno", headers=H, timeout=60).json()
 rows = []
 while True:
@@ -123,7 +123,7 @@ python fakenex_query.py -f consulta.sql --format csv                    # desde 
 "SELECT 1" | python fakenex_query.py -                                  # desde stdin
 ```
 
-Variables opcionales: `FAKENEX_URL` (por defecto `https://fakenex.sliplane.app`) y `FAKENEX_USER` (por defecto `alumno`).
+Variables opcionales: `FAKENEX_URL` (por defecto `https://fakenex.sliplane.app`) y `FAKENEX_USER` (por defecto `alumno-` más 8 cifras hexadecimales al azar, distinto en cada ejecución; también `--user`).
 Por defecto imprime 50 filas y 120 caracteres por celda, para no llenar el contexto del agente; si trunca, lo avisa (añade `LIMIT` o agrega). Un error SQL sale por stderr con código 1. La solo lectura la impone el servidor, no el cliente.
 
 ### Notas
@@ -133,8 +133,9 @@ Por defecto imprime 50 filas y 120 caracteres por celda, para no llenar el conte
   defecto (el sandbox de Codex, p. ej.): en ese caso el agente debe **pedirte permiso** (permitir ese host, aprobar sus comandos `curl` y
   `python fakenex_query.py`, o ejecutar sin sandbox esa sesión), y no debe inventar resultados. Si no puedes dar acceso, ejecuta tú las consultas y pega la salida.
   El cliente `/tool` y `SKILL.md` ya incluyen esta regla.
-- **La base crece:** cuando un filtro lo cumplen menos de 5 pacientes, FakeNex añade 10 que lo cumplen (con `patient_ref ≥ 1000000000`) y se quedan hasta el
-  próximo despliegue. Los recuentos cambian con el uso; para ver solo la base original añade `AND patient_ref < 1000000000`.
+- **La base crece:** cuando un filtro lo cumplen menos de 10 pacientes, FakeNex añade hasta 10 que lo cumplen (con `patient_ref ≥ 1000000000`) y se quedan hasta el
+  próximo despliegue (como mucho 30 crecimientos por hora y 500 por despliegue; al superarlos la respuesta lleva la cabecera
+  `X-FakeNex-Notice` y el cliente muestra `NOTICE from FakeNex: ...`). Los recuentos cambian con el uso; para ver solo la base original añade `AND patient_ref < 1000000000`.
 - **Permisos:** muchos agentes piden confirmación para cada comando; puedes autorizar `python fakenex_query.py` para no repetirla.
 - **Sin descargar el cliente:** el agente puede usar los fragmentos de la Opción A (`pip install trino pandas`).
 - **MCP:** existen servidores MCP de Trino de la comunidad.
@@ -158,5 +159,5 @@ La contraseña por defecto es **pwd_fakenex_42**
 | `Access Denied` al crear, borrar o insertar | Es solo lectura, a propósito. |
 | `Query exceeded per-node memory limit of 384MB` | Consulta demasiado grande (por ejemplo un `CROSS JOIN`): filtra antes y usa `LIMIT`. |
 | `Column alias list has N entries but 'u' has 3 columns` | Los patrones del documento (`AS u(sec)` y `WITH ORDINALITY AS u(sec, section_pos)`) los adapta el servidor. Con otra lista de alias, nombra los tres campos: `AS u(section_id, section_index, section_text)`. |
-| Aparecen pacientes con `patient_ref` ≥ 1000000000 | Son pacientes que FakeNex añadió a la base porque un filtro lo cumplían menos de 5 (la base crece con el uso y se reinicia al redesplegar). Añade `AND patient_ref < 1000000000` para ver solo la base original. |
+| Aparecen pacientes con `patient_ref` ≥ 1000000000 | Son pacientes que FakeNex añadió a la base porque un filtro lo cumplían menos de 10 (la base crece con el uso y se reinicia al redesplegar). Añade `AND patient_ref < 1000000000` para ver solo la base original. |
 | `/jupyter` devuelve 404 | Jupyter está desactivado (`DEBUG` distinto de `true` o contraseña inválida). |

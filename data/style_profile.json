@@ -1,0 +1,21 @@
+{
+  "n_docs": 15,
+  "k_threshold": 5,
+  "seed_set_id": "c775820e6152ebe2",
+  "words": {
+    "p10": 170,
+    "p50": 260
+  },
+  "avg_sentence_words": 11.4,
+  "abbreviations": [
+    "AAS",
+    "CLÍNIC",
+    "ECG",
+    "NIHSS",
+    "NRL",
+    "PAD",
+    "PAS",
+    "TC"
+  ],
+  "note": "aggregate statistics and allowlisted abbreviations only, loaded from a precomputed profile; no seed text is included"
+}

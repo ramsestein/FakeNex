@@ -37,6 +37,38 @@ class LaunchTests(unittest.TestCase):
             self.assertEqual(v["DEBUG"], "true")
             self.assertEqual(v["JUPYTER_PASSWORD"], "abc def")
 
+    def test_read_dotenv_understands_export_and_inline_comments(self):
+        # the same syntax docker compose accepts in the .env next to docker-compose.yml
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / ".env"
+            p.write_text("export DEBUG=true\nexport\tFAKENEX_COMPLETE=false  # off for a test\nJUPYTER_PASSWORD=Abcdefgh9876 # note\n"
+                         "A=\"x # not a comment\" # comment\nB='y'  # c\nC=p#q\nD=  \nE=\"unterminated\n", encoding="utf-8")
+            v = launch.read_dotenv([p])
+            self.assertEqual(v["DEBUG"], "true")
+            self.assertEqual(v["FAKENEX_COMPLETE"], "false")
+            self.assertEqual(v["JUPYTER_PASSWORD"], "Abcdefgh9876")
+            self.assertEqual(v["A"], "x # not a comment")
+            self.assertEqual(v["B"], "y")
+            self.assertEqual(v["C"], "p#q")  # "#" starts a comment only after whitespace
+            self.assertEqual(v["D"], "")
+            self.assertEqual(v["E"], "unterminated")
+            self.assertNotIn("export DEBUG", v)
+
+    def test_jupyter_kernels_get_a_private_user_name(self):
+        env = {"PATH": "/bin", "JUPYTER_PASSWORD": "secret-value-123"}
+        a, b = launch.jupyter_env("8080", env, {}), launch.jupyter_env("8080", env, {})
+        self.assertNotIn("JUPYTER_PASSWORD", a)
+        self.assertEqual((a["TRINO_HOST"], a["TRINO_PORT"], a["TRINO_SCHEME"]), ("127.0.0.1", "8080", "http"))
+        self.assertRegex(a["FAKENEX_USER"], r"^alumno-[0-9a-f]{8}$")
+        self.assertNotEqual(a["FAKENEX_USER"], b["FAKENEX_USER"])  # one name per container start, never the shared "alumno"
+        self.assertEqual(launch.jupyter_env("8080", dict(env, FAKENEX_USER="ana"), {})["FAKENEX_USER"], "ana")
+        self.assertEqual(launch.jupyter_env("8080", env, {"FAKENEX_USER": "eva"})["FAKENEX_USER"], "eva")
+
+    def test_statement_with_trailing_slash_also_goes_through_the_shim(self):
+        # Trino serves POST /v1/statement/ too; without this route it reached Trino directly (no UNNEST rewrite, no growth)
+        for jupyter in (True, False):
+            self.assertIn("path /v1/statement /v1/statement/\n", launch.caddyfile("8080", jupyter))
+
     def test_caddyfile_routes_jupyter_only_when_enabled(self):
         on, off = launch.caddyfile("8080", True), launch.caddyfile("8080", False)
         self.assertIn("handle /jupyter*", on)

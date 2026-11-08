@@ -1,102 +1,73 @@
 {
-  "run_utc": "2026-10-20T06:59:19+00:00",
+  "run_utc": "2026-11-05T11:01:18+00:00",
   "backend": "deepseek",
   "model": "deepseek-flash",
-  "prompt_version": "2026-10-v3",
-  "template_hash": "45e280d52236027e",
-  "data_dir": "out",
+  "prompt_version": "2026-11-v4",
+  "template_hash": "8e89626eabca4134",
+  "data_dir": "out_2026_11",
   "params": {
+    "types": [
+      "IA_ALTA",
+      "IQ",
+      "IR_IMAGE",
+      "IA_VAL_INI",
+      "NOTA_CLIN",
+      "IA_INTR"
+    ],
     "per_patient": 5,
     "patients": 5000,
     "max_course": 1,
     "allow_short": false,
     "limit": 5,
-    "seed": 1
+    "seed": 1,
+    "resume": true,
+    "passes": 3
   },
   "seed_docs": {
-    "n": 15,
-    "ids": [
-      "4fbb0d8caee58d64",
-      "93b259cca4d97d75",
-      "c5ee2dd4c120f179",
-      "0809077cd20d8ccf",
-      "2429d04defe5de67",
-      "2c478fcfc0b4d61e",
-      "938a9537afd87431",
-      "3ba78d4fcbf7cdc1",
-      "c502698a93a7205d",
-      "d192b765e675a239",
-      "57a21469bbfb1e17",
-      "9d0d67f3dcfa1967",
-      "606ab94b5ffdd918",
-      "522cc5bffb1223b6",
-      "0d81dac179e7fa2c"
-    ],
+    "n": 0,
+    "set_id": "c775820e6152ebe2",
     "k_threshold": 5,
-    "usage": "style statistics (k-thresholded) sent to LLM; text itself used only locally for leak audit; never transmitted"
+    "synthetic": false,
+    "usage": "precomputed k-document style aggregates (style_profile_source) and allowlisted abbreviations sent to LLM; no seed documents were read in this run, so no seed-based leak audit"
   },
-  "style_profile_hash": "f544a06af0df51a6",
+  "style_profile_source": "data/style_profile.json",
+  "style_profile_hash": "483cff0e08b64b93",
   "style_profile": {
     "n_docs": 15,
     "k_threshold": 5,
-    "doc_ids": [
-      "4fbb0d8caee58d64",
-      "93b259cca4d97d75",
-      "c5ee2dd4c120f179",
-      "0809077cd20d8ccf",
-      "2429d04defe5de67",
-      "2c478fcfc0b4d61e",
-      "938a9537afd87431",
-      "3ba78d4fcbf7cdc1",
-      "c502698a93a7205d",
-      "d192b765e675a239",
-      "57a21469bbfb1e17",
-      "9d0d67f3dcfa1967",
-      "606ab94b5ffdd918",
-      "522cc5bffb1223b6",
-      "0d81dac179e7fa2c"
-    ],
+    "seed_set_id": "c775820e6152ebe2",
     "words": {
-      "p10": 168,
-      "p50": 260,
-      "p90": 687
+      "p10": 170,
+      "p50": 260
     },
     "avg_sentence_words": 11.4,
-    "headings": [
-      "CURSO CLÍNICO"
-    ],
     "abbreviations": [
       "AAS",
-      "ALTA",
-      "BREAK",
       "CLÍNIC",
-      "CURSO",
-      "DE",
       "ECG",
       "NIHSS",
       "NRL",
       "PAD",
-      "PAGE",
       "PAS",
       "TC"
     ],
-    "note": "aggregate statistics only; no seed text is included"
+    "note": "aggregate statistics and allowlisted abbreviations only, loaded from a precomputed profile; no seed text is included"
   },
   "status_counts": {
-    "accepted": 7910
+    "accepted": 7830
   },
   "coverage": {
-    "patients_with_reports": 1582,
+    "patients_with_reports": 1566,
     "docs_per_patient": {
-      "5": 1582
+      "5": 1566
     },
     "docs_by_type": {
-      "IA_ALTA": 1170,
-      "IR_IMAGE": 1362,
-      "IA_VAL_INI": 1186,
-      "NOTA_CLIN": 1036,
-      "IA_INTR": 2725,
-      "IQ": 431
+      "IA_INTR": 2532,
+      "NOTA_CLIN": 1100,
+      "IA_VAL_INI": 1224,
+      "IA_ALTA": 1215,
+      "IR_IMAGE": 1348,
+      "IQ": 411
     },
     "max_NOTA_CLIN_per_patient": 1
   },
@@ -114,5 +85,10 @@
     ],
     "seed_ngram_size": 6,
     "seed_overlap_fail_at": 3
+  },
+  "resume": {
+    "kept": 7821,
+    "kept_outside_plan": 0,
+    "unreadable_lines": 0
   }
 }
