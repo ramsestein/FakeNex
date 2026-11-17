@@ -166,21 +166,37 @@ patient_ref,episode_ref,extrac_date,res_date,ou_med_ref,mue_ref,mue_descr,method
 1597733,2220368,2023-06-05 18:22:18,2023-06-06 01:03:52,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR virus respiratoris,MICNFLUA,DetecciÃ³ virus Influenza A/B,Indetectable
 7515990,6173143,2021-01-22 16:03:37,2021-01-23 05:04:02,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR virus respiratoris,MICNFLUA,DetecciÃ³ virus Influenza A/B,Indetectable
 7515990,4394173,2025-01-29 10:01:31,2025-01-30 13:05:45,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR virus respiratoris,MICNFLUA,DetecciÃ³ virus Influenza A/B,Indetectable
-8335599,7771689,2026-11-16 03:39:35,2026-11-17 02:19:40,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR Covid-19,MICNCOVA,"DetecciÃ³ virus Covid-19, mostra genÃ¨rica",Indetectable
-8335599,7771689,2026-11-16 03:40:35,2026-11-17 09:21:33,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR virus respiratoris,MICNFLUA,DetecciÃ³ virus Influenza A/B,Indetectable
-5554726,6728558,2026-11-14 13:10:29,2026-11-15 18:39:06,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR virus respiratoris,MICNFLUA,DetecciÃ³ virus Influenza A/B,No detectat
-4686439,8067605,2026-11-15 01:03:31,2026-11-16 06:16:20,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR Covid-19,MICNCOVA,"DetecciÃ³ virus Covid-19, mostra genÃ¨rica",Indetectable
-8080678,2874301,2026-11-16 21:48:22,2026-11-17 06:58:45,URG,MICMORI,Orina,Orina de micciÃ³ espontÃ nia,MICLEUO,LeucÃ²cits orina,200 cel/Âµl
-1921743,5223232,2026-11-12 03:29:24,2026-11-13 06:03:44,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR Covid-19,MICNCOVA,"DetecciÃ³ virus Covid-19, mostra genÃ¨rica",No detectat
-7408863,6692356,2026-11-13 11:39:57,2026-11-14 14:10:21,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR Covid-19,MICNCOVA,"DetecciÃ³ virus Covid-19, mostra genÃ¨rica",No detectat
-8336600,1038173,2026-11-16 14:40:31,2026-11-17 09:41:59,URG,MICMORI,Orina,Orina de micciÃ³ espontÃ nia,MICERIO,EritrÃ²cits orina,25 eri/ÂµL
-8336600,1038173,2026-11-16 15:18:31,2026-11-17 06:26:37,URG,MICMORI,Orina,Orina de micciÃ³ espontÃ nia,MICLEUO,LeucÃ²cits orina,50 cel/Âµl
-6376073,1825917,2026-11-13 14:00:20,2026-11-14 11:51:26,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR virus respiratoris,MICNFLUA,DetecciÃ³ virus Influenza A/B,Indetectable
-5282357,4111230,2026-11-15 20:12:10,2026-11-16 13:08:34,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR Covid-19,MICNCOVA,"DetecciÃ³ virus Covid-19, mostra genÃ¨rica",Indetectable
-6511891,2409128,2026-11-15 08:20:46,2026-11-15 22:15:20,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR virus respiratoris,MICNFLUA,DetecciÃ³ virus Influenza A/B,Indetectable
-6511891,2409128,2026-11-15 08:25:46,2026-11-15 12:12:13,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR Covid-19,MICNCOVA,"DetecciÃ³ virus Covid-19, mostra genÃ¨rica",Indetectable
-3111566,2805576,2026-11-15 21:47:34,2026-11-16 09:05:30,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR virus respiratoris,MICNFLUA,DetecciÃ³ virus Influenza A/B,Prova no realitzada
-3111566,2805576,2026-11-15 21:08:34,2026-11-16 22:25:01,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR Covid-19,MICNCOVA,"DetecciÃ³ virus Covid-19, mostra genÃ¨rica",No detectat
-6295459,4149194,2026-11-16 09:57:25,2026-11-16 20:52:41,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR virus respiratoris,MICNFLUA,DetecciÃ³ virus Influenza A/B,Indetectable
-5974798,4158513,2026-11-14 00:24:15,2026-11-14 04:52:23,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR virus respiratoris,MICNFLUA,DetecciÃ³ virus Influenza A/B,Indetectable
-5974798,4158513,2026-11-14 00:46:15,2026-11-14 11:56:28,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR Covid-19,MICNCOVA,"DetecciÃ³ virus Covid-19, mostra genÃ¨rica",Indetectable
+8335599,6439772,2019-09-30 08:32:00,2019-10-04 08:32:00,REU,MICSANG,Sang,Alliberament d'interferÃ³ gamma (IGRA),MICQFT,QuantiFERON-TB Gold Plus,Negatiu
+1338142,1418654,2019-03-07 08:42:00,2019-03-12 08:42:00,REU,MICSANG,Sang,Alliberament d'interferÃ³ gamma (IGRA),MICQFT,QuantiFERON-TB Gold Plus,Negatiu
+1942583,1860899,2019-01-11 08:34:00,2019-01-14 08:34:00,REU,MICSANG,Sang,Alliberament d'interferÃ³ gamma (IGRA),MICQFT,QuantiFERON-TB Gold Plus,Negatiu
+2149211,3152851,2019-01-28 08:09:00,2019-01-30 08:09:00,REU,MICSANG,Sang,Alliberament d'interferÃ³ gamma (IGRA),MICQFT,QuantiFERON-TB Gold Plus,Negatiu
+1642703,3872365,2019-01-07 08:10:00,2019-01-10 08:10:00,REU,MICSANG,Sang,Alliberament d'interferÃ³ gamma (IGRA),MICQFT,QuantiFERON-TB Gold Plus,Negatiu
+1005645,6953061,2023-02-07 08:35:00,2023-02-12 08:35:00,REU,MICSANG,Sang,Alliberament d'interferÃ³ gamma (IGRA),MICQFT,QuantiFERON-TB Gold Plus,Negatiu
+5866770,3243346,2019-01-16 08:20:00,2019-01-21 08:20:00,REU,MICSANG,Sang,Alliberament d'interferÃ³ gamma (IGRA),MICQFT,QuantiFERON-TB Gold Plus,Negatiu
+4698174,7847944,2019-02-13 08:10:00,2019-02-16 08:10:00,REU,MICSANG,Sang,Alliberament d'interferÃ³ gamma (IGRA),MICQFT,QuantiFERON-TB Gold Plus,Negatiu
+7988481,8076420,2019-02-21 08:44:00,2019-02-24 08:44:00,REU,MICSANG,Sang,Alliberament d'interferÃ³ gamma (IGRA),MICQFT,QuantiFERON-TB Gold Plus,Negatiu
+1280548,1408112,2021-06-19 08:13:00,2021-06-21 08:13:00,REU,MICSANG,Sang,Alliberament d'interferÃ³ gamma (IGRA),MICQFT,QuantiFERON-TB Gold Plus,Negatiu
+6093497,3527976,2019-01-08 08:45:00,2019-01-11 08:45:00,REU,MICSANG,Sang,Alliberament d'interferÃ³ gamma (IGRA),MICQFT,QuantiFERON-TB Gold Plus,Negatiu
+6046699,3651127,2019-03-12 08:17:00,2019-03-16 08:17:00,REU,MICSANG,Sang,Alliberament d'interferÃ³ gamma (IGRA),MICQFT,QuantiFERON-TB Gold Plus,Negatiu
+4237454,1951609,2022-11-17 08:49:00,2022-11-22 08:49:00,REU,MICSANG,Sang,Alliberament d'interferÃ³ gamma (IGRA),MICQFT,QuantiFERON-TB Gold Plus,Indeterminat
+6496057,4896054,2019-01-29 08:38:00,2019-02-02 08:38:00,REU,MICSANG,Sang,Alliberament d'interferÃ³ gamma (IGRA),MICQFT,QuantiFERON-TB Gold Plus,Negatiu
+4356604,7486656,2019-03-04 08:35:00,2019-03-08 08:35:00,REU,MICSANG,Sang,Alliberament d'interferÃ³ gamma (IGRA),MICQFT,QuantiFERON-TB Gold Plus,Negatiu
+8023334,5852985,2022-06-16 08:02:00,2022-06-21 08:02:00,REU,MICSANG,Sang,Alliberament d'interferÃ³ gamma (IGRA),MICQFT,QuantiFERON-TB Gold Plus,Negatiu
+5243758,6954767,2019-04-23 08:11:00,2019-04-28 08:11:00,REU,MICSANG,Sang,Alliberament d'interferÃ³ gamma (IGRA),MICQFT,QuantiFERON-TB Gold Plus,Negatiu
+7446911,6252948,2024-07-10 08:48:00,2024-07-13 08:48:00,REU,MICSANG,Sang,Alliberament d'interferÃ³ gamma (IGRA),MICQFT,QuantiFERON-TB Gold Plus,Negatiu
+8335599,7420705,2026-11-12 19:03:29,2026-11-13 11:10:11,URG,MICMORI,Orina,Orina de micciÃ³ espontÃ nia,MICERIO,EritrÃ²cits orina,25 eri/ÂµL
+8335599,7420705,2026-11-12 19:08:29,2026-11-13 09:04:43,URG,MICMORI,Orina,Orina de micciÃ³ espontÃ nia,MICNITO,Nitrits orina,Negatiu
+8335599,7420705,2026-11-12 19:52:29,2026-11-13 08:04:33,URG,MICMORI,Orina,Orina de micciÃ³ espontÃ nia,MICLEUO,LeucÃ²cits orina,250 cel/Âµl
+4686439,7035448,2026-11-11 22:36:21,2026-11-12 14:46:08,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR Covid-19,MICNCOVA,"DetecciÃ³ virus Covid-19, mostra genÃ¨rica",Indetectable
+8080678,8390300,2026-11-15 06:08:37,2026-11-16 02:14:55,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR Covid-19,MICNCOVA,"DetecciÃ³ virus Covid-19, mostra genÃ¨rica",Indetectable
+1755275,7233033,2026-11-15 09:17:04,2026-11-15 21:07:05,URG,MICMORI,Orina,Ori. miccio espontania,MICERIO,EritrÃ²cits orina,25 eri/ÂµL
+1755275,7233033,2026-11-15 09:01:04,2026-11-15 22:00:27,URG,MICMORI,Orina,Orina de micciÃ³ espontÃ nia,MICNITO,Nitrits orina,POSITIVO
+1755275,7233033,2026-11-15 08:41:04,2026-11-15 12:28:06,URG,MICMORI,Orina,Orina de micciÃ³ espontÃ nia,MICLEUO,LeucÃ²cits orina,10 cel/Âµl
+1597733,1301112,2026-11-16 09:00:28,2026-11-17 00:20:18,URG,MICMORI,Orina,Orina de micciÃ³ espontÃ nia,MICERIO,EritrÃ²cits orina,150 eri/ÂµL
+8336600,6021858,2026-11-15 19:10:56,2026-11-15 22:24:31,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR virus respiratoris,MICNFLUA,DetecciÃ³ virus Influenza A/B,No detectat
+6948303,6353744,2026-11-15 06:04:36,2026-11-15 23:50:46,URG,MICMORI,Orina,Orina de micciÃ³ espontÃ nia,MICERIO,EritrÃ²cits orina,10 eri/ÂµL
+6948303,6353744,2026-11-15 05:51:36,2026-11-16 06:59:20,URG,MICMORI,Orina,Ori. miccio espontania,MICNITO,Nitrits orina,POSITIVO
+6948303,6353744,2026-11-15 05:24:36,2026-11-15 10:17:00,URG,MICMORI,Orina,Orina de micciÃ³ espontÃ nia,MICLEUO,LeucÃ²cits orina,200 cel/Âµl
+7940445,3461602,2026-11-10 17:59:38,2026-11-11 03:47:52,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR Covid-19,MICNCOVA,"DetecciÃ³ virus Covid-19, mostra genÃ¨rica",Indetectable
+1312022,3315546,2026-11-13 09:12:48,2026-11-13 19:08:40,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR virus respiratoris,MICNFLUA,DetecciÃ³ virus Influenza A/B,
+5974798,5241024,2026-11-13 08:26:50,2026-11-14 06:01:05,URG,MICMMRE,Mostra respiratòria,DetecciÃ³ PCR virus respiratoris,MICNFLUA,DetecciÃ³ virus Influenza A/B,Indetectable

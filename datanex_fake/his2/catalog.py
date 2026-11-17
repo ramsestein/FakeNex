@@ -52,8 +52,18 @@ DRUGS = {
     "prednisona": ("MED200601", "PREDNISONA 5 MG COMP", "H02AB07", "Prednisona", "ORAL", "COMP", "MG", 5, "DE-0-0", False),
     "nintedanib": ("MED200701", "NINTEDANIB 150 MG CAPS", "L01EX09", "Nintedanib", "ORAL", "CAPS", "MG", 150, "C/12H", False),
     "pirfenidona": ("MED200801", "PIRFENIDONA 801 MG COMP", "L04AX05", "Pirfenidona", "ORAL", "COMP", "MG", 801, "C/8H", False),
+    "cyc": ("MED200901", "CICLOFOSFAMIDA 1 G VIAL", "L01AA01", "Ciclofosfamida", "IV", "INY", "MG", 500, "MENSUAL", False),
+    "rituximab": ("MED201001", "RITUXIMAB 500 MG VIAL", "L01FA01", "Rituximab", "IV", "INY", "MG", 1000, "C/6 MESOS", False),
 }
-IMMUNOSUPPRESSANTS = ("mmf", "aza", "mtx", "belimumab")
+IMMUNOSUPPRESSANTS = ("mmf", "aza", "mtx", "belimumab", "cyc", "rituximab")
+
+# Serologies (F2 §2.1).  Syphilis with real dictionary codes (text results in labs.result_txt); the IGRA test
+# (QuantiFERON) goes to lab_microbiologia, as interferon-gamma release assays are reported by microbiology.
+SEROLOGY_LABS = {"vdrl": ("LAB3348", "N.D.", "G_SERO"), "fta": ("LAB3298", "N.D.", "G_SERO")}
+IGRA = ("MICSANG", "Sang", "Alliberament d'interferó gamma (IGRA)", "MICQFT", "QuantiFERON-TB Gold Plus")
+
+# Adverse drug reactions recorded by the team (dynamic_forms)
+FORM_RAM = ("SEG", "Seguiment", "RAM", "Reaccions adverses a medicaments", "RAM", "Reaccions adverses")
 
 # Extra provisions, appended to catalogs.PROVISIONS at build time (after the base simulation has run, so the default
 # generation is untouched).  Same 10-field shape: ref, descr, l1, l1d, l2, l2d, l3, l3d, category, exec unit.
@@ -87,8 +97,8 @@ CENSUS_UNITS = {
 
 # Cohort composition (his2 manifest).  Each entry is a scenario label; build.py implements every label.
 LES_SCENARIOS = (["R-LES-01-taronja", "R-LES-01-groc", "R-LES-02", "R-LES-03", "R-LES-04", "R-LES-05", "R-LES-06",
-                  "R-LES-07", "R-LES-08", "R-LES-09", "R-DAT-01", "ingressat", "ingressat"]
-                 + ["estable"] * 7)
+                  "R-LES-07", "R-LES-08", "R-LES-09", "R-DAT-01", "ingressat", "ingressat", "estable-cyc", "estable-rtx"]
+                 + ["estable"] * 5)
 EPID_SCENARIOS = {
     "NMOINT": ["R-EPID-01", "R-EPID-08", "ingressat", "estable", "estable", "estable", "estable", "estable"],
     "NMOCE": ["R-EPID-07", "R-EPID-04", "ingressat", "estable", "estable", "estable"],

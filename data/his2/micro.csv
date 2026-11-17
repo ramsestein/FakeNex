@@ -113,13 +113,11 @@ patient_ref,episode_ref,extrac_date,res_date,ou_med_ref,mue_ref,mue_descr,method
 7515990,1074972,2021-01-23 00:12:22,2021-01-24 01:17:45,ANE,MICMMRE,Mostra respiratòria,Esput,,,,,, Negatiu,2021-01-24 11:23:55,39094
 7515990,4394173,2025-01-29 10:25:31,2025-01-31 08:53:19,URG,MICMHEM,Hemocultiu,Hemocultiu aerobi/anaerobi,,,,,, No es detecta creixement,2025-01-31 10:06:20,39101
 7515990,4394173,2025-01-29 10:08:31,2025-01-31 22:44:01,URG,MICMMRE,Mostra respiratòria,Esput,,,,,, Sense creixement,2025-02-01 11:31:44,39101
-5554726,6728558,2026-11-14 13:24:29,2026-11-17 08:50:23,URG,MICMHEM,Hemocultiu,Hemocultiu aerobi/anaerobi,,,,,, No es detecta creixement,2026-11-17 10:30:00,39144
-4775235,3851825,2026-11-14 21:57:38,2026-11-17 09:19:00,URG,MICMHEM,Hemocultiu,Hemocultiu aerobi/anaerobi,,,,,, No es detecta creixement,2026-11-17 10:30:00,39155
-4775235,3851825,2026-11-14 21:30:38,2026-11-17 07:34:35,URG,MICMMRE,Mostra respiratòria,Esput,,,,,, Sense creixement,2026-11-17 07:55:44,39155
-4686439,8067605,2026-11-15 01:31:31,2026-11-17 04:25:10,URG,MICMMRE,Mostra respiratòria,Esput,,,,,, No es detecta creixement,2026-11-17 10:30:00,39161
-1921743,5223232,2026-11-12 03:13:24,2026-11-16 05:19:11,URG,MICMHEM,Hemocultiu,Hemocultiu aerobi/anaerobi,,,,,, No es detecta creixement,2026-11-16 12:02:15,39175
-1792530,4029345,2026-11-12 03:01:29,2026-11-14 07:25:01,URG,MICMHEM,Hemocultiu,Hemocultiu aerobi/anaerobi,,,,,, Negatiu,2026-11-14 17:17:44,39202
-1792530,4029345,2026-11-12 03:22:29,2026-11-14 18:19:05,URG,MICMMRE,Mostra respiratòria,Esput,,,,,, Sense creixement,2026-11-15 05:57:30,39202
-4870617,2975139,2026-11-12 02:13:08,2026-11-14 08:08:48,URG,MICMMRE,Mostra respiratòria,Esput,,,,,, Negatiu,2026-11-14 12:53:59,39274
-6511891,2409128,2026-11-15 07:27:46,2026-11-17 05:43:21,URG,MICMMRE,Mostra respiratòria,Esput,,,,,, No es detecta creixement,2026-11-17 10:30:00,39303
-1312022,7635741,2026-11-12 07:03:13,2026-11-13 14:08:23,URG,MICMMRE,Mostra respiratòria,Esput,,,,,, Negatiu,2026-11-14 00:40:39,39335
+8335599,7420705,2026-11-12 19:12:29,2026-11-14 19:01:46,URG,MICMHEM,Hemocultiu,Hemocultiu aerobi/anaerobi,X,54348467,MICPMIR,Proteus mirabilis,1, Creixement de: Proteus mirabilis,2026-11-15 08:24:42,39138
+8335599,7420705,2026-11-12 19:53:29,2026-11-14 22:56:53,URG,MICMORI,Orina,Orina de micciÃ³ espontÃ nia,X,61461854,MICKPNE,Klebsiella pneumoniae,1, Surten abundants colÃ²nies de: Klebsiella pneumoniae,2026-11-15 07:14:37,39138
+8335599,4782788,2026-11-15 07:08:33,2026-11-17 07:56:00,MIN,MICMHEM,Hemocultiu,Hemocultiu aerobi/anaerobi,,,,,, No es detecta creixement,2026-11-17 10:30:00,39140
+4686439,7035448,2026-11-11 22:27:21,2026-11-14 12:56:00,URG,MICMMRE,Mostra respiratòria,Esput,,,,,, No es detecta creixement,2026-11-14 20:21:09,39160
+3167674,7366554,2026-11-11 21:52:28,2026-11-13 18:51:20,URG,MICMHEM,Hemocultiu,Hemocultiu aerobi/anaerobi,,,,,, Sense creixement,2026-11-14 05:02:40,39162
+3167674,7366554,2026-11-11 20:54:40,2026-11-13 05:49:56,URG,MICMMRE,Mostra respiratòria,Esput,,,,,, No es detecta creixement,2026-11-13 08:53:26,39162
+6376073,6199604,2026-11-12 08:23:38,2026-11-14 10:47:51,URG,MICMMRE,Mostra respiratòria,Esput,,,,,, Sense creixement,2026-11-14 19:43:54,39306
+1312022,3315546,2026-11-13 09:17:48,2026-11-14 23:17:59,URG,MICMMRE,Mostra respiratòria,Esput,X,74500291,MICSAUR,Staphylococcus aureus,1, Surten abundants colÃ²nies de: Staphylococcus aureus,2026-11-15 09:06:13,39365

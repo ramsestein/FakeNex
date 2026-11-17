@@ -264,7 +264,8 @@ class His2Sim(Sim):
                 self._rx(p, e["episode_ref"], "hcq", e["start_date"], None, "MIN", "MINCE")
             return
         until = now - D(12) if scen == "ingressat" else now
-        immuno = {"R-LES-01-taronja": "mmf", "R-LES-04": "aza", "R-LES-01-groc": None}.get(
+        immuno = {"R-LES-01-taronja": "mmf", "R-LES-04": "aza", "R-LES-01-groc": None, "estable-cyc": "mmf",
+                  "estable-rtx": "rituximab"}.get(
             scen, r.choice([None, None, "mmf", "mmf", "aza", "mtx", "belimumab"]))
         hcq = scen == "R-LES-09" or r.random() < 0.92
         pred = scen != "R-LES-01-groc" and r.random() < 0.4
@@ -276,8 +277,9 @@ class His2Sim(Sim):
         elif scen == "R-LES-01-groc":
             last = now - D(7 * 26 + r.randint(0, 5))
         times = self._schedule(p.pid, first, last, weeks)
-        if scen in ("R-LES-02", "R-LES-03", "R-LES-05", "R-LES-06", "R-LES-07", "R-LES-08", "R-LES-09", "estable"):
-            times = self._recent_visit(p.pid, times, 7, 40 if scen == "estable" else 20)
+        if scen in ("R-LES-02", "R-LES-03", "R-LES-05", "R-LES-06", "R-LES-07", "R-LES-08", "R-LES-09", "estable",
+                    "estable-cyc", "estable-rtx"):
+            times = self._recent_visit(p.pid, times, 7, 40 if scen.startswith("estable") else 20)
         if scen == "R-LES-04":
             # AZA started 6 weeks ago; control labs 5 days ago show ALT > ULN
             times = [t for t in times if t < now - D(70)]
@@ -344,6 +346,11 @@ class His2Sim(Sim):
             else:
                 k = min(len(times) - 1, r.randint(0, max(0, len(times) // 2)))
             self._rx(p, eps[k], immuno, times[k], None, med, loc)
+        if scen == "estable-cyc" and len(times) > 4:
+            # lupus nephritis induced with 6 monthly cyclophosphamide pulses at the start of follow-up, then MMF
+            self._rx(p, eps[0], "cyc", times[0], times[0] + D(170), med, loc)
+        self._serologies(p, eps, times, med, scen)
+        self._adverse(p, eps, times, scen, immuno, med, loc)
         # screenings: ophthalmology for HCQ (yearly), cervical cytology (yearly), DMO every 3 years with prednisone
         if hcq:
             oft_last = now - D(r.randint(450, 480)) if scen == "R-LES-09" else now - D(r.randint(30, 300))
@@ -371,6 +378,39 @@ class His2Sim(Sim):
             cat = "Baix" if score < 2.5 else "Moderat"
         self._form(p, last_ep, K.FORM_RCV, "RCV", "Risc cardiovascular", "SCORE2", "SCORE2 (risc a 10 anys, %)", t_form,
                    num=score, descr=cat, med=med, loc=loc)
+
+    def _serologies(self, p, eps, times, med, scen):
+        """Baseline syphilis (VDRL, real codes) and IGRA (QuantiFERON, lab_microbiologia) before immunosuppression."""
+        if scen == "R-LES-01-groc":
+            return  # left without serologies on purpose: shown as "No consta"
+        i = 0
+        t = midnight(times[i] - D(self.r.randint(3, 6))) + H(8) + M(self.r.randint(0, 50))
+        if not self._free(p.pid, t, margin=H(6)):
+            t = times[i] - H(2)
+        res = t + D(self.r.randint(2, 5))
+        ref, units, grp = K.SEROLOGY_LABS["vdrl"]
+        self.add("labs", patient_ref=p.pid, episode_ref=eps[i], extrac_date=t, result_date=res, load_date=self.load(res),
+                 ou_med_ref=med, care_level_ref=None, lab_sap_ref=ref, lab_descr=DICT.lab(ref)[0], result_num=None,
+                 result_txt="No reactiu", units=units, lab_group_ref=grp)
+        sref, sdescr, method, mref, mdescr = K.IGRA
+        result = "Indeterminat" if scen == "estable-rtx" else "Negatiu"
+        self.add("lab_microbiologia", patient_ref=p.pid, episode_ref=eps[i], extrac_date=t, res_date=res, ou_med_ref=med,
+                 mue_ref=sref, mue_descr=sdescr, method_descr=self.enc(method), micro_ref=mref, micro_descr=self.enc(mdescr),
+                 result=self.enc(result))
+
+    def _adverse(self, p, eps, times, scen, immuno, med, loc):
+        """Adverse drug reactions recorded by the team for some patients (dynamic_forms RAM)."""
+        ram = None
+        if scen == "R-LES-04":
+            ram = ("AZATIOPRINA", "Elevació de transaminases (ALT 56 U/L)", "Moderada", "Pendent de valorar")
+        elif immuno == "mmf" and scen in ("estable", "estable-cyc") and self.r.random() < 0.5:
+            ram = ("MICOFENOLAT DE MOFETIL", "Diarrea", "Lleu", "Resolta sense canvis")
+        if not ram:
+            return
+        t = times[-1] + M(25)
+        for q, qd, val in (("FARMAC", "Fàrmac", ram[0]), ("REACCIO", "Reacció", ram[1]), ("GRAVETAT", "Gravetat", ram[2]),
+                           ("ESTAT", "Estat", ram[3])):
+            self._form(p, eps[-1], K.FORM_RAM, "RAM", "Reaccions adverses", q, qd, t, text=val, med=med, loc=loc)
 
     def _set_extra(self, ep, key, value):
         ref = K.LABS[key][0]
@@ -441,12 +481,14 @@ class His2Sim(Sim):
                 t_pfr = tv - M(90)
                 fvc, dlco = pfr_at(t_pfr)
                 if scen == "R-EPID-07" and i == len(times) - 1:
-                    ref = [row for row in self.t["dynamic_forms"] if row["patient_ref"] == p.pid
-                           and row["question_ref"] == "FVC_PCT" and (t_pfr - row["form_date"]).days >= 300]
+                    # same reference as the mockup rule R-EPID-07: the PFR closest to 12 months before, within 6-15 months
+                    cands = [row for row in self.t["dynamic_forms"] if row["patient_ref"] == p.pid and row["question_ref"] == "FVC_PCT"
+                             and 180 <= (t_pfr - row["form_date"]).days <= 456]
+                    ref = sorted(cands, key=lambda row: abs((t_pfr - row["form_date"]).days - 365))[:1]
                     if ref:
-                        fvc = ref[-1]["value_num"] - 6.5
+                        fvc = ref[0]["value_num"] - 6.5
                         dref = [row for row in self.t["dynamic_forms"] if row["patient_ref"] == p.pid
-                                and row["question_ref"] == "DLCO_PCT" and row["form_date"] == ref[-1]["form_date"]]
+                                and row["question_ref"] == "DLCO_PCT" and row["form_date"] == ref[0]["form_date"]]
                         dlco = (dref[-1]["value_num"] if dref else dlco) - 8.0
                 self._pfr(p, ep, t_pfr, fvc, dlco, med, loc)
                 pfr_done.append(tv)
@@ -474,6 +516,13 @@ class His2Sim(Sim):
             self._rx(p, eps[k], drug, times[k], None, med, loc, dose=dose)
             if dxkey == "EPID_MAS" and r.random() < 0.5:
                 self._rx(p, eps[k], "prednisona", times[k], None, med, loc, dose=5)
+            ram = {"nintedanib": ("NINTEDANIB", "Diarrea", "Moderada", "Tractada amb loperamida"),
+                   "pirfenidona": ("PIRFENIDONA", "Fotosensibilitat cutània", "Lleu", "Fotoprotecció")}.get(drug)
+            if ram and len(times) > k + 1 and r.random() < 0.6:
+                t = times[k + 1] + M(25)
+                for q, qd, val in (("FARMAC", "Fàrmac", ram[0]), ("REACCIO", "Reacció", ram[1]), ("GRAVETAT", "Gravetat", ram[2]),
+                                   ("ESTAT", "Estat", ram[3])):
+                    self._form(p, eps[k + 1], K.FORM_RAM, "RAM", "Reaccions adverses", q, qd, t, text=val, med=med, loc=loc)
 
     def _pfr(self, p, ep, t, fvc_pct, dlco_pct, med, loc):
         h = p.height or 165.0

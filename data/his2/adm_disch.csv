@@ -1173,93 +1173,93 @@ patient_ref,episode_ref,mot_ref,mot_descr,mot_type,load_date
 7515990,4394173,25,Ingreso hospitalario,END,2025-01-29 18:24:34
 7515990,2220705,11,Ingreso desde urgencias,ST,2025-01-30 01:04:22
 7515990,2220705,21,Alta a domicilio,END,2025-02-09 03:27:07
-8335599,7771689,10,Acceso a urgencias por demanda propia,ST,2026-11-16 09:51:24
-8335599,7771689,25,Ingreso hospitalario,END,2026-11-17 01:12:42
-8335599,5047562,11,Ingreso desde urgencias,ST,2026-11-16 18:01:26
-1338142,7893686,10,Acceso a urgencias por demanda propia,ST,2026-11-14 20:15:07
-1338142,7893686,25,Ingreso hospitalario,END,2026-11-15 13:50:16
-1338142,1215099,11,Ingreso desde urgencias,ST,2026-11-15 04:00:47
-5554726,6728558,10,Acceso a urgencias por demanda propia,ST,2026-11-14 16:25:46
-5554726,6728558,25,Ingreso hospitalario,END,2026-11-14 19:38:06
-5554726,4432591,11,Ingreso desde urgencias,ST,2026-11-14 21:45:49
-4775235,3851825,10,Acceso a urgencias por demanda propia,ST,2026-11-15 02:06:32
-4775235,3851825,25,Ingreso hospitalario,END,2026-11-15 07:43:22
-4775235,6550289,11,Ingreso desde urgencias,ST,2026-11-15 11:41:50
-4686439,8067605,10,Acceso a urgencias por demanda propia,ST,2026-11-15 07:19:45
-4686439,8067605,25,Ingreso hospitalario,END,2026-11-15 17:50:07
-4686439,7888339,11,Ingreso desde urgencias,ST,2026-11-15 07:39:31
-3167674,4952413,10,Acceso a urgencias por demanda propia,ST,2026-11-14 13:06:19
-3167674,4952413,25,Ingreso hospitalario,END,2026-11-15 01:14:37
-3167674,3574101,11,Ingreso desde urgencias,ST,2026-11-15 08:05:46
-8080678,2874301,10,Acceso a urgencias por demanda propia,ST,2026-11-16 23:49:38
-8080678,2874301,25,Ingreso hospitalario,END,2026-11-17 08:05:40
-8080678,5450354,11,Ingreso desde urgencias,ST,2026-11-17 10:30:00
-1921743,5223232,10,Acceso a urgencias por demanda propia,ST,2026-11-12 09:55:58
-1921743,5223232,25,Ingreso hospitalario,END,2026-11-12 18:56:25
-1921743,1462059,11,Ingreso desde urgencias,ST,2026-11-13 00:03:16
-1755275,4867652,10,Acceso a urgencias por demanda propia,ST,2026-11-16 21:14:41
-1755275,4867652,25,Ingreso hospitalario,END,2026-11-17 10:30:00
-1755275,4087906,11,Ingreso desde urgencias,ST,2026-11-17 10:30:00
-1597733,7625557,10,Acceso a urgencias por demanda propia,ST,2026-11-14 08:21:47
-1597733,7625557,25,Ingreso hospitalario,END,2026-11-15 01:28:43
-1597733,2909357,11,Ingreso desde urgencias,ST,2026-11-14 19:32:44
-3374998,3532801,10,Acceso a urgencias por demanda propia,ST,2026-11-15 03:13:41
-3374998,3532801,25,Ingreso hospitalario,END,2026-11-15 04:57:41
-3374998,4849102,11,Ingreso desde urgencias,ST,2026-11-15 02:56:57
-6279803,7123788,10,Acceso a urgencias por demanda propia,ST,2026-11-11 22:52:36
-6279803,7123788,25,Ingreso hospitalario,END,2026-11-12 08:35:06
-6279803,6321548,11,Ingreso desde urgencias,ST,2026-11-12 11:46:03
-1792530,4029345,10,Acceso a urgencias por demanda propia,ST,2026-11-12 14:02:21
-1792530,4029345,25,Ingreso hospitalario,END,2026-11-12 16:16:11
-1792530,3437728,11,Ingreso desde urgencias,ST,2026-11-12 15:46:43
-2383802,1370845,10,Acceso a urgencias por demanda propia,ST,2026-11-15 09:37:47
-2383802,1370845,25,Ingreso hospitalario,END,2026-11-15 15:54:05
-2383802,8166264,11,Ingreso desde urgencias,ST,2026-11-15 19:44:48
-1765758,2835264,10,Acceso a urgencias por demanda propia,ST,2026-11-14 18:39:00
-1765758,2835264,25,Ingreso hospitalario,END,2026-11-15 15:39:20
-1765758,7861664,11,Ingreso desde urgencias,ST,2026-11-15 14:04:33
-7408863,6692356,10,Acceso a urgencias por demanda propia,ST,2026-11-13 20:12:09
-7408863,6692356,25,Ingreso hospitalario,END,2026-11-14 03:48:51
-7408863,6154494,11,Ingreso desde urgencias,ST,2026-11-14 05:38:57
-8336600,1038173,10,Acceso a urgencias por demanda propia,ST,2026-11-16 19:09:35
-8336600,1038173,25,Ingreso hospitalario,END,2026-11-17 05:48:49
-8336600,4681905,11,Ingreso desde urgencias,ST,2026-11-17 00:02:50
-6948303,3731765,10,Acceso a urgencias por demanda propia,ST,2026-11-14 18:21:24
-6948303,3731765,25,Ingreso hospitalario,END,2026-11-14 23:04:30
-6948303,5044033,11,Ingreso desde urgencias,ST,2026-11-15 03:15:12
-5932422,1213034,10,Acceso a urgencias por demanda propia,ST,2026-11-15 18:32:07
-5932422,1213034,25,Ingreso hospitalario,END,2026-11-16 08:08:30
-5932422,5670686,11,Ingreso desde urgencias,ST,2026-11-16 08:12:54
-6376073,1825917,10,Acceso a urgencias por demanda propia,ST,2026-11-13 13:58:32
-6376073,1825917,25,Ingreso hospitalario,END,2026-11-14 05:23:09
-6376073,3599736,11,Ingreso desde urgencias,ST,2026-11-14 02:29:30
-4870617,2975139,10,Acceso a urgencias por demanda propia,ST,2026-11-12 07:33:48
-4870617,2975139,25,Ingreso hospitalario,END,2026-11-12 08:49:14
-4870617,6809553,11,Ingreso desde urgencias,ST,2026-11-12 13:54:09
-5136158,4878432,10,Acceso a urgencias por demanda propia,ST,2026-11-13 10:33:26
-5136158,4878432,25,Ingreso hospitalario,END,2026-11-13 19:21:23
-5136158,2186446,11,Ingreso desde urgencias,ST,2026-11-13 18:09:23
-5282357,4111230,10,Acceso a urgencias por demanda propia,ST,2026-11-16 07:01:57
-5282357,4111230,25,Ingreso hospitalario,END,2026-11-16 07:42:15
-5282357,6171618,11,Ingreso desde urgencias,ST,2026-11-16 11:39:07
-6511891,2409128,10,Acceso a urgencias por demanda propia,ST,2026-11-15 10:30:31
-6511891,2409128,25,Ingreso hospitalario,END,2026-11-16 00:25:05
-6511891,7875081,11,Ingreso desde urgencias,ST,2026-11-15 15:03:05
-7940445,2890963,10,Acceso a urgencias por demanda propia,ST,2026-11-13 19:09:26
-7940445,2890963,25,Ingreso hospitalario,END,2026-11-13 22:16:23
-7940445,1347983,11,Ingreso desde urgencias,ST,2026-11-13 18:20:12
-3111566,2805576,10,Acceso a urgencias por demanda propia,ST,2026-11-15 21:34:40
-3111566,2805576,25,Ingreso hospitalario,END,2026-11-16 15:59:25
-3111566,5777314,11,Ingreso desde urgencias,ST,2026-11-16 07:42:20
-6295459,4149194,10,Acceso a urgencias por demanda propia,ST,2026-11-16 10:17:51
-6295459,4149194,25,Ingreso hospitalario,END,2026-11-16 16:46:44
-6295459,4969662,11,Ingreso desde urgencias,ST,2026-11-16 21:38:40
-1450380,1917102,10,Acceso a urgencias por demanda propia,ST,2026-11-13 12:43:43
-1450380,1917102,25,Ingreso hospitalario,END,2026-11-13 17:42:43
-1450380,3389212,11,Ingreso desde urgencias,ST,2026-11-13 22:06:10
-1312022,7635741,10,Acceso a urgencias por demanda propia,ST,2026-11-12 09:08:52
-1312022,7635741,25,Ingreso hospitalario,END,2026-11-13 02:51:16
-1312022,2611192,11,Ingreso desde urgencias,ST,2026-11-12 17:39:45
-5974798,4158513,10,Acceso a urgencias por demanda propia,ST,2026-11-14 03:56:05
-5974798,4158513,25,Ingreso hospitalario,END,2026-11-14 14:22:40
-5974798,6601848,11,Ingreso desde urgencias,ST,2026-11-14 19:55:23
+8335599,7420705,10,Acceso a urgencias por demanda propia,ST,2026-11-13 04:27:22
+8335599,7420705,25,Ingreso hospitalario,END,2026-11-13 07:26:40
+8335599,4782788,11,Ingreso desde urgencias,ST,2026-11-13 10:44:10
+1338142,5289112,10,Acceso a urgencias por demanda propia,ST,2026-11-16 14:33:48
+1338142,5289112,25,Ingreso hospitalario,END,2026-11-16 19:56:49
+1338142,5029126,11,Ingreso desde urgencias,ST,2026-11-16 21:14:20
+5554726,7573095,10,Acceso a urgencias por demanda propia,ST,2026-11-16 20:18:50
+5554726,7573095,25,Ingreso hospitalario,END,2026-11-16 19:25:08
+5554726,6533638,11,Ingreso desde urgencias,ST,2026-11-17 01:50:53
+4775235,2510354,10,Acceso a urgencias por demanda propia,ST,2026-11-17 00:16:26
+4775235,2510354,25,Ingreso hospitalario,END,2026-11-17 02:04:24
+4775235,5284472,11,Ingreso desde urgencias,ST,2026-11-17 10:30:00
+4686439,7035448,10,Acceso a urgencias por demanda propia,ST,2026-11-12 06:13:35
+4686439,7035448,25,Ingreso hospitalario,END,2026-11-12 19:28:05
+4686439,3649320,11,Ingreso desde urgencias,ST,2026-11-12 13:07:56
+3167674,7366554,10,Acceso a urgencias por demanda propia,ST,2026-11-12 06:40:04
+3167674,7366554,25,Ingreso hospitalario,END,2026-11-12 08:22:24
+3167674,6224006,11,Ingreso desde urgencias,ST,2026-11-12 07:21:23
+8080678,8390300,10,Acceso a urgencias por demanda propia,ST,2026-11-15 18:24:53
+8080678,8390300,25,Ingreso hospitalario,END,2026-11-15 14:41:27
+8080678,1355559,11,Ingreso desde urgencias,ST,2026-11-15 15:18:12
+1921743,2038557,10,Acceso a urgencias por demanda propia,ST,2026-11-14 02:33:00
+1921743,2038557,25,Ingreso hospitalario,END,2026-11-14 23:10:30
+1921743,4706311,11,Ingreso desde urgencias,ST,2026-11-14 15:59:01
+1755275,7233033,10,Acceso a urgencias por demanda propia,ST,2026-11-15 12:08:41
+1755275,7233033,25,Ingreso hospitalario,END,2026-11-15 22:56:25
+1755275,1874190,11,Ingreso desde urgencias,ST,2026-11-15 20:02:25
+1597733,1301112,10,Acceso a urgencias por demanda propia,ST,2026-11-16 16:46:53
+1597733,1301112,25,Ingreso hospitalario,END,2026-11-16 16:23:26
+1597733,6233717,11,Ingreso desde urgencias,ST,2026-11-16 21:52:20
+3374998,5647145,10,Acceso a urgencias por demanda propia,ST,2026-11-12 15:55:28
+3374998,5647145,25,Ingreso hospitalario,END,2026-11-13 10:35:06
+3374998,6698971,11,Ingreso desde urgencias,ST,2026-11-13 08:56:26
+6279803,1862004,10,Acceso a urgencias por demanda propia,ST,2026-11-11 22:01:30
+6279803,1862004,25,Ingreso hospitalario,END,2026-11-12 19:04:12
+6279803,4485037,11,Ingreso desde urgencias,ST,2026-11-12 11:53:33
+1792530,1865898,10,Acceso a urgencias por demanda propia,ST,2026-11-16 02:03:12
+1792530,1865898,25,Ingreso hospitalario,END,2026-11-16 10:53:22
+1792530,7796462,11,Ingreso desde urgencias,ST,2026-11-16 21:49:51
+2383802,4875588,10,Acceso a urgencias por demanda propia,ST,2026-11-12 06:19:46
+2383802,4875588,25,Ingreso hospitalario,END,2026-11-12 07:56:20
+2383802,7103232,11,Ingreso desde urgencias,ST,2026-11-12 09:27:51
+1765758,7370831,10,Acceso a urgencias por demanda propia,ST,2026-11-16 11:50:39
+1765758,7370831,25,Ingreso hospitalario,END,2026-11-16 18:33:17
+1765758,6390307,11,Ingreso desde urgencias,ST,2026-11-16 15:05:55
+7408863,2120215,10,Acceso a urgencias por demanda propia,ST,2026-11-15 06:47:41
+7408863,2120215,25,Ingreso hospitalario,END,2026-11-15 15:25:26
+7408863,4966163,11,Ingreso desde urgencias,ST,2026-11-15 16:29:42
+8336600,6021858,10,Acceso a urgencias por demanda propia,ST,2026-11-16 02:34:14
+8336600,6021858,25,Ingreso hospitalario,END,2026-11-16 02:10:40
+8336600,6991985,11,Ingreso desde urgencias,ST,2026-11-16 07:03:49
+6948303,6353744,10,Acceso a urgencias por demanda propia,ST,2026-11-15 08:41:12
+6948303,6353744,25,Ingreso hospitalario,END,2026-11-15 20:18:24
+6948303,6020357,11,Ingreso desde urgencias,ST,2026-11-15 20:19:44
+5932422,4551432,10,Acceso a urgencias por demanda propia,ST,2026-11-15 23:25:00
+5932422,4551432,25,Ingreso hospitalario,END,2026-11-16 00:18:13
+5932422,1538182,11,Ingreso desde urgencias,ST,2026-11-16 08:14:07
+6376073,6199604,10,Acceso a urgencias por demanda propia,ST,2026-11-12 20:55:13
+6376073,6199604,25,Ingreso hospitalario,END,2026-11-13 07:29:25
+6376073,7300819,11,Ingreso desde urgencias,ST,2026-11-13 03:32:43
+4870617,3968470,10,Acceso a urgencias por demanda propia,ST,2026-11-12 04:31:41
+4870617,3968470,25,Ingreso hospitalario,END,2026-11-12 09:20:28
+4870617,3201916,11,Ingreso desde urgencias,ST,2026-11-12 10:47:20
+5136158,8125940,10,Acceso a urgencias por demanda propia,ST,2026-11-13 02:50:35
+5136158,8125940,25,Ingreso hospitalario,END,2026-11-13 13:47:46
+5136158,2184922,11,Ingreso desde urgencias,ST,2026-11-13 05:40:21
+5282357,2382044,10,Acceso a urgencias por demanda propia,ST,2026-11-13 18:17:39
+5282357,2382044,25,Ingreso hospitalario,END,2026-11-14 01:08:19
+5282357,5461641,11,Ingreso desde urgencias,ST,2026-11-13 16:54:26
+6511891,4399457,10,Acceso a urgencias por demanda propia,ST,2026-11-15 11:47:47
+6511891,4399457,25,Ingreso hospitalario,END,2026-11-15 17:00:22
+6511891,7708950,11,Ingreso desde urgencias,ST,2026-11-15 23:20:47
+7940445,3461602,10,Acceso a urgencias por demanda propia,ST,2026-11-11 03:46:33
+7940445,3461602,25,Ingreso hospitalario,END,2026-11-11 03:55:43
+7940445,6971182,11,Ingreso desde urgencias,ST,2026-11-11 05:27:49
+3111566,2822560,10,Acceso a urgencias por demanda propia,ST,2026-11-16 18:43:31
+3111566,2822560,25,Ingreso hospitalario,END,2026-11-16 22:02:26
+3111566,5418127,11,Ingreso desde urgencias,ST,2026-11-17 09:23:01
+6295459,3143780,10,Acceso a urgencias por demanda propia,ST,2026-11-17 07:42:55
+6295459,3143780,25,Ingreso hospitalario,END,2026-11-17 10:30:00
+6295459,4887054,11,Ingreso desde urgencias,ST,2026-11-17 09:13:10
+1450380,2476818,10,Acceso a urgencias por demanda propia,ST,2026-11-14 01:48:44
+1450380,2476818,25,Ingreso hospitalario,END,2026-11-14 14:16:46
+1450380,7042053,11,Ingreso desde urgencias,ST,2026-11-14 11:30:13
+1312022,3315546,10,Acceso a urgencias por demanda propia,ST,2026-11-13 09:01:52
+1312022,3315546,25,Ingreso hospitalario,END,2026-11-14 12:12:50
+1312022,1999630,11,Ingreso desde urgencias,ST,2026-11-14 03:03:01
+5974798,5241024,10,Acceso a urgencias por demanda propia,ST,2026-11-13 10:26:34
+5974798,5241024,25,Ingreso hospitalario,END,2026-11-14 13:45:41
+5974798,5646717,11,Ingreso desde urgencias,ST,2026-11-14 14:11:56

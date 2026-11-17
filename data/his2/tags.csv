@@ -30,13 +30,12 @@ patient_ref,episode_ref,tag_ref,tag_group,tag_subgroup,tag_descr,inactive_atr,st
 4403391,7496200,6,CRO,Crónicos,Paciente crónico complejo,0,2025-05-06 04:07:07,,2025-05-10 11:54:41
 4698174,8373121,1,UGO,Urgencias,Caso de alta complejidad en urgencias,1,2023-11-19 00:00:23,2023-11-21 10:27:53,2023-11-21 12:56:06
 7515990,1074972,1,UGO,Urgencias,Caso de alta complejidad en urgencias,1,2021-01-22 22:10:22,2021-01-28 09:07:51,2021-01-28 13:30:21
-1338142,1215099,6,CRO,Crónicos,Paciente crónico complejo,1,2026-11-15 00:56:23,,2026-11-17 10:30:00
-3167674,3574101,6,CRO,Crónicos,Paciente crónico complejo,1,2026-11-14 18:06:54,,2026-11-17 10:30:00
-1755275,4087906,6,CRO,Crónicos,Paciente crónico complejo,0,2026-11-17 03:59:16,,2026-11-17 10:30:00
-1597733,2909357,6,CRO,Crónicos,Paciente crónico complejo,0,2026-11-14 11:40:26,,2026-11-17 10:30:00
-3374998,4849102,6,CRO,Crónicos,Paciente crónico complejo,0,2026-11-15 01:22:59,,2026-11-17 10:30:00
-6279803,6321548,6,CRO,Crónicos,Paciente crónico complejo,0,2026-11-12 07:08:53,,2026-11-17 10:30:00
-2383802,8166264,6,CRO,Crónicos,Paciente crónico complejo,0,2026-11-15 07:29:28,,2026-11-17 10:30:00
-1765758,7861664,6,CRO,Crónicos,Paciente crónico complejo,0,2026-11-15 03:49:24,,2026-11-17 10:30:00
-6948303,5044033,6,CRO,Crónicos,Paciente crónico complejo,0,2026-11-14 21:20:11,,2026-11-17 10:30:00
-5932422,5670686,6,CRO,Crónicos,Paciente crónico complejo,1,2026-11-15 22:00:29,,2026-11-17 10:30:00
+1338142,5029126,6,CRO,Crónicos,Paciente crónico complejo,0,2026-11-16 13:13:29,,2026-11-17 10:30:00
+1921743,4706311,6,CRO,Crónicos,Paciente crónico complejo,1,2026-11-14 11:46:37,,2026-11-17 10:30:00
+3374998,6698971,6,CRO,Crónicos,Paciente crónico complejo,0,2026-11-13 02:08:29,,2026-11-17 10:30:00
+6279803,4485037,6,CRO,Crónicos,Paciente crónico complejo,1,2026-11-12 05:08:45,,2026-11-17 10:30:00
+1792530,7796462,6,CRO,Crónicos,Paciente crónico complejo,0,2026-11-16 09:23:31,,2026-11-17 10:30:00
+2383802,7103232,6,CRO,Crónicos,Paciente crónico complejo,0,2026-11-12 02:55:44,,2026-11-17 10:30:00
+1765758,6390307,6,CRO,Crónicos,Paciente crónico complejo,1,2026-11-16 10:12:21,,2026-11-17 10:30:00
+7408863,4966163,6,CRO,Crónicos,Paciente crónico complejo,0,2026-11-15 10:02:25,,2026-11-17 10:30:00
+5932422,1538182,6,CRO,Crónicos,Paciente crónico complejo,1,2026-11-15 23:40:37,,2026-11-17 10:30:00

@@ -63,5 +63,4 @@ patient_ref,episode_ref,ou_loc_ref,ou_med_ref,catalog,code,descr,text,place_ref,
 3111566,1867235,G052,CAR,10,027034Z,"Dilatación arteria coronaria, una arteria, stent farmacoactivo, percutáneo",,4,Radiología intervencionista o medicina nuclear,S,2021-08-17 21:16:20,2021-08-18 09:46:23
 1597733,5202429,G093,CGD,10,0FT44ZZ,"Resección de vesícula biliar, abordaje endoscópico percutáneo",,1,Bloque quirúrgico,P,2021-12-08 01:22:45,2021-12-08 09:44:43
 7515990,2220705,G031,MIN,10,5A09357,Asistencia ventilatoria respiratoria <24h presión positiva,,5,Sala de no intervención,P,2025-01-30 20:16:17,2025-01-31 07:42:11
-5554726,4432591,G041,NML,10,5A09357,Asistencia ventilatoria respiratoria <24h presión positiva,,5,Sala de no intervención,P,2026-11-15 09:57:20,2026-11-15 13:26:30
-1921743,1462059,G031,MIN,10,5A09357,Asistencia ventilatoria respiratoria <24h presión positiva,,5,Sala de no intervención,P,2026-11-12 17:14:20,2026-11-12 18:55:11
+4686439,3649320,G041,NML,10,5A09357,Asistencia ventilatoria respiratoria <24h presión positiva,,5,Sala de no intervención,P,2026-11-13 12:43:45,2026-11-13 17:39:40

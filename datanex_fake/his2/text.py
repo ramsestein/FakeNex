@@ -125,8 +125,17 @@ class CohortFacts:
         labs = labs[labs.result_num != ""].copy()
         labs["v"] = pd.to_numeric(labs.result_num)
         self.labs = labs.groupby("episode_ref")
+        allabs = read(data, "labs")
+        sero_refs = [v[0] for v in K.SEROLOGY_LABS.values()]
+        sero = allabs[allabs.lab_sap_ref.isin(sero_refs)].copy()
+        sero["t"] = pd.to_datetime(sero.extrac_date)
+        self.sero = sero.groupby("patient_ref")
+        lm = read(data, "lab_microbiologia")
+        lm = lm[lm.micro_ref == K.IGRA[3]].copy()
+        lm["t"] = pd.to_datetime(lm.extrac_date)
+        self.igra = lm.groupby("patient_ref")
         df = read(data, "dynamic_forms")
-        df = df[df.form_ref.isin([K.FORM_PFR[2], K.FORM_VAC[2], K.FORM_RCV[2]])].copy()
+        df = df[df.form_ref.isin([K.FORM_PFR[2], K.FORM_VAC[2], K.FORM_RCV[2], K.FORM_RAM[2]])].copy()
         df["t"] = pd.to_datetime(df.form_date)
         self.forms = df.groupby("patient_ref")
         rx = read(data, "prescriptions")
@@ -186,8 +195,26 @@ class CohortFacts:
             if len(rcv):
                 f["riesgo_cardiovascular"] = {"escala": "SCORE2", "riesgo_10_anios_pct": float(rcv.value_num.iloc[0]),
                                               "categoria": rcv.value_descr.iloc[0]}
+        sero = []
+        if pid in self.sero.groups:
+            g = self.sero.get_group(pid)
+            sero += [{"prueba": r.lab_descr, "resultado": r.result_txt, "fecha": str(r.t.date())} for r in g[g.t <= t].itertuples()]
+        if pid in self.igra.groups:
+            g = self.igra.get_group(pid)
+            sero += [{"prueba": "QuantiFERON-TB Gold Plus (IGRA)", "resultado": _fix(r.result), "fecha": str(r.t.date())}
+                     for r in g[g.t <= t].itertuples()]
+        if sero:
+            f["serologias"] = sero
+        if forms is not None:
+            ram = forms[(forms.form_ref == K.FORM_RAM[2]) & (forms.t <= t + pd.Timedelta(hours=2))]
+            if len(ram):
+                f["reacciones_adversas_registradas"] = [
+                    {r.question_ref.lower(): r.value_text for r in grp.itertuples()} for _ft, grp in ram.groupby("form_date")]
         if pid in self.rx.groups:
             rx = self.rx.get_group(pid)
+            prev = rx[rx.e.notna() & (rx.e <= t)]
+            if len(prev):
+                f["tratamientos_previos"] = ["%s (%s a %s)" % (r.drug_descr, r.s.date(), r.e.date()) for r in prev.itertuples()]
             act = rx[(rx.s <= t + pd.Timedelta(hours=2)) & (rx.e.isna() | (rx.e > t))]
             f["tratamiento_actual"] = ["%s: %s %s %s" % (r.drug_descr, "%g" % float(r.dose), r.unit.lower(), r.freq_ref)
                                        for r in act.itertuples()]
@@ -204,17 +231,89 @@ class CohortFacts:
         return f, refs, meta
 
 
+def _fix(s):
+    """Undo the documented double encoding of lab_microbiologia texts (for the fact sheet only)."""
+    try:
+        return s.encode("cp1252").decode("utf-8")
+    except (UnicodeError, AttributeError):
+        return s
+
+
+# ----------------------------------------------------------------------------------------------- TACAR facts
+PATTERN = {"FPI": ("patrón de neumonía intersticial usual (NIU) probable", "subpleural y de predominio basal", True),
+           "NINE": ("patrón de neumonía intersticial no específica (NINE) fibrosante", "basal y peribroncovascular, con respeto subpleural", False),
+           "EPID_MAS": ("patrón de neumonía intersticial no específica (NINE) fibrosante", "basal y peribroncovascular", False),
+           "SARC": ("adenopatías hiliares y mediastínicas bilaterales con nódulos de distribución perilinfática", "campos medios y superiores", False)}
+DX_KEY = {v[2]: k for k, v in K.DX.items()}
+
+
+class TacarFacts:
+    """Structured findings for the TACAR reports of the EPID cohort, derived from the simulated course (FakeNex gives the
+    imaging report no findings: here the pattern comes from the diagnosis and the extent from the FVC closest before
+    the study, compared with the previous TACAR).  Synthetic and internally consistent, not a radiological model."""
+
+    def __init__(self, data):
+        pv = read(data, "provisions")
+        self.tacar = pv[(pv.prov_ref == K.PROVISIONS["tacar"][0]) & (pv.start_date != "")].copy()
+        self.tacar["t"] = pd.to_datetime(self.tacar.start_date)
+        self.eps = set(self.tacar.episode_ref)
+        df = read(data, "dynamic_forms")
+        f = df[df.question_ref == "FVC_PCT"].copy()
+        f["t"], f["v"] = pd.to_datetime(f.form_date), pd.to_numeric(f.value_num)
+        self.fvc = f.groupby("patient_ref")
+        hi = read(data, "health_issues")
+        self.dx = {r.patient_ref: DX_KEY[r.snomed_ref] for r in hi.itertuples() if r.snomed_ref in DX_KEY and DX_KEY[r.snomed_ref] != "LES"}
+        self.demo = read(data, "demographics").set_index("patient_ref")
+
+    def _extent(self, pid, t, dxkey, ep):
+        rng = random.Random("ext:%s" % ep)
+        fvc = 85.0
+        if pid in self.fvc.groups:
+            g = self.fvc.get_group(pid)
+            g = g[g.t <= t + pd.Timedelta(days=1)]
+            if len(g):
+                fvc = float(g.sort_values("t").v.iloc[-1])
+        if dxkey == "SARC":
+            return max(3, min(15, round((100 - fvc) * 0.3 + rng.uniform(1, 4))))
+        return max(5, min(60, round((100 - fvc) * 0.7 + rng.uniform(-2, 3))))
+
+    def build(self, ep):
+        row = self.tacar[self.tacar.episode_ref == ep].sort_values("t").iloc[0]
+        pid, t = row.patient_ref, row.t
+        dxkey = self.dx.get(pid, "NINE")
+        pattern, distribution, honeycomb_possible = PATTERN[dxkey]
+        ext = self._extent(pid, t, dxkey, ep)
+        d = self.demo.loc[pid]
+        h = {"patron": pattern, "distribucion": distribution, "extension_aproximada_pct": ext,
+             "panalizacion": bool(honeycomb_possible and ext >= 25), "bronquiectasias_de_traccion": dxkey != "SARC" and ext >= 15,
+             "vidrio_deslustrado": dxkey in ("NINE", "EPID_MAS")}
+        prev = self.tacar[(self.tacar.patient_ref == pid) & (self.tacar.t < t - pd.Timedelta(days=60))].sort_values("t")
+        comp = None
+        if len(prev):
+            p = prev.iloc[-1]
+            pe = self._extent(pid, p.t, dxkey, p.episode_ref)
+            change = ("aumento de la extensión de las alteraciones intersticiales" if ext - pe >= 5 else
+                      "disminución de la extensión" if pe - ext >= 5 else "sin cambios significativos")
+            comp = {"tacar_previo_fecha": str(p.t.date()), "extension_previa_aproximada_pct": pe, "cambio": change}
+        f = {"paciente": {"edad_anios": int((t - pd.Timestamp(d.birth_date)).days // 365.25), "sexo": SEX.get(d.sex, "no consta")},
+             "prueba": "TC de tórax de alta resolución (TACAR)", "fecha": str(t.date()),
+             "diagnostico_clinico": {"codigo": K.DX[dxkey][0], "descripcion": K.DX[dxkey][3]}, "hallazgos": h, "comparacion_con_previo": comp, "episodio": {"tipo": "AM"}}
+        meta = {"patient_ref": pid, "birth_date": d.birth_date, "sex": d.sex, "nation": d.natio_ref, "creation_date": str(t.date())}
+        return f, {"episodes": [ep], "patient_ref": pid, "cohort": "TACAR"}, meta
+
+
 # ----------------------------------------------------------------------------------------------- reports
 def run_reports(a):
     now = dt.datetime.fromisoformat(a.now)
     data = Path(a.data)
     out_reports, out_audit = data / "clinical_reports_gestor.jsonl", data / "reports_audit.jsonl"
-    done = set()
+    done, max_id = set(), 10 ** 9 - 1
     if out_reports.exists():
         for line in out_reports.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 r = json.loads(line)
                 done.add((r["type"], str(r["episode_ref"]), r.get("his2_day")))
+                max_id = max(max_id, int(r["id"]))
     jobs = [j for j in plan(data, now) if (j[0], j[1], j[2]) not in done]
     if a.limit:
         random.Random(1).shuffle(jobs)
@@ -223,6 +322,7 @@ def run_reports(a):
     view = facts_view(data, now)
     facts = Facts(view)
     cohort = CohortFacts(data)
+    tacar = TacarFacts(data)
     profile = load_profile(REPO_ROOT / "data" / "style_profile.json")
     index = SeedIndex(None)
     ph = profile_hash(profile)
@@ -230,13 +330,16 @@ def run_reports(a):
     backend = Mock() if a.backend == "mock" else DeepSeek(model=a.model, env_path=str(REPO_ROOT / ".env"))
     lock = threading.Lock()
     stats = collections.Counter()
-    next_id = [10 ** 9 + len(done)]
+    next_id = [max_id + 1]  # never reuse an id, also after reports were dropped (--redo-tacar)
     t_start = time.time()
 
     def work(job):
         kind, ep, day, is_cohort = job
         try:
-            f, refs, meta = cohort.build(ep) if is_cohort else facts.build(kind, ep, day)
+            if kind == "IR_IMAGE" and ep in tacar.eps and tacar.tacar[tacar.tacar.episode_ref == ep].patient_ref.iloc[0] in tacar.dx:
+                f, refs, meta = tacar.build(ep)
+            else:
+                f, refs, meta = cohort.build(ep) if is_cohort else facts.build(kind, ep, day)
         except Exception as exc:  # a fact sheet that cannot be built is reported, never fatal
             return {"kind": kind, "episode_ref": ep, "status": "facts_error", "error": repr(exc)[:200]}, None
         messages, keys = prompts.build_messages(kind, f, profile)
@@ -365,7 +468,17 @@ def main(argv=None):
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--limit", type=int, default=0, help="run only N random jobs (smoke test)")
     ap.add_argument("--what", choices=["reports", "messages", "all"], default="all")
+    ap.add_argument("--redo-tacar", action="store_true", help="drop the TACAR reports of the EPID cohort so that they are written again")
     a = ap.parse_args(argv)
+    if a.redo_tacar:
+        data = Path(a.data)
+        tf = TacarFacts(data)
+        eps = {e for e in tf.eps if tf.tacar[tf.tacar.episode_ref == e].patient_ref.iloc[0] in tf.dx}
+        path = data / "clinical_reports_gestor.jsonl"
+        keep = [l for l in path.read_text(encoding="utf-8").splitlines() if l.strip() and not
+                (json.loads(l)["type"] == "IR_IMAGE" and str(json.loads(l)["episode_ref"]) in eps)]
+        path.write_text("".join(l + "\n" for l in keep), encoding="utf-8")
+        print("his2.text: %d TACAR reports of the EPID cohort dropped, to be written again" % len(eps))
     if a.what in ("reports", "all"):
         run_reports(a)
     if a.what in ("messages", "all"):

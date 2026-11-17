@@ -97,7 +97,7 @@
    "program": null,
    "scenario": "ingressat",
    "unit": "G031",
-   "module": "heart_failure"
+   "module": "urosepsis"
   },
   {
    "patient_ref": 1642703,
@@ -112,7 +112,7 @@
    "program": null,
    "scenario": "ingressat",
    "unit": "G031",
-   "module": "heart_failure"
+   "module": "urosepsis"
   },
   {
    "patient_ref": 1765758,
@@ -128,7 +128,7 @@
    "program": null,
    "scenario": "ingressat",
    "unit": "G031",
-   "module": "pneumonia"
+   "module": "heart_failure"
   },
   {
    "patient_ref": 1835085,
@@ -150,7 +150,7 @@
    "program": null,
    "scenario": "ingressat",
    "unit": "G031",
-   "module": "pneumonia"
+   "module": "heart_failure"
   },
   {
    "patient_ref": 1942583,
@@ -244,7 +244,7 @@
    "program": null,
    "scenario": "ingressat",
    "unit": "G031",
-   "module": "heart_failure"
+   "module": "pneumonia"
   },
   {
    "patient_ref": 3183215,
@@ -286,7 +286,7 @@
    "patient_ref": 4237454,
    "group": "outpatient",
    "program": "LES",
-   "scenario": "estable",
+   "scenario": "estable-rtx",
    "unit": null
   },
   {
@@ -462,7 +462,7 @@
    "patient_ref": 6046699,
    "group": "outpatient",
    "program": "LES",
-   "scenario": "estable",
+   "scenario": "estable-cyc",
    "unit": null
   },
   {
@@ -594,7 +594,7 @@
    "program": null,
    "scenario": "ingressat",
    "unit": "G031",
-   "module": "heart_failure"
+   "module": "urosepsis"
   },
   {
    "patient_ref": 6973217,
@@ -665,7 +665,7 @@
    "program": null,
    "scenario": "ingressat",
    "unit": "G031",
-   "module": "pneumonia"
+   "module": "heart_failure"
   },
   {
    "patient_ref": 7446911,
@@ -730,7 +730,7 @@
    "program": null,
    "scenario": "ingressat",
    "unit": "G031",
-   "module": "urosepsis"
+   "module": "pneumonia"
   },
   {
    "patient_ref": 8120366,
@@ -759,7 +759,7 @@
    "program": "LES",
    "scenario": "ingressat",
    "unit": "G031",
-   "module": "pneumonia"
+   "module": "urosepsis"
   },
   {
    "patient_ref": 8336600,
@@ -767,7 +767,7 @@
    "program": null,
    "scenario": "ingressat",
    "unit": "G031",
-   "module": "urosepsis"
+   "module": "pneumonia"
   },
   {
    "patient_ref": 8488262,

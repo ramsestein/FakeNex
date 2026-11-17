@@ -2643,658 +2643,742 @@ patient_ref,episode_ref,diag_date,diag_ref,catalog,code,diag_descr,class,poa,loa
 1942583,6467974,2025-11-27 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-11-27 19:32:43
 1942583,5504042,2026-02-27 08:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-02-27 16:18:38
 1942583,8265448,2026-05-27 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-05-27 19:47:21
-7365495,5852336,2020-06-02 13:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-06-02 15:05:35
-7365495,2375220,2020-09-29 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-09-29 14:53:31
-7365495,4898051,2021-02-11 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-02-11 12:16:50
-7365495,4696737,2021-06-09 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-06-09 14:36:12
-7365495,8472233,2021-10-20 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-10-20 22:47:37
-7365495,7927965,2022-02-07 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-02-07 23:32:39
-7365495,5979377,2022-06-16 11:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-06-16 14:52:02
-7365495,7352334,2022-09-30 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-09-30 18:45:31
-7365495,5722190,2023-01-19 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-01-19 20:28:54
-7365495,3192529,2023-05-12 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-05-12 14:59:09
-7365495,6530442,2023-08-30 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-08-30 17:37:55
-7365495,6928422,2023-12-29 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-12-29 10:04:18
-7365495,3763344,2024-04-26 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-04-26 19:52:05
-7365495,3197541,2024-08-19 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-08-19 13:31:17
-7365495,5693670,2024-11-25 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-11-25 20:47:37
-7365495,6905382,2025-03-24 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-03-24 18:53:44
-7365495,7260480,2025-07-31 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-07-31 19:28:48
-7365495,2111423,2025-12-08 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-12-08 10:37:01
-7365495,3547069,2026-04-09 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-04-09 22:41:15
-2149211,7419336,2025-06-02 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-06-02 22:58:35
-2149211,3870768,2025-08-15 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-08-15 15:04:12
-2149211,2167696,2025-11-14 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-11-14 21:26:33
-2149211,6731958,2026-02-13 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-02-13 13:38:29
-2149211,5643331,2026-05-05 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-05-05 23:43:35
-2149211,4217746,2026-08-04 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-08-04 11:09:34
-2149211,2768770,2026-11-09 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-11-09 12:33:38
-1642703,7589202,2022-05-09 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-05-09 12:20:26
-1642703,3418315,2022-08-09 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-08-09 16:04:39
-1642703,5794694,2022-10-24 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-10-24 17:06:45
-1642703,1874925,2023-01-25 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-01-25 20:16:07
-1642703,5857406,2023-04-17 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-04-17 17:19:00
-1642703,6186585,2023-07-24 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-07-24 21:47:57
-1642703,6580834,2023-10-03 08:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-10-03 17:06:18
-1642703,6164043,2023-12-18 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-12-18 20:14:33
-1642703,6399188,2024-03-07 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-03-07 10:45:41
-1642703,3641449,2024-06-04 08:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-06-04 13:05:37
-1642703,1863043,2024-08-15 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-08-15 12:53:59
-1642703,4124365,2024-11-05 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-11-05 21:23:26
-1642703,4591725,2025-02-10 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-02-10 19:29:19
-1642703,2000106,2025-05-14 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-05-14 15:31:47
-1642703,6414437,2025-07-28 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-07-29 00:35:46
-1642703,2583272,2025-10-24 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-10-24 15:42:25
-1642703,2905092,2026-01-19 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-01-19 16:29:18
-1642703,4384939,2026-04-10 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-04-10 18:54:55
-1642703,5437514,2026-06-29 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-06-29 22:24:15
-1642703,2588239,2026-09-28 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-09-28 14:57:35
-1642703,7821559,2026-11-05 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-11-05 12:48:23
-1005645,4315033,2019-03-01 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-03-01 16:48:02
-1005645,6052217,2019-05-27 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-05-27 13:21:54
-1005645,5213570,2019-08-20 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-08-20 19:51:49
-1005645,3194684,2019-11-04 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-11-04 19:24:53
-1005645,7525154,2020-01-16 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-01-16 17:26:51
-1005645,5637267,2020-04-07 08:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-04-07 21:02:19
-1005645,5656855,2020-06-18 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-06-18 15:30:14
-1005645,6101683,2020-09-14 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-09-14 13:13:53
-1005645,7629683,2020-12-14 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-12-14 19:48:05
-1005645,8223531,2021-03-10 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-03-10 23:48:33
-1005645,4875551,2021-05-28 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-05-28 14:45:57
-1005645,1986027,2021-08-09 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-08-09 14:12:45
-1005645,5039917,2021-10-19 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-10-19 17:29:33
-1005645,7510582,2022-01-05 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-01-05 18:34:30
-1005645,2328478,2022-04-07 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-04-07 13:50:21
-1005645,8467311,2022-06-20 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-06-20 09:40:26
-1005645,2764940,2022-09-15 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-09-15 20:32:54
-1005645,7180628,2022-12-01 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-12-01 13:14:19
-1005645,2754814,2023-02-13 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-02-13 15:07:11
-1005645,5711919,2023-05-01 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-05-01 18:54:49
-1005645,5841666,2023-07-31 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-07-31 14:00:27
-1005645,3179966,2023-10-16 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-10-16 21:04:07
-1005645,6690665,2024-01-12 09:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-01-12 16:25:27
-1005645,1206606,2024-04-04 08:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-04-04 12:01:05
-1005645,6651919,2024-07-05 09:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-07-05 17:14:44
-1005645,2639338,2024-09-23 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-09-23 23:13:07
-1005645,8415121,2024-12-25 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-12-25 12:51:07
-1005645,5178404,2025-03-26 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-03-26 12:58:36
-1005645,1601227,2025-06-16 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-06-16 21:58:42
-1005645,6782879,2025-08-26 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-08-27 02:53:08
-1005645,3331034,2025-11-07 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-11-07 19:04:30
-1005645,3162448,2026-02-09 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-02-09 14:31:02
-1005645,2670720,2026-04-22 08:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-04-22 13:07:54
-1005645,1348361,2026-07-06 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-07-07 01:00:16
-1005645,2642598,2026-10-06 11:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-10-06 22:38:27
-1005645,1001699,2026-11-12 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-11-12 16:21:40
-5866770,3412179,2019-02-12 11:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-02-12 13:07:50
-5866770,5903122,2019-07-29 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-07-29 21:47:34
-5866770,5382226,2019-12-09 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-12-09 14:32:23
-5866770,4534707,2020-05-18 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-05-18 20:13:42
-5866770,5846138,2020-10-12 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-10-12 18:38:07
-5866770,7094854,2021-03-09 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-03-09 14:11:49
-5866770,8038058,2021-07-26 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-07-26 19:33:01
-5866770,3414245,2021-12-22 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-12-22 13:08:24
-5866770,5745708,2022-05-19 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-05-19 15:22:07
-5866770,3805744,2022-10-25 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-10-25 17:24:50
-5866770,6196677,2023-03-15 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-03-15 16:22:21
-5866770,2950101,2023-08-14 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-08-14 15:57:41
-5866770,7114750,2024-01-04 11:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-01-04 23:22:57
-5866770,5931781,2024-06-17 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-06-17 19:38:52
-5866770,1650954,2024-10-28 13:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-10-29 03:27:51
-5866770,2271505,2025-03-17 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-03-17 19:58:46
-5866770,3990460,2025-08-05 09:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-08-05 16:57:24
-5866770,1101319,2026-01-13 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-01-13 18:21:35
-5866770,7586625,2026-05-21 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-05-21 18:01:37
-5866770,6051417,2026-11-09 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-11-09 19:09:39
-4698174,6202404,2019-02-18 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-02-18 16:08:15
-4698174,7168922,2019-05-10 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-05-10 11:34:57
-4698174,7454983,2019-07-26 08:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-07-26 08:58:09
-4698174,5097099,2019-10-07 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-10-07 18:53:44
-4698174,7373399,2019-12-23 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-12-24 02:47:25
-4698174,7477594,2020-03-09 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-03-09 11:46:20
-4698174,7573431,2020-06-01 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-06-01 12:15:35
-4698174,8453242,2020-08-17 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-08-17 23:41:48
-4698174,7317786,2020-11-02 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-11-02 20:59:45
-4698174,3466231,2021-01-29 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-01-29 23:01:14
-4698174,1391323,2021-04-12 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-04-12 15:02:55
-4698174,5294178,2021-07-16 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-07-16 21:09:03
-4698174,7525063,2021-10-06 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-10-06 15:28:52
-4698174,2495272,2021-12-28 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-12-28 21:21:28
-4698174,6350862,2022-03-10 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-03-10 22:43:40
-4698174,3872828,2022-05-27 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-05-27 12:40:18
-4698174,4235239,2022-08-12 11:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-08-12 13:25:52
-4698174,4416563,2022-11-16 09:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-11-16 15:39:10
-4698174,4539121,2023-02-16 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-02-16 19:13:57
-4698174,1770617,2023-05-04 08:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-05-04 18:40:09
-4698174,5338983,2023-07-24 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-07-24 20:55:32
-4698174,8313873,2023-10-16 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-10-16 23:10:47
-4698174,3049339,2024-01-02 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-01-02 21:50:43
-4698174,7510331,2024-04-08 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-04-08 14:45:26
-4698174,8222920,2024-07-03 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-07-03 13:38:44
-4698174,7142141,2024-09-23 09:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-09-23 19:03:45
-4698174,7308992,2024-12-18 13:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-12-18 15:57:14
-4698174,5545161,2025-03-10 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-03-10 14:49:42
-4698174,6504202,2025-06-13 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-06-13 23:36:59
-4698174,8304395,2025-08-26 09:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-08-26 15:41:46
-4698174,4939742,2025-11-10 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-11-10 20:08:14
-4698174,2544626,2026-01-29 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-01-29 22:14:28
-4698174,3688494,2026-04-14 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-04-14 14:18:46
-4698174,1151711,2026-07-06 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-07-06 16:48:59
-4698174,8417438,2026-10-06 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-10-06 13:56:56
-4698174,1556721,2026-11-03 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-11-03 19:52:02
-7988481,4810857,2019-03-01 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-03-01 12:02:31
-7988481,7235283,2019-05-15 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-05-15 19:01:25
-7988481,2361211,2019-08-12 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-08-12 21:50:45
-7988481,6975884,2019-11-11 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-11-11 13:08:59
-7988481,2292851,2020-01-24 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-01-24 13:51:39
-7988481,6366760,2020-04-06 13:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-04-06 20:00:52
-7988481,5237078,2020-07-08 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-07-08 21:21:16
-7988481,1119258,2020-09-17 13:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-09-17 13:33:20
-7988481,6394890,2020-12-21 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-12-21 19:07:15
-7988481,4842423,2021-03-02 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-03-02 19:48:04
-7988481,1906900,2021-06-01 09:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-06-01 21:31:32
-7988481,6987346,2021-08-18 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-08-18 16:28:48
-7988481,1538478,2021-11-10 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-11-10 22:54:51
-7988481,7017152,2022-01-25 13:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-01-25 21:16:37
-7988481,3024263,2022-04-20 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-04-20 19:27:39
-7988481,8494151,2022-07-18 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-07-18 17:52:24
-7988481,7397969,2022-10-04 13:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-10-04 22:00:15
-7988481,2124515,2023-01-02 10:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-01-02 18:31:19
-7988481,7022617,2023-04-05 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-04-05 15:02:58
-7988481,2401826,2023-06-26 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-06-26 23:46:50
-7988481,5547211,2023-09-08 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-09-08 22:47:04
-7988481,1682221,2023-12-04 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-12-04 16:25:39
-7988481,2163568,2024-03-05 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-03-05 14:23:08
-7988481,2420194,2024-05-31 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-05-31 19:21:52
-7988481,4352450,2024-08-26 13:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-08-26 15:10:39
-7988481,1238149,2024-11-19 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-11-19 19:05:45
-7988481,7464545,2025-01-30 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-01-30 17:44:44
-7988481,1748358,2025-04-16 13:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-04-16 18:53:32
-7988481,4284394,2025-07-01 09:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-07-01 21:06:43
-7988481,5433733,2025-09-15 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-09-15 14:51:14
-7988481,2506755,2025-12-03 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-12-03 12:00:49
-7988481,7062587,2026-02-26 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-02-26 12:48:51
-7988481,5325621,2026-05-21 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-05-21 22:49:43
-7988481,4396457,2026-08-03 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-08-04 01:42:18
-7988481,5938743,2026-11-02 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-11-02 17:54:29
-1280548,5450933,2019-10-17 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-10-17 19:35:42
-1280548,4105806,2020-03-27 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-03-28 00:34:48
-1280548,3959240,2020-08-24 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-08-24 13:48:00
-1280548,8334323,2021-01-11 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-01-11 15:23:24
-1280548,7262112,2021-06-04 11:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-06-04 23:43:21
-1280548,1739157,2021-11-29 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-11-29 23:57:57
-1280548,2048947,2022-04-20 08:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-04-20 09:28:55
-1280548,1649691,2022-10-17 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-10-17 11:58:08
-1280548,7940902,2023-03-07 09:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-03-07 20:42:28
-1280548,2733652,2023-08-17 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-08-17 12:18:38
-1280548,3983018,2024-02-05 09:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-02-05 21:44:31
-1280548,8275317,2024-07-30 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-07-30 18:23:42
-1280548,7788317,2024-12-31 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-12-31 16:40:21
-1280548,1881555,2025-06-23 13:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-06-23 15:42:45
-1280548,7454685,2025-11-28 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-11-28 19:25:40
-1280548,5708029,2026-05-25 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-05-25 13:24:26
-1280548,1712025,2026-11-02 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-11-02 22:33:08
-6093497,6964394,2019-04-01 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-04-01 17:42:37
-6093497,4753482,2019-06-24 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-06-24 14:11:42
-6093497,1516901,2019-09-09 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-09-09 13:42:54
-6093497,6829022,2019-12-02 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-12-02 20:58:02
-6093497,6790925,2020-02-25 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-02-25 19:10:47
-6093497,8158277,2020-05-26 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-05-26 12:48:06
-6093497,4306503,2020-08-26 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-08-26 17:29:55
-6093497,5608370,2020-11-24 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-11-24 10:13:28
-6093497,3358713,2021-02-18 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-02-18 20:15:56
-6093497,2274193,2021-05-03 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-05-03 17:19:16
-6093497,4492476,2021-07-16 08:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-07-16 09:27:39
-6093497,2795858,2021-10-18 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-10-18 23:05:52
-6093497,3995260,2021-12-28 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-12-28 22:02:16
-6093497,8408514,2022-03-14 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-03-14 23:26:09
-6093497,5688251,2022-06-09 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-06-09 14:17:02
-6093497,3278436,2022-08-23 08:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-08-23 11:49:40
-6093497,6889627,2022-11-24 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-11-24 20:39:58
-6093497,2624420,2023-02-14 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-02-14 19:03:20
-6093497,3497615,2023-04-27 09:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-04-27 12:25:31
-6093497,7860103,2023-07-26 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-07-26 17:23:06
-6093497,5094924,2023-10-11 13:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-10-12 02:10:30
-6093497,5950032,2023-12-25 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-12-25 15:32:26
-6093497,4439742,2024-03-18 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-03-18 19:33:58
-6093497,2249827,2024-06-04 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-06-04 17:04:51
-6093497,5917258,2024-08-30 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-08-30 16:21:45
-6093497,6359731,2024-11-27 11:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-11-27 17:06:42
-6093497,1644161,2025-02-13 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-02-13 18:18:13
-6093497,2614000,2025-05-07 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-05-07 22:05:55
-6093497,1515291,2025-07-30 09:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-07-30 19:36:40
-6093497,4687578,2025-10-17 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-10-17 23:04:27
-6093497,2233403,2026-01-12 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-01-13 03:16:35
-6093497,7202432,2026-04-06 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-04-06 12:20:56
-6093497,2923995,2026-07-13 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-07-13 18:43:27
-6093497,1196826,2026-09-28 08:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-09-28 21:15:58
-6093497,3627385,2026-11-10 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-11-10 22:48:34
-6046699,6690109,2022-04-20 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-04-20 13:36:51
-6046699,7716851,2022-09-26 08:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-09-26 13:06:31
-6046699,1650090,2023-03-08 08:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-03-08 10:09:46
-6046699,5061781,2023-08-21 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-08-21 09:54:19
-6046699,7942966,2024-01-19 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-01-19 17:31:57
-6046699,8294206,2024-07-08 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-07-08 19:30:02
-6046699,4960750,2024-12-16 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-12-16 20:45:40
-6046699,1330729,2025-05-28 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-05-28 17:18:28
-6046699,3076166,2025-11-28 08:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-11-28 18:30:21
-6046699,3855236,2026-05-18 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-05-18 23:31:07
-6046699,6737498,2026-11-05 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-11-06 00:43:23
-4237454,6641576,2019-02-25 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-02-25 16:55:37
-4237454,7574537,2019-05-20 08:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-05-20 10:43:06
-4237454,5482733,2019-08-13 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-08-13 10:05:13
-4237454,6212335,2019-11-18 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-11-18 15:44:29
-4237454,1431940,2020-02-05 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-02-05 18:59:12
-4237454,1242670,2020-05-11 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-05-11 15:32:19
-4237454,8400076,2020-07-28 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-07-28 21:28:50
-4237454,5557900,2020-10-12 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-10-12 10:37:51
-4237454,6641356,2020-12-28 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-12-28 21:35:11
-4237454,5245324,2021-03-29 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-03-29 22:21:54
-4237454,6102928,2021-06-29 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-06-29 18:06:48
-4237454,4936518,2021-09-27 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-09-27 23:50:50
-4237454,6728744,2021-12-13 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-12-13 17:42:26
-4237454,2378868,2022-03-18 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-03-19 00:07:25
-4237454,4829979,2022-05-30 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-05-30 10:31:14
-4237454,1244547,2022-08-09 11:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-08-09 15:57:49
-4237454,6452631,2022-10-31 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-10-31 15:05:17
-4237454,2687437,2023-02-06 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-02-06 19:33:14
-4237454,8043571,2023-05-01 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-05-01 19:17:46
-4237454,6758364,2023-07-17 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-07-17 21:26:21
-4237454,6908175,2023-10-06 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-10-06 12:08:59
-4237454,7032270,2024-01-09 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-01-09 14:21:34
-4237454,8311644,2024-04-12 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-04-12 13:26:26
-4237454,3831299,2024-07-10 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-07-10 18:27:17
-4237454,1367935,2024-09-23 08:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-09-23 16:02:45
-4237454,2810874,2024-12-16 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-12-16 14:30:38
-4237454,7498417,2025-02-25 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-02-25 19:10:20
-4237454,1841784,2025-05-20 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-05-20 19:21:49
-4237454,6567785,2025-08-06 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-08-06 22:06:10
-4237454,5194122,2025-10-31 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-10-31 14:20:04
-4237454,6347963,2026-01-26 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-01-26 23:05:00
-4237454,2201994,2026-04-13 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-04-13 18:43:27
-4237454,7946801,2026-06-29 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-06-29 15:49:50
-4237454,3774212,2026-09-29 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-09-29 15:46:36
-4237454,1520570,2026-10-21 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-10-21 19:00:21
-6496057,6559832,2019-01-11 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-01-11 16:56:15
-6496057,5490085,2019-05-22 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-05-22 21:22:30
-6496057,1645758,2019-10-21 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-10-21 19:01:52
-6496057,1996963,2020-03-19 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-03-19 22:32:37
-6496057,5410145,2020-08-11 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-08-11 19:08:43
-6496057,7315864,2020-12-14 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-12-14 22:58:58
-6496057,3077994,2021-05-10 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-05-10 12:55:08
-6496057,4164697,2021-09-07 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-09-07 11:33:35
-6496057,6427866,2022-01-28 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-01-28 17:06:38
-6496057,5059754,2022-06-06 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-06-06 13:06:06
-6496057,4707425,2022-10-05 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-10-05 16:26:40
-6496057,3414746,2023-03-10 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-03-10 22:17:47
-6496057,5118061,2023-07-24 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-07-24 16:47:27
-6496057,2455738,2023-12-28 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-12-28 11:57:28
-6496057,1144395,2024-05-24 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-05-24 19:43:49
-6496057,6327242,2024-09-30 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-09-30 19:48:34
-6496057,7658631,2025-02-05 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-02-05 22:30:58
-6496057,7463265,2025-07-14 08:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-07-14 17:35:02
-6496057,4874026,2025-11-12 13:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-11-13 00:54:41
-6496057,5394034,2026-04-09 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-04-09 13:43:09
-6496057,4014912,2026-09-07 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-09-07 18:43:11
-6496057,8127725,2026-10-20 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-10-20 21:45:20
-4356604,2513904,2025-04-28 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-04-29 01:41:05
-4356604,1872905,2025-08-29 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-08-29 12:13:13
-4356604,2477916,2025-12-31 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-12-31 20:13:58
-4356604,3790267,2026-05-04 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-05-04 09:20:48
-4356604,5457332,2026-09-18 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-09-18 15:19:29
-4356604,4281164,2026-10-26 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-10-26 11:21:22
-8023334,7351128,2019-01-22 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-01-22 10:42:33
-8023334,1894486,2019-06-13 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-06-13 19:49:42
-8023334,2423351,2019-11-07 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-11-07 15:52:59
-8023334,8131185,2020-04-20 08:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-04-20 20:46:26
-8023334,7521268,2020-09-28 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-09-28 20:45:44
-8023334,8108510,2021-03-10 11:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-03-10 21:13:08
-8023334,8028656,2021-08-10 11:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-08-10 20:03:02
-8023334,5148850,2022-01-17 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-01-18 01:45:54
-8023334,1749909,2022-06-06 09:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-06-06 19:09:59
-8023334,5306502,2022-11-14 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-11-14 12:29:15
-8023334,2168598,2023-04-28 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-04-28 18:44:05
-8023334,4451798,2023-10-09 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-10-09 14:14:26
-8023334,5521936,2024-02-28 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-02-28 19:14:57
-8023334,1616143,2024-07-08 08:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-07-08 11:40:42
-8023334,7077254,2024-12-16 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-12-17 01:47:51
-8023334,5216022,2025-05-29 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-05-29 14:41:31
-8023334,1615430,2025-10-16 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-10-16 15:01:28
-8023334,8488684,2026-03-09 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-03-09 18:20:43
-8023334,7431090,2026-08-17 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-08-17 23:01:57
-8023334,5733493,2026-11-10 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-11-10 18:35:14
-5243758,3256390,2022-08-30 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-08-30 23:41:34
-5243758,7073349,2022-11-29 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-11-29 11:46:22
-5243758,7680048,2023-02-17 09:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-02-17 12:45:04
-5243758,2095633,2023-05-01 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-05-01 18:07:01
-5243758,2871023,2023-07-13 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-07-13 23:29:30
-5243758,4474594,2023-10-02 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-10-02 18:28:49
-5243758,4376398,2024-01-02 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-01-02 14:55:21
-5243758,2190849,2024-04-08 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-04-08 20:31:06
-5243758,3943830,2024-06-17 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-06-17 21:14:43
-5243758,4974911,2024-08-27 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-08-27 11:52:23
-5243758,1247031,2024-11-25 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-11-25 10:48:33
-5243758,3678677,2025-02-25 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-02-25 22:16:00
-5243758,2734399,2025-05-16 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-05-16 16:13:15
-5243758,3614006,2025-08-13 10:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-08-13 12:20:28
-5243758,2310236,2025-10-24 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-10-24 14:21:04
-5243758,6002366,2026-01-06 13:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-01-06 21:05:19
-5243758,2108507,2026-03-23 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-03-23 18:32:21
-5243758,3430418,2026-06-18 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-06-18 14:50:07
-5243758,2149633,2026-09-04 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-09-04 22:03:24
-5243758,3108471,2026-10-26 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-10-26 13:43:07
-7446911,1417128,2019-02-18 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-02-18 18:13:55
-7446911,6357441,2019-05-13 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-05-13 14:46:00
-7446911,7570971,2019-07-24 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-07-24 22:48:31
-7446911,1137883,2019-10-21 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-10-21 11:12:39
-7446911,1835228,2020-01-01 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-01-01 11:22:08
-7446911,4139823,2020-04-06 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-04-06 20:48:49
-7446911,5634565,2020-06-29 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-06-29 19:02:52
-7446911,5243946,2020-10-01 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-10-01 10:13:57
-7446911,2947280,2020-12-23 10:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-12-23 22:24:37
-7446911,7872778,2021-03-18 13:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-03-18 15:17:35
-7446911,7337522,2021-06-16 09:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-06-16 23:07:55
-7446911,6117158,2021-09-06 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-09-06 14:00:59
-7446911,5845781,2021-12-06 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-12-06 23:10:29
-7446911,4044393,2022-03-02 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-03-03 01:48:25
-7446911,1251281,2022-05-30 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-05-30 11:12:42
-7446911,7089778,2022-08-15 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-08-15 15:22:05
-7446911,4102511,2022-10-25 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-10-25 21:04:44
-7446911,4557719,2023-01-23 10:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-01-23 22:56:49
-7446911,2744686,2023-04-05 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-04-05 18:20:42
-7446911,4371714,2023-06-20 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-06-20 20:58:37
-7446911,1224536,2023-09-05 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-09-05 15:49:17
-7446911,3711093,2023-12-11 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-12-11 19:24:34
-7446911,4703786,2024-02-19 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-02-19 18:45:41
-7446911,1084890,2024-05-21 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-05-21 14:30:56
-7446911,1211978,2024-08-23 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-08-23 20:36:01
-7446911,2378638,2024-11-15 08:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-11-15 13:13:06
-7446911,2999153,2025-02-13 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-02-13 14:28:58
-7446911,7295496,2025-05-09 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-05-09 21:24:59
-7446911,5657688,2025-07-28 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-07-28 14:53:26
-7446911,5721427,2025-10-16 08:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-10-16 18:56:53
-7446911,8459558,2026-01-19 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-01-19 14:58:23
-7446911,3453250,2026-04-24 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-04-24 15:11:02
-7446911,6310516,2026-07-28 08:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-07-28 15:18:51
-7446911,4184890,2026-10-09 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-10-09 14:52:18
-5554726,1939276,2019-09-23 08:00:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2019-09-23 18:44:13
-5554726,6337013,2020-01-27 10:10:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2020-01-27 17:51:19
-5554726,1358178,2020-05-11 13:30:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2020-05-11 22:53:08
-5554726,6137875,2020-08-18 08:50:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2020-08-18 15:17:06
-5554726,6980540,2020-12-10 12:00:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2020-12-10 16:37:13
-5554726,6764907,2021-04-01 08:20:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2021-04-01 15:04:13
-5554726,7694875,2021-07-19 12:30:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2021-07-19 22:06:56
-5554726,4935042,2021-11-08 08:10:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2021-11-08 12:05:39
-5554726,1859625,2022-03-04 11:20:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2022-03-05 00:13:21
-5554726,3802529,2022-06-23 11:20:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2022-06-23 20:45:51
-5554726,8350574,2022-10-13 10:50:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2022-10-13 15:57:06
-5554726,8179675,2023-02-09 11:50:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2023-02-09 23:00:23
-5554726,5595489,2023-05-29 13:40:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2023-05-29 15:48:10
-5554726,2822164,2023-09-25 09:20:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2023-09-25 17:25:18
-5554726,1998292,2024-01-29 08:30:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2024-01-29 16:20:13
-5554726,3093586,2024-06-03 11:00:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2024-06-03 18:18:11
-5554726,7085436,2024-09-16 11:10:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2024-09-16 20:04:08
-5554726,4549391,2025-01-23 11:20:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2025-01-23 16:29:04
-5554726,5208027,2025-05-07 13:40:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2025-05-07 23:08:14
-5554726,4198138,2025-08-18 12:50:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2025-08-18 23:45:05
-5554726,2581113,2025-12-24 13:10:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2025-12-24 20:16:12
-5554726,8153040,2026-04-27 11:50:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2026-04-27 22:50:06
-5554726,7110549,2026-08-20 13:00:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2026-08-20 18:02:30
-4775235,7816275,2023-02-28 13:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-02-28 23:09:20
-4775235,5454749,2023-06-19 08:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-06-19 14:39:14
-4775235,3345105,2023-10-09 10:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-10-09 23:07:15
-4775235,2209493,2024-01-31 13:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-01-31 18:08:32
-4775235,4827061,2024-05-07 08:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-05-07 12:34:05
-4775235,2559978,2024-08-12 13:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-08-13 00:51:55
-4775235,8021452,2024-11-14 12:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-11-15 00:19:12
-4775235,4862339,2025-03-10 12:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-03-11 01:59:03
-4775235,3745752,2025-06-16 10:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-06-16 19:41:27
-4775235,7213021,2025-10-06 08:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-10-06 12:14:12
-4775235,5230352,2026-01-29 09:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-01-29 13:21:16
-4775235,8269638,2026-05-05 13:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-05-05 17:38:39
-4775235,5932809,2026-08-10 13:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-08-10 16:44:44
-4686439,2836402,2022-03-09 12:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2022-03-09 13:22:47
-4686439,2342214,2022-09-16 11:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2022-09-16 13:56:30
-4686439,1019041,2023-04-04 10:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2023-04-04 23:40:57
-4686439,2258406,2023-09-18 09:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2023-09-18 09:48:34
-4686439,3197474,2024-03-29 10:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-03-29 19:15:54
-4686439,5334727,2024-09-02 11:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-09-02 18:42:02
-4686439,4617114,2025-03-19 10:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-03-19 11:17:09
-4686439,6275238,2025-09-15 10:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-09-15 15:33:40
-4686439,2491632,2026-04-06 12:40:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-04-07 02:13:22
-4686439,1063950,2026-10-05 08:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-10-05 21:10:05
-6855018,8280682,2023-04-21 09:30:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-04-21 20:49:31
-6855018,5560440,2023-08-08 12:50:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-08-09 00:27:11
-6855018,5422690,2023-12-15 08:40:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-12-15 15:11:17
-6855018,4697769,2024-04-15 10:10:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-04-15 11:31:22
-6855018,1526723,2024-08-02 10:20:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-08-02 16:36:05
-6855018,4580238,2024-11-18 08:00:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-11-18 11:36:59
-6855018,5249977,2025-03-03 10:50:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-03-03 18:32:03
-6855018,2578133,2025-06-23 10:50:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-06-23 16:52:24
-6855018,6153256,2025-10-31 08:30:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-10-31 11:14:44
-6855018,4804321,2026-02-10 11:10:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-02-10 18:18:38
-6855018,6908686,2026-06-11 11:10:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-06-11 14:27:36
-6855018,1101888,2026-10-09 12:50:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-10-09 20:47:27
-6855018,6485830,2026-11-02 12:20:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-11-02 17:16:45
-6268738,4427176,2026-09-28 10:50:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2026-09-28 13:17:47
-6080277,7317150,2019-04-09 11:50:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2019-04-09 13:31:34
-6080277,2440105,2019-07-09 11:20:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2019-07-09 22:54:07
-6080277,6841664,2019-10-17 09:30:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2019-10-17 21:06:25
-6080277,4805633,2020-01-13 13:50:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2020-01-13 21:32:51
-6080277,6037819,2020-04-10 10:10:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2020-04-10 15:57:05
-6080277,3484201,2020-07-20 12:30:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2020-07-20 23:30:16
-6080277,8492076,2020-10-12 10:10:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2020-10-12 14:29:32
-6080277,3287756,2021-01-04 08:30:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2021-01-04 18:49:30
-6080277,3102164,2021-04-05 10:00:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2021-04-05 19:42:02
-6080277,8260300,2021-07-19 12:00:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2021-07-20 00:32:22
-6080277,7868070,2021-10-25 08:10:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2021-10-25 16:56:08
-6080277,2560318,2022-01-31 08:10:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2022-01-31 10:24:20
-6080277,5906709,2022-04-29 11:50:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2022-04-29 22:37:16
-6080277,2673190,2022-08-11 13:50:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2022-08-11 19:30:28
-6080277,1411221,2022-11-08 13:20:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2022-11-08 22:48:59
-6080277,8392019,2023-02-08 13:50:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-02-08 16:49:56
-6080277,7632702,2023-05-08 08:30:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-05-08 19:03:11
-6080277,4835471,2023-08-14 13:10:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-08-14 15:48:05
-6080277,2764616,2023-11-27 11:50:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-11-27 19:22:57
-6080277,2226130,2024-02-19 13:20:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-02-19 23:09:55
-6080277,6851005,2024-05-20 12:20:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-05-20 15:15:54
-6080277,2763631,2024-08-23 08:50:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-08-23 16:18:20
-6080277,4946139,2024-11-20 09:00:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-11-20 16:01:57
-6080277,7601884,2025-02-17 12:10:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-02-17 17:11:56
-6080277,2610491,2025-05-15 10:40:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-05-15 16:37:14
-6080277,7155691,2025-08-18 11:20:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-08-18 14:31:46
-6080277,2927712,2025-11-27 08:20:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-11-27 09:45:46
-6080277,1171782,2026-03-02 08:50:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-03-02 09:43:33
-6080277,2437517,2026-06-01 11:20:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-06-01 23:49:02
-6080277,6060205,2026-09-07 10:00:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-09-07 14:03:48
-6080277,8221256,2026-11-03 10:50:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-11-03 13:31:21
-4154164,8403304,2024-11-20 10:10:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-11-20 13:32:04
-4154164,5957622,2025-03-21 10:00:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-03-21 20:32:12
-4154164,7486778,2025-07-28 10:00:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-07-28 17:59:28
-4154164,4781645,2025-12-02 08:30:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-12-02 12:46:37
-4154164,5467799,2026-03-23 10:10:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-03-23 11:02:14
-4154164,4742424,2026-07-30 11:00:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-07-30 11:31:16
-4154164,3243841,2026-10-12 12:50:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-10-12 19:25:18
-1335762,1807491,2024-05-24 10:50:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-05-24 22:41:14
-1335762,6203444,2024-09-12 12:00:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-09-12 20:50:27
-1335762,1146950,2025-01-07 08:00:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-01-07 08:53:02
-1335762,5570112,2025-04-22 12:30:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-04-22 12:51:31
-1335762,4539343,2025-08-08 11:30:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-08-08 21:05:24
-1335762,3326894,2025-12-15 09:10:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-12-15 22:19:09
-1335762,3606136,2026-04-22 10:50:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-04-22 23:54:28
-1335762,3965600,2026-08-18 10:00:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-08-18 16:26:40
-1335762,3951145,2026-10-12 09:00:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-10-12 15:10:34
-8170601,5397029,2019-10-18 10:50:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2019-10-18 12:52:32
-8170601,6521810,2020-02-07 11:30:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2020-02-07 15:46:32
-8170601,1812150,2020-06-04 13:30:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2020-06-04 23:01:53
-8170601,1915988,2020-10-15 08:20:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2020-10-15 17:33:13
-8170601,1990438,2021-02-22 11:00:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2021-02-22 19:08:42
-8170601,6854619,2021-06-30 12:10:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2021-06-30 17:24:38
-8170601,2464269,2021-10-27 08:50:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2021-10-27 21:59:15
-8170601,5244721,2022-03-07 12:30:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2022-03-08 00:37:03
-8170601,5958244,2022-07-13 12:40:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2022-07-13 21:46:58
-8170601,3982168,2022-10-31 11:20:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2022-10-31 17:11:15
-8170601,3146127,2023-02-13 09:40:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2023-02-13 19:08:28
-8170601,3057659,2023-06-14 13:10:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2023-06-14 16:19:33
-8170601,3791796,2023-09-25 12:40:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2023-09-26 02:06:19
-8170601,5133418,2024-01-09 13:00:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2024-01-09 17:35:53
-8170601,5630289,2024-04-30 11:10:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2024-04-30 13:58:07
-8170601,2290464,2024-08-15 12:30:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2024-08-15 23:22:36
-8170601,8059227,2024-12-23 08:20:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2024-12-23 17:43:29
-8170601,1009326,2025-04-22 09:30:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2025-04-22 13:35:38
-8170601,4073607,2025-07-31 10:00:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2025-07-31 17:59:37
-8170601,5396700,2025-11-21 11:50:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2025-11-21 19:20:26
-8170601,3052985,2026-03-30 09:10:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2026-03-30 19:13:14
-8170601,5874281,2026-07-08 10:00:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2026-07-08 23:27:39
-8170601,1255135,2026-11-05 11:20:00,64,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2026-11-05 18:17:32
-5942546,1200633,2022-10-12 09:20:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2022-10-12 15:20:52
-5942546,2120896,2023-02-20 12:00:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-02-20 15:30:12
-5942546,5971508,2023-06-20 08:30:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-06-20 16:19:54
-5942546,1097709,2023-10-06 11:10:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-10-06 18:47:51
-5942546,3273005,2024-02-19 08:00:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-02-19 20:27:15
-5942546,5244094,2024-06-17 09:10:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-06-17 19:56:05
-5942546,2991853,2024-09-30 09:30:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-09-30 18:12:00
-5942546,4125237,2025-01-31 09:20:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-01-31 19:06:24
-5942546,1812351,2025-06-06 11:40:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-06-06 23:38:07
-5942546,8494899,2025-10-13 11:50:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-10-13 17:14:34
-5942546,3547457,2026-02-04 13:40:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-02-04 22:46:46
-5942546,7931515,2026-06-05 12:20:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-06-06 01:42:04
-5942546,8114132,2026-10-14 11:00:00,67,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-10-14 14:26:07
-7676022,5258313,2024-04-22 08:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-04-22 18:28:39
-7676022,2242965,2024-07-16 09:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-07-16 13:48:15
-7676022,4708414,2024-10-14 10:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-10-14 13:32:54
-7676022,2156995,2025-01-21 09:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-01-21 19:23:36
-7676022,3580086,2025-04-21 13:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-04-21 13:57:16
-7676022,2415960,2025-07-28 10:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-07-28 12:24:20
-7676022,7705904,2025-11-06 12:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-11-06 22:37:50
-7676022,2429372,2026-02-16 10:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-02-16 13:11:43
-7676022,4413819,2026-05-25 12:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-05-26 01:09:28
-7676022,6066060,2026-09-10 08:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-09-10 18:23:08
-7676022,2856561,2026-11-02 08:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-11-02 12:50:09
-4288756,3932308,2022-11-21 09:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2022-11-21 16:45:07
-4288756,5054233,2023-02-20 08:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-02-20 09:51:59
-4288756,4005348,2023-05-22 10:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-05-22 18:46:48
-4288756,2166260,2023-08-21 08:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-08-21 10:56:55
-4288756,7219595,2023-11-13 13:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-11-13 23:12:52
-4288756,7884758,2024-02-19 11:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-02-19 23:28:03
-4288756,5443699,2024-06-03 09:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-06-03 12:41:36
-4288756,8473823,2024-09-10 11:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-09-10 20:05:10
-4288756,6848774,2024-12-24 10:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-12-24 22:55:18
-4288756,8133252,2025-03-25 08:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-03-25 13:13:19
-4288756,6953089,2025-07-04 11:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-07-04 21:25:14
-4288756,1746975,2025-10-09 13:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-10-10 03:21:37
-4288756,2053343,2025-12-30 11:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-12-30 15:22:34
-4288756,2214039,2026-03-23 08:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-03-23 21:31:52
-4288756,2692451,2026-06-30 12:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-06-30 20:31:53
-4288756,2256983,2026-09-16 12:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-09-16 19:30:36
-4288756,6296689,2026-11-02 13:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-11-02 21:41:38
-2846285,1120508,2025-07-21 09:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-07-21 22:55:26
-2846285,7334544,2025-11-13 09:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-11-13 20:52:03
-2846285,5510192,2026-02-24 13:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-02-24 23:54:50
-2846285,5791304,2026-06-26 12:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-06-26 21:54:02
-2846285,2687222,2026-09-30 11:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-09-30 14:21:11
-2846285,4663661,2026-10-26 12:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-10-27 00:40:58
-5107607,5987525,2023-05-08 11:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-05-08 12:20:54
-5107607,5110143,2023-08-21 13:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-08-21 21:16:19
-5107607,4310298,2023-12-05 13:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-12-05 17:15:17
-5107607,2984273,2024-03-21 09:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-03-21 13:28:53
-5107607,2824901,2024-07-01 09:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-07-01 18:35:09
-5107607,3564786,2024-10-07 08:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-10-07 14:41:36
-5107607,6025202,2025-01-20 13:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-01-21 01:17:17
-5107607,1928274,2025-05-05 09:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-05-05 17:39:36
-5107607,2302299,2025-07-25 08:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-07-25 19:48:10
-5107607,3568489,2025-11-05 12:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-11-06 01:42:18
-5107607,5351450,2026-02-13 09:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-02-13 13:45:42
-5107607,1163187,2026-05-12 13:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-05-12 15:15:20
-5107607,7678802,2026-08-17 09:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-08-17 19:03:15
-5107607,3837512,2026-11-02 13:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-11-03 00:43:48
-6754889,5654149,2023-06-30 09:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-06-30 23:13:36
-6754889,7541149,2023-10-24 09:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-10-24 12:20:34
-6754889,8350968,2024-02-12 09:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-02-12 16:01:48
-6754889,1240413,2024-06-06 08:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-06-06 20:11:05
-6754889,6851751,2024-09-16 13:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-09-16 17:44:39
-6754889,1638070,2025-01-23 12:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-01-23 20:42:52
-6754889,7832613,2025-05-07 13:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-05-07 19:50:33
-6754889,4396740,2025-08-25 12:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-08-25 20:09:40
-6754889,5025866,2025-12-29 08:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-12-29 10:10:49
-6754889,5015588,2026-04-08 13:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-04-09 01:53:25
-6754889,6019733,2026-08-14 09:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-08-14 15:16:14
-6754889,2114886,2026-10-06 10:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-10-06 17:17:44
-2377733,7651120,2021-05-10 08:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2021-05-10 22:13:26
-2377733,5968959,2021-11-09 12:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2021-11-09 17:32:54
-2377733,4968715,2022-06-02 13:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2022-06-02 22:38:42
-2377733,5388343,2022-12-12 09:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2022-12-12 12:12:08
-2377733,6380499,2023-06-12 11:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2023-06-12 22:19:53
-2377733,1328517,2023-12-04 11:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2023-12-04 15:35:07
-2377733,5136261,2024-05-28 11:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-05-28 22:48:53
-2377733,6575803,2024-12-02 11:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-12-02 18:16:22
-2377733,7521431,2025-06-05 08:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-06-05 21:27:58
-2377733,8043108,2025-11-10 13:40:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-11-11 03:33:23
-2377733,4193164,2026-04-24 08:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-04-24 21:41:34
-2377733,7979553,2026-11-04 11:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-11-04 20:11:30
-5083819,8014125,2025-05-19 10:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-05-19 12:45:21
-5083819,8061560,2025-11-06 12:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-11-06 17:53:53
-5083819,6310972,2026-04-28 10:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-04-28 14:33:57
-5083819,5343919,2026-10-14 09:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-10-14 12:31:11
-6973217,8059203,2023-01-17 08:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2023-01-17 13:41:25
-6973217,4135508,2023-07-31 13:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2023-07-31 16:12:43
-6973217,5211979,2024-02-08 12:40:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-02-08 16:43:20
-6973217,2557211,2024-07-18 09:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-07-18 13:53:04
-6973217,3132925,2024-12-31 09:40:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-12-31 17:35:56
-6973217,6498743,2025-06-16 12:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-06-16 18:12:21
-6973217,2405682,2025-12-01 12:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-12-01 15:00:53
-6973217,5097741,2026-06-02 09:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-06-02 14:13:17
-6973217,3876480,2026-10-20 11:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-10-20 23:29:26
-8120366,1139296,2019-06-24 09:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2019-06-24 11:58:27
-8120366,6705199,2019-12-30 10:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2019-12-30 13:10:32
-8120366,5127271,2020-06-03 13:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2020-06-03 22:05:17
-8120366,6365623,2020-11-25 10:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2020-11-25 21:18:47
-8120366,2693790,2021-06-22 09:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2021-06-22 17:44:08
-8120366,7593438,2021-12-09 08:40:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2021-12-09 17:55:07
-8120366,7646655,2022-05-18 13:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2022-05-18 17:20:06
-8120366,8264641,2022-10-25 10:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2022-10-25 14:47:20
-8120366,2801238,2023-04-06 13:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2023-04-06 23:33:58
-8120366,1136121,2023-10-23 09:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2023-10-23 14:27:09
-8120366,3883321,2024-04-08 09:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-04-08 13:54:05
-8120366,3822913,2024-09-17 08:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-09-17 17:42:43
-8120366,3754090,2025-03-10 08:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-03-10 15:39:26
-8120366,6647102,2025-08-20 13:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-08-20 15:37:20
-8120366,3235710,2026-02-02 10:40:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-02-02 15:18:59
-8120366,7257742,2026-07-10 09:40:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-07-10 19:07:09
-8120366,2986229,2026-10-20 09:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-10-20 20:18:34
-5560856,1802917,2024-07-08 10:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-07-08 10:42:18
-5560856,7149162,2024-12-23 09:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-12-23 16:59:57
-5560856,3906657,2025-06-04 13:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-06-04 14:32:28
-5560856,1977248,2025-12-08 11:40:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-12-09 00:04:06
-5560856,1662190,2026-05-19 08:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-05-19 14:52:08
-5560856,4292236,2026-11-09 10:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-11-09 14:24:39
-8335599,7771689,2026-11-16 11:16:48,11,12,J18.9,"Neumonía, organismo no especificado",E,-,2026-11-16 21:00:15
-1338142,7893686,2026-11-15 00:56:23,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-15 09:47:46
-5554726,6728558,2026-11-14 18:00:57,11,12,J18.9,"Neumonía, organismo no especificado",E,-,2026-11-14 21:02:16
-4775235,3851825,2026-11-15 06:18:30,11,12,J18.9,"Neumonía, organismo no especificado",E,-,2026-11-15 15:00:18
-4686439,8067605,2026-11-15 05:04:25,11,12,J18.9,"Neumonía, organismo no especificado",E,-,2026-11-15 14:51:43
-3167674,4952413,2026-11-14 18:06:54,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-14 23:18:31
-8080678,2874301,2026-11-17 02:44:32,7,12,N39.0,"Infección del tracto urinario, sitio no especificado",E,-,2026-11-17 10:30:00
-1921743,5223232,2026-11-12 12:26:35,11,12,J18.9,"Neumonía, organismo no especificado",E,-,2026-11-12 20:23:01
-1755275,4867652,2026-11-17 03:59:16,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-17 07:35:12
-1597733,7625557,2026-11-14 11:40:26,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-14 19:16:09
-3374998,3532801,2026-11-15 01:22:59,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-15 03:37:01
-6279803,7123788,2026-11-12 07:08:53,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-12 11:07:51
-1792530,4029345,2026-11-12 08:36:13,11,12,J18.9,"Neumonía, organismo no especificado",E,-,2026-11-12 18:18:29
-2383802,1370845,2026-11-15 07:29:28,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-15 18:51:23
-1765758,2835264,2026-11-15 03:49:24,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-15 11:01:15
-7408863,6692356,2026-11-14 03:07:15,11,12,J18.9,"Neumonía, organismo no especificado",E,-,2026-11-14 04:21:38
-8336600,1038173,2026-11-16 21:18:01,7,12,N39.0,"Infección del tracto urinario, sitio no especificado",E,-,2026-11-17 04:43:22
-6948303,3731765,2026-11-14 21:20:11,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-15 01:42:35
-5932422,1213034,2026-11-15 22:00:29,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-15 22:27:40
-6376073,1825917,2026-11-14 01:36:45,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-14 02:04:53
-4870617,2975139,2026-11-12 08:30:44,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-12 09:15:18
-5136158,4878432,2026-11-13 05:29:30,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-13 17:23:26
-5282357,4111230,2026-11-15 22:52:13,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-16 09:43:46
-6511891,2409128,2026-11-15 11:31:37,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-15 22:40:05
-7940445,2890963,2026-11-13 16:38:07,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-13 18:46:18
-3111566,2805576,2026-11-16 07:18:53,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-16 16:09:46
-6295459,4149194,2026-11-16 13:15:50,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-16 18:00:16
-1450380,1917102,2026-11-13 10:41:28,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-13 21:12:37
-1312022,7635741,2026-11-12 13:47:44,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-12 18:49:28
-5974798,4158513,2026-11-14 10:44:26,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-14 17:06:18
+7365495,5852336,2019-03-28 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-03-28 10:05:35
+7365495,2375220,2019-07-12 13:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-07-12 19:03:31
+7365495,4898051,2019-11-14 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-11-14 09:16:50
+7365495,4696737,2020-03-31 08:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-03-31 11:46:12
+7365495,8472233,2020-08-10 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-08-10 19:57:37
+7365495,7927965,2020-12-25 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-12-25 21:32:39
+7365495,5979377,2021-04-27 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-04-27 15:02:02
+7365495,7352334,2021-09-13 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-09-13 18:05:31
+7365495,5722190,2022-01-03 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-01-03 22:48:54
+7365495,3192529,2022-05-16 11:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-05-16 14:39:09
+7365495,6530442,2022-09-02 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-09-02 21:57:55
+7365495,6928422,2022-12-26 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-12-26 13:34:18
+7365495,3763344,2023-04-24 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-04-24 18:42:05
+7365495,3197541,2023-08-14 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-08-14 12:41:17
+7365495,5693670,2023-12-18 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-12-18 18:07:37
+7365495,6905382,2024-04-17 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-04-17 19:33:44
+7365495,7260480,2024-08-12 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-08-12 15:38:48
+7365495,2111423,2024-11-25 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-11-25 11:37:01
+7365495,3547069,2025-03-24 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-03-24 22:31:15
+7365495,5999665,2025-08-06 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-08-07 00:42:44
+7365495,6654884,2025-12-19 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-12-19 13:34:15
+7365495,2671836,2026-04-23 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-04-23 20:27:41
+2149211,3152851,2019-01-31 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-01-31 19:06:16
+2149211,3548210,2019-06-12 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-06-12 12:40:56
+2149211,3173084,2019-10-21 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-10-21 16:40:34
+2149211,4792482,2020-02-19 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-02-19 22:20:51
+2149211,6134134,2020-06-26 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-06-26 17:06:18
+2149211,7503584,2020-10-09 08:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-10-09 10:46:41
+2149211,5391700,2021-02-09 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-02-09 18:44:51
+2149211,7736115,2021-06-17 13:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-06-18 00:18:48
+2149211,1011601,2021-11-01 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-11-01 11:57:37
+2149211,1393040,2022-02-15 11:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-02-15 21:48:19
+2149211,8187371,2022-05-30 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-05-30 21:16:54
+2149211,5337327,2022-10-06 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-10-06 22:13:55
+2149211,1540312,2023-01-17 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-01-17 23:33:58
+2149211,6136293,2023-05-10 13:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-05-10 23:59:45
+2149211,2854063,2023-09-08 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-09-08 21:48:25
+2149211,2863079,2023-12-20 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-12-20 15:48:05
+2149211,1296247,2024-04-02 11:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-04-02 19:07:42
+2149211,6132139,2024-07-17 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-07-17 18:29:35
+2149211,3149541,2024-11-27 10:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-11-27 11:39:30
+2149211,6079086,2025-03-24 08:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-03-24 08:49:02
+2149211,6414437,2025-07-14 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-07-14 20:35:46
+2149211,2583272,2025-11-10 09:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-11-10 16:32:25
+2149211,2905092,2026-03-23 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-03-23 16:49:18
+2149211,4384939,2026-07-27 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-07-27 20:44:55
+2149211,5437514,2026-11-10 11:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-11-10 21:04:15
+1642703,3872365,2019-01-10 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-01-10 19:33:23
+1642703,5282897,2019-05-23 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-05-23 11:46:17
+1642703,6458695,2019-10-07 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-10-07 13:23:41
+1642703,4966108,2020-02-19 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-02-19 18:25:32
+1642703,3748775,2020-06-11 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-06-11 09:10:27
+1642703,6312356,2020-09-28 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-09-28 23:47:51
+1642703,5728684,2021-01-14 09:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-01-14 12:25:28
+1642703,1800448,2021-05-31 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-05-31 13:30:32
+1642703,5953124,2021-09-28 09:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-09-28 12:52:25
+1642703,3548321,2022-02-14 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-02-14 21:27:10
+1642703,5763077,2022-06-06 08:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-06-06 12:20:14
+1642703,3827181,2022-10-18 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-10-18 23:31:32
+1642703,4912958,2023-02-27 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-02-27 23:29:46
+1642703,2029274,2023-06-14 13:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-06-14 15:06:00
+1642703,2449044,2023-10-30 08:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-10-30 21:51:35
+1642703,4845322,2024-02-26 08:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-02-26 12:36:32
+1642703,6108579,2024-06-27 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-06-27 16:42:05
+1642703,6009348,2024-10-14 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-10-14 12:18:38
+1642703,6707503,2025-01-30 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-01-30 21:58:52
+1642703,5734336,2025-05-29 08:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-05-29 15:04:42
+1642703,4465328,2025-09-10 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-09-10 21:15:34
+1642703,1418576,2026-01-16 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-01-16 12:03:02
+1642703,3530780,2026-05-26 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-05-26 16:43:35
+1642703,1587294,2026-10-01 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-10-01 14:18:48
+1642703,3867536,2026-10-28 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-10-29 02:07:56
+1005645,6953061,2023-02-13 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-02-13 18:37:33
+1005645,2299766,2023-05-11 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-05-11 14:48:52
+1005645,6677187,2023-08-10 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-08-10 18:07:38
+1005645,8277921,2023-11-14 08:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-11-14 16:59:09
+1005645,3729594,2024-02-12 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-02-12 19:54:18
+1005645,7674739,2024-05-01 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-05-01 19:17:53
+1005645,1635926,2024-07-22 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-07-22 19:07:18
+1005645,7085709,2024-10-21 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-10-21 12:46:17
+1005645,6490439,2025-01-16 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-01-16 23:33:03
+1005645,2638108,2025-04-14 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-04-14 17:21:21
+1005645,6448298,2025-07-14 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-07-14 20:32:54
+1005645,6309807,2025-10-06 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-10-06 17:19:59
+1005645,1383300,2026-01-09 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-01-09 22:09:52
+1005645,5166870,2026-04-15 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-04-15 12:46:00
+1005645,5926003,2026-06-30 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-07-01 01:19:32
+1005645,8205039,2026-10-06 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-10-06 18:11:34
+1005645,7315093,2026-11-12 08:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-11-12 18:09:24
+5866770,3243346,2019-01-21 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-01-21 14:45:51
+5866770,4446871,2019-04-19 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-04-19 23:35:11
+5866770,6349271,2019-07-22 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-07-22 21:44:16
+5866770,2486900,2019-10-07 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-10-07 21:27:11
+5866770,6874596,2019-12-23 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-12-23 23:00:23
+5866770,1021165,2020-03-26 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-03-26 22:59:00
+5866770,1902961,2020-06-15 10:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-06-15 21:27:11
+5866770,5483508,2020-08-31 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-08-31 15:43:38
+5866770,4554508,2020-11-10 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-11-10 10:19:34
+5866770,3674875,2021-02-01 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-02-01 10:14:20
+5866770,5480843,2021-04-19 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-04-19 19:38:26
+5866770,1969245,2021-07-13 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-07-14 00:54:46
+5866770,3279201,2021-09-27 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-09-27 22:54:33
+5866770,4087450,2021-12-30 10:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-12-30 13:43:37
+5866770,8413002,2022-03-22 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-03-22 10:53:25
+5866770,1247433,2022-06-15 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-06-15 14:49:07
+5866770,7949075,2022-08-30 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-08-30 17:58:26
+5866770,3910282,2022-11-21 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-11-21 20:06:30
+5866770,6090204,2023-02-14 10:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-02-14 23:35:14
+5866770,1186792,2023-05-01 08:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-05-01 19:32:42
+5866770,3302202,2023-07-19 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-07-19 17:33:48
+5866770,1678309,2023-10-16 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-10-16 18:29:43
+5866770,3420916,2023-12-28 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-12-28 20:07:21
+5866770,7364508,2024-03-25 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-03-25 17:08:24
+5866770,1019594,2024-06-24 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-06-25 00:42:51
+5866770,8144014,2024-09-23 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-09-23 15:31:13
+5866770,3712022,2024-12-16 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-12-16 18:51:46
+5866770,2510249,2025-03-10 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-03-10 19:41:49
+5866770,7318722,2025-05-22 09:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-05-22 21:54:41
+5866770,1232718,2025-08-25 13:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-08-25 20:24:02
+5866770,6760777,2025-11-26 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-11-26 13:10:12
+5866770,7647702,2026-02-10 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-02-10 13:12:54
+5866770,5117595,2026-05-13 13:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-05-13 13:51:08
+5866770,2359379,2026-08-03 08:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-08-03 13:33:22
+5866770,2838461,2026-10-13 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-10-13 16:20:22
+5866770,2925353,2026-11-05 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-11-05 16:57:01
+4698174,7847944,2019-02-18 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-02-18 22:41:38
+4698174,4480036,2019-07-26 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-07-26 11:26:36
+4698174,5443750,2019-12-25 08:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-12-25 16:51:07
+4698174,1870342,2020-05-04 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-05-04 13:25:12
+4698174,4962928,2020-09-15 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-09-15 14:57:30
+4698174,2498027,2021-01-27 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-01-27 17:09:57
+4698174,7011033,2021-06-09 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-06-09 10:25:52
+4698174,7772634,2021-11-22 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-11-22 18:20:49
+4698174,6138475,2022-05-09 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-05-09 21:14:13
+4698174,3746553,2022-10-11 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-10-11 14:17:36
+4698174,1091719,2023-02-27 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-02-27 15:06:14
+4698174,1492929,2023-07-10 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-07-10 23:30:58
+4698174,4323059,2023-12-14 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-12-14 21:36:54
+4698174,1883918,2024-04-22 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-04-23 00:29:04
+4698174,4817545,2024-10-01 13:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-10-01 16:08:15
+4698174,1312316,2025-03-24 08:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-03-24 09:16:47
+4698174,4214271,2025-09-10 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-09-10 14:46:03
+4698174,5312216,2026-01-26 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-01-26 14:42:01
+4698174,2487174,2026-06-10 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-06-10 22:40:45
+4698174,6975884,2026-11-09 13:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-11-09 13:58:59
+7988481,8076420,2019-02-25 08:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-02-25 14:04:50
+7988481,4806443,2019-05-24 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-05-24 17:56:19
+7988481,5438612,2019-08-15 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-08-15 17:59:46
+7988481,1358217,2019-10-28 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-10-28 13:36:05
+7988481,2011703,2020-01-16 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-01-16 11:40:06
+7988481,4290426,2020-04-20 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-04-20 10:56:41
+7988481,3382443,2020-07-23 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-07-23 22:33:58
+7988481,4034170,2020-10-08 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-10-08 23:53:05
+7988481,1191778,2021-01-07 09:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-01-07 13:07:04
+7988481,2465941,2021-03-29 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-03-29 14:14:18
+7988481,3614318,2021-06-14 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-06-14 20:41:03
+7988481,6289643,2021-08-25 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-08-25 16:49:13
+7988481,2269138,2021-11-12 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-11-12 12:32:55
+7988481,6214221,2022-02-01 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-02-01 20:48:16
+7988481,4986279,2022-05-03 09:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-05-03 22:32:26
+7988481,5165355,2022-07-15 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-07-15 19:59:58
+7988481,4046848,2022-10-17 08:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-10-17 18:15:47
+7988481,2910882,2023-01-18 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-01-19 01:06:36
+7988481,7080990,2023-03-31 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-04-01 00:46:16
+7988481,4062691,2023-06-26 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-06-27 00:05:25
+7988481,4578356,2023-09-11 13:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-09-12 00:10:02
+7988481,7702582,2023-12-08 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-12-08 20:07:18
+7988481,7738689,2024-02-28 10:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-02-28 22:15:27
+7988481,4124483,2024-05-27 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-05-27 19:38:25
+7988481,7338972,2024-08-22 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-08-22 21:58:12
+7988481,3048821,2024-11-21 08:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-11-21 22:02:31
+7988481,6106357,2025-02-24 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-02-25 01:57:39
+7988481,4754429,2025-05-19 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-05-19 15:10:52
+7988481,1818188,2025-07-31 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-07-31 09:46:15
+7988481,7375619,2025-11-03 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-11-03 10:52:21
+7988481,3419621,2026-01-27 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-01-28 01:21:40
+7988481,5441778,2026-04-24 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-04-24 19:54:48
+7988481,4345859,2026-07-15 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-07-15 21:10:50
+7988481,1050894,2026-10-02 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-10-02 22:39:12
+7988481,8354420,2026-11-09 10:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-11-09 15:29:27
+1280548,1408112,2021-06-24 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-06-24 18:03:15
+1280548,6012012,2021-09-13 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-09-13 16:45:57
+1280548,5688535,2021-12-08 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-12-08 13:24:48
+1280548,4312299,2022-02-22 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-02-22 22:51:28
+1280548,3846618,2022-05-20 13:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-05-20 17:35:17
+1280548,3748081,2022-08-19 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-08-19 18:32:42
+1280548,5825104,2022-11-02 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-11-02 21:05:45
+1280548,2398111,2023-01-19 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-01-19 20:57:31
+1280548,4822945,2023-04-07 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-04-07 11:53:41
+1280548,5243166,2023-07-05 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-07-05 14:43:22
+1280548,3372414,2023-09-25 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-09-25 14:02:03
+1280548,2994519,2023-12-15 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-12-16 00:22:56
+1280548,1304121,2024-03-20 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-03-20 18:22:27
+1280548,5636094,2024-06-24 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-06-24 19:12:55
+1280548,4460234,2024-09-24 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-09-24 20:59:53
+1280548,4423110,2024-12-16 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-12-16 19:41:41
+1280548,3687956,2025-03-04 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-03-04 20:15:27
+1280548,3169138,2025-05-19 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-05-19 13:17:40
+1280548,2498729,2025-08-14 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-08-14 14:32:00
+1280548,3261268,2025-11-11 08:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-11-11 21:30:35
+1280548,6616644,2026-02-09 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-02-09 22:22:06
+1280548,3580454,2026-08-07 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-08-07 21:12:49
+1280548,1014719,2026-10-29 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-10-29 08:24:24
+6093497,3527976,2019-01-11 13:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-01-11 15:19:15
+6093497,5023743,2019-04-01 08:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-04-01 18:21:59
+6093497,8258947,2019-06-17 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-06-17 14:14:50
+6093497,8087841,2019-09-02 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-09-02 11:48:00
+6093497,6747074,2019-11-14 08:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-11-14 10:08:28
+6093497,7749526,2020-01-27 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-01-27 11:50:02
+6093497,5430227,2020-04-29 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-04-29 13:13:29
+6093497,1833675,2020-07-13 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-07-13 20:05:00
+6093497,8459041,2020-10-05 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-10-05 21:25:11
+6093497,2759438,2020-12-17 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-12-17 18:30:31
+6093497,4207106,2021-03-01 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-03-01 20:23:08
+6093497,3279701,2021-05-31 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-05-31 22:44:01
+6093497,4687578,2021-09-02 10:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-09-02 21:14:27
+6093497,7861229,2021-11-19 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-11-19 14:15:49
+6093497,2209528,2022-02-16 13:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-02-17 00:54:49
+6093497,3936643,2022-05-02 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-05-02 17:34:00
+6093497,4818111,2022-08-05 10:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-08-05 19:57:44
+6093497,2894372,2022-10-24 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-10-24 22:05:02
+6093497,5173845,2023-01-05 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-01-05 12:41:49
+6093497,6137412,2023-04-11 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-04-12 01:04:50
+6093497,2733935,2023-06-27 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-06-27 20:00:07
+6093497,1421116,2023-09-07 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-09-07 15:17:01
+6093497,4437315,2023-12-07 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-12-07 11:55:28
+6093497,1182099,2024-02-19 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-02-19 15:53:53
+6093497,1090332,2024-05-23 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-05-23 13:44:00
+6093497,2832863,2024-08-26 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-08-27 00:39:14
+6093497,7053815,2024-11-05 09:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-11-05 18:23:57
+6093497,6268473,2025-01-29 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-01-30 01:51:26
+6093497,4685845,2025-04-17 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-04-18 03:34:53
+6093497,1456996,2025-07-21 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-07-21 13:46:37
+6093497,2119176,2025-10-03 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-10-04 01:20:28
+6093497,4077505,2025-12-17 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-12-17 16:45:34
+6093497,8110826,2026-03-16 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-03-16 13:02:35
+6093497,7927800,2026-06-03 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-06-03 12:29:21
+6093497,7337011,2026-09-07 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-09-07 16:02:34
+6093497,7068349,2026-11-09 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-11-09 14:21:54
+6046699,3651127,2019-03-18 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-03-18 17:11:39
+6046699,1175841,2019-06-17 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-06-17 23:51:38
+6046699,7787132,2019-09-09 10:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-09-09 11:49:57
+6046699,3450812,2019-11-28 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-11-28 23:32:46
+6046699,5849072,2020-03-02 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-03-02 17:12:36
+6046699,1332004,2020-05-14 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-05-14 14:22:22
+6046699,1073394,2020-07-31 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-07-31 19:02:02
+6046699,1779895,2020-10-22 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-10-22 10:39:34
+6046699,7078084,2021-01-07 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-01-07 18:02:15
+6046699,2643938,2021-03-31 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-03-31 11:14:23
+6046699,3378009,2021-06-30 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-06-30 22:06:22
+6046699,5296495,2021-09-20 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-09-21 00:17:23
+6046699,5018823,2021-12-24 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-12-24 12:40:17
+6046699,5135639,2022-03-21 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-03-21 15:11:38
+6046699,4110105,2022-06-08 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-06-08 17:40:52
+6046699,3426673,2022-09-01 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-09-01 13:51:39
+6046699,7014779,2022-12-01 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-12-02 03:32:16
+6046699,2537667,2023-02-24 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-02-24 09:01:29
+6046699,2501048,2023-05-10 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-05-10 13:28:40
+6046699,5913416,2023-08-04 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-08-04 21:56:10
+6046699,4911699,2023-10-18 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-10-18 15:16:49
+6046699,3655429,2024-01-01 08:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-01-01 18:29:15
+6046699,3284518,2024-04-04 08:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-04-04 15:19:49
+6046699,8179280,2024-06-17 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-06-17 20:09:53
+6046699,4187482,2024-09-02 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-09-02 21:26:10
+6046699,8480899,2024-11-28 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-11-28 11:46:42
+6046699,3344456,2025-02-17 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-02-17 16:43:51
+6046699,7866570,2025-05-19 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-05-19 16:08:43
+6046699,4387149,2025-08-21 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-08-21 17:43:17
+6046699,5487218,2025-11-20 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-11-20 13:47:40
+6046699,8157347,2026-02-16 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-02-16 19:04:59
+6046699,3252997,2026-05-13 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-05-13 21:17:22
+6046699,5075102,2026-08-10 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-08-11 01:41:55
+6046699,2074552,2026-11-09 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-11-09 16:31:34
+4237454,1951609,2022-11-23 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-11-23 18:01:52
+4237454,4476180,2023-02-14 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-02-14 13:38:52
+4237454,5410145,2023-05-22 11:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-05-22 19:18:43
+4237454,3791104,2023-08-09 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-08-10 01:48:58
+4237454,1903561,2023-11-02 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-11-02 09:12:09
+4237454,1232880,2024-02-06 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-02-06 20:11:35
+4237454,6603978,2024-05-13 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-05-13 12:52:09
+4237454,5059754,2024-07-22 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-07-22 15:06:06
+4237454,7910049,2024-10-23 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-10-23 18:34:26
+4237454,5244475,2025-01-27 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-01-27 13:15:06
+4237454,5116159,2025-04-22 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-04-22 18:26:37
+4237454,6351738,2025-07-21 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-07-21 16:09:42
+4237454,5246475,2025-09-29 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-09-29 15:32:59
+4237454,6327242,2026-01-05 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-01-05 20:28:34
+4237454,6340535,2026-04-02 13:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-04-03 02:54:11
+4237454,5076894,2026-06-22 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-06-22 10:28:21
+4237454,4874026,2026-09-09 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-09-10 01:14:41
+4237454,7800522,2026-10-28 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-10-28 17:08:33
+6496057,4896054,2019-02-01 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-02-01 18:02:02
+6496057,6204842,2019-04-15 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-04-15 18:44:20
+6496057,6112268,2019-07-12 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-07-12 16:32:12
+6496057,4037846,2019-10-14 13:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-10-14 19:56:39
+6496057,2008726,2019-12-30 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-12-30 20:07:38
+6496057,3392225,2020-03-30 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-03-30 14:14:47
+6496057,6254203,2020-06-22 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-06-22 16:36:57
+6496057,1035030,2020-09-21 11:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-09-21 22:16:41
+6496057,6624328,2020-12-14 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-12-15 01:03:25
+6496057,5150668,2021-03-01 09:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-03-01 13:59:50
+6496057,2550846,2021-05-26 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-05-26 18:37:59
+6496057,6299809,2021-08-25 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-08-25 16:17:37
+6496057,1191327,2021-11-17 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-11-17 20:44:29
+6496057,8238282,2022-02-10 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-02-10 12:51:30
+6496057,5260701,2022-05-17 13:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-05-18 01:38:08
+6496057,6647017,2022-08-15 08:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-08-15 14:09:10
+6496057,4834998,2022-10-26 08:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-10-26 11:46:45
+6496057,6441532,2023-01-16 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-01-16 11:29:44
+6496057,5294326,2023-03-30 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-03-30 17:37:54
+6496057,1497473,2023-07-03 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-07-03 16:33:57
+6496057,2273453,2023-09-15 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-09-15 18:07:28
+6496057,7897312,2023-11-28 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-11-28 23:24:27
+6496057,4137450,2024-02-15 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-02-15 14:50:04
+6496057,1058549,2024-04-29 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-04-30 02:17:29
+6496057,4148626,2024-07-16 09:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-07-16 20:03:30
+6496057,6934042,2024-10-07 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-10-07 21:34:43
+6496057,8089228,2024-12-16 08:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-12-16 19:38:16
+6496057,2870802,2025-03-14 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-03-15 00:06:48
+6496057,3611146,2025-06-09 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-06-09 20:08:19
+6496057,2068750,2025-09-12 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-09-12 11:39:24
+6496057,3766418,2025-11-25 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-11-25 22:39:44
+6496057,7488581,2026-02-19 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-02-19 20:11:45
+6496057,4159452,2026-05-14 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-05-14 13:12:35
+6496057,4297965,2026-07-30 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-07-30 16:56:38
+6496057,2102258,2026-10-19 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-10-19 17:36:30
+4356604,7486656,2019-03-07 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-03-07 15:45:41
+4356604,6284538,2019-06-03 09:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-06-03 17:45:58
+4356604,4195681,2019-08-20 09:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-08-20 16:19:20
+4356604,6855210,2019-11-20 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-11-20 15:44:25
+4356604,6325319,2020-02-19 11:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-02-20 00:43:46
+4356604,1782877,2020-05-18 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-05-19 00:05:03
+4356604,7208814,2020-08-11 13:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-08-11 21:08:21
+4356604,3430103,2020-10-26 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-10-26 22:10:22
+4356604,1830801,2021-01-11 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-01-11 13:49:52
+4356604,6183937,2021-03-25 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-03-25 20:34:52
+4356604,2521096,2021-06-07 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-06-08 00:27:02
+4356604,5169524,2021-08-23 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-08-23 12:53:50
+4356604,5242464,2021-11-22 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-11-22 13:27:32
+4356604,4669893,2022-02-10 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-02-10 12:51:12
+4356604,4218360,2022-05-02 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-05-02 19:23:17
+4356604,6627820,2022-07-25 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-07-25 20:22:33
+4356604,5973789,2022-10-28 09:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-10-28 21:57:13
+4356604,6078542,2023-01-19 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-01-19 13:35:04
+4356604,4099772,2023-04-03 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-04-04 00:35:48
+4356604,8125710,2023-06-15 08:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-06-15 09:05:34
+4356604,3366775,2023-09-01 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-09-01 22:43:24
+4356604,6253839,2023-11-27 10:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-11-27 23:08:32
+4356604,6176239,2024-02-08 08:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-02-08 16:08:45
+4356604,7476638,2024-04-29 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-04-29 23:58:36
+4356604,4696990,2024-07-31 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-07-31 14:35:01
+4356604,6485654,2024-10-24 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-10-24 17:52:00
+4356604,6385794,2025-01-20 13:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-01-20 15:07:01
+4356604,7067801,2025-04-10 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-04-10 21:51:25
+4356604,5088819,2025-07-14 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-07-14 20:31:48
+4356604,1313388,2025-09-29 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-09-29 21:41:13
+4356604,8115515,2025-12-16 10:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-12-16 22:38:07
+4356604,2020817,2026-03-18 10:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-03-19 00:48:51
+4356604,2948078,2026-06-15 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-06-15 13:53:16
+4356604,4560032,2026-09-02 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-09-02 22:06:56
+4356604,2361626,2026-10-26 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-10-26 19:35:53
+8023334,5852985,2022-06-20 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-06-20 16:19:56
+8023334,3791610,2022-10-06 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-10-06 15:12:52
+8023334,4789751,2023-01-30 12:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-01-30 16:21:16
+8023334,2111689,2023-06-12 08:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-06-12 17:11:49
+8023334,7696703,2023-09-26 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-09-26 22:31:42
+8023334,2273464,2024-01-22 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-01-23 00:10:12
+8023334,7227816,2024-05-08 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-05-08 19:07:21
+8023334,5155141,2024-09-03 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-09-03 14:10:19
+8023334,7180889,2025-01-14 13:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-01-14 15:17:43
+8023334,7096831,2025-04-30 13:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-04-30 16:15:30
+8023334,7517521,2025-08-29 09:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-08-29 22:42:30
+8023334,8178058,2026-01-12 08:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-01-12 19:01:28
+8023334,1602938,2026-05-29 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-05-29 17:13:51
+8023334,4308192,2026-10-20 08:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-10-20 22:18:15
+5243758,6954767,2019-04-29 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-04-29 18:30:46
+5243758,4414825,2019-07-29 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-07-29 13:51:54
+5243758,1027740,2019-10-21 13:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2019-10-21 13:51:02
+5243758,5818188,2020-01-20 10:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-01-20 19:35:32
+5243758,4368716,2020-04-13 08:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-04-13 19:27:40
+5243758,7157035,2020-06-25 08:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-06-25 22:23:46
+5243758,5904408,2020-09-24 09:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-09-24 14:34:27
+5243758,3879354,2020-12-18 08:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2020-12-18 16:15:25
+5243758,5115667,2021-03-01 11:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-03-01 11:32:54
+5243758,5670318,2021-05-24 09:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-05-24 19:27:59
+5243758,6601310,2021-08-24 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-08-24 12:49:01
+5243758,6924439,2021-11-17 11:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2021-11-17 20:13:09
+5243758,1426894,2022-02-08 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-02-09 00:43:36
+5243758,3815154,2022-05-09 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-05-09 16:32:52
+5243758,3945674,2022-08-05 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-08-05 23:21:16
+5243758,7130977,2022-10-17 11:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2022-10-18 00:59:13
+5243758,7357377,2023-01-09 12:50:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-01-09 17:31:10
+5243758,4508339,2023-04-03 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-04-03 16:27:42
+5243758,7430734,2023-07-03 10:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-07-03 16:35:20
+5243758,3517337,2023-09-21 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-09-21 18:58:23
+5243758,7748261,2023-12-25 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2023-12-25 22:47:30
+5243758,2860830,2024-03-05 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-03-05 20:59:18
+5243758,7033084,2024-05-20 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-05-21 00:03:08
+5243758,3089374,2024-08-14 12:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-08-14 18:11:48
+5243758,7145183,2024-11-18 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-11-18 16:35:20
+5243758,1661535,2025-02-04 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-02-04 10:44:04
+5243758,4012842,2025-04-22 13:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-04-23 02:43:33
+5243758,6618311,2025-07-21 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-07-21 18:24:24
+5243758,7580717,2025-10-14 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-10-14 12:16:53
+5243758,8451960,2026-01-05 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-01-05 17:54:03
+5243758,6604558,2026-04-03 09:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-04-03 17:32:34
+5243758,1307577,2026-06-24 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-06-24 13:29:00
+5243758,4932039,2026-09-23 12:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-09-24 01:40:01
+5243758,5416028,2026-11-03 12:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-11-03 23:55:57
+7446911,6252948,2024-07-15 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-07-15 17:38:00
+7446911,5921587,2024-10-21 09:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2024-10-21 19:16:38
+7446911,6893672,2025-01-10 10:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-01-10 16:11:12
+7446911,6126582,2025-04-11 13:40:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-04-11 20:06:47
+7446911,6578663,2025-07-02 09:00:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-07-02 15:09:54
+7446911,7386886,2025-09-16 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-09-16 11:08:15
+7446911,8223599,2025-12-08 12:30:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2025-12-08 12:50:59
+7446911,4995515,2026-03-03 09:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-03-03 15:49:48
+7446911,3295142,2026-05-18 13:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-05-18 13:38:54
+7446911,1546506,2026-08-10 11:10:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-08-10 19:11:25
+7446911,3908365,2026-10-26 08:20:00,63,13,M32.9,"Lupus eritematoso sistémico, no especificado",A,-,2026-10-26 18:13:58
+5554726,2935649,2023-12-18 13:30:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-12-18 15:40:00
+5554726,3528140,2024-03-26 11:40:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-03-26 18:33:28
+5554726,2577734,2024-06-13 09:40:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-06-13 10:20:15
+5554726,7965116,2024-12-31 13:40:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-12-31 19:56:05
+5554726,6121411,2025-03-19 09:10:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-03-19 16:08:52
+5554726,5531664,2025-06-09 08:30:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-06-09 16:42:11
+5554726,2221598,2025-09-17 09:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-09-17 15:05:13
+5554726,2146945,2025-12-22 10:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-12-22 18:11:35
+5554726,4151850,2026-03-30 13:10:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-03-30 17:20:54
+5554726,3718335,2026-06-16 09:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-06-16 17:39:01
+5554726,2990732,2026-09-11 13:10:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-09-11 21:07:27
+4775235,1468808,2019-10-07 10:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2019-10-07 23:21:50
+4775235,1722200,2020-01-14 13:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2020-01-14 20:05:47
+4775235,2954351,2020-04-27 12:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2020-04-27 14:58:52
+4775235,6142641,2020-08-12 09:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2020-08-12 20:54:07
+4775235,6841664,2020-12-18 08:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2020-12-18 19:36:25
+4775235,5797535,2021-04-15 08:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2021-04-15 19:21:57
+4775235,5651898,2021-07-28 09:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2021-07-28 14:07:53
+4775235,2052051,2021-11-04 12:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2021-11-04 15:55:19
+4775235,6769735,2022-03-11 12:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2022-03-11 18:55:33
+4775235,7691463,2022-06-16 10:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2022-06-16 23:31:47
+4775235,8278213,2022-09-20 10:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2022-09-20 21:01:29
+4775235,5005179,2023-01-18 11:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-01-18 21:31:02
+4775235,6049844,2023-05-03 12:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-05-03 19:45:28
+4775235,3252896,2023-08-31 11:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-08-31 23:26:09
+4775235,1283492,2024-01-01 10:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-01-01 15:03:56
+4775235,4894163,2024-05-06 12:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-05-06 22:11:43
+4775235,5788265,2024-08-12 09:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-08-12 13:02:29
+4775235,3099507,2024-12-11 10:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-12-11 16:20:38
+4775235,7278057,2025-04-18 10:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-04-18 19:30:21
+4775235,7331962,2025-08-07 10:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-08-07 11:11:20
+4775235,7878051,2025-11-21 09:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-11-21 21:40:53
+4775235,7152493,2026-03-25 11:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-03-25 15:00:26
+4775235,7737613,2026-07-20 11:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-07-20 23:50:20
+4775235,3881310,2026-10-23 08:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-10-23 11:32:24
+4686439,1726561,2019-06-10 11:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2019-06-10 23:45:04
+4686439,6496277,2019-12-16 13:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2019-12-17 02:15:27
+4686439,2811619,2020-05-25 08:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2020-05-25 15:11:50
+4686439,8016532,2020-12-07 08:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2020-12-07 18:19:58
+4686439,2173558,2021-06-24 12:40:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2021-06-24 21:38:32
+4686439,1276282,2021-11-30 11:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2021-11-30 13:45:31
+4686439,8113430,2022-06-21 12:40:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2022-06-21 16:33:32
+4686439,7751347,2022-12-02 10:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2022-12-02 18:23:47
+4686439,5419630,2023-06-01 10:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2023-06-01 21:27:13
+4686439,8437769,2023-12-08 09:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2023-12-08 12:30:56
+4686439,4742424,2024-07-01 13:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-07-01 13:51:16
+4686439,5485990,2024-12-25 09:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-12-25 16:54:34
+4686439,1934378,2025-06-05 10:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-06-06 00:24:20
+4686439,3531093,2025-12-01 13:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-12-01 22:07:53
+4686439,5156917,2026-05-18 10:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-05-18 20:04:29
+4686439,3803374,2026-10-26 10:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-10-26 23:00:08
+6855018,8106045,2019-01-10 08:50:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2019-01-10 16:05:45
+6855018,7219763,2019-04-10 08:20:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2019-04-10 20:49:44
+6855018,4009655,2019-07-16 10:40:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2019-07-16 20:27:04
+6855018,2949081,2019-10-14 10:10:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2019-10-14 10:50:14
+6855018,2050053,2020-01-27 10:40:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2020-01-27 12:42:32
+6855018,6521810,2020-05-11 09:40:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2020-05-11 13:56:32
+6855018,1812150,2020-08-06 11:40:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2020-08-06 21:11:53
+6855018,1915988,2020-11-19 09:30:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2020-11-19 18:43:13
+6855018,7005539,2021-02-08 11:50:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2021-02-08 12:32:29
+6855018,6854619,2021-04-28 08:20:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2021-04-28 13:34:38
+6855018,2464269,2021-07-22 12:50:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2021-07-23 01:59:15
+6855018,5523282,2021-10-20 08:20:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2021-10-20 13:05:34
+6855018,4469174,2022-01-27 09:20:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2022-01-27 19:57:58
+6855018,7687600,2022-04-25 09:30:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2022-04-25 10:35:58
+6855018,6133447,2022-07-13 10:10:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2022-07-13 15:30:21
+6855018,2183118,2022-10-19 12:30:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2022-10-19 13:37:53
+6855018,2551264,2023-01-27 12:00:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2023-01-27 18:22:08
+6855018,6778480,2023-05-08 11:40:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2023-05-08 19:31:54
+6855018,1575430,2023-08-21 09:40:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2023-08-21 18:08:31
+6855018,8317356,2023-11-09 13:50:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2023-11-09 17:49:03
+6855018,1608522,2024-02-06 12:20:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2024-02-06 22:44:23
+6855018,5699646,2024-04-29 09:40:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2024-04-29 16:27:39
+6855018,7818321,2024-07-18 09:20:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2024-07-18 18:35:16
+6855018,3396057,2024-10-28 12:00:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2024-10-28 14:36:07
+6855018,4876226,2025-01-30 09:00:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2025-01-30 11:08:51
+6855018,1879682,2025-04-22 12:40:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2025-04-22 15:13:53
+6855018,4082854,2025-07-14 12:00:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2025-07-14 13:33:35
+6855018,7728563,2025-10-16 10:40:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2025-10-16 12:32:53
+6855018,2450746,2026-01-29 13:00:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2026-01-29 20:54:58
+6855018,1472440,2026-05-04 13:50:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2026-05-04 23:28:08
+6855018,2596455,2026-08-10 08:10:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2026-08-10 16:46:28
+6855018,8355282,2026-10-23 12:40:00,67,13,J84.89,Otras enfermedades pulmonares intersticiales especificadas,A,-,2026-10-24 02:32:11
+6268738,2980550,2026-09-21 12:00:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-09-21 13:35:10
+6080277,3682940,2024-11-11 10:10:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-11-11 16:25:08
+6080277,4990894,2025-02-24 08:40:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-02-24 17:56:24
+6080277,8310201,2025-05-21 10:10:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-05-21 18:36:57
+6080277,3505801,2025-08-12 10:40:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-08-12 14:02:01
+6080277,5652616,2025-11-20 09:00:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-11-20 12:41:37
+6080277,3090780,2026-03-02 12:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-03-02 20:53:09
+6080277,7780724,2026-06-10 11:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-06-10 16:29:14
+6080277,1562457,2026-09-24 13:30:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-09-25 00:15:14
+6080277,4614581,2026-11-02 10:00:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-11-02 17:39:29
+4154164,7360046,2022-01-10 08:30:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2022-01-10 14:07:00
+4154164,7091077,2022-04-14 12:30:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2022-04-14 21:29:26
+4154164,6601821,2022-08-01 10:10:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2022-08-01 20:54:41
+4154164,2267513,2022-11-10 11:10:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2022-11-10 17:55:30
+4154164,2809923,2023-02-20 10:40:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-02-20 18:58:19
+4154164,6165927,2023-05-15 12:40:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-05-15 13:36:00
+4154164,3409280,2023-09-01 08:40:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-09-01 13:17:07
+4154164,1307451,2023-12-20 10:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-12-20 13:03:28
+4154164,5034587,2024-04-01 09:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-04-01 18:59:45
+4154164,6004284,2024-07-08 11:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-07-08 13:10:41
+4154164,1363679,2024-10-24 11:30:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-10-25 00:44:37
+4154164,5873251,2025-01-31 08:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-01-31 10:36:09
+4154164,5601227,2025-05-08 13:10:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-05-08 17:36:59
+4154164,7564093,2025-08-04 11:00:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-08-04 17:05:37
+4154164,2503946,2025-11-20 11:00:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-11-20 13:25:58
+4154164,3756954,2026-02-20 09:30:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-02-20 20:53:58
+4154164,3310598,2026-05-25 11:00:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-05-25 23:35:43
+4154164,4764295,2026-09-04 10:40:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-09-04 11:14:43
+4154164,1056236,2026-11-12 12:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-11-12 20:27:58
+1335762,1658953,2022-01-10 08:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2022-01-10 11:08:35
+1335762,8031656,2022-05-04 13:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2022-05-05 02:14:01
+1335762,4100142,2022-08-15 13:00:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2022-08-16 01:31:32
+1335762,1454377,2022-12-01 08:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2022-12-01 13:55:33
+1335762,2158403,2023-03-06 09:30:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-03-06 23:01:52
+1335762,2284621,2023-07-03 10:30:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-07-03 21:22:00
+1335762,5080356,2023-09-29 13:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-09-29 18:00:51
+1335762,1041075,2024-01-15 08:30:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-01-15 21:02:27
+1335762,4341212,2024-05-06 13:10:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-05-06 17:46:21
+1335762,6189044,2024-08-05 09:00:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-08-05 22:33:58
+1335762,2414420,2024-11-04 13:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-11-05 02:24:10
+1335762,2769072,2025-02-03 10:00:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-02-03 22:57:59
+1335762,1014880,2025-05-28 12:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-05-28 22:24:04
+1335762,4699336,2025-09-05 12:10:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-09-06 02:01:43
+1335762,2977872,2025-12-11 10:00:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-12-11 20:31:08
+1335762,6472203,2026-03-11 10:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-03-11 21:51:41
+1335762,4473682,2026-06-15 09:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-06-15 20:40:33
+1335762,4717460,2026-09-29 08:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-09-29 20:55:37
+1335762,3164215,2026-10-28 11:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-10-29 01:26:40
+8170601,6643934,2023-07-31 13:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-08-01 02:04:43
+8170601,3244479,2023-11-06 08:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-11-06 13:39:25
+8170601,1015103,2024-02-12 09:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-02-12 21:28:34
+8170601,6187985,2024-05-14 13:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-05-14 18:29:41
+8170601,7470890,2024-08-16 11:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-08-16 19:22:13
+8170601,3027744,2024-12-09 09:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-12-09 14:50:26
+8170601,1019991,2025-04-03 10:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-04-03 22:04:40
+8170601,7891106,2025-07-04 10:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-07-04 18:51:59
+8170601,6166950,2025-10-17 11:40:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-10-17 12:55:13
+8170601,3740148,2026-01-20 10:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-01-20 20:10:23
+8170601,6385059,2026-04-29 12:00:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-04-29 16:10:07
+8170601,6467517,2026-07-28 11:00:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-07-29 00:47:08
+8170601,8239784,2026-10-27 12:40:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-10-28 00:35:58
+5942546,3283893,2019-03-06 11:30:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2019-03-06 19:55:53
+5942546,6012263,2019-07-03 10:10:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2019-07-03 18:46:15
+5942546,1428037,2019-11-04 11:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2019-11-04 18:34:40
+5942546,6282128,2020-02-12 10:40:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2020-02-12 20:52:30
+5942546,3104314,2020-05-29 08:10:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2020-05-29 09:51:41
+5942546,4495894,2020-09-28 11:40:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2020-09-28 20:33:54
+5942546,7418619,2021-01-18 10:10:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2021-01-18 11:51:16
+5942546,4108492,2021-05-07 13:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2021-05-07 23:33:29
+5942546,2822784,2021-09-08 13:40:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2021-09-08 23:00:45
+5942546,1023067,2021-12-31 12:10:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2021-12-31 19:41:18
+5942546,3482378,2022-04-25 11:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2022-04-25 12:39:29
+5942546,1136827,2022-08-19 12:30:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2022-08-20 00:36:04
+5942546,2707756,2022-12-21 08:30:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2022-12-21 14:57:35
+5942546,8261975,2023-04-05 12:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-04-05 23:19:10
+5942546,4613887,2023-07-17 10:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-07-17 11:01:20
+5942546,3573060,2023-11-13 13:40:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2023-11-14 00:51:30
+5942546,5136261,2024-03-13 09:10:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-03-13 20:28:53
+5942546,6575803,2024-07-09 09:50:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-07-09 16:16:22
+5942546,2341335,2024-10-18 10:40:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2024-10-18 12:50:04
+5942546,2878987,2025-02-05 09:30:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-02-05 21:06:11
+5942546,5839004,2025-05-22 08:40:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-05-22 15:29:03
+5942546,1600374,2025-09-17 08:10:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-09-17 18:50:28
+5942546,3783681,2025-12-29 12:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2025-12-29 22:13:59
+5942546,4914322,2026-04-13 10:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-04-13 23:27:35
+5942546,1588915,2026-08-17 10:20:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-08-17 21:34:10
+5942546,8281703,2026-10-15 09:00:00,64,13,J84.112,Fibrosis pulmonar idiopática,A,-,2026-10-15 12:38:49
+7676022,4446048,2024-11-19 11:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-11-19 19:07:04
+7676022,8490261,2025-03-27 13:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-03-27 14:47:12
+7676022,6559500,2025-08-01 10:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-08-01 23:40:52
+7676022,1601067,2025-11-18 08:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-11-18 10:51:09
+7676022,5511010,2026-02-25 08:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-02-25 17:34:55
+7676022,5552322,2026-06-18 12:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-06-18 12:55:03
+7676022,1562569,2026-10-08 08:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-10-08 20:58:54
+7676022,7998903,2026-11-09 10:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-11-09 21:23:44
+4288756,8490479,2019-04-09 10:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2019-04-09 15:39:30
+4288756,3178091,2019-07-25 12:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2019-07-25 19:52:48
+4288756,5255932,2019-12-02 08:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2019-12-02 12:51:20
+4288756,3031313,2020-04-10 09:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2020-04-10 13:42:53
+4288756,3876506,2020-07-27 08:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2020-07-27 13:05:06
+4288756,2102119,2020-12-03 08:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2020-12-03 14:24:29
+4288756,1602293,2021-04-02 11:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2021-04-02 22:35:22
+4288756,8316929,2021-07-26 08:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2021-07-26 21:41:09
+4288756,2416035,2021-11-15 12:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2021-11-16 02:09:20
+4288756,2238016,2022-03-08 09:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2022-03-08 20:45:04
+4288756,3452798,2022-07-08 12:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2022-07-08 19:20:16
+4288756,2386453,2022-10-17 13:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2022-10-17 19:04:56
+4288756,6652665,2023-02-23 12:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-02-24 01:59:26
+4288756,8331931,2023-06-14 08:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-06-14 12:50:40
+4288756,3179855,2023-10-13 13:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-10-13 15:48:27
+4288756,6602932,2024-01-26 09:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-01-26 17:03:37
+4288756,7588667,2024-05-21 11:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-05-21 19:05:53
+4288756,3402884,2024-09-16 12:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-09-16 13:20:15
+4288756,1696063,2025-01-13 10:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-01-13 15:22:17
+4288756,1596834,2025-05-21 11:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-05-21 11:42:25
+4288756,4824424,2025-09-22 11:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-09-22 21:05:10
+4288756,3912148,2026-01-27 13:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-01-27 15:59:15
+4288756,5245898,2026-05-18 12:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-05-18 23:28:12
+4288756,6155316,2026-10-12 09:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-10-12 12:44:32
+2846285,6479665,2022-12-28 13:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2022-12-28 17:04:58
+2846285,6301855,2023-04-19 09:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-04-19 23:06:51
+2846285,6026866,2023-08-14 12:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-08-14 17:40:01
+2846285,7258041,2023-11-29 11:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-11-29 19:17:10
+2846285,6634158,2024-04-01 08:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-04-01 11:05:34
+2846285,5529735,2024-07-11 09:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-07-11 17:48:55
+2846285,4067858,2024-10-29 09:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-10-29 21:21:31
+2846285,4292236,2025-02-12 13:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-02-12 17:44:39
+2846285,1976592,2025-06-11 12:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-06-11 16:09:56
+2846285,7289871,2025-10-13 12:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-10-14 00:03:25
+2846285,8459887,2026-01-16 13:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-01-16 17:42:01
+2846285,4356417,2026-04-22 13:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-04-23 01:18:53
+2846285,3140433,2026-08-17 12:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-08-17 19:04:37
+2846285,5946352,2026-10-05 12:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-10-05 17:43:14
+5107607,1273109,2025-07-07 09:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-07-07 10:29:06
+5107607,1170555,2025-10-23 12:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-10-23 23:35:43
+5107607,1117330,2026-02-16 11:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-02-16 20:07:50
+5107607,2481200,2026-06-01 10:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-06-01 15:15:31
+5107607,3624779,2026-09-10 11:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-09-10 16:46:14
+5107607,4929600,2026-10-30 13:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-10-30 18:19:15
+6754889,2805643,2022-07-13 13:50:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2022-07-13 22:17:51
+6754889,8082623,2022-10-24 10:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2022-10-24 18:09:54
+6754889,7227102,2023-01-16 10:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-01-16 17:30:14
+6754889,3525843,2023-04-24 08:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-04-24 21:19:24
+6754889,2646951,2023-07-13 09:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-07-13 13:35:07
+6754889,1311068,2023-10-30 12:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2023-10-30 13:51:16
+6754889,2342367,2024-01-26 09:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-01-26 17:06:37
+6754889,7737624,2024-05-06 11:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-05-06 18:34:12
+6754889,2427977,2024-08-19 13:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-08-19 14:48:40
+6754889,2137659,2024-11-25 10:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2024-11-25 11:02:07
+6754889,5255956,2025-02-14 12:20:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-02-15 00:20:07
+6754889,3001258,2025-06-04 08:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-06-04 11:47:23
+6754889,5894497,2025-09-16 09:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2025-09-16 15:15:45
+6754889,4742259,2026-01-01 08:40:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-01-01 14:16:35
+6754889,3769810,2026-04-20 09:30:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-04-20 12:42:33
+6754889,4196292,2026-07-27 09:00:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-07-27 18:48:52
+6754889,7580377,2026-10-07 09:10:00,65,13,J84.10,"Enfermedad pulmonar intersticial, no especificada",A,-,2026-10-07 12:05:28
+2377733,5062217,2020-11-09 08:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2020-11-09 18:28:10
+2377733,6959287,2021-05-17 13:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2021-05-18 02:58:14
+2377733,8390395,2021-12-10 12:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2021-12-10 14:40:16
+2377733,5978275,2022-06-20 09:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2022-06-20 20:38:42
+2377733,6165277,2022-12-05 12:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2022-12-05 13:12:26
+2377733,8210639,2023-05-15 10:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2023-05-15 13:43:39
+2377733,2941502,2023-11-14 13:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2023-11-14 19:34:40
+2377733,7875028,2024-04-29 13:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-04-29 15:33:08
+2377733,2411195,2024-11-22 09:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-11-22 19:30:11
+2377733,1236827,2025-06-18 08:40:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-06-18 13:03:07
+2377733,5260444,2025-12-22 09:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-12-22 20:52:03
+2377733,6415717,2026-07-17 11:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-07-17 21:49:54
+2377733,6049919,2026-11-02 09:40:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-11-02 18:26:10
+5083819,5899248,2024-11-26 12:40:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-11-27 00:15:05
+5083819,3798369,2025-05-08 09:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-05-08 17:03:06
+5083819,6466091,2025-11-03 12:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-11-03 13:45:24
+5083819,5030438,2026-04-27 13:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-04-27 22:16:53
+5083819,5462384,2026-11-09 08:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-11-09 22:19:51
+6973217,3794601,2024-01-01 11:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-01-02 00:07:53
+6973217,7004642,2024-07-22 11:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-07-22 13:23:19
+6973217,1900652,2025-02-10 13:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-02-11 00:29:31
+6973217,5095132,2025-08-18 13:40:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-08-18 19:04:15
+6973217,3152145,2026-03-06 11:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-03-06 17:56:21
+6973217,1395799,2026-09-02 09:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-09-02 16:17:10
+6973217,5478228,2026-10-06 11:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-10-07 00:18:35
+8120366,8214543,2020-05-15 10:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2020-05-16 00:16:53
+8120366,6533028,2020-11-27 08:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2020-11-27 17:05:27
+8120366,4608144,2021-05-26 10:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2021-05-26 14:43:23
+8120366,2050274,2021-11-10 11:40:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2021-11-10 22:07:15
+8120366,7241911,2022-04-22 10:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2022-04-22 23:26:13
+8120366,3185700,2022-10-04 11:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2022-10-04 16:14:06
+8120366,1202962,2023-04-07 08:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2023-04-07 13:11:15
+8120366,8288548,2023-09-29 10:40:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2023-09-29 21:51:24
+8120366,2695084,2024-04-18 10:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-04-18 12:29:57
+8120366,5572872,2024-09-26 09:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-09-26 19:55:18
+8120366,1925218,2025-03-10 12:10:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-03-11 01:54:02
+8120366,5014910,2025-09-08 10:40:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-09-08 17:24:38
+8120366,7259246,2026-03-24 11:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-03-25 01:05:10
+8120366,1974932,2026-10-14 10:30:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-10-14 20:40:40
+8120366,3728427,2026-11-12 11:40:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-11-12 21:33:06
+5560856,1666187,2022-07-07 08:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2022-07-07 10:01:08
+5560856,7902904,2022-12-12 11:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2022-12-12 20:35:40
+5560856,7336099,2023-06-09 10:00:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2023-06-09 20:26:46
+5560856,7142100,2023-12-05 09:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2023-12-05 13:11:32
+5560856,7464840,2024-06-27 08:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-06-27 20:35:45
+5560856,1059408,2024-12-16 11:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2024-12-16 23:27:02
+5560856,2043102,2025-06-25 13:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-06-25 16:34:59
+5560856,3574101,2025-12-29 08:50:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2025-12-29 12:41:55
+5560856,3219809,2026-06-10 13:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-06-11 01:16:43
+5560856,6101059,2026-10-26 08:20:00,66,13,D86.0,Sarcoidosis pulmonar,A,-,2026-10-26 12:10:29
+8335599,7420705,2026-11-13 01:02:00,7,12,N39.0,"Infección del tracto urinario, sitio no especificado",E,-,2026-11-13 03:18:18
+1338142,5289112,2026-11-16 13:13:29,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-16 23:33:00
+5554726,7573095,2026-11-16 14:59:20,11,12,J18.9,"Neumonía, organismo no especificado",E,-,2026-11-17 01:54:20
+4775235,2510354,2026-11-17 00:38:57,11,12,J18.9,"Neumonía, organismo no especificado",E,-,2026-11-17 06:39:30
+4686439,7035448,2026-11-12 07:43:52,11,12,J18.9,"Neumonía, organismo no especificado",E,-,2026-11-12 20:20:22
+3167674,7366554,2026-11-12 00:02:16,11,12,J18.9,"Neumonía, organismo no especificado",E,-,2026-11-12 08:25:08
+8080678,8390300,2026-11-15 13:37:24,11,12,J18.9,"Neumonía, organismo no especificado",E,-,2026-11-15 19:18:19
+1921743,2038557,2026-11-14 11:46:37,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-14 14:07:51
+1755275,7233033,2026-11-15 17:31:58,7,12,N39.0,"Infección del tracto urinario, sitio no especificado",E,-,2026-11-15 20:30:29
+1597733,1301112,2026-11-16 12:39:41,7,12,N39.0,"Infección del tracto urinario, sitio no especificado",E,-,2026-11-16 13:55:24
+3374998,5647145,2026-11-13 02:08:29,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-13 13:20:05
+6279803,1862004,2026-11-12 05:08:45,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-12 07:09:31
+1792530,1865898,2026-11-16 09:23:31,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-16 16:27:10
+2383802,4875588,2026-11-12 02:55:44,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-12 08:16:13
+1765758,7370831,2026-11-16 10:12:21,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-16 13:06:40
+7408863,2120215,2026-11-15 10:02:25,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-15 10:59:06
+8336600,6021858,2026-11-16 00:03:19,11,12,J18.9,"Neumonía, organismo no especificado",E,-,2026-11-16 10:08:29
+6948303,6353744,2026-11-15 10:52:05,7,12,N39.0,"Infección del tracto urinario, sitio no especificado",E,-,2026-11-15 18:13:58
+5932422,4551432,2026-11-15 23:40:37,4,12,I50.9,Insuficiencia cardiaca no especificada,E,-,2026-11-16 09:27:02
+6376073,6199604,2026-11-13 01:06:23,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-13 09:59:01
+4870617,3968470,2026-11-12 08:19:26,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-12 19:24:40
+5136158,8125940,2026-11-13 04:28:16,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-13 17:19:35
+5282357,2382044,2026-11-13 16:21:10,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-13 19:08:30
+6511891,4399457,2026-11-15 12:28:36,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-15 21:14:50
+7940445,3461602,2026-11-10 22:00:52,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-11 00:15:01
+3111566,2822560,2026-11-16 20:06:21,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-17 04:33:49
+6295459,3143780,2026-11-17 06:21:53,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-17 07:11:14
+1450380,2476818,2026-11-14 02:11:16,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-14 08:46:51
+1312022,3315546,2026-11-14 00:41:01,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-14 14:11:31
+5974798,5241024,2026-11-14 06:03:08,21,12,J44.1,EPOC con exacerbación aguda,E,-,2026-11-14 15:07:24
