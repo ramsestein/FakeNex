@@ -1,0 +1,780 @@
+{
+ "demo_now": "2026-11-17T10:30",
+ "seed": 7,
+ "pool": 600,
+ "period": [
+  "2019-01-01",
+  "2026-11-17"
+ ],
+ "programs": {
+  "LES": {
+   "med": "REU",
+   "loc": "REUCE",
+   "agenda": "REULES",
+   "descr": "Reumatologia - Lupus (LES)"
+  },
+  "NMOINT": {
+   "med": "NML",
+   "loc": "NMLCE",
+   "agenda": "NMOINT",
+   "descr": "Pneumologia - EPID (NMOINT)"
+  },
+  "NMOCE": {
+   "med": "NML",
+   "loc": "NMLCE",
+   "agenda": "NMOCE",
+   "descr": "Pneumologia - EPID (NMOCE)"
+  },
+  "NMOSAR": {
+   "med": "NML",
+   "loc": "NMLCE",
+   "agenda": "NMOSAR",
+   "descr": "Pneumologia - Sarcoidosi (NMOSAR)"
+  }
+ },
+ "census_units": {
+  "G031": {
+   "specialty": "MIN",
+   "descr": "SE MEDICINA INTERNA PL.3",
+   "beds": 18
+  },
+  "G041": {
+   "specialty": "NML",
+   "descr": "SE NEUMOLOGIA PL.4",
+   "beds": 16
+  }
+ },
+ "env_amb": 1,
+ "patients": [
+  {
+   "patient_ref": 1005645,
+   "group": "outpatient",
+   "program": "LES",
+   "scenario": "R-LES-04",
+   "unit": null
+  },
+  {
+   "patient_ref": 1280548,
+   "group": "outpatient",
+   "program": "LES",
+   "scenario": "R-LES-08",
+   "unit": null
+  },
+  {
+   "patient_ref": 1312022,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G041",
+   "module": "copd_exac"
+  },
+  {
+   "patient_ref": 1335762,
+   "group": "outpatient",
+   "program": "NMOINT",
+   "scenario": "estable",
+   "unit": null
+  },
+  {
+   "patient_ref": 1338142,
+   "group": "inpatient",
+   "program": "LES",
+   "scenario": "ingressat",
+   "unit": "G031",
+   "module": "heart_failure"
+  },
+  {
+   "patient_ref": 1450380,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G041",
+   "module": "copd_exac"
+  },
+  {
+   "patient_ref": 1597733,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G031",
+   "module": "heart_failure"
+  },
+  {
+   "patient_ref": 1642703,
+   "group": "outpatient",
+   "program": "LES",
+   "scenario": "R-LES-03",
+   "unit": null
+  },
+  {
+   "patient_ref": 1755275,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G031",
+   "module": "heart_failure"
+  },
+  {
+   "patient_ref": 1765758,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G031",
+   "module": "heart_failure"
+  },
+  {
+   "patient_ref": 1792530,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G031",
+   "module": "pneumonia"
+  },
+  {
+   "patient_ref": 1835085,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 1916699,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 1921743,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G031",
+   "module": "pneumonia"
+  },
+  {
+   "patient_ref": 1942583,
+   "group": "outpatient",
+   "program": "LES",
+   "scenario": "R-LES-01-taronja",
+   "unit": null
+  },
+  {
+   "patient_ref": 2149211,
+   "group": "outpatient",
+   "program": "LES",
+   "scenario": "R-LES-02",
+   "unit": null
+  },
+  {
+   "patient_ref": 2149444,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 2211244,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 2302708,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 2312640,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 2377733,
+   "group": "outpatient",
+   "program": "NMOSAR",
+   "scenario": "R-EPID-02",
+   "unit": null
+  },
+  {
+   "patient_ref": 2383802,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G031",
+   "module": "heart_failure"
+  },
+  {
+   "patient_ref": 2591816,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 2845274,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 2846285,
+   "group": "outpatient",
+   "program": "NMOCE",
+   "scenario": "estable",
+   "unit": null
+  },
+  {
+   "patient_ref": 3111566,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G041",
+   "module": "copd_exac"
+  },
+  {
+   "patient_ref": 3167674,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G031",
+   "module": "heart_failure"
+  },
+  {
+   "patient_ref": 3183215,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 3374998,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G031",
+   "module": "heart_failure"
+  },
+  {
+   "patient_ref": 3527655,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 3647372,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 4154164,
+   "group": "outpatient",
+   "program": "NMOINT",
+   "scenario": "estable",
+   "unit": null
+  },
+  {
+   "patient_ref": 4237454,
+   "group": "outpatient",
+   "program": "LES",
+   "scenario": "estable",
+   "unit": null
+  },
+  {
+   "patient_ref": 4288756,
+   "group": "outpatient",
+   "program": "NMOCE",
+   "scenario": "R-EPID-04",
+   "unit": null
+  },
+  {
+   "patient_ref": 4350363,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 4356604,
+   "group": "outpatient",
+   "program": "LES",
+   "scenario": "estable",
+   "unit": null
+  },
+  {
+   "patient_ref": 4403391,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 4686439,
+   "group": "inpatient",
+   "program": "NMOSAR",
+   "scenario": "ingressat",
+   "unit": "G041",
+   "module": "pneumonia"
+  },
+  {
+   "patient_ref": 4698174,
+   "group": "outpatient",
+   "program": "LES",
+   "scenario": "R-LES-06",
+   "unit": null
+  },
+  {
+   "patient_ref": 4775235,
+   "group": "inpatient",
+   "program": "NMOCE",
+   "scenario": "ingressat",
+   "unit": "G041",
+   "module": "pneumonia"
+  },
+  {
+   "patient_ref": 4870617,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G041",
+   "module": "copd_exac"
+  },
+  {
+   "patient_ref": 4879012,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 5083819,
+   "group": "outpatient",
+   "program": "NMOSAR",
+   "scenario": "consulta",
+   "unit": null
+  },
+  {
+   "patient_ref": 5105112,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 5107358,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 5107607,
+   "group": "outpatient",
+   "program": "NMOCE",
+   "scenario": "estable",
+   "unit": null
+  },
+  {
+   "patient_ref": 5136158,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G041",
+   "module": "copd_exac"
+  },
+  {
+   "patient_ref": 5243758,
+   "group": "outpatient",
+   "program": "LES",
+   "scenario": "estable",
+   "unit": null
+  },
+  {
+   "patient_ref": 5282357,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G041",
+   "module": "copd_exac"
+  },
+  {
+   "patient_ref": 5554726,
+   "group": "inpatient",
+   "program": "NMOINT",
+   "scenario": "ingressat",
+   "unit": "G041",
+   "module": "pneumonia"
+  },
+  {
+   "patient_ref": 5560856,
+   "group": "outpatient",
+   "program": "NMOSAR",
+   "scenario": "estable",
+   "unit": null
+  },
+  {
+   "patient_ref": 5675012,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 5866770,
+   "group": "outpatient",
+   "program": "LES",
+   "scenario": "R-LES-05",
+   "unit": null
+  },
+  {
+   "patient_ref": 5932422,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G031",
+   "module": "heart_failure"
+  },
+  {
+   "patient_ref": 5942546,
+   "group": "outpatient",
+   "program": "NMOINT",
+   "scenario": "estable",
+   "unit": null
+  },
+  {
+   "patient_ref": 5974798,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G041",
+   "module": "copd_exac"
+  },
+  {
+   "patient_ref": 6046699,
+   "group": "outpatient",
+   "program": "LES",
+   "scenario": "estable",
+   "unit": null
+  },
+  {
+   "patient_ref": 6080277,
+   "group": "outpatient",
+   "program": "NMOINT",
+   "scenario": "estable",
+   "unit": null
+  },
+  {
+   "patient_ref": 6093497,
+   "group": "outpatient",
+   "program": "LES",
+   "scenario": "R-LES-09",
+   "unit": null
+  },
+  {
+   "patient_ref": 6098847,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 6268738,
+   "group": "outpatient",
+   "program": "NMOINT",
+   "scenario": "R-EPID-08",
+   "unit": null
+  },
+  {
+   "patient_ref": 6279803,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G031",
+   "module": "heart_failure"
+  },
+  {
+   "patient_ref": 6295459,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G041",
+   "module": "copd_exac"
+  },
+  {
+   "patient_ref": 6320806,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 6376073,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G041",
+   "module": "copd_exac"
+  },
+  {
+   "patient_ref": 6439411,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 6496057,
+   "group": "outpatient",
+   "program": "LES",
+   "scenario": "estable",
+   "unit": null
+  },
+  {
+   "patient_ref": 6511891,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G041",
+   "module": "copd_exac"
+  },
+  {
+   "patient_ref": 6561683,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 6692272,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 6708010,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 6754889,
+   "group": "outpatient",
+   "program": "NMOCE",
+   "scenario": "estable",
+   "unit": null
+  },
+  {
+   "patient_ref": 6855018,
+   "group": "outpatient",
+   "program": "NMOINT",
+   "scenario": "R-EPID-01",
+   "unit": null
+  },
+  {
+   "patient_ref": 6886148,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 6948303,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G031",
+   "module": "heart_failure"
+  },
+  {
+   "patient_ref": 6973217,
+   "group": "outpatient",
+   "program": "NMOSAR",
+   "scenario": "estable",
+   "unit": null
+  },
+  {
+   "patient_ref": 7041154,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 7157133,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 7166888,
+   "group": "outpatient",
+   "program": "LES",
+   "scenario": "R-DAT-01",
+   "unit": null
+  },
+  {
+   "patient_ref": 7184495,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 7221041,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 7334520,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 7362373,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 7365495,
+   "group": "outpatient",
+   "program": "LES",
+   "scenario": "R-LES-01-groc",
+   "unit": null
+  },
+  {
+   "patient_ref": 7408863,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G031",
+   "module": "pneumonia"
+  },
+  {
+   "patient_ref": 7446911,
+   "group": "outpatient",
+   "program": "LES",
+   "scenario": "estable",
+   "unit": null
+  },
+  {
+   "patient_ref": 7515990,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 7576366,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 7676022,
+   "group": "outpatient",
+   "program": "NMOCE",
+   "scenario": "R-EPID-07",
+   "unit": null
+  },
+  {
+   "patient_ref": 7940445,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G041",
+   "module": "copd_exac"
+  },
+  {
+   "patient_ref": 7988481,
+   "group": "outpatient",
+   "program": "LES",
+   "scenario": "R-LES-07",
+   "unit": null
+  },
+  {
+   "patient_ref": 8023334,
+   "group": "outpatient",
+   "program": "LES",
+   "scenario": "estable",
+   "unit": null
+  },
+  {
+   "patient_ref": 8031134,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 8080678,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G031",
+   "module": "urosepsis"
+  },
+  {
+   "patient_ref": 8120366,
+   "group": "outpatient",
+   "program": "NMOSAR",
+   "scenario": "estable",
+   "unit": null
+  },
+  {
+   "patient_ref": 8170601,
+   "group": "outpatient",
+   "program": "NMOINT",
+   "scenario": "estable",
+   "unit": null
+  },
+  {
+   "patient_ref": 8239019,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  },
+  {
+   "patient_ref": 8335599,
+   "group": "inpatient",
+   "program": "LES",
+   "scenario": "ingressat",
+   "unit": "G031",
+   "module": "pneumonia"
+  },
+  {
+   "patient_ref": 8336600,
+   "group": "inpatient",
+   "program": null,
+   "scenario": "ingressat",
+   "unit": "G031",
+   "module": "urosepsis"
+  },
+  {
+   "patient_ref": 8488262,
+   "group": "outpatient",
+   "program": null,
+   "scenario": "consulta_externa",
+   "unit": null
+  }
+ ]
+}

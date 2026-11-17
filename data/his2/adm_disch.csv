@@ -1,0 +1,1265 @@
+patient_ref,episode_ref,mot_ref,mot_descr,mot_type,load_date
+2383802,3211593,10,Acceso a urgencias por demanda propia,ST,2021-07-10 10:53:25
+2383802,3211593,25,Ingreso hospitalario,END,2021-07-11 04:32:38
+2383802,6246566,11,Ingreso desde urgencias,ST,2021-07-10 20:12:52
+2383802,6246566,21,Alta a domicilio,END,2021-07-15 08:54:53
+2383802,4888246,10,Acceso a urgencias por demanda propia,ST,2021-07-22 22:30:33
+2383802,4888246,21,Alta a domicilio,END,2021-07-22 16:04:39
+2383802,5945702,10,Acceso a urgencias por demanda propia,ST,2023-12-18 00:55:49
+2383802,5945702,25,Ingreso hospitalario,END,2023-12-18 09:44:33
+2383802,6609889,11,Ingreso desde urgencias,ST,2023-12-18 04:15:27
+2383802,6609889,21,Alta a domicilio,END,2023-12-22 08:28:58
+2383802,6309265,10,Acceso a urgencias por demanda propia,ST,2024-09-26 05:54:08
+2383802,6309265,25,Ingreso hospitalario,END,2024-09-26 19:31:41
+2383802,2314949,11,Ingreso desde urgencias,ST,2024-09-26 12:15:30
+2383802,2314949,21,Alta a domicilio,END,2024-10-04 04:31:20
+2383802,6987400,10,Acceso a urgencias por demanda propia,ST,2025-05-11 19:06:10
+2383802,6987400,21,Alta a domicilio,END,2025-05-12 04:59:42
+6320806,7264921,10,Acceso a urgencias por demanda propia,ST,2024-06-25 15:13:39
+6320806,7264921,21,Alta a domicilio,END,2024-06-25 17:20:13
+6080277,5790390,10,Acceso a urgencias por demanda propia,ST,2021-03-02 16:37:40
+6080277,5790390,25,Ingreso hospitalario,END,2021-03-03 04:06:58
+6080277,6466652,11,Ingreso desde urgencias,ST,2021-03-03 02:58:19
+6080277,6466652,21,Alta a domicilio,END,2021-03-08 07:45:37
+6080277,4410368,10,Acceso a urgencias por demanda propia,ST,2021-09-03 01:15:17
+6080277,4410368,21,Alta a domicilio,END,2021-09-03 02:41:11
+6080277,4309407,10,Acceso a urgencias por demanda propia,ST,2023-12-18 02:08:35
+6080277,4309407,21,Alta a domicilio,END,2023-12-18 05:56:00
+6080277,7771772,10,Acceso a urgencias por demanda propia,ST,2026-08-08 11:47:20
+6080277,7771772,21,Alta a domicilio,END,2026-08-08 12:39:51
+7676022,4325204,10,Acceso a urgencias por demanda propia,ST,2022-06-11 10:33:14
+7676022,4325204,25,Ingreso hospitalario,END,2022-06-11 08:21:12
+7676022,5199559,11,Ingreso desde urgencias,ST,2022-06-11 21:42:16
+7676022,5199559,21,Alta a domicilio,END,2022-06-13 23:34:32
+7676022,6139155,10,Acceso a urgencias por demanda propia,ST,2026-06-26 16:41:26
+7676022,6139155,21,Alta a domicilio,END,2026-06-26 18:20:16
+2312640,2008135,10,Acceso a urgencias por demanda propia,ST,2024-02-20 00:28:19
+2312640,2008135,21,Alta a domicilio,END,2024-02-19 17:40:06
+1916699,1087335,10,Acceso a urgencias por demanda propia,ST,2021-02-14 01:25:53
+1916699,1087335,21,Alta a domicilio,END,2021-02-14 05:11:52
+1916699,4039400,10,Acceso a urgencias por demanda propia,ST,2023-03-11 11:08:34
+1916699,4039400,21,Alta a domicilio,END,2023-03-11 19:59:51
+1916699,2402768,10,Acceso a urgencias por demanda propia,ST,2024-08-28 14:20:51
+1916699,2402768,21,Alta a domicilio,END,2024-08-28 13:28:15
+1916699,7619907,10,Acceso a urgencias por demanda propia,ST,2025-06-04 21:26:24
+1916699,7619907,21,Alta a domicilio,END,2025-06-05 00:36:49
+6279803,3210478,10,Acceso a urgencias por demanda propia,ST,2019-02-11 17:34:03
+6279803,3210478,25,Ingreso hospitalario,END,2019-02-12 01:04:51
+6279803,6825441,11,Ingreso desde urgencias,ST,2019-02-11 19:58:50
+6279803,6825441,21,Alta a domicilio,END,2019-02-18 23:19:59
+6279803,4056453,10,Acceso a urgencias por demanda propia,ST,2019-04-04 01:49:15
+6279803,4056453,25,Ingreso hospitalario,END,2019-04-04 03:42:05
+6279803,7474539,11,Ingreso desde urgencias,ST,2019-04-03 23:40:57
+6279803,7474539,21,Alta a domicilio,END,2019-04-12 00:15:46
+6279803,3016519,10,Acceso a urgencias por demanda propia,ST,2019-06-28 22:02:01
+6279803,3016519,25,Ingreso hospitalario,END,2019-06-29 08:52:51
+6279803,1318713,11,Ingreso desde urgencias,ST,2019-06-29 07:34:22
+6279803,1318713,21,Alta a domicilio,END,2019-07-03 19:56:14
+6279803,7381488,10,Acceso a urgencias por demanda propia,ST,2020-08-25 02:24:46
+6279803,7381488,25,Ingreso hospitalario,END,2020-08-25 19:45:53
+6279803,2414703,11,Ingreso desde urgencias,ST,2020-08-25 19:23:20
+6279803,2414703,22,Traslado a otro centro,END,2020-09-02 20:56:32
+6279803,1361047,10,Acceso a urgencias por demanda propia,ST,2023-03-31 04:59:54
+6279803,1361047,25,Ingreso hospitalario,END,2023-03-31 15:37:58
+6279803,6102788,11,Ingreso desde urgencias,ST,2023-03-31 11:54:12
+6279803,6102788,21,Alta a domicilio,END,2023-04-07 22:44:41
+6279803,6133499,10,Acceso a urgencias por demanda propia,ST,2026-05-07 03:47:47
+6279803,6133499,25,Ingreso hospitalario,END,2026-05-07 01:01:08
+6279803,6500534,11,Ingreso desde urgencias,ST,2026-05-07 01:41:26
+6279803,6500534,21,Alta a domicilio,END,2026-05-10 22:01:15
+6279803,4587265,12,Ingreso programado,ST,2026-06-09 21:21:22
+6279803,4587265,21,Alta a domicilio,END,2026-06-17 02:32:28
+7184495,1343061,10,Acceso a urgencias por demanda propia,ST,2023-12-10 01:39:46
+7184495,1343061,21,Alta a domicilio,END,2023-12-10 10:16:54
+6098847,2044563,10,Acceso a urgencias por demanda propia,ST,2019-02-26 23:53:55
+6098847,2044563,25,Ingreso hospitalario,END,2019-02-27 21:59:05
+6098847,6228615,11,Ingreso desde urgencias,ST,2019-02-27 19:46:29
+6098847,6228615,21,Alta a domicilio,END,2019-03-02 11:53:11
+6098847,2261976,10,Acceso a urgencias por demanda propia,ST,2022-01-23 02:39:10
+6098847,2261976,21,Alta a domicilio,END,2022-01-22 17:26:59
+6098847,6546212,10,Acceso a urgencias por demanda propia,ST,2023-08-03 08:25:24
+6098847,6546212,25,Ingreso hospitalario,END,2023-08-03 05:52:10
+6098847,6309139,11,Ingreso desde urgencias,ST,2023-08-03 10:01:53
+6098847,6309139,24,Alta voluntaria,END,2023-08-12 08:47:23
+6098847,7753101,10,Acceso a urgencias por demanda propia,ST,2025-10-06 21:19:07
+6098847,7753101,21,Alta a domicilio,END,2025-10-06 20:51:38
+6098847,5822804,10,Acceso a urgencias por demanda propia,ST,2025-12-28 12:14:34
+6098847,5822804,25,Ingreso hospitalario,END,2025-12-28 20:34:40
+6098847,8049165,11,Ingreso desde urgencias,ST,2025-12-29 01:35:40
+6098847,8049165,21,Alta a domicilio,END,2026-01-01 23:54:18
+6561683,3665079,10,Acceso a urgencias por demanda propia,ST,2019-03-15 02:46:13
+6561683,3665079,25,Ingreso hospitalario,END,2019-03-15 05:54:18
+6561683,7492093,11,Ingreso desde urgencias,ST,2019-03-15 12:53:12
+6561683,7492093,21,Alta a domicilio,END,2019-03-19 06:04:25
+6561683,5243351,10,Acceso a urgencias por demanda propia,ST,2020-04-22 01:00:11
+6561683,5243351,21,Alta a domicilio,END,2020-04-22 03:43:11
+6561683,2072097,10,Acceso a urgencias por demanda propia,ST,2020-05-23 14:06:36
+6561683,2072097,21,Alta a domicilio,END,2020-05-23 19:30:13
+6561683,3803261,10,Acceso a urgencias por demanda propia,ST,2021-05-16 21:58:18
+6561683,3803261,21,Alta a domicilio,END,2021-05-17 05:11:56
+6561683,5918125,10,Acceso a urgencias por demanda propia,ST,2022-03-23 22:34:19
+6561683,5918125,25,Ingreso hospitalario,END,2022-03-24 05:00:08
+6561683,5215272,11,Ingreso desde urgencias,ST,2022-03-24 12:25:25
+6561683,5215272,21,Alta a domicilio,END,2022-03-25 20:52:03
+6561683,3291459,10,Acceso a urgencias por demanda propia,ST,2022-12-04 13:14:14
+6561683,3291459,25,Ingreso hospitalario,END,2022-12-05 03:29:19
+6561683,8305660,11,Ingreso desde urgencias,ST,2022-12-05 02:38:12
+6561683,8305660,21,Alta a domicilio,END,2022-12-11 12:01:55
+6561683,6943770,10,Acceso a urgencias por demanda propia,ST,2023-06-26 05:41:56
+6561683,6943770,21,Alta a domicilio,END,2023-06-26 08:37:39
+6561683,6274143,10,Acceso a urgencias por demanda propia,ST,2024-02-10 00:12:23
+6561683,6274143,21,Alta a domicilio,END,2024-02-09 23:49:46
+6561683,3054792,10,Acceso a urgencias por demanda propia,ST,2024-02-10 07:25:28
+6561683,3054792,25,Ingreso hospitalario,END,2024-02-10 15:26:12
+6561683,1399442,11,Ingreso desde urgencias,ST,2024-02-10 15:13:51
+6561683,1399442,21,Alta a domicilio,END,2024-02-13 11:28:25
+6561683,5861405,10,Acceso a urgencias por demanda propia,ST,2024-09-07 06:11:13
+6561683,5861405,21,Alta a domicilio,END,2024-09-07 07:52:34
+1755275,2197666,10,Acceso a urgencias por demanda propia,ST,2019-06-22 19:10:48
+1755275,2197666,21,Alta a domicilio,END,2019-06-22 16:45:29
+1755275,5266238,10,Acceso a urgencias por demanda propia,ST,2023-12-07 08:50:03
+1755275,5266238,21,Alta a domicilio,END,2023-12-07 05:22:15
+1755275,3952633,10,Acceso a urgencias por demanda propia,ST,2024-02-13 00:17:09
+1755275,3952633,25,Ingreso hospitalario,END,2024-02-13 05:33:05
+1755275,3631606,11,Ingreso desde urgencias,ST,2024-02-13 05:45:56
+1755275,3631606,21,Alta a domicilio,END,2024-02-14 11:22:30
+6754889,3544018,10,Acceso a urgencias por demanda propia,ST,2024-08-03 08:16:27
+6754889,3544018,25,Ingreso hospitalario,END,2024-08-03 14:26:15
+6754889,8322734,11,Ingreso desde urgencias,ST,2024-08-03 17:05:32
+6754889,8322734,21,Alta a domicilio,END,2024-08-11 18:45:56
+6754889,7470845,10,Acceso a urgencias por demanda propia,ST,2024-11-15 15:29:35
+6754889,7470845,21,Alta a domicilio,END,2024-11-16 08:48:28
+7221041,7349352,10,Acceso a urgencias por demanda propia,ST,2019-08-30 20:15:19
+7221041,7349352,21,Alta a domicilio,END,2019-08-31 03:20:44
+7221041,1589270,10,Acceso a urgencias por demanda propia,ST,2019-10-28 02:40:57
+7221041,1589270,21,Alta a domicilio,END,2019-10-28 11:34:01
+7221041,6887949,10,Acceso a urgencias por demanda propia,ST,2022-04-07 13:10:02
+7221041,6887949,25,Ingreso hospitalario,END,2022-04-08 15:36:59
+7221041,5080617,11,Ingreso desde urgencias,ST,2022-04-08 14:56:40
+7221041,5080617,21,Alta a domicilio,END,2022-04-11 11:03:28
+7221041,5771300,10,Acceso a urgencias por demanda propia,ST,2024-01-21 07:06:34
+7221041,5771300,21,Alta a domicilio,END,2024-01-21 11:39:36
+1921743,2001056,10,Acceso a urgencias por demanda propia,ST,2021-12-25 11:17:22
+1921743,2001056,21,Alta a domicilio,END,2021-12-25 10:21:33
+1921743,4771778,10,Acceso a urgencias por demanda propia,ST,2022-01-11 15:37:13
+1921743,4771778,21,Alta a domicilio,END,2022-01-11 20:49:48
+6973217,4340945,10,Acceso a urgencias por demanda propia,ST,2023-11-04 14:13:42
+6973217,4340945,21,Alta a domicilio,END,2023-11-05 03:10:15
+7988481,7111394,10,Acceso a urgencias por demanda propia,ST,2019-02-02 15:08:52
+7988481,7111394,21,Alta a domicilio,END,2019-02-03 00:00:18
+7988481,8367245,10,Acceso a urgencias por demanda propia,ST,2021-06-28 08:58:05
+7988481,8367245,21,Alta a domicilio,END,2021-06-28 01:02:57
+7988481,6398844,10,Acceso a urgencias por demanda propia,ST,2026-04-07 13:27:35
+7988481,6398844,21,Alta a domicilio,END,2026-04-07 23:18:04
+6708010,6272811,10,Acceso a urgencias por demanda propia,ST,2019-04-27 19:58:18
+6708010,6272811,25,Ingreso hospitalario,END,2019-04-27 23:25:29
+6708010,1171816,11,Ingreso desde urgencias,ST,2019-04-27 23:12:59
+6708010,1171816,21,Alta a domicilio,END,2019-04-29 21:21:42
+6708010,2540354,10,Acceso a urgencias por demanda propia,ST,2022-02-20 20:42:38
+6708010,2540354,21,Alta a domicilio,END,2022-02-21 01:28:48
+5282357,3110109,10,Acceso a urgencias por demanda propia,ST,2021-02-16 09:35:16
+5282357,3110109,25,Ingreso hospitalario,END,2021-02-16 14:55:03
+5282357,1690749,11,Ingreso desde urgencias,ST,2021-02-16 09:23:40
+5282357,1690749,21,Alta a domicilio,END,2021-02-18 08:11:30
+5282357,1488801,10,Acceso a urgencias por demanda propia,ST,2021-09-04 03:10:38
+5282357,1488801,25,Ingreso hospitalario,END,2021-09-04 05:28:13
+5282357,1718349,11,Ingreso desde urgencias,ST,2021-09-04 08:33:39
+5282357,1718349,21,Alta a domicilio,END,2021-09-13 08:51:50
+5282357,2471028,10,Acceso a urgencias por demanda propia,ST,2022-02-12 02:04:06
+5282357,2471028,25,Ingreso hospitalario,END,2022-02-11 23:18:22
+5282357,5488720,11,Ingreso desde urgencias,ST,2022-02-12 10:06:33
+5282357,5488720,21,Alta a domicilio,END,2022-03-01 05:14:20
+5282357,4745529,10,Acceso a urgencias por demanda propia,ST,2025-10-28 19:45:47
+5282357,4745529,25,Ingreso hospitalario,END,2025-10-28 21:35:19
+5282357,7299094,11,Ingreso desde urgencias,ST,2025-10-28 20:03:41
+5282357,7299094,21,Alta a domicilio,END,2025-11-09 20:35:25
+5282357,2499922,10,Acceso a urgencias por demanda propia,ST,2026-01-26 20:27:19
+5282357,2499922,21,Alta a domicilio,END,2026-01-27 09:33:08
+5282357,7972471,10,Acceso a urgencias por demanda propia,ST,2026-04-15 14:57:58
+5282357,7972471,25,Ingreso hospitalario,END,2026-04-16 01:30:14
+5282357,1053993,11,Ingreso desde urgencias,ST,2026-04-16 05:43:08
+5282357,1053993,22,Traslado a otro centro,END,2026-04-18 06:11:45
+8023334,1551106,10,Acceso a urgencias por demanda propia,ST,2020-05-18 19:49:07
+8023334,1551106,21,Alta a domicilio,END,2020-05-19 09:56:46
+8023334,3335137,10,Acceso a urgencias por demanda propia,ST,2023-01-25 16:50:39
+8023334,3335137,21,Alta a domicilio,END,2023-01-25 21:23:22
+1450380,7787338,10,Acceso a urgencias por demanda propia,ST,2020-12-09 19:01:56
+1450380,7787338,25,Ingreso hospitalario,END,2020-12-10 11:28:36
+1450380,3006270,11,Ingreso desde urgencias,ST,2020-12-10 02:49:17
+1450380,3006270,21,Alta a domicilio,END,2020-12-17 17:14:43
+1450380,5066062,10,Acceso a urgencias por demanda propia,ST,2022-08-12 18:10:18
+1450380,5066062,21,Alta a domicilio,END,2022-08-13 02:15:01
+1450380,3298782,10,Acceso a urgencias por demanda propia,ST,2025-03-24 10:36:56
+1450380,3298782,25,Ingreso hospitalario,END,2025-03-24 13:41:15
+1450380,5540851,11,Ingreso desde urgencias,ST,2025-03-24 15:08:56
+1450380,5540851,21,Alta a domicilio,END,2025-03-30 00:51:26
+5942546,3834092,10,Acceso a urgencias por demanda propia,ST,2019-02-28 05:59:36
+5942546,3834092,21,Alta a domicilio,END,2019-02-28 16:58:07
+5675012,5400703,10,Acceso a urgencias por demanda propia,ST,2020-08-01 18:15:44
+5675012,5400703,21,Alta a domicilio,END,2020-08-02 03:27:17
+5675012,6217966,10,Acceso a urgencias por demanda propia,ST,2024-03-02 20:52:10
+5675012,6217966,21,Alta a domicilio,END,2024-03-03 10:10:31
+5675012,5876040,10,Acceso a urgencias por demanda propia,ST,2024-10-05 14:00:27
+5675012,5876040,21,Alta a domicilio,END,2024-10-05 18:05:57
+5675012,5929309,10,Acceso a urgencias por demanda propia,ST,2025-12-17 00:44:01
+5675012,5929309,21,Alta a domicilio,END,2025-12-16 18:15:03
+2149444,8445793,10,Acceso a urgencias por demanda propia,ST,2019-09-19 11:25:59
+2149444,8445793,25,Ingreso hospitalario,END,2019-09-20 02:40:52
+2149444,6068805,11,Ingreso desde urgencias,ST,2019-09-19 19:25:34
+2149444,6068805,21,Alta a domicilio,END,2019-09-23 04:15:37
+2149444,7943596,10,Acceso a urgencias por demanda propia,ST,2019-12-25 11:23:22
+2149444,7943596,25,Ingreso hospitalario,END,2019-12-25 19:57:20
+2149444,1291438,11,Ingreso desde urgencias,ST,2019-12-25 18:13:33
+2149444,1291438,21,Alta a domicilio,END,2019-12-29 13:15:08
+2149444,1877843,10,Acceso a urgencias por demanda propia,ST,2020-04-10 17:30:10
+2149444,1877843,25,Ingreso hospitalario,END,2020-04-11 03:45:20
+2149444,6747629,11,Ingreso desde urgencias,ST,2020-04-11 08:24:12
+2149444,6747629,21,Alta a domicilio,END,2020-04-15 07:23:21
+2149444,2172840,10,Acceso a urgencias por demanda propia,ST,2023-02-09 03:41:27
+2149444,2172840,25,Ingreso hospitalario,END,2023-02-09 23:01:58
+2149444,4179594,11,Ingreso desde urgencias,ST,2023-02-10 02:59:05
+2149444,4179594,21,Alta a domicilio,END,2023-02-12 09:28:42
+2149444,6225646,10,Acceso a urgencias por demanda propia,ST,2024-12-05 04:39:44
+2149444,6225646,25,Ingreso hospitalario,END,2024-12-05 13:27:55
+2149444,2139859,11,Ingreso desde urgencias,ST,2024-12-05 08:15:00
+2149444,2139859,21,Alta a domicilio,END,2024-12-12 05:01:57
+7041154,5991243,10,Acceso a urgencias por demanda propia,ST,2020-09-22 10:39:56
+7041154,5991243,25,Ingreso hospitalario,END,2020-09-23 00:14:18
+7041154,2604751,11,Ingreso desde urgencias,ST,2020-09-22 18:30:53
+7041154,2604751,21,Alta a domicilio,END,2020-09-25 19:08:48
+7041154,7770161,10,Acceso a urgencias por demanda propia,ST,2021-12-17 23:04:25
+7041154,7770161,21,Alta a domicilio,END,2021-12-18 00:46:08
+7041154,2630538,10,Acceso a urgencias por demanda propia,ST,2025-01-25 19:57:22
+7041154,2630538,21,Alta a domicilio,END,2025-01-25 21:42:23
+7041154,5486325,10,Acceso a urgencias por demanda propia,ST,2026-02-04 06:52:45
+7041154,5486325,25,Ingreso hospitalario,END,2026-02-04 13:03:39
+7041154,6061842,11,Ingreso desde urgencias,ST,2026-02-04 07:15:47
+7041154,6061842,21,Alta a domicilio,END,2026-02-07 18:35:25
+8031134,3833797,10,Acceso a urgencias por demanda propia,ST,2019-06-16 10:40:56
+8031134,3833797,25,Ingreso hospitalario,END,2019-06-17 03:05:56
+8031134,8343571,11,Ingreso desde urgencias,ST,2019-06-16 22:15:41
+8031134,8343571,21,Alta a domicilio,END,2019-06-23 02:56:22
+8031134,4358157,10,Acceso a urgencias por demanda propia,ST,2024-09-03 05:44:08
+8031134,4358157,21,Alta a domicilio,END,2024-09-03 10:42:30
+8031134,4410771,10,Acceso a urgencias por demanda propia,ST,2024-11-25 17:26:34
+8031134,4410771,21,Alta a domicilio,END,2024-11-26 06:59:50
+6948303,4442398,10,Acceso a urgencias por demanda propia,ST,2023-09-18 04:25:33
+6948303,4442398,25,Ingreso hospitalario,END,2023-09-19 00:00:28
+6948303,3206373,11,Ingreso desde urgencias,ST,2023-09-18 15:44:06
+6948303,3206373,21,Alta a domicilio,END,2023-09-21 22:31:06
+6948303,7308935,10,Acceso a urgencias por demanda propia,ST,2025-03-02 22:38:51
+6948303,7308935,25,Ingreso hospitalario,END,2025-03-03 11:20:53
+6948303,5911891,11,Ingreso desde urgencias,ST,2025-03-03 07:30:02
+6948303,5911891,21,Alta a domicilio,END,2025-03-07 17:49:00
+7365495,3387920,10,Acceso a urgencias por demanda propia,ST,2019-01-21 15:56:02
+7365495,3387920,21,Alta a domicilio,END,2019-01-21 08:02:29
+7365495,7576601,10,Acceso a urgencias por demanda propia,ST,2020-06-05 06:35:05
+7365495,7576601,21,Alta a domicilio,END,2020-06-05 13:16:41
+7365495,7892300,10,Acceso a urgencias por demanda propia,ST,2024-07-16 05:54:30
+7365495,7892300,21,Alta a domicilio,END,2024-07-16 10:43:31
+7334520,6602025,10,Acceso a urgencias por demanda propia,ST,2019-12-08 01:07:44
+7334520,6602025,21,Alta a domicilio,END,2019-12-08 15:24:14
+7334520,1921630,10,Acceso a urgencias por demanda propia,ST,2020-02-21 04:58:54
+7334520,1921630,21,Alta a domicilio,END,2020-02-21 07:49:07
+7334520,3194413,10,Acceso a urgencias por demanda propia,ST,2022-03-19 03:22:32
+7334520,3194413,21,Alta a domicilio,END,2022-03-19 03:13:05
+8488262,6067579,10,Acceso a urgencias por demanda propia,ST,2023-10-16 07:14:41
+8488262,6067579,25,Ingreso hospitalario,END,2023-10-16 05:33:35
+8488262,1018612,11,Ingreso desde urgencias,ST,2023-10-16 05:47:03
+8488262,1018612,21,Alta a domicilio,END,2023-10-24 21:18:33
+8488262,5228371,10,Acceso a urgencias por demanda propia,ST,2025-01-02 03:30:30
+8488262,5228371,25,Ingreso hospitalario,END,2025-01-02 06:44:41
+8488262,8057300,11,Ingreso desde urgencias,ST,2025-01-02 16:15:43
+8488262,8057300,21,Alta a domicilio,END,2025-01-16 02:34:50
+8488262,7626720,10,Acceso a urgencias por demanda propia,ST,2025-10-17 06:37:11
+8488262,7626720,25,Ingreso hospitalario,END,2025-10-17 15:18:15
+8488262,6291231,11,Ingreso desde urgencias,ST,2025-10-17 09:35:06
+8488262,6291231,21,Alta a domicilio,END,2025-10-23 07:46:13
+8488262,6127348,10,Acceso a urgencias por demanda propia,ST,2026-06-22 11:12:31
+8488262,6127348,25,Ingreso hospitalario,END,2026-06-22 23:21:55
+8488262,3717268,11,Ingreso desde urgencias,ST,2026-06-23 01:07:02
+8488262,3717268,21,Alta a domicilio,END,2026-07-06 03:30:23
+3647372,6268884,10,Acceso a urgencias por demanda propia,ST,2019-08-15 22:04:16
+3647372,6268884,21,Alta a domicilio,END,2019-08-15 14:32:07
+5243758,3926320,10,Acceso a urgencias por demanda propia,ST,2022-10-04 01:45:43
+5243758,3926320,21,Alta a domicilio,END,2022-10-03 16:22:54
+5243758,5584352,10,Acceso a urgencias por demanda propia,ST,2022-10-18 16:36:08
+5243758,5584352,21,Alta a domicilio,END,2022-10-18 17:03:52
+5243758,5969225,13,Nacimiento,ST,2023-07-31 07:41:51
+5243758,5969225,21,Alta a domicilio,END,2023-08-04 03:58:32
+5243758,3384913,13,Nacimiento,ST,2026-03-25 15:32:57
+5243758,3384913,21,Alta a domicilio,END,2026-03-28 11:24:45
+7940445,4685405,10,Acceso a urgencias por demanda propia,ST,2020-01-14 19:07:02
+7940445,4685405,25,Ingreso hospitalario,END,2020-01-15 05:11:01
+7940445,5988772,11,Ingreso desde urgencias,ST,2020-01-15 07:33:42
+7940445,5988772,21,Alta a domicilio,END,2020-01-22 11:02:20
+7940445,8128863,10,Acceso a urgencias por demanda propia,ST,2020-08-02 23:44:01
+7940445,8128863,21,Alta a domicilio,END,2020-08-02 21:12:30
+7940445,4732338,10,Acceso a urgencias por demanda propia,ST,2020-12-27 10:02:58
+7940445,4732338,25,Ingreso hospitalario,END,2020-12-28 00:31:41
+7940445,3620114,11,Ingreso desde urgencias,ST,2020-12-27 22:55:29
+7940445,3620114,21,Alta a domicilio,END,2021-01-06 08:20:33
+7940445,3790992,10,Acceso a urgencias por demanda propia,ST,2022-02-21 09:33:25
+7940445,3790992,21,Alta a domicilio,END,2022-02-22 08:08:22
+7940445,1243625,10,Acceso a urgencias por demanda propia,ST,2022-03-02 04:08:22
+7940445,1243625,21,Alta a domicilio,END,2022-03-02 03:54:27
+7940445,7405429,10,Acceso a urgencias por demanda propia,ST,2022-03-30 00:17:44
+7940445,7405429,25,Ingreso hospitalario,END,2022-03-29 17:03:34
+7940445,8322738,11,Ingreso desde urgencias,ST,2022-03-30 03:00:54
+7940445,8322738,21,Alta a domicilio,END,2022-04-04 05:45:59
+7940445,1695603,10,Acceso a urgencias por demanda propia,ST,2022-04-07 10:13:10
+7940445,1695603,25,Ingreso hospitalario,END,2022-04-08 04:11:47
+7940445,7341561,11,Ingreso desde urgencias,ST,2022-04-08 05:02:27
+7940445,7341561,21,Alta a domicilio,END,2022-04-24 19:22:08
+7940445,5294811,10,Acceso a urgencias por demanda propia,ST,2022-12-24 00:44:31
+7940445,5294811,25,Ingreso hospitalario,END,2022-12-24 03:07:04
+7940445,7542001,11,Ingreso desde urgencias,ST,2022-12-24 01:22:49
+7940445,7542001,21,Alta a domicilio,END,2022-12-30 09:03:56
+7940445,8422108,10,Acceso a urgencias por demanda propia,ST,2023-01-05 11:23:53
+7940445,8422108,21,Alta a domicilio,END,2023-01-05 12:08:21
+7940445,4394113,10,Acceso a urgencias por demanda propia,ST,2023-06-24 06:42:16
+7940445,4394113,25,Ingreso hospitalario,END,2023-06-24 12:00:31
+7940445,6061668,11,Ingreso desde urgencias,ST,2023-06-24 06:58:41
+7940445,6061668,21,Alta a domicilio,END,2023-06-28 04:22:43
+7940445,7745713,10,Acceso a urgencias por demanda propia,ST,2023-12-21 04:06:12
+7940445,7745713,21,Alta a domicilio,END,2023-12-20 20:56:47
+7940445,5629347,10,Acceso a urgencias por demanda propia,ST,2024-01-27 22:17:15
+7940445,5629347,25,Ingreso hospitalario,END,2024-01-27 23:37:54
+7940445,6942012,11,Ingreso desde urgencias,ST,2024-01-27 17:38:16
+7940445,6942012,21,Alta a domicilio,END,2024-02-02 13:38:04
+7940445,2493822,10,Acceso a urgencias por demanda propia,ST,2024-04-22 11:06:16
+7940445,2493822,25,Ingreso hospitalario,END,2024-04-22 17:33:51
+7940445,7455709,11,Ingreso desde urgencias,ST,2024-04-22 17:59:32
+7940445,7455709,21,Alta a domicilio,END,2024-04-27 23:48:12
+7940445,5641742,10,Acceso a urgencias por demanda propia,ST,2024-12-08 23:42:38
+7940445,5641742,21,Alta a domicilio,END,2024-12-09 01:47:08
+7940445,7365624,10,Acceso a urgencias por demanda propia,ST,2025-05-05 14:14:58
+7940445,7365624,25,Ingreso hospitalario,END,2025-05-05 22:30:46
+7940445,2355943,11,Ingreso desde urgencias,ST,2025-05-06 06:21:25
+7940445,2355943,21,Alta a domicilio,END,2025-05-11 08:41:21
+7940445,1357522,10,Acceso a urgencias por demanda propia,ST,2025-12-07 16:02:59
+7940445,1357522,21,Alta a domicilio,END,2025-12-08 03:52:04
+7940445,3143308,10,Acceso a urgencias por demanda propia,ST,2025-12-19 14:35:31
+7940445,3143308,25,Ingreso hospitalario,END,2025-12-19 19:48:03
+7940445,4739140,11,Ingreso desde urgencias,ST,2025-12-19 23:12:42
+7940445,4739140,21,Alta a domicilio,END,2025-12-28 15:03:07
+6692272,5308428,10,Acceso a urgencias por demanda propia,ST,2025-08-27 08:41:35
+6692272,5308428,21,Alta a domicilio,END,2025-08-27 22:39:04
+6692272,6419287,10,Acceso a urgencias por demanda propia,ST,2025-12-18 18:59:19
+6692272,6419287,21,Alta a domicilio,END,2025-12-19 02:03:28
+7157133,5623284,10,Acceso a urgencias por demanda propia,ST,2020-06-22 14:49:18
+7157133,5623284,21,Alta a domicilio,END,2020-06-23 01:48:08
+7157133,6831437,10,Acceso a urgencias por demanda propia,ST,2021-07-25 10:12:57
+7157133,6831437,21,Alta a domicilio,END,2021-07-25 16:28:45
+7157133,6621824,10,Acceso a urgencias por demanda propia,ST,2022-08-15 23:02:31
+7157133,6621824,21,Alta a domicilio,END,2022-08-16 04:10:01
+7157133,2335359,10,Acceso a urgencias por demanda propia,ST,2022-12-17 11:53:34
+7157133,2335359,25,Ingreso hospitalario,END,2022-12-18 07:37:11
+7157133,6542943,11,Ingreso desde urgencias,ST,2022-12-18 05:03:04
+7157133,6542943,21,Alta a domicilio,END,2022-12-27 12:24:32
+7157133,1381797,10,Acceso a urgencias por demanda propia,ST,2023-05-16 05:12:52
+7157133,1381797,21,Alta a domicilio,END,2023-05-16 07:55:45
+7157133,4181942,10,Acceso a urgencias por demanda propia,ST,2025-04-29 21:21:32
+7157133,4181942,21,Alta a domicilio,END,2025-04-29 17:21:52
+7157133,8246382,10,Acceso a urgencias por demanda propia,ST,2026-01-15 23:26:49
+7157133,8246382,21,Alta a domicilio,END,2026-01-15 21:23:01
+7157133,5220541,10,Acceso a urgencias por demanda propia,ST,2026-04-14 00:06:04
+7157133,5220541,21,Alta a domicilio,END,2026-04-14 02:49:13
+4686439,6733324,10,Acceso a urgencias por demanda propia,ST,2021-05-17 02:42:16
+4686439,6733324,21,Alta a domicilio,END,2021-05-17 03:37:47
+4686439,5669428,10,Acceso a urgencias por demanda propia,ST,2021-10-12 12:00:37
+4686439,5669428,21,Alta a domicilio,END,2021-10-12 04:20:55
+4686439,3021955,10,Acceso a urgencias por demanda propia,ST,2022-02-28 14:44:18
+4686439,3021955,25,Ingreso hospitalario,END,2022-02-28 16:12:53
+4686439,5368890,11,Ingreso desde urgencias,ST,2022-02-28 20:30:21
+4686439,5368890,21,Alta a domicilio,END,2022-03-06 17:05:19
+4686439,5519786,12,Ingreso programado,ST,2023-08-09 13:08:09
+4686439,5519786,21,Alta a domicilio,END,2023-08-16 09:36:06
+1765758,7164085,10,Acceso a urgencias por demanda propia,ST,2023-02-24 04:51:13
+1765758,7164085,21,Alta a domicilio,END,2023-02-24 02:17:49
+1765758,2877867,10,Acceso a urgencias por demanda propia,ST,2023-03-15 04:22:08
+1765758,2877867,25,Ingreso hospitalario,END,2023-03-15 23:37:13
+1765758,3591981,11,Ingreso desde urgencias,ST,2023-03-15 13:08:56
+1765758,3591981,21,Alta a domicilio,END,2023-03-23 02:21:38
+1765758,1148729,10,Acceso a urgencias por demanda propia,ST,2023-10-14 19:23:42
+1765758,1148729,25,Ingreso hospitalario,END,2023-10-15 02:13:20
+1765758,7910852,11,Ingreso desde urgencias,ST,2023-10-15 11:15:51
+1765758,7910852,21,Alta a domicilio,END,2023-10-23 10:29:46
+1765758,6333647,10,Acceso a urgencias por demanda propia,ST,2024-12-12 18:44:49
+1765758,6333647,25,Ingreso hospitalario,END,2024-12-13 10:41:52
+1765758,3736125,11,Ingreso desde urgencias,ST,2024-12-13 01:06:14
+1765758,3736125,21,Alta a domicilio,END,2024-12-20 00:33:05
+1765758,1760224,10,Acceso a urgencias por demanda propia,ST,2025-08-01 06:34:39
+1765758,1760224,25,Ingreso hospitalario,END,2025-08-01 23:47:20
+1765758,5859040,11,Ingreso desde urgencias,ST,2025-08-02 04:04:34
+1765758,5859040,21,Alta a domicilio,END,2025-08-09 23:51:30
+7362373,4564844,10,Acceso a urgencias por demanda propia,ST,2019-05-15 07:24:06
+7362373,4564844,21,Alta a domicilio,END,2019-05-15 02:13:50
+7362373,7760563,10,Acceso a urgencias por demanda propia,ST,2020-08-29 02:23:35
+7362373,7760563,25,Ingreso hospitalario,END,2020-08-29 17:45:57
+7362373,4703630,11,Ingreso desde urgencias,ST,2020-08-29 11:40:25
+7362373,4703630,21,Alta a domicilio,END,2020-09-03 07:07:54
+7362373,1968857,10,Acceso a urgencias por demanda propia,ST,2023-08-23 19:13:26
+7362373,1968857,25,Ingreso hospitalario,END,2023-08-24 02:37:01
+7362373,6607383,11,Ingreso desde urgencias,ST,2023-08-23 22:13:11
+7362373,6607383,21,Alta a domicilio,END,2023-09-06 20:15:21
+7362373,8065117,10,Acceso a urgencias por demanda propia,ST,2025-06-22 22:49:08
+7362373,8065117,21,Alta a domicilio,END,2025-06-23 10:41:36
+5560856,4619090,10,Acceso a urgencias por demanda propia,ST,2019-10-10 11:03:45
+5560856,4619090,25,Ingreso hospitalario,END,2019-10-10 22:46:34
+5560856,2606330,11,Ingreso desde urgencias,ST,2019-10-10 21:06:39
+5560856,2606330,21,Alta a domicilio,END,2019-10-15 18:03:29
+5560856,8305041,10,Acceso a urgencias por demanda propia,ST,2023-01-29 15:23:55
+5560856,8305041,21,Alta a domicilio,END,2023-01-29 15:59:45
+5560856,6245628,10,Acceso a urgencias por demanda propia,ST,2024-02-14 17:40:15
+5560856,6245628,21,Alta a domicilio,END,2024-02-14 20:18:35
+5560856,5147943,10,Acceso a urgencias por demanda propia,ST,2025-04-14 08:26:41
+5560856,5147943,21,Alta a domicilio,END,2025-04-14 04:17:08
+5560856,2048289,10,Acceso a urgencias por demanda propia,ST,2025-06-23 22:02:00
+5560856,2048289,21,Alta a domicilio,END,2025-06-23 19:27:16
+8080678,4169864,10,Acceso a urgencias por demanda propia,ST,2020-01-11 07:38:30
+8080678,4169864,21,Alta a domicilio,END,2020-01-11 11:48:13
+8080678,1485257,12,Ingreso programado,ST,2021-01-18 18:29:31
+8080678,1485257,21,Alta a domicilio,END,2021-01-23 02:37:56
+8080678,2983648,10,Acceso a urgencias por demanda propia,ST,2023-07-04 16:51:15
+8080678,2983648,21,Alta a domicilio,END,2023-07-04 23:00:23
+1835085,1000355,10,Acceso a urgencias por demanda propia,ST,2019-10-02 19:26:31
+1835085,1000355,21,Alta a domicilio,END,2019-10-02 16:45:19
+1835085,7922423,10,Acceso a urgencias por demanda propia,ST,2021-01-14 09:55:04
+1835085,7922423,25,Ingreso hospitalario,END,2021-01-14 20:48:21
+1835085,1128280,11,Ingreso desde urgencias,ST,2021-01-14 18:02:05
+1835085,1128280,21,Alta a domicilio,END,2021-01-20 12:28:25
+1835085,5820050,10,Acceso a urgencias por demanda propia,ST,2021-12-12 20:40:12
+1835085,5820050,21,Alta a domicilio,END,2021-12-13 05:11:01
+1835085,6737695,10,Acceso a urgencias por demanda propia,ST,2024-10-01 00:24:53
+1835085,6737695,25,Ingreso hospitalario,END,2024-10-01 10:29:14
+1835085,3614512,11,Ingreso desde urgencias,ST,2024-10-01 13:52:17
+1835085,3614512,21,Alta a domicilio,END,2024-10-06 15:50:31
+1835085,3962713,10,Acceso a urgencias por demanda propia,ST,2025-01-17 01:48:33
+1835085,3962713,25,Ingreso hospitalario,END,2025-01-17 05:01:52
+1835085,7854692,11,Ingreso desde urgencias,ST,2025-01-17 04:48:50
+1835085,7854692,21,Alta a domicilio,END,2025-02-13 04:23:53
+1835085,6649271,10,Acceso a urgencias por demanda propia,ST,2025-08-20 13:22:30
+1835085,6649271,21,Alta a domicilio,END,2025-08-20 06:48:42
+1835085,6873905,10,Acceso a urgencias por demanda propia,ST,2026-08-13 06:55:25
+1835085,6873905,21,Alta a domicilio,END,2026-08-13 03:45:14
+6295459,6918925,10,Acceso a urgencias por demanda propia,ST,2019-05-23 21:49:07
+6295459,6918925,25,Ingreso hospitalario,END,2019-05-24 17:04:11
+6295459,2775734,11,Ingreso desde urgencias,ST,2019-05-24 08:00:20
+6295459,2775734,21,Alta a domicilio,END,2019-05-27 22:47:32
+6295459,7163957,10,Acceso a urgencias por demanda propia,ST,2019-07-30 16:01:16
+6295459,7163957,25,Ingreso hospitalario,END,2019-07-31 01:12:01
+6295459,1487694,11,Ingreso desde urgencias,ST,2019-07-31 05:56:51
+6295459,1487694,21,Alta a domicilio,END,2019-08-09 14:23:29
+6295459,4891269,10,Acceso a urgencias por demanda propia,ST,2020-03-20 03:44:44
+6295459,4891269,25,Ingreso hospitalario,END,2020-03-20 12:59:19
+6295459,3012173,11,Ingreso desde urgencias,ST,2020-03-20 09:21:23
+6295459,3012173,21,Alta a domicilio,END,2020-03-23 15:06:59
+6295459,6438235,10,Acceso a urgencias por demanda propia,ST,2020-07-27 19:47:19
+6295459,6438235,25,Ingreso hospitalario,END,2020-07-28 14:53:53
+6295459,3145359,11,Ingreso desde urgencias,ST,2020-07-28 14:58:10
+6295459,3145359,21,Alta a domicilio,END,2020-07-30 18:34:58
+6295459,5336244,10,Acceso a urgencias por demanda propia,ST,2021-02-02 21:55:08
+6295459,5336244,21,Alta a domicilio,END,2021-02-03 06:43:38
+6295459,1773968,10,Acceso a urgencias por demanda propia,ST,2022-01-03 19:16:17
+6295459,1773968,21,Alta a domicilio,END,2022-01-03 11:48:50
+6295459,3730426,10,Acceso a urgencias por demanda propia,ST,2022-06-01 07:00:28
+6295459,3730426,21,Alta a domicilio,END,2022-06-01 06:11:57
+6295459,1258788,10,Acceso a urgencias por demanda propia,ST,2022-12-27 08:45:49
+6295459,1258788,21,Alta a domicilio,END,2022-12-27 16:12:38
+6295459,3053888,10,Acceso a urgencias por demanda propia,ST,2023-11-26 23:07:31
+6295459,3053888,21,Alta a domicilio,END,2023-11-27 05:20:52
+6295459,6099460,10,Acceso a urgencias por demanda propia,ST,2024-03-21 00:50:32
+6295459,6099460,25,Ingreso hospitalario,END,2024-03-21 01:43:58
+6295459,1789152,11,Ingreso desde urgencias,ST,2024-03-21 02:29:28
+6295459,1789152,21,Alta a domicilio,END,2024-03-24 02:45:10
+6295459,3978738,10,Acceso a urgencias por demanda propia,ST,2024-12-18 07:14:40
+6295459,3978738,25,Ingreso hospitalario,END,2024-12-18 08:44:14
+6295459,5547191,11,Ingreso desde urgencias,ST,2024-12-18 04:28:49
+6295459,5547191,21,Alta a domicilio,END,2024-12-24 00:47:51
+6295459,4226991,10,Acceso a urgencias por demanda propia,ST,2026-01-08 01:40:39
+6295459,4226991,25,Ingreso hospitalario,END,2026-01-08 10:00:49
+6295459,3653732,11,Ingreso desde urgencias,ST,2026-01-08 16:52:18
+6295459,3653732,21,Alta a domicilio,END,2026-01-12 09:51:32
+4870617,3759727,10,Acceso a urgencias por demanda propia,ST,2023-03-05 18:33:47
+4870617,3759727,21,Alta a domicilio,END,2023-03-06 09:35:34
+4870617,2594105,10,Acceso a urgencias por demanda propia,ST,2023-12-11 16:16:25
+4870617,2594105,21,Alta a domicilio,END,2023-12-11 09:42:13
+4870617,2208600,10,Acceso a urgencias por demanda propia,ST,2024-11-09 17:39:50
+4870617,2208600,21,Alta a domicilio,END,2024-11-10 02:59:19
+4870617,5280674,10,Acceso a urgencias por demanda propia,ST,2025-08-02 10:06:05
+4870617,5280674,21,Alta a domicilio,END,2025-08-03 00:14:50
+4870617,5397492,10,Acceso a urgencias por demanda propia,ST,2026-01-08 05:15:02
+4870617,5397492,25,Ingreso hospitalario,END,2026-01-08 06:51:58
+4870617,5577002,11,Ingreso desde urgencias,ST,2026-01-08 05:55:45
+4870617,5577002,21,Alta a domicilio,END,2026-01-13 10:55:10
+4870617,5709196,10,Acceso a urgencias por demanda propia,ST,2026-09-02 20:30:23
+4870617,5709196,25,Ingreso hospitalario,END,2026-09-02 21:09:46
+4870617,1418571,11,Ingreso desde urgencias,ST,2026-09-03 04:51:49
+4870617,1418571,21,Alta a domicilio,END,2026-09-08 06:39:25
+4870617,5248000,10,Acceso a urgencias por demanda propia,ST,2026-09-30 13:02:00
+4870617,5248000,25,Ingreso hospitalario,END,2026-09-30 17:12:57
+4870617,4990022,11,Ingreso desde urgencias,ST,2026-09-30 16:56:51
+4870617,4990022,21,Alta a domicilio,END,2026-10-10 23:58:03
+7576366,3188735,10,Acceso a urgencias por demanda propia,ST,2019-09-08 22:28:22
+7576366,3188735,21,Alta a domicilio,END,2019-09-08 23:08:51
+3527655,1523451,10,Acceso a urgencias por demanda propia,ST,2020-12-03 22:08:52
+3527655,1523451,21,Alta a domicilio,END,2020-12-04 06:53:29
+3527655,1288863,10,Acceso a urgencias por demanda propia,ST,2022-03-04 10:15:11
+3527655,1288863,25,Ingreso hospitalario,END,2022-03-04 22:46:35
+3527655,7091364,11,Ingreso desde urgencias,ST,2022-03-04 20:11:05
+3527655,7091364,21,Alta a domicilio,END,2022-03-11 19:59:24
+3527655,2014266,10,Acceso a urgencias por demanda propia,ST,2023-09-24 01:42:22
+3527655,2014266,21,Alta a domicilio,END,2023-09-24 01:59:20
+1792530,6913335,10,Acceso a urgencias por demanda propia,ST,2020-07-18 13:42:24
+1792530,6913335,21,Alta a domicilio,END,2020-07-18 17:45:33
+1792530,7557874,12,Ingreso programado,ST,2020-11-26 09:46:02
+1792530,7557874,21,Alta a domicilio,END,2020-11-29 21:10:45
+1792530,1473556,10,Acceso a urgencias por demanda propia,ST,2022-04-28 05:29:48
+1792530,1473556,21,Alta a domicilio,END,2022-04-28 05:42:30
+1792530,6579511,10,Acceso a urgencias por demanda propia,ST,2025-10-07 19:47:37
+1792530,6579511,25,Ingreso hospitalario,END,2025-10-07 21:54:26
+1792530,8181560,11,Ingreso desde urgencias,ST,2025-10-08 06:39:55
+1792530,8181560,21,Alta a domicilio,END,2025-10-16 09:44:13
+5136158,7104360,10,Acceso a urgencias por demanda propia,ST,2020-08-29 19:39:06
+5136158,7104360,25,Ingreso hospitalario,END,2020-08-30 04:34:35
+5136158,2539261,11,Ingreso desde urgencias,ST,2020-08-30 10:04:26
+5136158,2539261,21,Alta a domicilio,END,2020-09-01 22:43:49
+5136158,3812346,10,Acceso a urgencias por demanda propia,ST,2021-11-25 08:56:01
+5136158,3812346,21,Alta a domicilio,END,2021-11-25 15:15:53
+5136158,3929006,10,Acceso a urgencias por demanda propia,ST,2022-03-03 05:37:18
+5136158,3929006,21,Alta a domicilio,END,2022-03-03 11:09:14
+5136158,5040649,10,Acceso a urgencias por demanda propia,ST,2022-08-01 00:21:35
+5136158,5040649,21,Alta a domicilio,END,2022-07-31 15:03:50
+5136158,1648582,10,Acceso a urgencias por demanda propia,ST,2023-02-15 17:49:21
+5136158,1648582,21,Alta a domicilio,END,2023-02-15 17:41:38
+5136158,5573890,10,Acceso a urgencias por demanda propia,ST,2025-03-08 23:20:45
+5136158,5573890,25,Ingreso hospitalario,END,2025-03-09 09:15:49
+5136158,4689026,11,Ingreso desde urgencias,ST,2025-03-09 04:53:24
+5136158,4689026,21,Alta a domicilio,END,2025-03-17 02:44:08
+1335762,4615850,10,Acceso a urgencias por demanda propia,ST,2019-12-03 04:57:47
+1335762,4615850,25,Ingreso hospitalario,END,2019-12-03 14:25:12
+1335762,6622236,11,Ingreso desde urgencias,ST,2019-12-03 08:10:03
+1335762,6622236,21,Alta a domicilio,END,2019-12-11 11:30:52
+1335762,4227414,10,Acceso a urgencias por demanda propia,ST,2025-07-03 05:21:26
+1335762,4227414,25,Ingreso hospitalario,END,2025-07-03 06:52:53
+1335762,3760940,11,Ingreso desde urgencias,ST,2025-07-03 15:34:19
+1335762,3760940,21,Alta a domicilio,END,2025-07-05 21:36:20
+1335762,5199605,10,Acceso a urgencias por demanda propia,ST,2025-10-27 18:23:46
+1335762,5199605,21,Alta a domicilio,END,2025-10-27 21:57:02
+5974798,7989315,10,Acceso a urgencias por demanda propia,ST,2019-02-20 17:45:57
+5974798,7989315,25,Ingreso hospitalario,END,2019-02-21 03:28:30
+5974798,7057422,11,Ingreso desde urgencias,ST,2019-02-21 05:09:24
+5974798,7057422,21,Alta a domicilio,END,2019-02-25 03:44:18
+5974798,3377045,10,Acceso a urgencias por demanda propia,ST,2019-03-06 18:28:02
+5974798,3377045,25,Ingreso hospitalario,END,2019-03-07 06:30:07
+5974798,3828193,11,Ingreso desde urgencias,ST,2019-03-07 12:02:24
+5974798,3828193,21,Alta a domicilio,END,2019-03-11 14:49:59
+5974798,2656671,10,Acceso a urgencias por demanda propia,ST,2019-09-23 00:57:33
+5974798,2656671,21,Alta a domicilio,END,2019-09-23 07:34:20
+5974798,4456241,10,Acceso a urgencias por demanda propia,ST,2022-01-13 04:59:13
+5974798,4456241,25,Ingreso hospitalario,END,2022-01-13 02:38:24
+5974798,5911528,11,Ingreso desde urgencias,ST,2022-01-13 00:44:42
+5974798,5911528,21,Alta a domicilio,END,2022-01-22 18:11:15
+5974798,7173490,10,Acceso a urgencias por demanda propia,ST,2022-07-18 01:29:38
+5974798,7173490,25,Ingreso hospitalario,END,2022-07-18 17:16:27
+5974798,7554660,11,Ingreso desde urgencias,ST,2022-07-18 14:42:18
+5974798,7554660,21,Alta a domicilio,END,2022-07-26 11:32:15
+5974798,1004108,10,Acceso a urgencias por demanda propia,ST,2022-12-14 17:40:19
+5974798,1004108,25,Ingreso hospitalario,END,2022-12-15 06:38:17
+5974798,1234291,11,Ingreso desde urgencias,ST,2022-12-15 00:17:07
+5974798,1234291,21,Alta a domicilio,END,2022-12-18 09:45:01
+5974798,7319259,10,Acceso a urgencias por demanda propia,ST,2023-03-12 08:30:04
+5974798,7319259,25,Ingreso hospitalario,END,2023-03-12 11:05:22
+5974798,7528003,11,Ingreso desde urgencias,ST,2023-03-12 11:33:04
+5974798,7528003,21,Alta a domicilio,END,2023-03-16 12:06:01
+5974798,5195917,10,Acceso a urgencias por demanda propia,ST,2023-06-06 17:08:00
+5974798,5195917,21,Alta a domicilio,END,2023-06-06 22:39:56
+5974798,2197745,10,Acceso a urgencias por demanda propia,ST,2024-05-16 05:04:59
+5974798,2197745,25,Ingreso hospitalario,END,2024-05-16 07:26:27
+5974798,3911908,11,Ingreso desde urgencias,ST,2024-05-16 08:56:32
+5974798,3911908,21,Alta a domicilio,END,2024-05-23 06:21:03
+5974798,7484877,10,Acceso a urgencias por demanda propia,ST,2025-01-11 18:00:55
+5974798,7484877,25,Ingreso hospitalario,END,2025-01-12 05:45:39
+5974798,3783724,11,Ingreso desde urgencias,ST,2025-01-12 02:38:00
+5974798,3783724,21,Alta a domicilio,END,2025-01-17 12:03:57
+5974798,1237435,10,Acceso a urgencias por demanda propia,ST,2025-03-11 23:34:47
+5974798,1237435,21,Alta a domicilio,END,2025-03-12 02:08:47
+5974798,1051862,10,Acceso a urgencias por demanda propia,ST,2025-05-20 06:09:22
+5974798,1051862,25,Ingreso hospitalario,END,2025-05-20 06:59:18
+5974798,7029710,11,Ingreso desde urgencias,ST,2025-05-20 14:59:06
+5974798,7029710,21,Alta a domicilio,END,2025-05-27 21:47:01
+5974798,2400889,10,Acceso a urgencias por demanda propia,ST,2025-09-04 23:52:27
+5974798,2400889,25,Ingreso hospitalario,END,2025-09-05 09:28:01
+5974798,6656438,11,Ingreso desde urgencias,ST,2025-09-05 11:56:14
+5974798,6656438,21,Alta a domicilio,END,2025-09-13 13:23:49
+5974798,6063349,10,Acceso a urgencias por demanda propia,ST,2025-12-15 05:32:58
+5974798,6063349,25,Ingreso hospitalario,END,2025-12-15 02:06:10
+5974798,4644079,11,Ingreso desde urgencias,ST,2025-12-15 03:23:49
+5974798,4644079,21,Alta a domicilio,END,2025-12-22 03:51:08
+5974798,1782740,10,Acceso a urgencias por demanda propia,ST,2026-03-05 13:17:14
+5974798,1782740,21,Alta a domicilio,END,2026-03-05 14:55:08
+2302708,8136455,10,Acceso a urgencias por demanda propia,ST,2019-05-13 05:16:17
+2302708,8136455,21,Alta a domicilio,END,2019-05-13 21:36:34
+2302708,3616783,10,Acceso a urgencias por demanda propia,ST,2021-02-07 12:10:26
+2302708,3616783,21,Alta a domicilio,END,2021-02-08 02:12:19
+2302708,3355573,10,Acceso a urgencias por demanda propia,ST,2021-11-05 03:53:29
+2302708,3355573,21,Alta a domicilio,END,2021-11-05 06:51:44
+2302708,4464636,10,Acceso a urgencias por demanda propia,ST,2022-01-02 13:22:33
+2302708,4464636,21,Alta a domicilio,END,2022-01-02 19:55:32
+2302708,1041155,10,Acceso a urgencias por demanda propia,ST,2024-12-07 11:34:00
+2302708,1041155,25,Ingreso hospitalario,END,2024-12-07 21:28:18
+2302708,5953403,11,Ingreso desde urgencias,ST,2024-12-08 03:10:13
+2302708,5953403,21,Alta a domicilio,END,2024-12-12 15:23:04
+2302708,6377009,10,Acceso a urgencias por demanda propia,ST,2026-09-09 21:11:02
+2302708,6377009,21,Alta a domicilio,END,2026-09-09 22:14:45
+5932422,4216222,10,Acceso a urgencias por demanda propia,ST,2019-01-07 22:23:03
+5932422,4216222,25,Ingreso hospitalario,END,2019-01-08 03:21:17
+5932422,4814467,11,Ingreso desde urgencias,ST,2019-01-07 23:16:29
+5932422,4814467,22,Traslado a otro centro,END,2019-01-13 00:44:19
+5932422,2916894,10,Acceso a urgencias por demanda propia,ST,2020-09-29 19:15:18
+5932422,2916894,21,Alta a domicilio,END,2020-09-29 09:15:39
+5932422,2765123,10,Acceso a urgencias por demanda propia,ST,2021-04-26 15:54:27
+5932422,2765123,25,Ingreso hospitalario,END,2021-04-27 07:04:47
+5932422,4168940,11,Ingreso desde urgencias,ST,2021-04-27 10:43:44
+5932422,4168940,21,Alta a domicilio,END,2021-05-01 05:20:09
+5932422,4172985,10,Acceso a urgencias por demanda propia,ST,2021-07-12 02:19:02
+5932422,4172985,25,Ingreso hospitalario,END,2021-07-12 07:27:42
+5932422,7355287,11,Ingreso desde urgencias,ST,2021-07-12 14:42:42
+5932422,7355287,21,Alta a domicilio,END,2021-07-21 19:22:20
+5932422,7265193,10,Acceso a urgencias por demanda propia,ST,2022-02-27 13:58:16
+5932422,7265193,21,Alta a domicilio,END,2022-02-28 01:56:37
+5932422,2127790,10,Acceso a urgencias por demanda propia,ST,2023-03-12 23:36:14
+5932422,2127790,25,Ingreso hospitalario,END,2023-03-13 14:11:35
+5932422,2338118,11,Ingreso desde urgencias,ST,2023-03-13 11:58:01
+5932422,2338118,21,Alta a domicilio,END,2023-03-17 08:26:09
+5932422,1754218,10,Acceso a urgencias por demanda propia,ST,2024-11-20 19:12:48
+5932422,1754218,21,Alta a domicilio,END,2024-11-21 00:40:11
+5932422,2952176,10,Acceso a urgencias por demanda propia,ST,2025-07-16 06:19:28
+5932422,2952176,25,Ingreso hospitalario,END,2025-07-16 09:37:29
+5932422,3522208,11,Ingreso desde urgencias,ST,2025-07-16 11:17:16
+5932422,3522208,21,Alta a domicilio,END,2025-07-21 22:44:43
+6496057,8054603,10,Acceso a urgencias por demanda propia,ST,2022-08-18 17:07:33
+6496057,8054603,21,Alta a domicilio,END,2022-08-18 15:13:33
+1312022,5894898,10,Acceso a urgencias por demanda propia,ST,2019-06-15 14:59:59
+1312022,5894898,25,Ingreso hospitalario,END,2019-06-16 11:18:20
+1312022,2002148,11,Ingreso desde urgencias,ST,2019-06-16 01:43:40
+1312022,2002148,21,Alta a domicilio,END,2019-06-20 15:55:36
+1312022,3841844,10,Acceso a urgencias por demanda propia,ST,2020-04-12 01:34:47
+1312022,3841844,21,Alta a domicilio,END,2020-04-11 21:32:17
+1312022,2655810,10,Acceso a urgencias por demanda propia,ST,2022-01-26 07:50:04
+1312022,2655810,21,Alta a domicilio,END,2022-01-26 13:01:07
+1312022,8496441,10,Acceso a urgencias por demanda propia,ST,2024-08-12 20:41:40
+1312022,8496441,25,Ingreso hospitalario,END,2024-08-13 02:45:40
+1312022,4161329,11,Ingreso desde urgencias,ST,2024-08-13 05:30:51
+1312022,4161329,21,Alta a domicilio,END,2024-08-17 04:02:20
+6439411,8395656,10,Acceso a urgencias por demanda propia,ST,2019-05-24 04:22:41
+6439411,8395656,21,Alta a domicilio,END,2019-05-24 12:26:15
+6439411,1639235,10,Acceso a urgencias por demanda propia,ST,2019-08-18 07:25:32
+6439411,1639235,21,Alta a domicilio,END,2019-08-18 07:29:38
+6439411,5329041,12,Ingreso programado,ST,2019-09-10 09:41:15
+6439411,5329041,21,Alta a domicilio,END,2019-09-13 21:58:17
+6439411,2153896,10,Acceso a urgencias por demanda propia,ST,2021-02-21 22:51:53
+6439411,2153896,21,Alta a domicilio,END,2021-02-22 04:23:18
+6439411,7597834,10,Acceso a urgencias por demanda propia,ST,2022-08-28 11:02:54
+6439411,7597834,21,Alta a domicilio,END,2022-08-28 05:47:23
+6439411,4921817,10,Acceso a urgencias por demanda propia,ST,2023-01-13 22:10:59
+6439411,4921817,25,Ingreso hospitalario,END,2023-01-14 00:02:06
+6439411,4623550,11,Ingreso desde urgencias,ST,2023-01-14 03:29:37
+6439411,4623550,21,Alta a domicilio,END,2023-01-17 11:24:25
+6439411,4795914,10,Acceso a urgencias por demanda propia,ST,2024-11-15 18:13:33
+6439411,4795914,21,Alta a domicilio,END,2024-11-15 20:56:52
+6439411,6764664,10,Acceso a urgencias por demanda propia,ST,2026-04-27 23:08:20
+6439411,6764664,21,Alta a domicilio,END,2026-04-28 11:06:51
+2377733,7485005,10,Acceso a urgencias por demanda propia,ST,2025-12-12 00:11:59
+2377733,7485005,21,Alta a domicilio,END,2025-12-11 23:40:36
+6511891,1884457,10,Acceso a urgencias por demanda propia,ST,2019-03-25 00:28:24
+6511891,1884457,25,Ingreso hospitalario,END,2019-03-25 20:19:40
+6511891,1623461,11,Ingreso desde urgencias,ST,2019-03-25 14:09:48
+6511891,1623461,21,Alta a domicilio,END,2019-04-02 13:39:43
+6511891,4224959,10,Acceso a urgencias por demanda propia,ST,2019-08-14 00:56:01
+6511891,4224959,25,Ingreso hospitalario,END,2019-08-15 03:55:28
+6511891,8043674,11,Ingreso desde urgencias,ST,2019-08-15 01:31:22
+6511891,8043674,21,Alta a domicilio,END,2019-08-26 13:53:04
+6511891,3489862,10,Acceso a urgencias por demanda propia,ST,2020-04-19 16:31:07
+6511891,3489862,21,Alta a domicilio,END,2020-04-19 20:09:12
+6511891,7716805,10,Acceso a urgencias por demanda propia,ST,2020-07-07 13:05:32
+6511891,7716805,21,Alta a domicilio,END,2020-07-08 09:25:49
+6511891,2139178,10,Acceso a urgencias por demanda propia,ST,2020-09-18 03:12:55
+6511891,2139178,25,Ingreso hospitalario,END,2020-09-18 05:20:02
+6511891,1981628,11,Ingreso desde urgencias,ST,2020-09-18 01:47:36
+6511891,1981628,24,Alta voluntaria,END,2020-09-27 19:20:31
+6511891,3098905,10,Acceso a urgencias por demanda propia,ST,2020-12-04 19:09:44
+6511891,3098905,21,Alta a domicilio,END,2020-12-05 04:35:44
+6511891,6872874,10,Acceso a urgencias por demanda propia,ST,2022-03-08 17:51:55
+6511891,6872874,25,Ingreso hospitalario,END,2022-03-09 03:50:40
+6511891,6843732,11,Ingreso desde urgencias,ST,2022-03-09 09:21:58
+6511891,6843732,21,Alta a domicilio,END,2022-03-14 11:57:59
+6511891,3238713,10,Acceso a urgencias por demanda propia,ST,2024-02-28 00:04:00
+6511891,3238713,25,Ingreso hospitalario,END,2024-02-27 23:50:40
+6511891,7361575,11,Ingreso desde urgencias,ST,2024-02-28 07:58:26
+6511891,7361575,21,Alta a domicilio,END,2024-03-16 00:59:04
+6511891,4180521,10,Acceso a urgencias por demanda propia,ST,2024-03-24 14:50:52
+6511891,4180521,25,Ingreso hospitalario,END,2024-03-24 23:21:11
+6511891,4197683,11,Ingreso desde urgencias,ST,2024-03-25 01:30:12
+6511891,4197683,21,Alta a domicilio,END,2024-03-30 21:51:16
+6511891,7437934,10,Acceso a urgencias por demanda propia,ST,2026-04-13 07:32:09
+6511891,7437934,21,Alta a domicilio,END,2026-04-13 08:21:18
+6511891,5464602,10,Acceso a urgencias por demanda propia,ST,2026-07-13 13:14:03
+6511891,5464602,25,Ingreso hospitalario,END,2026-07-14 05:14:59
+6511891,7096184,11,Ingreso desde urgencias,ST,2026-07-13 20:47:30
+6511891,7096184,21,Alta a domicilio,END,2026-07-17 07:13:08
+8120366,8225864,10,Acceso a urgencias por demanda propia,ST,2019-12-24 00:50:07
+8120366,8225864,21,Alta a domicilio,END,2019-12-24 04:54:59
+8120366,7684905,10,Acceso a urgencias por demanda propia,ST,2023-09-18 00:04:15
+8120366,7684905,21,Alta a domicilio,END,2023-09-18 03:39:26
+8120366,6085737,10,Acceso a urgencias por demanda propia,ST,2024-06-15 07:18:53
+8120366,6085737,21,Alta a domicilio,END,2024-06-15 14:21:42
+8120366,5025837,10,Acceso a urgencias por demanda propia,ST,2026-03-11 19:59:55
+8120366,5025837,21,Alta a domicilio,END,2026-03-11 21:02:23
+7408863,6836289,10,Acceso a urgencias por demanda propia,ST,2019-08-05 15:46:01
+7408863,6836289,21,Alta a domicilio,END,2019-08-05 10:13:26
+7408863,4447461,10,Acceso a urgencias por demanda propia,ST,2021-12-16 17:00:17
+7408863,4447461,21,Alta a domicilio,END,2021-12-16 18:59:08
+7408863,1130494,10,Acceso a urgencias por demanda propia,ST,2024-09-08 03:34:48
+7408863,1130494,25,Ingreso hospitalario,END,2024-09-08 13:10:55
+7408863,2539744,11,Ingreso desde urgencias,ST,2024-09-08 16:11:54
+7408863,2539744,21,Alta a domicilio,END,2024-09-12 23:04:12
+7408863,2751037,12,Ingreso programado,ST,2025-10-06 14:40:19
+7408863,2751037,21,Alta a domicilio,END,2025-10-10 13:53:46
+7408863,1294942,10,Acceso a urgencias por demanda propia,ST,2026-03-18 01:11:41
+7408863,1294942,21,Alta a domicilio,END,2026-03-18 05:46:15
+4775235,6666424,10,Acceso a urgencias por demanda propia,ST,2020-10-18 11:25:31
+4775235,6666424,21,Alta a domicilio,END,2020-10-18 12:53:39
+7166888,7720261,10,Acceso a urgencias por demanda propia,ST,2019-06-30 02:07:55
+7166888,7720261,25,Ingreso hospitalario,END,2019-06-30 06:19:32
+7166888,7156117,11,Ingreso desde urgencias,ST,2019-06-30 13:42:45
+7166888,7156117,21,Alta a domicilio,END,2019-07-06 17:26:35
+7166888,6873634,10,Acceso a urgencias por demanda propia,ST,2024-02-26 20:12:09
+7166888,6873634,21,Alta a domicilio,END,2024-02-27 08:14:24
+7166888,1063935,10,Acceso a urgencias por demanda propia,ST,2026-03-21 01:36:01
+7166888,1063935,21,Alta a domicilio,END,2026-03-21 21:59:16
+4288756,6876445,10,Acceso a urgencias por demanda propia,ST,2021-08-02 14:03:11
+4288756,6876445,21,Alta a domicilio,END,2021-08-02 19:09:30
+4288756,6710649,10,Acceso a urgencias por demanda propia,ST,2021-11-07 12:15:59
+4288756,6710649,21,Alta a domicilio,END,2021-11-07 15:51:14
+4288756,3286152,10,Acceso a urgencias por demanda propia,ST,2022-04-10 23:54:44
+4288756,3286152,21,Alta a domicilio,END,2022-04-10 15:48:32
+4288756,6021788,10,Acceso a urgencias por demanda propia,ST,2023-01-16 14:03:22
+4288756,6021788,21,Alta a domicilio,END,2023-01-16 20:45:16
+4288756,5468178,10,Acceso a urgencias por demanda propia,ST,2023-01-23 04:26:51
+4288756,5468178,25,Ingreso hospitalario,END,2023-01-23 16:42:36
+4288756,4764723,11,Ingreso desde urgencias,ST,2023-01-23 11:22:59
+4288756,4764723,21,Alta a domicilio,END,2023-01-25 11:50:17
+4288756,3999310,10,Acceso a urgencias por demanda propia,ST,2023-02-03 03:01:28
+4288756,3999310,25,Ingreso hospitalario,END,2023-02-03 17:07:19
+4288756,3658037,11,Ingreso desde urgencias,ST,2023-02-03 13:47:21
+4288756,3658037,21,Alta a domicilio,END,2023-02-06 05:56:04
+4288756,7971781,10,Acceso a urgencias por demanda propia,ST,2025-04-04 00:39:22
+4288756,7971781,21,Alta a domicilio,END,2025-04-04 04:36:26
+1280548,5853307,10,Acceso a urgencias por demanda propia,ST,2019-11-06 20:58:57
+1280548,5853307,21,Alta a domicilio,END,2019-11-06 16:52:56
+1280548,3104291,13,Nacimiento,ST,2021-08-17 16:50:56
+1280548,3104291,21,Alta a domicilio,END,2021-08-22 04:36:52
+1280548,3821398,10,Acceso a urgencias por demanda propia,ST,2022-09-28 15:51:54
+1280548,3821398,25,Ingreso hospitalario,END,2022-09-29 05:55:18
+1280548,3365762,11,Ingreso desde urgencias,ST,2022-09-28 22:33:25
+1280548,3365762,21,Alta a domicilio,END,2022-09-30 11:27:09
+1280548,4872444,10,Acceso a urgencias por demanda propia,ST,2023-06-16 22:25:23
+1280548,4872444,21,Alta a domicilio,END,2023-06-17 00:13:48
+1280548,1489046,10,Acceso a urgencias por demanda propia,ST,2026-01-05 23:25:07
+1280548,1489046,21,Alta a domicilio,END,2026-01-06 00:27:40
+1280548,8188717,10,Acceso a urgencias por demanda propia,ST,2026-05-14 15:22:12
+1280548,8188717,25,Ingreso hospitalario,END,2026-05-15 21:20:27
+1280548,1305725,11,Ingreso desde urgencias,ST,2026-05-15 15:57:30
+1280548,1305725,21,Alta a domicilio,END,2026-05-17 01:57:11
+1280548,8126097,13,Nacimiento,ST,2026-09-24 03:43:33
+1280548,8126097,21,Alta a domicilio,END,2026-09-26 00:02:59
+3183215,2116786,10,Acceso a urgencias por demanda propia,ST,2021-06-18 10:19:00
+3183215,2116786,21,Alta a domicilio,END,2021-06-18 13:56:33
+3183215,4047426,10,Acceso a urgencias por demanda propia,ST,2026-03-12 15:14:50
+3183215,4047426,21,Alta a domicilio,END,2026-03-12 18:37:23
+2846285,7880440,10,Acceso a urgencias por demanda propia,ST,2020-04-03 08:43:43
+2846285,7880440,21,Alta a domicilio,END,2020-04-03 11:57:50
+2846285,3270009,10,Acceso a urgencias por demanda propia,ST,2022-05-02 23:33:26
+2846285,3270009,25,Ingreso hospitalario,END,2022-05-03 10:14:00
+2846285,7631711,11,Ingreso desde urgencias,ST,2022-05-03 06:26:35
+2846285,7631711,21,Alta a domicilio,END,2022-05-07 20:08:36
+2846285,6551363,10,Acceso a urgencias por demanda propia,ST,2023-01-27 14:22:05
+2846285,6551363,21,Alta a domicilio,END,2023-01-27 14:19:54
+2846285,7792774,10,Acceso a urgencias por demanda propia,ST,2025-01-06 19:53:38
+2846285,7792774,25,Ingreso hospitalario,END,2025-01-07 12:29:22
+2846285,1670843,11,Ingreso desde urgencias,ST,2025-01-07 12:46:38
+2846285,1670843,21,Alta a domicilio,END,2025-01-14 15:31:21
+2846285,7811969,10,Acceso a urgencias por demanda propia,ST,2025-07-24 02:15:45
+2846285,7811969,21,Alta a domicilio,END,2025-07-24 04:38:18
+2846285,1187602,10,Acceso a urgencias por demanda propia,ST,2025-11-21 06:22:10
+2846285,1187602,25,Ingreso hospitalario,END,2025-11-22 08:17:32
+2846285,4127560,11,Ingreso desde urgencias,ST,2025-11-22 02:28:40
+2846285,4127560,21,Alta a domicilio,END,2025-11-26 03:54:40
+2846285,1960754,10,Acceso a urgencias por demanda propia,ST,2026-07-03 06:38:04
+2846285,1960754,25,Ingreso hospitalario,END,2026-07-03 20:07:30
+2846285,4197335,11,Ingreso desde urgencias,ST,2026-07-03 20:10:48
+2846285,4197335,21,Alta a domicilio,END,2026-07-18 19:00:53
+2846285,1857786,10,Acceso a urgencias por demanda propia,ST,2026-11-04 18:48:29
+2846285,1857786,21,Alta a domicilio,END,2026-11-05 04:36:44
+1942583,7874921,10,Acceso a urgencias por demanda propia,ST,2021-02-12 04:56:06
+1942583,7874921,21,Alta a domicilio,END,2021-02-12 08:23:19
+1942583,2555007,10,Acceso a urgencias por demanda propia,ST,2021-06-28 16:44:57
+1942583,2555007,21,Alta a domicilio,END,2021-06-28 22:38:05
+1942583,7692625,10,Acceso a urgencias por demanda propia,ST,2022-04-20 08:51:08
+1942583,7692625,21,Alta a domicilio,END,2022-04-20 14:34:24
+1942583,5522731,10,Acceso a urgencias por demanda propia,ST,2022-12-14 18:37:30
+1942583,5522731,21,Alta a domicilio,END,2022-12-15 04:36:22
+1942583,1718763,10,Acceso a urgencias por demanda propia,ST,2024-03-05 22:23:21
+1942583,1718763,21,Alta a domicilio,END,2024-03-06 09:18:40
+3374998,3518859,10,Acceso a urgencias por demanda propia,ST,2019-03-30 21:39:24
+3374998,3518859,21,Alta a domicilio,END,2019-03-31 00:46:20
+3374998,4752152,10,Acceso a urgencias por demanda propia,ST,2021-01-18 23:06:44
+3374998,4752152,25,Ingreso hospitalario,END,2021-01-19 13:37:53
+3374998,7157913,11,Ingreso desde urgencias,ST,2021-01-19 07:06:32
+3374998,7157913,21,Alta a domicilio,END,2021-01-23 22:48:38
+3374998,1176643,10,Acceso a urgencias por demanda propia,ST,2021-04-17 18:38:16
+3374998,1176643,21,Alta a domicilio,END,2021-04-17 23:06:47
+3374998,5636991,10,Acceso a urgencias por demanda propia,ST,2022-10-07 00:06:10
+3374998,5636991,21,Alta a domicilio,END,2022-10-07 03:11:49
+3374998,2251872,10,Acceso a urgencias por demanda propia,ST,2023-02-02 20:38:52
+3374998,2251872,21,Alta a domicilio,END,2023-02-03 09:10:31
+4350363,2984174,10,Acceso a urgencias por demanda propia,ST,2019-03-03 15:55:51
+4350363,2984174,25,Ingreso hospitalario,END,2019-03-03 19:43:52
+4350363,2356792,11,Ingreso desde urgencias,ST,2019-03-03 18:48:04
+4350363,2356792,21,Alta a domicilio,END,2019-03-13 08:09:58
+2149211,2961307,10,Acceso a urgencias por demanda propia,ST,2019-08-25 00:44:49
+2149211,2961307,21,Alta a domicilio,END,2019-08-25 05:02:34
+2149211,3851696,10,Acceso a urgencias por demanda propia,ST,2019-11-24 20:15:48
+2149211,3851696,21,Alta a domicilio,END,2019-11-24 17:47:05
+2149211,4270024,13,Nacimiento,ST,2022-05-12 14:10:20
+2149211,4270024,21,Alta a domicilio,END,2022-05-16 03:01:54
+2149211,4414995,10,Acceso a urgencias por demanda propia,ST,2024-05-15 06:38:25
+2149211,4414995,21,Alta a domicilio,END,2024-05-15 04:48:16
+2149211,1765794,10,Acceso a urgencias por demanda propia,ST,2025-02-03 01:47:36
+2149211,1765794,21,Alta a domicilio,END,2025-02-03 01:50:16
+2149211,7645197,10,Acceso a urgencias por demanda propia,ST,2025-02-04 00:26:18
+2149211,7645197,21,Alta a domicilio,END,2025-02-04 01:17:11
+8336600,1281111,10,Acceso a urgencias por demanda propia,ST,2020-01-15 02:31:51
+8336600,1281111,25,Ingreso hospitalario,END,2020-01-15 04:01:13
+8336600,3045418,11,Ingreso desde urgencias,ST,2020-01-15 08:58:39
+8336600,3045418,21,Alta a domicilio,END,2020-01-21 01:49:38
+8336600,2131928,12,Ingreso programado,ST,2022-09-15 15:43:15
+8336600,2131928,21,Alta a domicilio,END,2022-09-18 11:29:16
+4879012,6849632,10,Acceso a urgencias por demanda propia,ST,2021-05-23 02:48:09
+4879012,6849632,21,Alta a domicilio,END,2021-05-23 10:26:41
+4879012,2753899,10,Acceso a urgencias por demanda propia,ST,2023-06-04 15:46:55
+4879012,2753899,21,Alta a domicilio,END,2023-06-04 19:07:20
+4879012,5415833,10,Acceso a urgencias por demanda propia,ST,2023-10-04 06:53:07
+4879012,5415833,21,Alta a domicilio,END,2023-10-03 21:59:01
+3167674,1747846,10,Acceso a urgencias por demanda propia,ST,2019-01-22 16:59:19
+3167674,1747846,25,Ingreso hospitalario,END,2019-01-23 17:36:30
+3167674,2884589,11,Ingreso desde urgencias,ST,2019-01-23 11:03:41
+3167674,2884589,21,Alta a domicilio,END,2019-01-28 07:48:07
+3167674,6732227,10,Acceso a urgencias por demanda propia,ST,2022-02-05 06:46:24
+3167674,6732227,25,Ingreso hospitalario,END,2022-02-05 08:36:36
+3167674,2577240,11,Ingreso desde urgencias,ST,2022-02-05 11:06:53
+3167674,2577240,21,Alta a domicilio,END,2022-02-13 22:54:03
+3167674,1864330,10,Acceso a urgencias por demanda propia,ST,2025-07-20 08:35:15
+3167674,1864330,21,Alta a domicilio,END,2025-07-20 23:08:21
+6046699,7102742,10,Acceso a urgencias por demanda propia,ST,2022-01-09 06:01:48
+6046699,7102742,21,Alta a domicilio,END,2022-01-09 08:39:08
+6046699,4296740,10,Acceso a urgencias por demanda propia,ST,2025-03-24 05:24:13
+6046699,4296740,21,Alta a domicilio,END,2025-03-24 18:56:39
+1338142,4698869,10,Acceso a urgencias por demanda propia,ST,2020-04-22 05:15:46
+1338142,4698869,21,Alta a domicilio,END,2020-04-22 10:12:44
+1338142,4859897,10,Acceso a urgencias por demanda propia,ST,2021-10-08 09:28:39
+1338142,4859897,21,Alta a domicilio,END,2021-10-08 07:39:25
+1338142,1391140,10,Acceso a urgencias por demanda propia,ST,2022-07-05 19:24:55
+1338142,1391140,21,Alta a domicilio,END,2022-07-05 20:31:49
+1338142,5552703,10,Acceso a urgencias por demanda propia,ST,2023-12-20 02:36:37
+1338142,5552703,21,Alta a domicilio,END,2023-12-19 19:14:01
+1338142,3258109,10,Acceso a urgencias por demanda propia,ST,2024-04-27 00:03:58
+1338142,3258109,21,Alta a domicilio,END,2024-04-27 08:52:47
+1338142,5160366,10,Acceso a urgencias por demanda propia,ST,2025-06-23 18:23:31
+1338142,5160366,21,Alta a domicilio,END,2025-06-23 20:22:58
+2211244,2647317,10,Acceso a urgencias por demanda propia,ST,2019-03-15 16:03:43
+2211244,2647317,25,Ingreso hospitalario,END,2019-03-16 01:00:58
+2211244,5317770,11,Ingreso desde urgencias,ST,2019-03-16 00:51:04
+2211244,5317770,21,Alta a domicilio,END,2019-03-22 19:40:57
+2211244,6152862,10,Acceso a urgencias por demanda propia,ST,2020-04-03 06:53:12
+2211244,6152862,21,Alta a domicilio,END,2020-04-03 00:58:43
+2211244,5789369,10,Acceso a urgencias por demanda propia,ST,2024-01-08 19:11:10
+2211244,5789369,21,Alta a domicilio,END,2024-01-09 02:50:09
+2211244,8004179,10,Acceso a urgencias por demanda propia,ST,2026-01-21 08:04:13
+2211244,8004179,25,Ingreso hospitalario,END,2026-01-21 18:33:07
+2211244,6485286,11,Ingreso desde urgencias,ST,2026-01-21 19:09:57
+2211244,6485286,21,Alta a domicilio,END,2026-01-27 02:59:38
+2211244,3562141,10,Acceso a urgencias por demanda propia,ST,2026-05-10 02:56:28
+2211244,3562141,21,Alta a domicilio,END,2026-05-10 17:30:17
+6268738,2186917,10,Acceso a urgencias por demanda propia,ST,2019-09-30 14:55:20
+6268738,2186917,21,Alta a domicilio,END,2019-09-30 18:24:07
+6268738,6362781,10,Acceso a urgencias por demanda propia,ST,2020-06-12 21:11:15
+6268738,6362781,25,Ingreso hospitalario,END,2020-06-13 01:11:49
+6268738,2656116,11,Ingreso desde urgencias,ST,2020-06-13 03:21:48
+6268738,2656116,21,Alta a domicilio,END,2020-06-16 23:27:25
+6268738,2821575,10,Acceso a urgencias por demanda propia,ST,2023-09-25 16:43:30
+6268738,2821575,21,Alta a domicilio,END,2023-09-25 19:56:30
+6268738,4620386,10,Acceso a urgencias por demanda propia,ST,2024-11-08 22:09:42
+6268738,4620386,21,Alta a domicilio,END,2024-11-08 15:48:13
+5554726,2951334,10,Acceso a urgencias por demanda propia,ST,2019-03-20 09:14:01
+5554726,2951334,21,Alta a domicilio,END,2019-03-20 07:05:23
+5554726,5701611,10,Acceso a urgencias por demanda propia,ST,2020-01-13 21:00:49
+5554726,5701611,21,Alta a domicilio,END,2020-01-13 23:48:02
+5554726,2655690,10,Acceso a urgencias por demanda propia,ST,2022-02-28 18:52:25
+5554726,2655690,21,Alta a domicilio,END,2022-02-28 12:53:29
+5554726,6248909,10,Acceso a urgencias por demanda propia,ST,2024-09-23 13:13:52
+5554726,6248909,21,Alta a domicilio,END,2024-09-23 16:02:04
+8335599,1181398,10,Acceso a urgencias por demanda propia,ST,2019-02-25 15:52:47
+8335599,1181398,25,Ingreso hospitalario,END,2019-02-25 21:52:00
+8335599,1656857,11,Ingreso desde urgencias,ST,2019-02-26 07:04:53
+8335599,1656857,21,Alta a domicilio,END,2019-03-01 01:17:44
+8335599,6770883,10,Acceso a urgencias por demanda propia,ST,2022-12-28 17:03:07
+8335599,6770883,25,Ingreso hospitalario,END,2022-12-29 08:37:28
+8335599,1105323,11,Ingreso desde urgencias,ST,2022-12-29 01:51:35
+8335599,1105323,21,Alta a domicilio,END,2022-12-30 17:41:08
+8335599,3939181,13,Nacimiento,ST,2024-11-25 09:15:48
+8335599,3939181,21,Alta a domicilio,END,2024-11-28 21:53:09
+6376073,1952323,10,Acceso a urgencias por demanda propia,ST,2019-02-11 14:21:27
+6376073,1952323,25,Ingreso hospitalario,END,2019-02-12 02:45:34
+6376073,4028836,11,Ingreso desde urgencias,ST,2019-02-12 01:57:22
+6376073,4028836,21,Alta a domicilio,END,2019-03-04 08:27:24
+6376073,3105481,10,Acceso a urgencias por demanda propia,ST,2019-05-14 12:04:22
+6376073,3105481,25,Ingreso hospitalario,END,2019-05-14 21:35:57
+6376073,3812993,11,Ingreso desde urgencias,ST,2019-05-14 20:29:52
+6376073,3812993,21,Alta a domicilio,END,2019-05-20 03:36:30
+6376073,6788374,10,Acceso a urgencias por demanda propia,ST,2019-06-22 05:25:55
+6376073,6788374,25,Ingreso hospitalario,END,2019-06-22 14:05:15
+6376073,4735991,11,Ingreso desde urgencias,ST,2019-06-22 11:54:16
+6376073,4735991,21,Alta a domicilio,END,2019-07-04 07:29:01
+6376073,2608883,10,Acceso a urgencias por demanda propia,ST,2020-02-10 01:56:49
+6376073,2608883,21,Alta a domicilio,END,2020-02-10 01:44:14
+6376073,2997920,10,Acceso a urgencias por demanda propia,ST,2020-11-23 23:52:25
+6376073,2997920,21,Alta a domicilio,END,2020-11-24 12:29:33
+6376073,6691412,10,Acceso a urgencias por demanda propia,ST,2021-01-13 18:58:33
+6376073,6691412,21,Alta a domicilio,END,2021-01-13 14:52:27
+6376073,5315555,10,Acceso a urgencias por demanda propia,ST,2022-02-02 01:58:00
+6376073,5315555,25,Ingreso hospitalario,END,2022-02-02 03:30:27
+6376073,5785640,11,Ingreso desde urgencias,ST,2022-02-02 01:29:54
+6376073,5785640,21,Alta a domicilio,END,2022-02-09 12:55:32
+6376073,6119840,10,Acceso a urgencias por demanda propia,ST,2022-09-13 04:11:48
+6376073,6119840,25,Ingreso hospitalario,END,2022-09-13 13:40:09
+6376073,4866473,11,Ingreso desde urgencias,ST,2022-09-13 03:51:20
+6376073,4866473,21,Alta a domicilio,END,2022-09-20 05:23:29
+6376073,5473024,10,Acceso a urgencias por demanda propia,ST,2023-04-27 02:50:30
+6376073,5473024,25,Ingreso hospitalario,END,2023-04-27 11:04:19
+6376073,3500402,11,Ingreso desde urgencias,ST,2023-04-27 09:02:40
+6376073,3500402,21,Alta a domicilio,END,2023-05-09 00:35:26
+6376073,4622200,10,Acceso a urgencias por demanda propia,ST,2023-06-27 11:12:07
+6376073,4622200,21,Alta a domicilio,END,2023-06-28 01:45:16
+6376073,2052318,10,Acceso a urgencias por demanda propia,ST,2024-05-06 01:43:12
+6376073,2052318,25,Ingreso hospitalario,END,2024-05-06 19:33:42
+6376073,1286498,11,Ingreso desde urgencias,ST,2024-05-06 20:22:29
+6376073,1286498,22,Traslado a otro centro,END,2024-05-15 02:02:55
+6376073,5121282,10,Acceso a urgencias por demanda propia,ST,2024-07-03 06:30:48
+6376073,5121282,25,Ingreso hospitalario,END,2024-07-03 17:51:22
+6376073,7035002,11,Ingreso desde urgencias,ST,2024-07-03 08:13:31
+6376073,7035002,21,Alta a domicilio,END,2024-07-09 16:45:13
+6376073,2988687,10,Acceso a urgencias por demanda propia,ST,2026-03-07 12:32:20
+6376073,2988687,25,Ingreso hospitalario,END,2026-03-08 06:07:24
+6376073,8382877,11,Ingreso desde urgencias,ST,2026-03-08 00:33:47
+6376073,8382877,21,Alta a domicilio,END,2026-03-18 13:02:33
+6376073,5401740,10,Acceso a urgencias por demanda propia,ST,2026-08-21 13:08:55
+6376073,5401740,21,Alta a domicilio,END,2026-08-21 21:56:43
+6376073,7294834,10,Acceso a urgencias por demanda propia,ST,2026-09-08 15:44:37
+6376073,7294834,21,Alta a domicilio,END,2026-09-08 16:13:51
+6093497,7327838,10,Acceso a urgencias por demanda propia,ST,2019-01-20 19:38:48
+6093497,7327838,21,Alta a domicilio,END,2019-01-21 05:59:57
+6093497,2429840,10,Acceso a urgencias por demanda propia,ST,2019-05-10 05:41:58
+6093497,2429840,21,Alta a domicilio,END,2019-05-09 22:06:52
+6093497,1682315,13,Nacimiento,ST,2019-10-29 11:42:47
+6093497,1682315,21,Alta a domicilio,END,2019-11-01 00:56:13
+6093497,7433424,10,Acceso a urgencias por demanda propia,ST,2020-09-09 20:41:11
+6093497,7433424,21,Alta a domicilio,END,2020-09-10 01:43:16
+6093497,3471652,10,Acceso a urgencias por demanda propia,ST,2024-08-01 06:30:51
+6093497,3471652,21,Alta a domicilio,END,2024-07-31 22:10:17
+6093497,4113571,10,Acceso a urgencias por demanda propia,ST,2025-11-19 01:08:20
+6093497,4113571,21,Alta a domicilio,END,2025-11-19 05:56:15
+6093497,2233558,13,Nacimiento,ST,2026-06-19 10:56:40
+6093497,2233558,21,Alta a domicilio,END,2026-06-22 17:15:13
+4154164,5925432,10,Acceso a urgencias por demanda propia,ST,2019-03-01 05:43:25
+4154164,5925432,25,Ingreso hospitalario,END,2019-03-01 12:06:44
+4154164,4608439,11,Ingreso desde urgencias,ST,2019-03-01 17:09:25
+4154164,4608439,21,Alta a domicilio,END,2019-03-08 08:59:54
+4154164,3715485,10,Acceso a urgencias por demanda propia,ST,2021-04-08 06:14:40
+4154164,3715485,21,Alta a domicilio,END,2021-04-08 03:35:45
+4154164,5492067,10,Acceso a urgencias por demanda propia,ST,2022-03-03 03:25:17
+4154164,5492067,25,Ingreso hospitalario,END,2022-03-03 10:49:26
+4154164,7052157,11,Ingreso desde urgencias,ST,2022-03-03 15:59:16
+4154164,7052157,21,Alta a domicilio,END,2022-03-06 09:30:28
+4154164,1695720,10,Acceso a urgencias por demanda propia,ST,2023-01-02 03:37:44
+4154164,1695720,25,Ingreso hospitalario,END,2023-01-02 00:03:37
+4154164,4124836,11,Ingreso desde urgencias,ST,2023-01-01 22:55:31
+4154164,4124836,21,Alta a domicilio,END,2023-01-12 20:22:52
+6855018,1321764,10,Acceso a urgencias por demanda propia,ST,2020-10-07 04:55:18
+6855018,1321764,21,Alta a domicilio,END,2020-10-07 22:03:19
+6855018,1942583,10,Acceso a urgencias por demanda propia,ST,2022-09-15 11:04:41
+6855018,1942583,21,Alta a domicilio,END,2022-09-15 11:44:53
+6855018,3244016,10,Acceso a urgencias por demanda propia,ST,2023-01-15 01:56:24
+6855018,3244016,25,Ingreso hospitalario,END,2023-01-15 14:46:35
+6855018,4094087,11,Ingreso desde urgencias,ST,2023-01-15 21:26:48
+6855018,4094087,21,Alta a domicilio,END,2023-01-17 22:03:50
+6855018,4092001,10,Acceso a urgencias por demanda propia,ST,2023-10-27 21:37:30
+6855018,4092001,21,Alta a domicilio,END,2023-10-27 19:26:01
+2591816,3256889,10,Acceso a urgencias por demanda propia,ST,2019-07-22 10:03:20
+2591816,3256889,25,Ingreso hospitalario,END,2019-07-22 20:53:29
+2591816,3272945,11,Ingreso desde urgencias,ST,2019-07-23 04:07:45
+2591816,3272945,21,Alta a domicilio,END,2019-08-01 13:21:52
+2591816,4061635,10,Acceso a urgencias por demanda propia,ST,2020-10-24 19:44:53
+2591816,4061635,21,Alta a domicilio,END,2020-10-24 19:20:30
+2591816,7522173,10,Acceso a urgencias por demanda propia,ST,2023-09-12 20:35:54
+2591816,7522173,21,Alta a domicilio,END,2023-09-12 15:43:24
+2591816,3210157,10,Acceso a urgencias por demanda propia,ST,2024-12-12 09:06:59
+2591816,3210157,21,Alta a domicilio,END,2024-12-12 08:19:32
+2591816,8171617,10,Acceso a urgencias por demanda propia,ST,2026-04-21 02:59:55
+2591816,8171617,21,Alta a domicilio,END,2026-04-21 08:12:47
+5105112,6454810,10,Acceso a urgencias por demanda propia,ST,2020-02-13 06:09:11
+5105112,6454810,21,Alta a domicilio,END,2020-02-13 04:18:32
+5105112,5644889,10,Acceso a urgencias por demanda propia,ST,2024-09-23 10:35:23
+5105112,5644889,21,Alta a domicilio,END,2024-09-24 15:18:45
+8170601,3907320,10,Acceso a urgencias por demanda propia,ST,2019-10-24 19:29:52
+8170601,3907320,21,Alta a domicilio,END,2019-10-24 23:01:06
+8170601,8058962,10,Acceso a urgencias por demanda propia,ST,2023-04-16 19:05:56
+8170601,8058962,25,Ingreso hospitalario,END,2023-04-17 03:11:32
+8170601,7595794,11,Ingreso desde urgencias,ST,2023-04-16 19:29:08
+8170601,7595794,21,Alta a domicilio,END,2023-04-19 13:43:11
+8170601,7813332,10,Acceso a urgencias por demanda propia,ST,2024-08-30 20:28:41
+8170601,7813332,21,Alta a domicilio,END,2024-08-31 01:56:14
+5083819,3636883,13,Nacimiento,ST,2019-10-25 08:30:38
+5083819,3636883,21,Alta a domicilio,END,2019-10-29 03:32:33
+5083819,2906541,13,Nacimiento,ST,2020-12-28 21:05:46
+5083819,2906541,21,Alta a domicilio,END,2020-12-31 13:45:49
+5083819,3773756,10,Acceso a urgencias por demanda propia,ST,2022-03-24 23:25:52
+5083819,3773756,21,Alta a domicilio,END,2022-03-25 06:43:01
+5083819,8220523,10,Acceso a urgencias por demanda propia,ST,2023-06-30 08:03:39
+5083819,8220523,21,Alta a domicilio,END,2023-06-30 22:10:26
+5083819,4971748,10,Acceso a urgencias por demanda propia,ST,2023-09-15 11:33:41
+5083819,4971748,21,Alta a domicilio,END,2023-09-15 19:03:32
+5083819,3932043,10,Acceso a urgencias por demanda propia,ST,2023-10-03 14:45:52
+5083819,3932043,21,Alta a domicilio,END,2023-10-03 21:12:21
+1642703,2193448,10,Acceso a urgencias por demanda propia,ST,2020-09-23 12:11:19
+1642703,2193448,21,Alta a domicilio,END,2020-09-23 17:33:47
+1642703,3772174,10,Acceso a urgencias por demanda propia,ST,2022-02-07 17:39:43
+1642703,3772174,21,Alta a domicilio,END,2022-02-07 13:10:02
+6886148,2483490,10,Acceso a urgencias por demanda propia,ST,2020-04-29 15:36:51
+6886148,2483490,21,Alta a domicilio,END,2020-04-30 05:52:17
+6886148,3571874,10,Acceso a urgencias por demanda propia,ST,2023-05-23 20:43:57
+6886148,3571874,21,Alta a domicilio,END,2023-05-23 20:44:48
+6886148,1416072,10,Acceso a urgencias por demanda propia,ST,2023-07-20 13:09:27
+6886148,1416072,21,Alta a domicilio,END,2023-07-20 19:06:23
+6886148,2203814,12,Ingreso programado,ST,2024-09-26 20:34:12
+6886148,2203814,21,Alta a domicilio,END,2024-09-30 09:43:43
+6886148,1568759,12,Ingreso programado,ST,2025-06-02 11:08:23
+6886148,1568759,21,Alta a domicilio,END,2025-06-09 22:11:28
+7446911,4102593,10,Acceso a urgencias por demanda propia,ST,2024-12-30 16:13:34
+7446911,4102593,21,Alta a domicilio,END,2024-12-31 01:00:48
+2845274,7898277,10,Acceso a urgencias por demanda propia,ST,2020-11-22 06:41:53
+2845274,7898277,25,Ingreso hospitalario,END,2020-11-22 07:15:23
+2845274,1841939,11,Ingreso desde urgencias,ST,2020-11-22 05:19:02
+2845274,1841939,21,Alta a domicilio,END,2020-11-30 17:26:49
+2845274,1493615,10,Acceso a urgencias por demanda propia,ST,2021-07-04 17:18:45
+2845274,1493615,21,Alta a domicilio,END,2021-07-04 06:56:42
+2845274,3495503,10,Acceso a urgencias por demanda propia,ST,2023-01-24 23:32:15
+2845274,3495503,25,Ingreso hospitalario,END,2023-01-25 14:24:11
+2845274,5204272,11,Ingreso desde urgencias,ST,2023-01-25 22:52:13
+2845274,5204272,21,Alta a domicilio,END,2023-02-06 07:58:12
+5107358,2814207,10,Acceso a urgencias por demanda propia,ST,2021-01-09 01:18:56
+5107358,2814207,25,Ingreso hospitalario,END,2021-01-09 17:51:01
+5107358,8136730,11,Ingreso desde urgencias,ST,2021-01-09 10:33:02
+5107358,8136730,21,Alta a domicilio,END,2021-01-16 15:00:41
+5107358,5313229,10,Acceso a urgencias por demanda propia,ST,2021-04-05 17:19:04
+5107358,5313229,25,Ingreso hospitalario,END,2021-04-06 13:30:38
+5107358,5882660,11,Ingreso desde urgencias,ST,2021-04-06 12:45:42
+5107358,5882660,21,Alta a domicilio,END,2021-04-09 09:55:46
+5107358,3003843,10,Acceso a urgencias por demanda propia,ST,2021-05-02 23:42:41
+5107358,3003843,25,Ingreso hospitalario,END,2021-05-03 03:06:58
+5107358,8131089,11,Ingreso desde urgencias,ST,2021-05-02 20:45:14
+5107358,8131089,21,Alta a domicilio,END,2021-05-09 00:28:07
+5107358,3992135,10,Acceso a urgencias por demanda propia,ST,2021-07-05 23:55:34
+5107358,3992135,21,Alta a domicilio,END,2021-07-06 03:19:24
+5107358,5506624,10,Acceso a urgencias por demanda propia,ST,2022-03-15 19:40:58
+5107358,5506624,21,Alta a domicilio,END,2022-03-16 07:14:35
+5107358,5622260,10,Acceso a urgencias por demanda propia,ST,2023-03-07 12:56:29
+5107358,5622260,25,Ingreso hospitalario,END,2023-03-08 03:40:03
+5107358,5621023,11,Ingreso desde urgencias,ST,2023-03-08 05:32:53
+5107358,5621023,21,Alta a domicilio,END,2023-03-12 10:34:31
+5107607,5195832,10,Acceso a urgencias por demanda propia,ST,2021-10-15 00:38:04
+5107607,5195832,21,Alta a domicilio,END,2021-10-15 08:33:12
+5107607,4126569,10,Acceso a urgencias por demanda propia,ST,2021-10-23 14:41:31
+5107607,4126569,21,Alta a domicilio,END,2021-10-23 17:15:47
+5107607,3478896,10,Acceso a urgencias por demanda propia,ST,2023-08-24 13:45:40
+5107607,3478896,21,Alta a domicilio,END,2023-08-24 13:15:56
+5107607,6065857,10,Acceso a urgencias por demanda propia,ST,2024-05-24 01:41:50
+5107607,6065857,25,Ingreso hospitalario,END,2024-05-24 03:20:21
+5107607,8198476,11,Ingreso desde urgencias,ST,2024-05-23 22:25:28
+5107607,8198476,21,Alta a domicilio,END,2024-05-25 22:31:56
+5107607,7048890,10,Acceso a urgencias por demanda propia,ST,2026-10-06 14:02:39
+5107607,7048890,21,Alta a domicilio,END,2026-10-06 20:12:30
+3111566,5632242,10,Acceso a urgencias por demanda propia,ST,2021-03-17 22:28:19
+3111566,5632242,21,Alta a domicilio,END,2021-03-17 22:18:45
+3111566,4840912,10,Acceso a urgencias por demanda propia,ST,2021-05-18 15:58:21
+3111566,4840912,21,Alta a domicilio,END,2021-05-18 12:45:17
+3111566,3279227,10,Acceso a urgencias por demanda propia,ST,2021-08-17 23:55:47
+3111566,3279227,25,Ingreso hospitalario,END,2021-08-18 02:22:49
+3111566,1867235,11,Ingreso desde urgencias,ST,2021-08-18 06:13:21
+3111566,1867235,21,Alta a domicilio,END,2021-08-20 00:08:33
+3111566,3386172,10,Acceso a urgencias por demanda propia,ST,2022-12-11 08:19:12
+3111566,3386172,21,Alta a domicilio,END,2022-12-11 08:00:21
+3111566,5724886,10,Acceso a urgencias por demanda propia,ST,2024-10-30 16:39:02
+3111566,5724886,25,Ingreso hospitalario,END,2024-10-30 17:35:27
+3111566,4724479,11,Ingreso desde urgencias,ST,2024-10-30 23:55:30
+3111566,4724479,22,Traslado a otro centro,END,2024-11-11 19:03:54
+3111566,2491652,10,Acceso a urgencias por demanda propia,ST,2025-02-18 06:28:20
+3111566,2491652,21,Alta a domicilio,END,2025-02-18 00:31:56
+4403391,5164364,10,Acceso a urgencias por demanda propia,ST,2019-07-17 03:29:25
+4403391,5164364,21,Alta a domicilio,END,2019-07-17 14:23:33
+4403391,5397237,10,Acceso a urgencias por demanda propia,ST,2023-01-09 03:05:40
+4403391,5397237,25,Ingreso hospitalario,END,2023-01-09 05:29:40
+4403391,6524164,11,Ingreso desde urgencias,ST,2023-01-09 03:34:15
+4403391,6524164,22,Traslado a otro centro,END,2023-01-14 02:09:59
+4403391,7375110,10,Acceso a urgencias por demanda propia,ST,2023-12-03 10:59:00
+4403391,7375110,25,Ingreso hospitalario,END,2023-12-03 19:45:08
+4403391,7055674,11,Ingreso desde urgencias,ST,2023-12-04 05:28:11
+4403391,7055674,21,Alta a domicilio,END,2023-12-12 00:09:44
+4403391,7747750,10,Acceso a urgencias por demanda propia,ST,2025-05-06 00:38:25
+4403391,7747750,25,Ingreso hospitalario,END,2025-05-06 14:13:40
+4403391,7496200,11,Ingreso desde urgencias,ST,2025-05-06 14:28:03
+4403391,7496200,21,Alta a domicilio,END,2025-05-10 07:19:23
+4403391,4563695,10,Acceso a urgencias por demanda propia,ST,2025-05-26 23:27:28
+4403391,4563695,25,Ingreso hospitalario,END,2025-05-27 21:11:00
+4403391,2658067,11,Ingreso desde urgencias,ST,2025-05-27 16:07:59
+4403391,2658067,21,Alta a domicilio,END,2025-06-01 10:43:29
+1597733,2288017,10,Acceso a urgencias por demanda propia,ST,2021-06-18 00:16:53
+1597733,2288017,21,Alta a domicilio,END,2021-06-17 19:51:11
+1597733,6621563,10,Acceso a urgencias por demanda propia,ST,2021-12-07 13:21:28
+1597733,6621563,25,Ingreso hospitalario,END,2021-12-07 19:07:58
+1597733,5202429,11,Ingreso desde urgencias,ST,2021-12-08 00:55:19
+1597733,5202429,21,Alta a domicilio,END,2021-12-10 18:06:32
+1597733,2220368,10,Acceso a urgencias por demanda propia,ST,2023-06-05 20:14:33
+1597733,2220368,21,Alta a domicilio,END,2023-06-06 09:02:25
+4356604,6033810,10,Acceso a urgencias por demanda propia,ST,2020-05-13 12:11:58
+4356604,6033810,21,Alta a domicilio,END,2020-05-13 23:33:12
+4356604,5049629,10,Acceso a urgencias por demanda propia,ST,2023-11-15 01:17:38
+4356604,5049629,21,Alta a domicilio,END,2023-11-14 18:39:38
+4698174,7632186,10,Acceso a urgencias por demanda propia,ST,2023-02-07 21:06:39
+4698174,7632186,25,Ingreso hospitalario,END,2023-02-08 03:40:15
+4698174,2061989,11,Ingreso desde urgencias,ST,2023-02-08 01:51:16
+4698174,2061989,21,Alta a domicilio,END,2023-02-09 10:14:07
+4698174,6998318,10,Acceso a urgencias por demanda propia,ST,2023-11-18 22:25:30
+4698174,6998318,25,Ingreso hospitalario,END,2023-11-19 11:22:03
+4698174,8373121,11,Ingreso desde urgencias,ST,2023-11-19 07:08:35
+4698174,8373121,21,Alta a domicilio,END,2023-11-21 16:19:37
+4698174,3329333,10,Acceso a urgencias por demanda propia,ST,2025-06-08 03:39:32
+4698174,3329333,21,Alta a domicilio,END,2025-06-08 14:57:34
+4698174,3626677,10,Acceso a urgencias por demanda propia,ST,2025-07-26 00:41:02
+4698174,3626677,21,Alta a domicilio,END,2025-07-26 02:39:48
+4698174,4802271,10,Acceso a urgencias por demanda propia,ST,2026-09-17 11:18:33
+4698174,4802271,21,Alta a domicilio,END,2026-09-17 13:25:25
+5866770,5257584,10,Acceso a urgencias por demanda propia,ST,2024-09-28 03:26:57
+5866770,5257584,21,Alta a domicilio,END,2024-09-27 20:45:05
+7515990,6173143,10,Acceso a urgencias por demanda propia,ST,2021-01-22 21:57:24
+7515990,6173143,25,Ingreso hospitalario,END,2021-01-23 02:57:25
+7515990,1074972,11,Ingreso desde urgencias,ST,2021-01-23 05:57:08
+7515990,1074972,21,Alta a domicilio,END,2021-01-28 15:48:05
+7515990,2842970,10,Acceso a urgencias por demanda propia,ST,2022-01-12 14:09:06
+7515990,2842970,21,Alta a domicilio,END,2022-01-12 23:49:31
+7515990,4394173,10,Acceso a urgencias por demanda propia,ST,2025-01-29 11:20:53
+7515990,4394173,25,Ingreso hospitalario,END,2025-01-29 18:24:34
+7515990,2220705,11,Ingreso desde urgencias,ST,2025-01-30 01:04:22
+7515990,2220705,21,Alta a domicilio,END,2025-02-09 03:27:07
+8335599,7771689,10,Acceso a urgencias por demanda propia,ST,2026-11-16 09:51:24
+8335599,7771689,25,Ingreso hospitalario,END,2026-11-17 01:12:42
+8335599,5047562,11,Ingreso desde urgencias,ST,2026-11-16 18:01:26
+1338142,7893686,10,Acceso a urgencias por demanda propia,ST,2026-11-14 20:15:07
+1338142,7893686,25,Ingreso hospitalario,END,2026-11-15 13:50:16
+1338142,1215099,11,Ingreso desde urgencias,ST,2026-11-15 04:00:47
+5554726,6728558,10,Acceso a urgencias por demanda propia,ST,2026-11-14 16:25:46
+5554726,6728558,25,Ingreso hospitalario,END,2026-11-14 19:38:06
+5554726,4432591,11,Ingreso desde urgencias,ST,2026-11-14 21:45:49
+4775235,3851825,10,Acceso a urgencias por demanda propia,ST,2026-11-15 02:06:32
+4775235,3851825,25,Ingreso hospitalario,END,2026-11-15 07:43:22
+4775235,6550289,11,Ingreso desde urgencias,ST,2026-11-15 11:41:50
+4686439,8067605,10,Acceso a urgencias por demanda propia,ST,2026-11-15 07:19:45
+4686439,8067605,25,Ingreso hospitalario,END,2026-11-15 17:50:07
+4686439,7888339,11,Ingreso desde urgencias,ST,2026-11-15 07:39:31
+3167674,4952413,10,Acceso a urgencias por demanda propia,ST,2026-11-14 13:06:19
+3167674,4952413,25,Ingreso hospitalario,END,2026-11-15 01:14:37
+3167674,3574101,11,Ingreso desde urgencias,ST,2026-11-15 08:05:46
+8080678,2874301,10,Acceso a urgencias por demanda propia,ST,2026-11-16 23:49:38
+8080678,2874301,25,Ingreso hospitalario,END,2026-11-17 08:05:40
+8080678,5450354,11,Ingreso desde urgencias,ST,2026-11-17 10:30:00
+1921743,5223232,10,Acceso a urgencias por demanda propia,ST,2026-11-12 09:55:58
+1921743,5223232,25,Ingreso hospitalario,END,2026-11-12 18:56:25
+1921743,1462059,11,Ingreso desde urgencias,ST,2026-11-13 00:03:16
+1755275,4867652,10,Acceso a urgencias por demanda propia,ST,2026-11-16 21:14:41
+1755275,4867652,25,Ingreso hospitalario,END,2026-11-17 10:30:00
+1755275,4087906,11,Ingreso desde urgencias,ST,2026-11-17 10:30:00
+1597733,7625557,10,Acceso a urgencias por demanda propia,ST,2026-11-14 08:21:47
+1597733,7625557,25,Ingreso hospitalario,END,2026-11-15 01:28:43
+1597733,2909357,11,Ingreso desde urgencias,ST,2026-11-14 19:32:44
+3374998,3532801,10,Acceso a urgencias por demanda propia,ST,2026-11-15 03:13:41
+3374998,3532801,25,Ingreso hospitalario,END,2026-11-15 04:57:41
+3374998,4849102,11,Ingreso desde urgencias,ST,2026-11-15 02:56:57
+6279803,7123788,10,Acceso a urgencias por demanda propia,ST,2026-11-11 22:52:36
+6279803,7123788,25,Ingreso hospitalario,END,2026-11-12 08:35:06
+6279803,6321548,11,Ingreso desde urgencias,ST,2026-11-12 11:46:03
+1792530,4029345,10,Acceso a urgencias por demanda propia,ST,2026-11-12 14:02:21
+1792530,4029345,25,Ingreso hospitalario,END,2026-11-12 16:16:11
+1792530,3437728,11,Ingreso desde urgencias,ST,2026-11-12 15:46:43
+2383802,1370845,10,Acceso a urgencias por demanda propia,ST,2026-11-15 09:37:47
+2383802,1370845,25,Ingreso hospitalario,END,2026-11-15 15:54:05
+2383802,8166264,11,Ingreso desde urgencias,ST,2026-11-15 19:44:48
+1765758,2835264,10,Acceso a urgencias por demanda propia,ST,2026-11-14 18:39:00
+1765758,2835264,25,Ingreso hospitalario,END,2026-11-15 15:39:20
+1765758,7861664,11,Ingreso desde urgencias,ST,2026-11-15 14:04:33
+7408863,6692356,10,Acceso a urgencias por demanda propia,ST,2026-11-13 20:12:09
+7408863,6692356,25,Ingreso hospitalario,END,2026-11-14 03:48:51
+7408863,6154494,11,Ingreso desde urgencias,ST,2026-11-14 05:38:57
+8336600,1038173,10,Acceso a urgencias por demanda propia,ST,2026-11-16 19:09:35
+8336600,1038173,25,Ingreso hospitalario,END,2026-11-17 05:48:49
+8336600,4681905,11,Ingreso desde urgencias,ST,2026-11-17 00:02:50
+6948303,3731765,10,Acceso a urgencias por demanda propia,ST,2026-11-14 18:21:24
+6948303,3731765,25,Ingreso hospitalario,END,2026-11-14 23:04:30
+6948303,5044033,11,Ingreso desde urgencias,ST,2026-11-15 03:15:12
+5932422,1213034,10,Acceso a urgencias por demanda propia,ST,2026-11-15 18:32:07
+5932422,1213034,25,Ingreso hospitalario,END,2026-11-16 08:08:30
+5932422,5670686,11,Ingreso desde urgencias,ST,2026-11-16 08:12:54
+6376073,1825917,10,Acceso a urgencias por demanda propia,ST,2026-11-13 13:58:32
+6376073,1825917,25,Ingreso hospitalario,END,2026-11-14 05:23:09
+6376073,3599736,11,Ingreso desde urgencias,ST,2026-11-14 02:29:30
+4870617,2975139,10,Acceso a urgencias por demanda propia,ST,2026-11-12 07:33:48
+4870617,2975139,25,Ingreso hospitalario,END,2026-11-12 08:49:14
+4870617,6809553,11,Ingreso desde urgencias,ST,2026-11-12 13:54:09
+5136158,4878432,10,Acceso a urgencias por demanda propia,ST,2026-11-13 10:33:26
+5136158,4878432,25,Ingreso hospitalario,END,2026-11-13 19:21:23
+5136158,2186446,11,Ingreso desde urgencias,ST,2026-11-13 18:09:23
+5282357,4111230,10,Acceso a urgencias por demanda propia,ST,2026-11-16 07:01:57
+5282357,4111230,25,Ingreso hospitalario,END,2026-11-16 07:42:15
+5282357,6171618,11,Ingreso desde urgencias,ST,2026-11-16 11:39:07
+6511891,2409128,10,Acceso a urgencias por demanda propia,ST,2026-11-15 10:30:31
+6511891,2409128,25,Ingreso hospitalario,END,2026-11-16 00:25:05
+6511891,7875081,11,Ingreso desde urgencias,ST,2026-11-15 15:03:05
+7940445,2890963,10,Acceso a urgencias por demanda propia,ST,2026-11-13 19:09:26
+7940445,2890963,25,Ingreso hospitalario,END,2026-11-13 22:16:23
+7940445,1347983,11,Ingreso desde urgencias,ST,2026-11-13 18:20:12
+3111566,2805576,10,Acceso a urgencias por demanda propia,ST,2026-11-15 21:34:40
+3111566,2805576,25,Ingreso hospitalario,END,2026-11-16 15:59:25
+3111566,5777314,11,Ingreso desde urgencias,ST,2026-11-16 07:42:20
+6295459,4149194,10,Acceso a urgencias por demanda propia,ST,2026-11-16 10:17:51
+6295459,4149194,25,Ingreso hospitalario,END,2026-11-16 16:46:44
+6295459,4969662,11,Ingreso desde urgencias,ST,2026-11-16 21:38:40
+1450380,1917102,10,Acceso a urgencias por demanda propia,ST,2026-11-13 12:43:43
+1450380,1917102,25,Ingreso hospitalario,END,2026-11-13 17:42:43
+1450380,3389212,11,Ingreso desde urgencias,ST,2026-11-13 22:06:10
+1312022,7635741,10,Acceso a urgencias por demanda propia,ST,2026-11-12 09:08:52
+1312022,7635741,25,Ingreso hospitalario,END,2026-11-13 02:51:16
+1312022,2611192,11,Ingreso desde urgencias,ST,2026-11-12 17:39:45
+5974798,4158513,10,Acceso a urgencias por demanda propia,ST,2026-11-14 03:56:05
+5974798,4158513,25,Ingreso hospitalario,END,2026-11-14 14:22:40
+5974798,6601848,11,Ingreso desde urgencias,ST,2026-11-14 19:55:23
