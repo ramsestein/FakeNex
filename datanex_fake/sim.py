@@ -764,20 +764,19 @@ class SimBase:
 
         exitus: one row per initial patient whose death is on or before ``self.end`` (date only, load_date = load_cap).
         Deaths after the period are censored. Newborns are not in ``self.patients`` and never die in the simulation.
-        dic_lab_loinc: the laboratory vocabulary (``dictionaries.rows("dic_lab_loinc_descr")``: the bundled
-        ``datanex_fake/vocab`` file, or a full export when ``DATANEX_DICC`` points to one), in file order, without exact
-        repeats of the 4 columns.
+        dic_lab_loinc: the exported DataNex dictionary (``dicc/dic_lab_loinc/dic_lab_loinc_descr.csv``, cells
+        whitespace-normalised by dictionaries._clean), in file order, without exact repeats of the 4 columns.
         """
         for p in self.patients:
             if p.death and p.death <= self.end:
                 self.add("exitus", patient_ref=p.pid, exitus_date=p.death.date(), load_date=self.load_cap)
-        # With the bundled vocabulary this is exactly the modelled parameters. A full export (DATANEX_DICC) repeats one row
-        # verbatim and lists some lab_sap_ref values twice with different LOINC codes, which is why validate.py keys this
-        # table on (lab_sap_ref, loinc_code).
+        # the dictionary table ships the DataNex content, not a subset of the parameters used
+        # (5,115 data rows in the export, 5,114 after dropping the verbatim repeat; some lab_sap_ref values legitimately
+        # appear twice with different LOINC codes, which is why validate.py keys this table on (lab_sap_ref, loinc_code))
         seen = set()
         for row in DICT.rows("dic_lab_loinc_descr"):
             key = (row["lab_sap_ref"], row["lab_descr"], row["units"], row["loinc_code"])
-            if key in seen:  # a verbatim repeat would break the key
+            if key in seen:  # the export repeats one row verbatim (LABWILSF), which would break the key
                 continue
             seen.add(key)
             self.add("dic_lab_loinc", lab_sap_ref=row["lab_sap_ref"], lab_descr=row["lab_descr"],

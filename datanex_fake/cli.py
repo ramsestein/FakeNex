@@ -24,7 +24,7 @@ from .sim import Config
 from .validate import validate_dir
 from .writer import write_all
 
-REPO_ROOT = Path(__file__).resolve().parent.parent  # the checkout: context_2026-09-09.txt lives here
+REPO_ROOT = Path(__file__).resolve().parent.parent  # the checkout: context_2026-09-09.txt and dicc/ live here
 EVENT_MARGIN_DAYS = 45  # sim.SimBase.sample_events / run start no event in the last 45 days of the period
 
 

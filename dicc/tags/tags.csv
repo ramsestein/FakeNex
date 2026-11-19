@@ -1,0 +1,386 @@
+tag_ref,tag_descr
+1,Cuello
+2,Dermatopatías
+3,Endometrio
+4,Lesión cervical pre maligna
+5,Lesión vaginal pre maligna
+6,Lesión vulvar pre maligna
+7,"Otros: Vulva, Vagina, NTG"
+8,Ovario-peritoneo
+9,Sarcomas
+10,Ablació
+11,FA + nous anticoagulants
+12,Cardioversió
+13,Cirurgia de la FA
+14,FA primer episodi
+15,FA idiopàtica
+16,Ictus - FA
+17,Hematúria
+18,Elevació de PSA
+19,Tumor de vies
+20,Trauma abdominal
+21,Trauma musculoesquelético
+22,Trauma torácico
+23,Trauma Craneoencefálico
+24,Covid Actiu
+25,Covid guarit
+26,Covid HC3
+27,Covid persistent
+28,Carcinoma in situ
+29,sarcoma phyllodes
+36,N. Mama avançada HER2-positiva
+37,N. Mama avançada Luminal/HER2-negativa
+38,N. mama avançada triple-negativa
+39,N. Mama localitzada HER2-positiva
+40,N. Mama localitzada Luminal/HER2-negativa
+41,N. mama localitzada triple-negativa
+42,TRAUMA amb alguna complicació
+43,TRAUMA ADOLESCENT  16-18
+44,TRAUMA EN PERSONES DISCAPACITADES PSIQUIQUES
+45,TRAUMA MULTIPLE COMPLEX
+46,TRAUMA UNIC RECENT
+47,Massa pulmó per estudi
+48,EP - Desconeguda
+49,EP - Estructural
+50,EP - Genètica
+51,EP - Immune
+52,EP - Infecciosa
+53,EP - Metabòlica
+54,Disfunció
+55,Uro Neurologia
+56,Colangiocarcinoma
+57,Altres malignàcies
+58,Colangitis biliar primaria
+59,Colangitis esclerosant primaria
+60,Hepatitis autoimmune
+61,Altres malalt. autoimm. i colestasiq. del fetge
+62,Déficit de Alfa-1-antitripsina
+64,Porfiria
+65,Malaltia de Wilson
+66,Screening CHC
+67,Hepatitis B
+68,Hepatitis B Transplantat de Fetge
+69,Hepatitis C
+70,Hepatitis C Transplantat de Fetge
+71,Hepatitis C Transplantat de Fetge en tractament
+72,Hepatitis C en tractament
+73,RCV - Aterosclerosis preclínica avanzada
+74,RCV - Diabetes
+75,RCV - Enfermedad inflamatoria crónica
+77,RCV - Población general
+78,RCV - Hiperlipemia grave
+79,RCV - HTA refractaria
+80,RCV - Prevención secundaria
+81,Esclerosi tuberosa
+82,Clozapines + injectables LLD
+83,Projecte MALUA
+84,QUIRÚRGIC
+85,TAVI
+86,TRACTAMENTMÈDIC
+87,dol.
+88,Embaràs
+89,RCV - Trasplante de órgano sólido
+90,RCV - VIH
+91,Anorexia Nerviosa
+93,Andrologia
+94,Funcional
+95,HBP
+96,Litiasi
+97,Reconstruc
+100,Diabetes tipus I
+101,Diabetes tipus II
+102,adenomiosi
+103,Carcinoma Hepatocel·lular
+104,esterilitat
+105,Altres UAMM
+106,Amiloidosi
+107,gammapatía monoclonal sig inc.
+108,Mieloma múltiple
+109,Hemorragia subaracnoidea
+110,Hematoma cerebral
+111,Infarto cerebral
+112,AIT
+113,ENCEFALOPATIA HIPERTENSIVA
+114,Aneurisma no roto
+115,EMBOLIA O TROMBOSIS VENOSA DE
+116,Malfomacion arteriovenosa cere
+117,ALTRES
+118,Gerontotrauma
+119,Otros UPOAT
+120,Altres tumors
+121,Càncer de pene
+122,Càncer de pròstata
+123,Tumor renal
+124,Càncer de testicle
+125,Tumor vesical invasiu
+126,Tumor vesical no invasiu
+127,Hipertensió arterial pulmonar
+128,HP no classificable
+129,HP associada a cardiopatia esquerra
+130,HP associada a malaltia respiratòria
+131,HP tromboembòlica crònica
+132,endometrioma ovàric
+133,endometriosi profunda
+134,Clozapines
+135,injectables llarga durada
+136,Resta
+137,Teràpia electroconvulsiva
+138,INF-4B - 3
+139,Altres UNIEM
+140,Encefalitis autoimmunes i malal. paraneoplásiques
+141,Esclerosi múltiple i altr. malal. desmielinitzants
+142,Miastenia gravis
+143,neuropaties perifèriques
+144,Embaràs alta complexitat
+145,Planificació
+146,Post part
+147,Post part alta complexitat
+154,Hepatopatia crònica per VHB
+156,EP-Esdeven. paroxístics no epilèptics
+157,ASSAIG CLINIC
+158,Adenoma
+159,Angioma
+160,Hiperplasia nodular focal
+161,Altres tumors benignes
+162,Sense classificar
+163,INF-4B - 0
+164,INF-4B - 1
+165,INF-4B - 2
+167,Estenosis/oclusión troncos supraaórticos
+168,Colitis altres
+169,Altres tumors
+170,Colitis Indeterminada
+171,CPCNP localitzat
+172,CirroticaTP
+173,HDxHTP
+174,HTIdiopática
+175,Otrasvasculares
+176,otrosTIPS
+177,SBC
+178,Sinclasificar
+179,TPnoCirrotica
+180,Colitis microscòpica
+181,CPCNP localment avançat
+182,Colitis ulcerosa
+183,CPCNP metastatic
+184,Malaltia Crohn
+185,CPCP localizat
+186,Sospita MII
+187,CPCP metastasic
+188,AGREX: No acceptació del programa
+189,Mesotelioma
+190,Teràpia familiar
+191,AGREX: No localització
+192,Masa Mediastinica per estudi
+193,Tumor Mediastinic
+194,FA general
+195,Malatia adrenal
+196,Malaltia paratiroidea
+197,Tiroides Benigne
+198,Neoplasia maligna tiroides
+199,CPCNP recidiva
+200,CPCP recidiva
+201,Nodul Seguiment Pulmó
+202,Metástasis a pulmó
+203,Transtorn bipolar
+204,Transtorn Depressiu
+205,Epilepsia focal extratemporal controlada
+206,Epilepsia focal extratemporal intervenida
+207,Epilepsia focal extratemporal resistente
+208,Epilepsia generalizada controlada
+209,Epilepsia generalizada resistente
+210,Eventos paroxísticos no epilépticos
+211,Epilepsia focal temporal controlada
+212,Epilepsia focal temporal intervenida
+213,Epilepsia focal temporal resistente
+214,Portadores de estimulador vagal
+215,BIOMARCADORS
+216,EXOMA
+217,PARKINSON GENÈTIC
+218,TERÀPIES COMPLEXES
+219,N.D.
+220,N.D.
+221,N.D.
+222,N.D.
+223,N.D.
+224,N.D.
+225,N.D.
+226,N.D.
+227,N.D.
+228,N.D.
+229,N.D.
+230,N.D.
+231,N.D.
+232,N.D.
+233,N.D.
+234,N.D.
+235,N.D.
+237,N.D.
+238,N.D.
+239,N.D.
+240,N.D.
+241,N.D.
+242,N.D.
+243,N.D.
+244,N.D.
+245,N.D.
+246,N.D.
+247,N.D.
+248,N.D.
+249,N.D.
+250,N.D.
+251,N.D.
+252,N.D.
+253,N.D.
+254,N.D
+255,N.D
+258,N.D
+259,N.D
+260,P.D.
+261,P.D.
+262,P.D.
+263,N.D.
+265,N.D.
+266,N.D.
+267,N.D.
+268,N.D.
+269,N.D.
+270,N.D.
+274,N.D.
+279,N.D.
+280,N.D.
+281,N.D.
+282,N.D.
+284,N.D.
+285,N.D.
+288,N.D.
+289,N.D.
+290,N.D.
+294,N.D.
+295,N.D.
+296,N.D.
+297,N.D.
+298,N.D.
+299,N.D.
+302,N.D.
+304,N.D.
+312,N.D.
+313,N.D.
+320,N.D.
+321,N.D.
+322,N.D.
+323,N.D.
+325,N.D.
+326,N.D.
+327,N.D.
+328,N.D.
+329,N.D.
+330,N.D.
+331,N.D.
+332,N.D.
+333,N.D.
+334,N.D.
+335,N.D.
+336,N.D.
+337,N.D.
+338,N.D.
+340,N.D.
+341,N.D.
+342,N.D.
+343,N.D.
+344,N.D.
+345,N.D.
+346,N.D.
+347,N.D.
+348,N.D.
+349,N.D.
+350,N.D.
+351,N.D.
+352,N.D.
+353,N.D.
+354,N.D.
+355,N.D.
+356,N.D.
+357,N.D.
+358,N.D.
+359,N.D.
+360,N.D.
+361,N.D.
+362,N.D.
+363,N.D.
+364,N.D.
+365,N.D.
+366,N.D.
+367,N.D.
+369,N.D.
+371,N.D.
+373,N.D.
+375,N.D.
+376,N.D.
+377,N.D.
+379,N.D.
+380,N.D.
+382,N.D.
+383,N.D.
+384,N.D.
+385,N.D.
+386,N.D.
+396,N.D.
+398,N.D.
+"16,782",N.D
+"16,783",N.D
+"16,784",N.D
+"16,785",N.D
+"16,786",N.D
+"16,787",N.D
+"16,788",N.D
+"16,789",N.D
+"16,790",N.D
+"16,791",N.D
+"16,792",N.D
+"16,793",N.D
+"16,794",N.D
+"16,795",N.D
+"16,796",N.D
+"16,797",N.D
+"16,798",N.D
+"16,799",N.D
+"16,800",N.D
+"16,801",N.D
+"16,802",N.D
+"16,803",N.D
+"16,804",N.D
+"16,805",N.D
+"16,806",N.D
+"16,807",N.D
+"16,808",N.D
+"16,809",N.D
+"16,810",N.D
+"16,811",N.D
+"16,812",N.D
+"16,813",N.D
+"16,814",N.D
+"16,815",N.D
+"16,816",N.D
+"16,817",N.D
+"16,818",N.D
+"16,819",N.D
+"16,820",N.D
+"16,821",N.D
+"16,822",N.D
+"16,823",N.D
+"16,824",N.D
+"16,825",N.D
+"16,826",N.D
+"16,827",N.D
+"16,828",N.D
+"16,829",N.D
+"16,830",N.D
+"16,831",N.D
+"16,832",N.D
+"16,833",N.D
+"16,834",N.D
+"16,835",N.D
+"16,837",N.D
+"16,838",N.D
+"16,839",N.D

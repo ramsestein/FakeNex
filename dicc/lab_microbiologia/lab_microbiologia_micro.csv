@@ -1,0 +1,407 @@
+micro_ref,micro_descr
+ATB.BIFABD,Int. ATB
+ATB.BIFAEX,Int. ATB
+ATB.BIFHAB,Int. ATB
+ATB.BIFHGE,Int. ATB
+ATB.BIFHMO,Int. ATB
+ATB.BIFHSC,Int. ATB
+ATB.BIFMOS,Int. ATB
+ATB.BIFRES,Int. ATB
+ATB.BIFSCC,Int. ATB
+ATB.BIFSNC,Int. ATB
+ATB.BIFTCA,Int. ATB
+ATB.CAT,Int. ATB
+ATB.CCVR,Int. ATB
+ATB.COPRO,Int. ATB
+ATB.CULTCP,Int. ATB
+ATB.CULTGE,Int. ATB
+ATB.CULTNE,Int. ATB
+ATB.CULTOC,Int. ATB
+ATB.CULTOS,Int. ATB
+ATB.CULTPF,Int. ATB
+ATB.CULTRE,Int. ATB
+ATB.DONANT,Int. ATB
+ATB.EDV,Int. ATB
+ATB.EFONG,Int. ATB
+ATB.EFONGH,Int. ATB
+ATB.EQBF,Int. ATB
+ATB.ESTERH,Int. ATB
+ATB.ESTERS,Int. ATB
+ATB.ESTERT,Int. ATB
+ATB.EVR,Int. ATB
+ATB.GONOC2,Int. ATB
+ATB.HEMOC,Int. ATB
+ATB.MCAN,Int. ATB
+ATB.MCOP,Int. ATB
+ATB.MICOBA,Int. ATB
+ATB.MICOBE,Int. ATB
+ATB.MICOBF,Int. ATB
+ATB.MICOBG,Int. ATB
+ATB.MICOBM,Int. ATB
+ATB.MICOBP,Int. ATB
+ATB.MICOBR,Int. ATB
+ATB.MICOBS,Int. ATB
+ATB.MMIG,Int. ATB
+ATB.MPLA,Int. ATB
+ATB.MRSARE,Int. ATB
+ATB.MSAG,Int. ATB
+ATB.MTS,Int. ATB
+ATB.MVAG,Int. ATB
+ATB.PNEJIR,Int. ATB
+ATB.RBA,Int. ATB
+ATB.URINOC,Int. ATB
+MICACOVG,"DetecciÃ³ danticossos IgG Covid-19, sÃ¨ru"
+MICACOVM,"DetecciÃ³ danticossos IgM Covid-19, sÃ¨ru"
+MICACSIF,Anticossos totals anti-SÃ­filis
+MICADNMR,DetecciÃÂ³ ADN bacteris
+MICADVAG,Adenovirus - antigen
+MICADVAG4B,Adenovirus - antigen 40-41
+MICADVMG,"Adenovirus, mostra genÃ¨rica (PCR)"
+MICADVPCR,Adenovirus (PCR)
+MICAEROSPP,Aeromonas spp
+MICAGAIBAL,Index AGA a BAL
+MICAGAIDX,Index AGA
+MICAGHIS,DetecciÃ³ dAg Histoplasma
+MICASIGG,Anticossos IgG anti-SÃ­filis
+MICASIGM,Anticossos IgM anti-SÃ­filis
+MICASPCR,DetecciÃ³ dAspergillus per PCR
+MICASPERGI,Aspergillus - antigen
+MICASPLF,DetecciÃ³ dAspergillus per Lateral Flow
+MICAURA,Baciloscopia. TinciÃ³ Auramina
+MICB19PARV,PCR a temps real de parvovirus B19
+MICBACCF,Bacteris/ÂµL per citometria de flux
+MICBET,DetecciÃ³ de BetaglucÃ 
+MICBETIDX,Ãndex BetaglucÃ 
+MICBKVPCR,Virus BK (PCR)
+MICBRUCELA,Brucel.la - Anticossos (Rosa de Bengala)
+MICCALCOFL,Calcofluor
+MICCELCF,CÃ¨lÂ·lules epitelials/ÂµL per citometria d
+MICCHLAMTR,C.trachomatis - antigen
+MICCHLAMYD,Chlamydia - antÃÂ­gen
+MICCMVAG,Citomegalovirus - Antigen
+MICCMVCV,Citomegalovirus - CÃ rrega vÃ­rica
+MICCMVGE,Anticossos anti Citomegalovirus
+MICCMVPCR,"Citomegalovirus, detecciÃ³ dÃ cid nucleic"
+MICCOR1GEN,Genotipat Coronavirus 1
+MICCOR2GEN,Genotipat Coronavirus 2
+MICCOR3GEN,Genotipat Coronavirus 3
+MICCOR4GEN,Genotipat Coronavirus 4
+MICCOVPCR,Coronavirus (PCR)
+MICCRYE,AntÃ­gen Cryptococcus neoformans
+MICCRYL,"Cryptococcus neoformans AntÃ­gen, LCR"
+MICCTRAPCR,Chlamydia trachomatis-LGV
+MICCTRCPCR,PCR Chlamydia trachomatis
+MICCULTIUV,ValoraciÃÂ³ Cultiu
+MICCXMT,DiferenciaciÃ³ complex MT
+MICDENDA,DetecciÃ³ en aigua
+MICDENGU,IgG dengue - Test rÃ pid urgent
+MICDENMU,IgM dengue - Test rÃ pid urgent
+MICDEUS1,AntÃ­gen NS1 Dengue - Test rÃ pid urgent
+MICDIENFRA,Dientamoeba fragilis
+MICDILUCIO,DiluciÃÂ³ Mostra
+MICDMCC,DetecciÃ³ de Micoplasma en cultiu celÂ·lul
+MICDMRGAZI,DetecciÃ³ de resistÃ¨ncia a azitromicina
+MICDMRGMOX,DetecciÃ³ de resistÃ¨ncia a moxifloxacino
+MICDTPV,Toxina Panton Valentine (PCR)
+MICDTWH,DetecciÃ³ Tropheryma whipplei (PCR)
+MICEBVCV,"Virus Epstein-Barr, cÃÂ rrega vÃÂ­rica"
+MICEBVPCR,Virus Epstein-Barr per PCR
+MICENTEV,Enterovirus
+MICENVLCR,Enterovirus PCR lÃ­quid cefalorraquidi
+MICENVPCR,Enterovirus (PCR)
+MICENVPCR2,Enterovirus - PCR
+MICEPBCAMP,Campylobacter spp
+MICEPBSALM,Salmonella spp
+MICEPBSHIG,Shigella spp/E. coli enteroinvasiu(ECEI)
+MICEPPBLAS,Blastocystis spp
+MICEPPCRYP,Cryptosporidium spp
+MICEPPDFRA,Dientamoeba fragilis
+MICEPPEHIS,Entamoeba histolytica
+MICEPPGIAR,"Giardia intestinalis, G. duodenalis"
+MICEPVADVF,"Adenovirus grup F (serotips 40,41)"
+MICEPVNORO,"Norovirus (genogrups G1, G2)"
+MICEPVROTA,Rotavirus grup A
+MICERIO,EritrÃ²cits orina
+MICERIRBA,EritrÃÂ²cits RBA
+MICF2ACBC,A. calcoaceticus-baumannii complex
+MICF2ADENO,Adenovirus
+MICF2CN,Chlamydia pneumoniae
+MICF2CORV,Coronavirus
+MICF2CTXM,Gens grup CTX-M (BLEA)
+MICF2EBA,Klebsiella aerogenes
+MICF2EBBC,Enterobacter cloacae complex
+MICF2ESCHE,Escherichia coli
+MICF2HAEMO,Haemophilus influenzae
+MICF2HUMET,Metapneumovirus
+MICF2IMP,Gens grup IMP (Metalocarbapenemasa)
+MICF2INFLA,Influenza A
+MICF2INFLB,Influenza B
+MICF2KO,Klebsiella oxytoca
+MICF2KPC,Gens grup KPC (Carbapenemasa)
+MICF2KPG,Klebsiella pneumoniae group
+MICF2LEP,Legionella pneumophila
+MICF2MMORC,Moxarella catarrhalis
+MICF2MREJ,Gens mec A/C (MRSA)
+MICF2MYCOP,Mycoplasma pneumoniae
+MICF2NDM,Gens grup NDM (Metalocarbapenemasa)
+MICF2OXA,OXA-48-like
+MICF2PARAV,Virus Parainfluenza
+MICF2PSA,Pseudomonas aeruginosa
+MICF2PSPP,Proteus spp.
+MICF2RHIEN,Rhinovirus/Enterovirus
+MICF2RSV,Virus Respiratori Sincitial
+MICF2SA,Serratia marcescens
+MICF2STA,Staphylococcus aureus
+MICF2STREP,Streptococcus agalactiae
+MICF2STRPN,Streptococcus pneumoniae
+MICF2STRPY,Streptococcus pyogenes
+MICF2VIM,Gens grup VIM (Metalocarbapenemasa)
+MICFAADENO,Adenovirus
+MICFAASTRO,Astrovirus
+MICFABORDE,Bordetella pertussis
+MICFABORPA,Bordetella Parapertussis
+MICFACAMPY,"Campylobacter (jejuni, coli & upsaliensi"
+MICFACHLAM,Chlamydophila pneumoiae
+MICFACLOST,Clostridium difficile (Toxin A/B)
+MICFACOR22,Coronavirus 229E
+MICFACORHK,Coronavirus HKU1
+MICFACORNL,Coronavirus NL63
+MICFACOROC,Coronavirus OC43
+MICFACRYNE,Cryptococcus neoformans/gattii
+MICFACRYPT,Cryptosporidium
+MICFACYCLO,Cyclospora cayetanensis
+MICFACYTOM,Cytomegalovirus (CMV)
+MICFADENOF,Adenovirus F 40/41
+MICFAE1,Temps hemocultiu FAE1
+MICFAE2,Temps hemocultiu FAE2
+MICFAECOLI,E. coli O157
+MICFAEEAEC,Enteroaggregative E. coli (EAEC)
+MICFAEEPEC,Enteropathogenic E. coli (EPEC)
+MICFAEETEC,Enterotoxigenic E. coli (ETEC) lt/st
+MICFAENTAM,Entamoeba histolytica
+MICFAENTER,Enterovirus
+MICFAESCHE,Escherichia coli K1
+MICFAGLARD,Glardia lamblia
+MICFAHAEMO,Haemophilus influenzae
+MICFAHERP1,Herpes simplex virus 1 (HSV-1)
+MICFAHERP2,Herpes simplex virus 2 (HSV-2)
+MICFAHP,"DetecciÃ³ Ag H. pylori, femta"
+MICFAHUMA6,Human herpes virus 6 (HHV-6)
+MICFAHUMAN,Human parechovirus
+MICFAHUMET,Human Metapneumovirus
+MICFAHURHI,Human Rhinovirus
+MICFAINF09,Influenza A/H1-2009
+MICFAINFH1,Influenza A/H1
+MICFAINFH3,Influenza A/H3
+MICFAINFLA,Influenza A
+MICFAINFLB,Influenza B
+MICFALISTE,Listeria monocytogenes
+MICFAMERS,Coronavirus MERS
+MICFAMYCOP,Mycoplasma pneumoiae
+MICFAN1,Temps hemocultiu FAN1
+MICFAN2,Temps hemocultiu FAN2
+MICFANEISS,Neisseria meningitidis
+MICFANOROV,Norovirus GI/GII
+MICFAPARA1,Parainfluenza1
+MICFAPARA2,Parainfluenza2
+MICFAPARA3,Parainfluenza3
+MICFAPARA4,Parainfluenza4
+MICFAPLESI,Plesiomonas shigelloides
+MICFARHIEN,Human Rhinovirus/Enterovirus
+MICFAROTAV,Rotavirus A
+MICFARSV,Respiratory syncityal virus (RSV)
+MICFASALMO,Salmonella
+MICFASAPOV,"Sapovirus (I, II, IV and V)"
+MICFASHIGA,Shiga-like toxin-producing E. coli (STEC
+MICFASHIGE,Shigella/Enteroinvasive E. coli (EIEC)
+MICFASTREP,Streptococcus agalactiae
+MICFASTRPN,Streptococcus pneumoniae
+MICFAVARIC,Varicella zoster virus (VZV)
+MICFAVIBRC,Vibrio cholerae
+MICFAVIBRI,"Vibrio (parahaemolyticus, vulnificus & c"
+MICFAYERSI,Yersinia enterocolitica
+MICFCD,Toxina C. difficile
+MICFLADVH,Adenovirus
+MICFLADVV,Adenovirus
+MICFLBOCVH,Bocavirus humano
+MICFLBOCVV,Bocavirus humano
+MICFLCPNEH,Chlamydia pneumoniae
+MICFLCVH,Coronavirus
+MICFLCVV,Coronavirus
+MICFLENTER,Enterovirus
+MICFLHRV,Rinovirus
+MICFLHRVC,Rinovirus
+MICFLINFBG,InfluenzavirusÂ B
+MICFLINFCG,InfluenzavirusÂ A
+MICFLINFLA,Influenzavirus A
+MICFLINFLB,Influenzavirus B
+MICFLINFLC,Influenzavirus C
+MICFLLEGIO,Legionella spp
+MICFLMPNEH,Mycoplasma pneumoniae
+MICFLMPVH,Metapneumovirus humano
+MICFLMPVV,Metapneumovirus humano
+MICFLPIVH,"Virus parainfluenza (1,2,3,4)"
+MICFLPIVV,"Virus parainfluenza (1,2,3,4)"
+MICFLRSV,Virus respiratorio sincitial
+MICFLRSVG,Virus respiratorio sincitialÂ 
+MICFOSC,Camp Fosc
+MICFROT,Rotavirus - antigen
+MICGIEMSAP,TinciÃ³ de Giemsa per a parÃ sits
+MICGRAMCEL,CÃ¨lÂ·lules
+MICGRAMCES,TinciÃÂ³ de Gram (CÃÂ©lÃÂ·lules)
+MICGRAMFLO,Microorganismes
+MICGRAMFLS,TinciÃÂ³ de Gram (flora bacteriana)
+MICGRAMH,Hemocultiu Gram
+MICGRAMVAG,Estudi de vaginosi
+MICGVH1,Virus de lherpes simple 1 (PCR) en LCR
+MICGVH2,Virus de lherpes simple 2 (PCR) en LCR
+MICGVVZ,Virus de la varicel.la zÃ²ster (PCR) en L
+MICHBOV,PCR a temps real de Bocavirus humÃ 
+MICHBSAC,Anticossos anti-Ag. superfÃ­cie VHB
+MICHBSAG,Ag. de superfÃ­cie VHB (Australia)
+MICHBSAGCO,Ag Australia (HBsAg) confirmatori
+MICHDE,Ac IgG anti-virus de lhepatitis delta
+MICHDUCPCR,Haemophilus ducreyi
+MICHEMCF,HematÃ­es/ÂµL per citometria de flux
+MICHTLVAC,HTLV I/II - Anticossos
+MICIDMP,DetecciÃÂ³ microorganisme per PCR (16S)
+MICINTATB,Inf. ATB
+MICJCVPCR,Virus JC (PCR)
+MICKOH,TinciÃ³ KOH
+MICLEGIOAG,Legionella pneumophila - antigen
+MICLEUCF,LeucÃ²cits/ÂµL per citometria de flux
+MICLEUO,"LeucÃ²cits, orina"
+MICLIATA,Virus Grip A (PCR)
+MICLIATB,Virus Grip B (PCR)
+MICLIATCOV,DetecciÃ³ PCR Covid-19
+MICLPCFA,Virus de la febre groga vacunal (RT-PCR)
+MICLPCRT,"Virus Toscana, LCR (RT-PCR)"
+MICMADVO,"Adenovirus, orina"
+MICMB16S,AnÃ lisi del microbioma. 16S. Illumina
+MICMB16SFL,AnÃ¡lisis del microbioma (16S). Full-leng
+MICMHEMHEM,Ex.Microsc.Hemocultiu fongs
+MICMOSTRAM,ValoraciÃ³ Mostra Micobacteris
+MICMOSTRAV,Volum Mostra
+MICMPVH,PCR a temps real de Metapneumovirus humÃ 
+MICMRMT,DetecciÃ³ de mutacions de resistÃ¨ncia de
+MICMTBD,DetecciÃ³ de mutacions de resistÃ¨ncia de
+MICMTGX,AnÃ lisi de resistÃ¨ncia a rifampicina
+MICMTUBERC,DetecciÃ³ gÃ¨nica de M.tuberculosis comple
+MICNCOV,"DetecciÃ³ virus Covid-19, mostra genÃ¨rica"
+MICNCOVA,"DetecciÃ³ virus Covid-19, mostra genÃ¨rica"
+MICNCOVP,"DetecciÃ³ virus Covid-19, mostra genÃ¨rica"
+MICNCOVS,"DetecciÃ³ PCR Covid-19, saliva"
+MICNGONPCR,PCR Neisseria gonorrhoeae
+MICNITO,Nitrits orina
+MICPAR1GEN,Genotipat Parainfluenza 1
+MICPAR2GEN,Genotipat Parainfluenza 2
+MICPAR3GEN,Genotipat Parainfluenza 3
+MICPAR4GEN,Genotipat Parainfluenza 4
+MICPCRASP,PCR Aspergillus spp
+MICPCRBO,"PCR Bordetella pertussis (ADN), nasofarÃ­"
+MICPCRJI,"PCR Pneumocystis jirovecii, rentat bronc"
+MICPCRLEI,PCR a temps real de Leishmania sp
+MICPCRMG,PCR Mycoplasma genitalium
+MICPCRMPXF,"PCR Monkeypox, frotis lesiÃ³ cutÃ nia"
+MICPCRMPXG,"PCR Monkeypox, mostra genÃ¨rica"
+MICPCRPA,PCR virus de la parotiditis
+MICPCRRF,"PCR RubÃ¨ola, frotis nasofaringi"
+MICPCRRO,"PCR RubÃ¨ola, orina"
+MICPCRTC,DetecciÃ³ T. cruzii (PCR)
+MICPCRTV,PCR Trichomonas vaginalis
+MICPCRUS,PCR Ureaplasma spp
+MICPCRVHS1,PCR Virus de lherpes simple 1
+MICPCRVHS2,PCR Virus de lherpes simple 2
+MICPCRXF,PCR XarampiÃ³ frotis nasofaringi
+MICPCRXO,PCR XarampiÃ³ orina
+MICPLASMOD,Plasmodium - antigen
+MICPLASMOP,Plasmodium PCR
+MICPLCMV,Virus coriomeningitis linfocitaria (RT-P
+MICPLE,InformaciÃ³ adicional
+MICPRLUES,"Prova reagÃ­nica Lues, VDRL"
+MICQTFCMQL,QuantiferÃ³ qualitatiu
+MICQTFCMQU,QuantiferÃ³ citomegalovirus quantitatiu
+MICQTNDEX,QuantiferÃ³ quantitatiu
+MICQTQL,Quantiferon qualitatiu
+MICRAZAFUM,DetecciÃ³ de resistÃ¨ncia als azols en A.
+MICRCILI,Recompte cels cil.liades
+MICRECCMV,ResistÃ¨ncia a antivirals en CMV
+MICREOSIN,Recompte eosinÃÂ²fils
+MICRESCAM,Recompte cels escamoses
+MICRLIMFO,Recompte limfÃÂ²cits
+MICRMACROF,Recompte macrÃ²fags
+MICRNASU,DeterminaciÃ³ de RNA subgenÃ²mic-SARS-CoV2
+MICRNVPCR,Rinovirus (PCR)
+MICRPOLIMO,Recompte polimorfonuclears
+MICRPR,RPR.
+MICSAGALAG,S.agalactiae - antigen
+MICSARS,SARS-CoV-2
+MICSARSCOV,SARS-CoV-2
+MICSAUREUS,"S.aureus, detecciÃÂ³ gÃÂ¨nica (PCR)"
+MICSBDB,"BLEE tipus CTX-M (grups 1, 2, 8, 9, 25)"
+MICSBDC,DetecciÃ³ de carbapenemases (lateral flow
+MICSLAIS,Screening AISBE Covid-19
+MICSLCC,Screening SL Covid-19 contactes estrets
+MICSLCO,Screening Salut Laboral Covid-19
+MICSLCOS,Screening SL Covid-19 seguiment contacte
+MICSLPOS,Screening SL Covid-19 seguiment positius
+MICSPCFA,Virus de la febre groga vacunal (RT-PCR)
+MICSPNEUMO,S.pneumoniae - antigen
+MICTCRUU,Ac anti-Trypanosoma cruzi
+MICTDHC,"Toxina C. Difficile femtes, confirmaciÃ³"
+MICTDHCONF,"Toxina C. difficile, confirmaciÃ³"
+MICTGONDIP,T. gondii. DetecciÃ³ ADN per PCR
+MICTHPOS,Temps de positivitat hemocultius
+MICTIPCOR2,Coronavirus 229E
+MICTIPCORH,Coronavirus HKU1
+MICTIPCORN,Coronavirus NL63
+MICTIPCORO,Coronavirus OC43
+MICTIPGAH1,H1N1pdm2009
+MICTIPGAH3,H3N2
+MICTIPPAR1,Parainfluenza 1
+MICTIPPAR2,Parainfluenza 2
+MICTIPPAR3,Parainfluenza 3
+MICTIPPAR4,Parainfluenza 4
+MICTPALPCR,Treponema pallidum
+MICTRCOV,DetecciÃ³ dantÃ­gen Covid-19 (Immunocroma
+MICTVRSA,Sincitial A
+MICTVRSB,Sincitial B
+MICTXINA,Tinta xina
+MICUCGAB,PCR SARS-CoV-2 + Grip A + Grip B
+MICUCOV,"DetecciÃ³ virus Covid-19, urgent"
+MICUMI,Mononucleosi infecciosa - anticossos
+MICVGAAG,Virus Grip A - antigen
+MICVGAH1,Genotipat VGA H1
+MICVGAH1N1,Virus grip A (H1N1)
+MICVGAH2,Genotipat VGA H2
+MICVGAN,DetecciÃ³ del Virus de la Grip
+MICVGAPCR,Virus Grip A (PCR)
+MICVGBAG,Virus Grip B - antigen
+MICVGBPCR,Virus Grip B (PCR)
+MICVHBC,Anticossos anti-Core Virus Hepatitis B
+MICVHCAC,Anticossos anti-Virus Hepatitis C
+MICVHS1PCG,Virus Herpes Simple 1
+MICVHS1PCR,VHS1 (PCR)
+MICVHS2PCG,Virus Herpes Simple 2
+MICVHS2PCR,VHS2 (PCR)
+MICVHS6PCR,Virus Herpes Simple 6 per PCR
+MICVHS8PCR,Virus Herpes Simple 8 per PCR
+MICVIH1ARN,"VIH-1, ARN"
+MICVIH1PCR,"VIH-1, ADN (PCR)"
+MICVIHP24A,Anticossos anti-VIH1/2 + Antigen p24 VIH
+MICVPI1AG,Virus parainfluenzae-1 - antigen
+MICVPI1PCR,Virus VPI-1(PCR)
+MICVPI2AG,Virus parainfluenzae-2 - antigen
+MICVPI2PCR,Virus VPI-2(PCR)
+MICVPI3AG,Virus parainfluenzae-3 - antigen
+MICVPI3PCR,Virus VPI-3(PCR)
+MICVPI4PCR,Virus VPI-4(PCR)
+MICVRSAG,Virus respiratori sincitial - antigen
+MICVRSAGMT,Virus Resp. Sinticial - antigen
+MICVRSPCR,Virus VRS (PCR)
+MICVVZPCR,Virus Varicel.la-Zoster (PCR)
+MICWFROAD,"AntÃÂ­gen de Rotavirus-Adenovirus, femta"
+MICWHBS,Antigen de superficie del virus de lhep
+MICZIEHL,TinciÃÂ³ de Ziehl-Nielsen
+MOMH1,MÃ¨tode obtenciÃ³ de la mostra
+MOMH2,MÃ¨tode obtenciÃ³ mostra

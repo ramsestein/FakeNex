@@ -1832,7 +1832,7 @@ def _check_contradictions(preds, negs):
 # legitimately look for (K 9, Na 105, T 33) are accepted, and impossible ones (creatinine < 0, K 50, T 60) are not.
 # Each entry: code (lab_sap_ref / rc_sap_ref) -> (description EXACTLY as the FakeNex warehouse writes it, lowest possible result_num,
 # highest possible result_num), both inclusive, in the units the warehouse uses for that parameter (datanex_fake.catalogs LABS /
-# VITALS; PESO from the rc vocabulary). Some differ from the canonical unit of dic_lab_loinc (LABRPALAC and PCR are mg/dL
+# VITALS; PESO from the DataNex dictionary dicc/rc). Some differ from the canonical unit of dic_lab_loinc (LABRPALAC and PCR are mg/dL
 # there). The limits apply only when the query names the parameter exactly (_check_measures).
 LAB_LIMITS = {
     # urea mg/dL; creatinine mg/dL; sodium mmol/L

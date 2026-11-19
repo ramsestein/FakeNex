@@ -76,14 +76,18 @@ plausible laboratory and weight ranges; and a profile (length of stay, mortality
 
 ## Vocabularies and terminologies
 
-FakeNex does **not** redistribute any dictionary exported from the production warehouse nor any terminology release. See
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the details and the official sources.
+`dicc/` holds 42 code → description dictionaries exported from DataNex and published with the permission of Hospital Clínic
+de Barcelona (laboratory, vital signs, drugs, routes, microbiology, antibiotics, care units, provisions, forms, surgery,
+procedures, diagnoses, tags...). They contain no patient data. Dictionaries that are third-party terminologies under licence
+are **not** distributed, nor is any list of record identifiers (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
-- **Laboratory** (`datanex_fake/vocab/dic_lab_loinc/`): the local SAP reference, description, canonical unit and LOINC code of
-  the 29 parameters the simulator models. `catalogs.py` resolves every laboratory code and description from this file, so
-  `labs` and the `dic_lab_loinc` table (29 rows) cannot drift apart (`tests/test_dictionaries.py` checks it). LOINC codes are
-  used under the LOINC licence.
-- **Vital signs and nursing observations** (`datanex_fake/vocab/rc/`): the 10 `rc_sap_ref` codes the simulator writes.
+- **Laboratory** (`dicc/dic_lab_loinc/`): the complete DataNex laboratory dictionary (5,114 rows: local SAP reference,
+  description, canonical unit and LOINC code). `catalogs.py` resolves every laboratory code and description from it, so
+  `labs` and the `dic_lab_loinc` table (the dictionary in full) cannot drift apart (`tests/test_dictionaries.py` checks it).
+  LOINC codes are used under the LOINC licence.
+- **Other dictionaries**: used by the cohort growth (`dic_lab_loinc` and `rc_sap` as the measure vocabulary) and available to
+  users who need the real code space of DataNex, e.g. to build text-to-SQL questions; `diagnostics_code` keeps the ICD-9-CM,
+  ICD-10 (CIE-10-ES) and MDC catalogues only.
 - **SNOMED CT is simulated.** The production warehouse codes the problem list (`health_issues.snomed_ref`) and pathology
   diagnoses (`pathology_diagnostic.diag_code`) in SNOMED CT. FakeNex writes synthetic identifiers with the shape of an SCTID
   (long format of an extension concept: item + fictitious namespace `9999999` + partition `10` + Verhoeff check digit,
@@ -91,9 +95,8 @@ FakeNex does **not** redistribute any dictionary exported from the production wa
 - **ICD-10 / ICD-10-PCS / ATC / DRG and local codes** (`ou_*`, `MIC*`, `Q*`, `prov_ref`): a small illustrative set written in
   the simulator's catalogues, plausible but **not validated** against the official catalogues; only the codes quoted in the
   context document are respected (e.g. `Q01972`).
-- A user with legitimate access to the full dictionary exports can point the generator to them with `DATANEX_DICC=<dir>` (same
-  layout: `<section>/<section>_<entity>.csv`); `dic_lab_loinc` and the measure vocabulary of the cohort growth then use that
-  copy. Those exports must not be redistributed with FakeNex.
+- `DATANEX_DICC=<dir>` points the generator to another copy of the dictionaries (same layout:
+  `<section>/<section>_<entity>.csv`).
 
 ## Decisions and limits (read before trusting a result)
 
@@ -112,7 +115,7 @@ FakeNex does **not** redistribute any dictionary exported from the production wa
 
 ## Structure
 
-`schema.py` (parser) · `catalogs.py` (units, laboratory, drugs, microbiology…) · `dictionaries.py` (vocabulary reader) ·
+`schema.py` (parser) · `catalogs.py` (units, laboratory, drugs, microbiology…) · `dictionaries.py` (reader of `dicc/`) ·
 `terminology.py` (simulated SNOMED CT identifiers) · `modules.py` (diseases) · `sim.py` (patients, events, outpatient) ·
 `inpatient.py` (ED → admission → surgery → coding) · `clinical.py` (row emitters) · `writer.py` · `validate.py` · `cli.py` ·
 `tests/`.
@@ -318,20 +321,20 @@ Trino after the rewrite; `trino_check` includes them as mandatory checks.
 
 ## What is in the repository
 
-- **Included**: code, the bundled vocabulary (`datanex_fake/vocab/`), `context_2026-09-09.txt` (the schema documentation of
+- **Included**: code, the DataNex dictionaries (`dicc/`, without third-party terminologies), `context_2026-09-09.txt` (the schema documentation of
   DataNex, already public in the hospital's documentation wiki; the production volumes it quoted have been removed from this
   copy), `data/text/` (synthetic text + audit: prompts with synthetic facts, hashes and sha256 ids of the seeds, never their
   text), `data/style_profile.json` (aggregate statistics only) and `data/expected_row_counts.json`.
 - **Excluded** (`.gitignore`/`.dockerignore`): `.env` (API keys), `docs_seed/` (seed documents of the text phase), `out*/`.
-- **Not distributed**: the full dictionary exports of the production warehouse and any terminology release (see
-  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+- **Not distributed**: SNOMED CT descriptions, the ATC index, the SNOMED and ACR catalogues of `diagnostics_code`, the list of
+  pathology sample identifiers and any other terminology release (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 - CI (`.github/workflows/ci.yml`): tests + data reproducibility + image build + Athena checks against the container.
 - If you change the generator or the seed, regenerate `data/text/` (`python -m datanex_fake.text ...`) and
   `data/expected_row_counts.json`.
 
 ## Licence
 
-MIT (see [LICENSE](LICENSE)). Third-party terminologies and software: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+MIT, copyright Hospital Clínic de Barcelona (see [LICENSE](LICENSE)). Third-party terminologies and software: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Contact
 

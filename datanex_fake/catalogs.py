@@ -1,7 +1,7 @@
 """Clinical catalogues for the synthetic warehouse.
 
-Laboratory parameters take their SAP reference, description and LOINC code from the bundled vocabulary
-``datanex_fake/vocab/dic_lab_loinc`` (see ``dictionaries.py``), so the synthetic ``labs`` rows and the ``dic_lab_loinc``
+Laboratory parameters are **not** invented: their SAP reference, description and LOINC code are read from the DataNex
+dictionary ``dic_lab_loinc`` (``dicc/``, see ``dictionaries.py``), so the synthetic ``labs`` rows and the ``dic_lab_loinc``
 table speak the same vocabulary. SNOMED CT identifiers are SIMULATED (``terminology.py``): SCTID-shaped synthetic codes,
 not SNOMED CT concepts. The remaining codes (ICD-10, ICD-10-PCS, ATC, DRG and the local ou_*/MIC*/Q*/prov_ref values) are
 a small illustrative set, plausible but NOT validated against the official catalogues, which are not distributed here
@@ -17,8 +17,8 @@ Invariants:
   the interface.
 * Dict insertion order is relied on: ``sim.make_patient`` draws CHRONIC in this order (the conditions boosted by
   ``sim.CHRONIC_BOOST``, CKD and HF, after all the others) and the order of draws is part of the seeded output.
-* Importing this module reads ``vocab/dic_lab_loinc/dic_lab_loinc_descr.csv`` (``dictionaries.lab``) and raises
-  ``KeyError`` if a laboratory code below is not in it.
+* Importing this module reads ``dicc/dic_lab_loinc/dic_lab_loinc_descr.csv`` (``dictionaries.lab``) and raises
+  ``KeyError`` if a laboratory code below is not in it, or ``RuntimeError`` if the dictionaries are missing.
 """
 from . import dictionaries as D
 from .terminology import sctid
@@ -92,7 +92,7 @@ CHRONIC = {
 # ---------------------------------------------------------------- laboratory
 # key: (lab_sap_ref, reported units, mean, sd, lo_clip, hi_clip, decimals, group)
 # `reported units` is what the LIS prints (and what `labs.units` carries); the canonical unit and
-# the LOINC code always come from the laboratory vocabulary, so they cannot drift from dic_lab_loinc.
+# the LOINC code always come from the DataNex dictionary, so they cannot drift from dic_lab_loinc.
 #   mean, sd: a healthy adult's baseline, drawn once per patient as N(mean, sd) clipped to [lo_clip, hi_clip]
 #             (sim.set_baselines, which then shifts some of them by condition and sex). clinical.emit_lab_set adds
 #             N(0, 0.3 x sd) to every result.

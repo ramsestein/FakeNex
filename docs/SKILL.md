@@ -114,8 +114,8 @@ SQLAlchemy (`trino://user-yourname@fakenex.sliplane.app:443/awsdatacatalog/datas
 ## 3. What is inside
 
 Synthetic data produced by a patient-trajectory simulator (fixed seed 42), clinically plausible but **not imitating the
-proportions of any hospital**. The laboratory uses a small bundled vocabulary (local SAP codes, descriptions and LOINC codes of
-the 29 modelled parameters), so `labs` and `dic_lab_loinc` match each other. SNOMED CT codes are **simulated** (synthetic
+proportions of any hospital**. The **laboratory speaks the real DataNex vocabulary**: the SAP codes, their descriptions and
+their LOINC codes come from the real `dic_lab_loinc` dictionary, so `labs` and `dic_lab_loinc` match each other. SNOMED CT codes are **simulated** (synthetic
 SCTID-shaped identifiers, not SNOMED CT concepts). The other codes (ICD-10, ATC, DRG) are plausible but **not validated**
 against the official catalogues.
 
@@ -139,7 +139,7 @@ Rows per table: `labs` 396,248 · `rc` 657,611 · `administrations` 161,841 · `
 `care_levels` 11,364 · `special_records` 8,482 · `health_issues` 5,616 · `antibiograms` 4,373 · `diagnostic_related_groups` 3,529 ·
 `surgery_team` 3,394 · `lab_microbiologia` 2,673 · `micro` 2,254 · `demographics` 2,133 · `surgery_timestamps` 1,794 ·
 `perfusions` 1,108 · `procedures` 1,209 · `tags` 840 · `surgery` 598 · `pathology_diagnostic` 520 · `exitus` 481 · `pathology_sample` 260 ·
-`surgery_waiting_list` 195 · `dic_lab_loinc` 29 (the bundled laboratory vocabulary) · and `clinical_reports_gestor` 7,830.
+`surgery_waiting_list` 195 · `dic_lab_loinc` 5,114 (the complete DataNex dictionary) · and `clinical_reports_gestor` 7,830.
 
 These are the figures of a freshly started deployment; they change if the generator changes (the server always rebuilds the
 same data from the same seed) and **grow as soon as a filter triggers the automatic database growth** (see below): to compare
@@ -178,7 +178,7 @@ calls before running them for real, not for evaluating an assistant.
   treatment with piperacillin/tazobactam" generates pneumonia admissions with that treatment. If existing rows satisfy the
   categorical filters, their content is copied so that the forced value is consistent; if the value does not exist in the
   database (an invented code), it is forced as is. A forced **laboratory name or code** (or a vital sign, `rc`) is always
-  completed from the FakeNex vocabulary (`dic_lab_loinc`, `rc_sap`): if the name exists, the row takes its code, unit and
+  completed from the DataNex dictionaries (`dic_lab_loinc`, `rc_sap`): if the name exists, the row takes its code, unit and
   group; if it does not, the row keeps the requested name but has **no code**; and an invented code is labelled
   `Parámetro <code> (sintético)` / `Constante <code> (sintético)`. So no row mixes two parameters (the name of one with the
   code of another).
@@ -376,11 +376,11 @@ examples is at `/guide`.
   anti-join with `LEFT JOIN ... IS NULL`, `NOT LIKE`) checking that the generated patient does not have what is forbidden;
   rejection of the impossible (30,000 years, year 9999, future dates, negative creatinine, delivery in men, Alzheimer's
   disease in children); four identical simultaneous queries generate only once; and consistency of the forced vocabulary: a
-  laboratory/vital-sign name or code outside the vocabulary leaves the row without a code and a known one brings its
+  laboratory/vital-sign name or code outside the dictionaries leaves the row without a code and a known one brings its
   description, unit and group (`tests/test_grow.py`).
 - **Covered by unit tests and CI, not yet re-checked against a deployed service:** the fixes of the internal code review of
   November 2026 (negations and database growth, simulator consistency, text, service limits, default user name) and the
-  changes of the PhysioNet release (bundled vocabulary, simulated SNOMED CT codes).
+  changes of the PhysioNet release (third-party terminologies removed from the dictionaries, simulated SNOMED CT codes).
 - **Deliberately not validated:** **doses** (e.g. "paracetamol 100 g in one dose" is generated): it is clinical content and
   out of scope.
 - **Not checked:** how the `UNNEST ... AS u(sec)` pattern behaves on a real Athena; use from Claude Code, Codex or the VSCode

@@ -30,7 +30,7 @@ Differences from what the document says:
    filters on the double-encoded columns of micro and lab_microbiologia (there, zero rows is the real behaviour). Negations are
    honoured (NOT EXISTS, NOT IN, LEFT JOIN ... IS NULL, NOT LIKE): "pneumonia without antibiotics" generates patients without
    any antibiotic. If the query filters on the content of the report text (section_text), nothing is generated and the query
-   returns its real result. When a filter names a laboratory parameter or vital sign that is not in the FakeNex vocabulary
+   returns its real result. When a filter names a laboratory parameter or vital sign that is not in the DataNex dictionaries
    (dic_lab_loinc, rc_sap), the generated rows keep the requested name but have no code: no row mixes the name of one
    parameter with the code of another. No patients are generated for impossible filters either (age over 120, dates no real
    record can have, such as the year 3000, absurd numeric values, patients from the future, clinically impossible

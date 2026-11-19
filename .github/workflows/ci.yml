@@ -7,7 +7,7 @@ on:
   pull_request:
 
 jobs:
-  # Job 1: the unit tests of the generator, validator, vocabulary, shim, cohort growth, launcher and client.
+  # Job 1: the unit tests of the generator, validator, dictionaries, shim, cohort growth, launcher and client.
   tests:
     runs-on: ubuntu-latest
     steps:

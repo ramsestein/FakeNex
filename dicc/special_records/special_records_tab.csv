@@ -1,0 +1,47 @@
+tab_ref,tab_descr
+ALTRES,"otros\
+"
+EDUCACIO,"educacion terapeutica\
+"
+ESP_AERIS,"dispositivos aereos\
+"
+ESP_CONT,"contenciones\
+"
+ESP_DREN,"drenajes\
+"
+ESP_ED_TER,"registro especial educacion terapeutica\
+"
+ESP_ENTER,"dispositivos enterales\
+"
+ESP_FERID,"heridas\
+"
+ESP_OSTOMI,"ostomias\
+"
+ESP_RECT,"dispositivos rectales\
+"
+ESP_VASC,"dispositivos vasculares\
+"
+ESP_VESIC,"dispositivos vesicales\
+"
+INMOBILITZ,"inmovilizaciones\
+"
+NNT_AERI,"dispositivos aereos neo\
+"
+NNT_DREN,"drenajes neo\
+"
+NNT_ENTER,"dispositivos enterales neo\
+"
+NNT_FERI,"heridas neo\
+"
+NNT_IMMO,"inmovilizaciones neo\
+"
+NNT_OSTO,"ostomias neo\
+"
+NNT_RECT,"dispositivos rectales neo\
+"
+NNT_VASC,"dispositivos vasculares neo\
+"
+NNT_VESIC,"dispositivos vesicales neo\
+"
+SENSORS,"sensores invasivos\
+"

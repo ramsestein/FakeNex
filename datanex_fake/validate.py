@@ -168,7 +168,7 @@ def validate_dir(path, schema, cfg=None):
         dup = T[table][col].duplicated().sum()
         if dup:
             rep.err("%s.%s: %d duplicate primary keys" % (table, col, dup))
-    # dic_lab_loinc is the laboratory vocabulary; in a full export some SAP parameters map to two LOINC codes,
+    # dic_lab_loinc is the DataNex dictionary; some SAP parameters map to two LOINC codes,
     # so its key is (lab_sap_ref, loinc_code) and not lab_sap_ref alone
     dl = T["dic_lab_loinc"]
     dup = dl.duplicated(subset=["lab_sap_ref", "loinc_code"]).sum()

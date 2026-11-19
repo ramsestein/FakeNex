@@ -4,7 +4,8 @@ Technical reference document: what each piece does, how they chain together and 
 changing them. The [README](../README.md) explains the *why* of the decisions and how to use the system; [SKILL.md](SKILL.md)
 and [CONNECT.md](CONNECT.md) are for those who query the service. Every code file also carries a module docstring and detailed
 comments; this document is the map to find your way between them. It describes the code after the internal code review of
-November 2026 and the changes made for the PhysioNet release (bundled vocabulary, simulated SNOMED CT codes).
+November 2026 and the changes made for the PhysioNet release (third-party terminologies removed from `dicc/`, simulated SNOMED CT
+codes).
 
 ## Contents
 
@@ -34,7 +35,7 @@ AWS Athena (schema `datascope_gestor_prod`). It has three parts:
 |---|---|
 | `context_2026-09-09.txt` | The DataNex context document: **source of truth of the schema** (columns and types are read from it on every run) and of the SQL patterns that must work. Production volumes have been removed from this copy |
 | `datanex_fake/` | The tabular simulator (phase 1), the validator, the Parquet export and the service check |
-| `datanex_fake/vocab/` | The bundled vocabulary: the 29 modelled laboratory parameters (`dic_lab_loinc`) and the rc observations |
+| `dicc/` | 42 dictionaries exported from DataNex (laboratory, vital signs, drugs, microbiology, units, provisions, forms...), without third-party terminologies |
 | `datanex_fake/terminology.py` | Simulated SNOMED CT identifiers (SCTID-shaped, fictitious namespace) |
 | `datanex_fake/text/` | The text report generator (phase 2) |
 | `runtime/` | What runs inside the container: launcher, SQL proxy, database growth |
@@ -58,7 +59,7 @@ machine) and `out*/` (local outputs).
 ```
                          ┌──────────────────── image build (Dockerfile) ──────────────────────┐
 context_2026-09-09.txt ─►│ gen stage:     python -m datanex_fake --patients 2000 --seed 42     │
-datanex_fake/vocab ─────►│                → CSV → validate.py (the build fails on errors)     │
+dicc/ ──────────────────►│                → CSV → validate.py (the build fails on errors)     │
 data/text/ ─────────────►│                trino_export → Parquet + ddl.sql (+ check_text_refs) │
                          │ build stage:   jlink JRE, trimmed Trino, build-metastore.sh         │
                          │                → /data/warehouse + /data/metastore                  │
@@ -149,11 +150,11 @@ arguments are invalid. The Dockerfile calls it with `--patients 2000 --seed 42`.
 - The manifest carries no timestamps (it is reproducible): seed, initial patients, period, `rate_scale`, `mojibake`,
   `quirks`, rows per table and cases per module.
 
-**`dictionaries.py`** — reads the vocabularies in `<root>/<section>/<section>_<entity>.csv` (key = file name without
-extension). The root is the bundled `datanex_fake/vocab/` (the 29 modelled laboratory parameters and the 10 rc observations the
-simulator writes), or the directory named by `DATANEX_DICC` for users who hold the full, non-distributed dictionary exports.
+**`dictionaries.py`** — reads the 42 DataNex dictionaries in `dicc/<section>/<section>_<entity>.csv` (key = file name without
+extension; another folder with `DATANEX_DICC`).
 - `_read(key)` (cached) normalises each cell with `_clean`: collapses all whitespace (line breaks and NBSP included) and drops a
-  trailing backslash (export noise of the real dictionaries).
+  trailing backslash. That is why `dic_lab_loinc` has the same rows in the same order as the export, but is not a byte-for-byte
+  copy (57 cells change); the docstring says so.
 - `rows(key)` returns **a new list of new dicts** on every call (the cache stays internal).
 - `lab(ref)` → (description, canonical unit, LOINC); if a `lab_sap_ref` is repeated (as in a full export) it keeps the
   **first** row; a missing code raises `KeyError` and makes the import of `catalogs` fail.
@@ -172,7 +173,7 @@ interface**, and the insertion order of the dicts affects seeded generation.
 - `CHRONIC` (simulated SNOMED, descr, ICD-10, descr, base age, prevalence at age 80, male bias, specialty). Its SNOMED codes are
   distinct from those of `sim.ACUTE_SNOMED`: "Ictus previo" (history of stroke) is item 111, the acute stroke item 207.
 - `_LAB_MODEL`/`LABS` (SAP code, reported unit, mean and SD of the baseline, clipping limits and plausible range of the
-  validator, decimals, group); description and LOINC are resolved from the laboratory vocabulary at import.
+  validator, decimals, group); description and LOINC are resolved from the DataNex dictionary at import.
 - `CATEGORICAL_LABS` (ABO/Rh: their values and weights are those `make_patient` uses for the patient's group), `PANELS`
   (`basic`, `full`, `icu`, `preop`), `VITALS` (8 fields; the mean is that of the baseline `set_baselines` draws), `ROUTES`,
   `PHFORMS`, `FREQ` (dose hours of the day), `DRUGS` (10 fields), `PERFUSIONS` (9 fields; the bag is recorded with the ATC of its
@@ -415,7 +416,7 @@ of the JVM stopped with SIGTERM) and leaves `/data` readable. Result: the file-b
 |---|---|---|
 | `gen` | `python:3.11-slim` | installs `requirements.txt` (exact versions); generates 2000 patients with seed 42 and validates; exports to Parquet + DDL (with `check_text_refs`); prepares `/gen/public`: `context.txt` = `runtime/context_header.txt` + context, `tool.txt` = the client, `guide.txt` = `docs/CONNECT.md` **verbatim** |
 | `build` | `trinodb/trino:483` | strips the CRs of the configuration; creates with `jlink` a JRE with only the required modules (`jlink` is looked up in `$JAVA_HOME` or in `/usr/lib/jvm/*/bin/jlink`, with a clear message if it is missing); copies only `lib`, the Hive plugin and the resource-group managers (without their JDBC drivers); deletes binaries for other platforms and the S3/GCS/Azure file systems; runs `build-metastore.sh` |
-| runtime | `python:3.11-slim-trixie` | `pip` of `requirements.txt` (the same sqlglot and pyarrow as stage 1 and CI, for the growth) plus JupyterLab `>=4.2,<5`, `trino[sqlalchemy]` `>=0.330,<0.400`, sqlalchemy 2.0.44, matplotlib 3.10.7 and jupysql `>=0.10,<0.12`; `jupyter labextension disable` without `|| true` (a failure breaks the build); user `app` (uid 65532); Caddy binary; JRE + Trino + CLI; `/etc/trino` owned by root; `resource-groups.properties` also in `/opt/trino/etc` (relative path Trino reads); `/data` owned by 65532 (for the growth); `/opt/public`; `runtime/*.py`, `datanex_fake` (with its vocabulary), IPython startup and notebooks. `WORKDIR /opt/trino`, `USER 65532`, `EXPOSE 8080`, `ENTRYPOINT launch.py` |
+| runtime | `python:3.11-slim-trixie` | `pip` of `requirements.txt` (the same sqlglot and pyarrow as stage 1 and CI, for the growth) plus JupyterLab `>=4.2,<5`, `trino[sqlalchemy]` `>=0.330,<0.400`, sqlalchemy 2.0.44, matplotlib 3.10.7 and jupysql `>=0.10,<0.12`; `jupyter labextension disable` without `|| true` (a failure breaks the build); user `app` (uid 65532); Caddy binary; JRE + Trino + CLI; `/etc/trino` owned by root; `resource-groups.properties` also in `/opt/trino/etc` (relative path Trino reads); `/data` owned by 65532 (for the growth); `/opt/public`; `runtime/*.py`, `datanex_fake`, `dicc`, IPython startup and notebooks. `WORKDIR /opt/trino`, `USER 65532`, `EXPOSE 8080`, `ENTRYPOINT launch.py` |
 
 Only the last stage reaches the published image. Each `COPY` names explicit paths and `.dockerignore` excludes `.env`,
 `.env.*` (also nested, `**/.env`) and `docs_seed/`, so neither keys nor seed documents can get in. The base images are still
@@ -617,7 +618,7 @@ It opens no connections (all internal SQL goes through the `client` it receives)
       from the forced code), and resolves each column with `predicates.solve` in the column's type. It also sets the sibling
       fields of the drug to NULL, labels invented descriptions with "(sintético)", lengthens the episode when a duration is
       forced (an upper bound is forced to about half: "< 30 days" gives 14) and completes laboratory and vital signs from the
-      vocabulary (`sync_measure`). It returns the rows the positive filters require.
+      DataNex dictionaries (`sync_measure`). It returns the rows the positive filters require.
    5. *Text*: up to five reports of other patients, without repetition, copied and relabelled (`reports`): without a type
       filter, one clinical course (`NOTA_CLIN`) and others; with a type filter, of that type; if no report in the warehouse has
       the requested type, the patient is dropped. Copies that would break a complete negation on the text are skipped.
@@ -949,7 +950,7 @@ The example notebook is `jupyter/notebooks/00_getting_started.ipynb`.
 | Test | What it covers |
 |---|---|
 | `test_generator.py` | generation, writing and validation; same seed ⇒ same files (across processes) |
-| `test_dictionaries.py` | every laboratory code used exists in the bundled vocabulary and its description matches; the bundled vocabulary is exactly what the catalogues use; `rows()` returns copies; normalised cells; first row of a repeated code (with a temporary `DATANEX_DICC`) |
+| `test_dictionaries.py` | every laboratory code used exists in the DataNex dictionary and its description matches; the `dic_lab_loinc` table is the exported dictionary; `rows()` returns copies; normalised cells; first row of a repeated code |
 | `test_sim_fixes.py` | generator fixes: patient model (given sex, chronic boosts, BMI and OBES, age bands, creatinine in CKD, mortality < 40, children's growth, blood group), events (AM blocks versus acute, spaced deliveries, COVID window, `--rate-scale 0`), catalogues (simulated SNOMED codes, bag ATC, vital-sign means), strict CLI and writer/schema |
 | `test_clinical_fixes.py` | clinical fixes: invariants on a population (500 patients, seed 5) and forced scenarios with `process_acute` (deliveries, HAH, ICU, deaths, noradrenaline, overlapping drugs, fluid balance, procedures, acute problem) |
 | `test_validate.py` | the validator with one injected defect per case (duplicated keys, impossible dates, int32, `(treatment_ref, enum)`, `rc.care_level_ref`, quirks with `--no-quirks`, NULL PES) and runs without surgeries or without patients |
@@ -998,9 +999,8 @@ the same seed changes with:
 If a change alters the output, `data/expected_row_counts.json` (the counts of `--patients 2000 --seed 42`) and the text of
 `data/text/` (`python -m datanex_fake.text ...`, with LLM cost) must be regenerated, or the build will fail in
 `check_text_refs`, which also compares sex, nation and date of each report. Changing a code value that is not drawn (for
-example a SNOMED identifier or a vocabulary row) changes only the tables that carry it: the PhysioNet release changed
-`health_issues`, `pathology_diagnostic` and `dic_lab_loinc` and left the other 27 CSVs byte-identical, so the versioned text
-stayed valid.
+example a SNOMED identifier) changes only the tables that carry it: the PhysioNet release changed `health_issues` and
+`pathology_diagnostic` and left the other 28 CSVs byte-identical, so the versioned text stayed valid.
 
 **Comments.** To check that a change only touches comments and docstrings, compare the AST without docstrings with that of
 `HEAD` and regenerate a small set (e.g. 400 patients) to check that the 30 CSVs are byte-identical. In the `.properties` files

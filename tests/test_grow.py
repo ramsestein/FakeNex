@@ -117,10 +117,10 @@ class GrowTests(unittest.TestCase):
         self.assertEqual(len(cl), len(set(cl)))
 
     def test_a_forced_lab_name_or_code_never_mixes_two_parameters(self):
-        cases = [  # a name the vocabulary does not have keeps no code; a known one brings its code and units
+        cases = [  # a name the dictionary does not have keeps no code; a real one brings its code and units
             ([P.Pred("labs", "lab_descr", "eq", "Hemoglobina glicosilada")], None, "Hemoglobina glicosilada", None),
-            ([P.Pred("labs", "lab_descr", "eq", "Metahemoglobina, sangre")], None, "Metahemoglobina, sangre", None),
-            ([P.Pred("labs", "lab_sap_ref", "eq", "LAB1111")], "LAB1111", "Grup ABO", "N.D."),
+            ([P.Pred("labs", "lab_descr", "eq", "Metahemoglobina, sangre")], "LAB1475", "Metahemoglobina, sangre", "%"),
+            ([P.Pred("labs", "lab_sap_ref", "eq", "LAB1468")], "LAB1468", "Hemoglobina A2", "N.D."),
             ([P.Pred("rc", "rc_descr", "eq", "distension abdominal")], "ABDOMEN_DIST", "distension abdominal", None),
         ]
         for i, (preds, ref, descr, units) in enumerate(cases):

@@ -1,0 +1,1487 @@
+section_ref,section_descr
+ABDOMINAL,abdominal
+ABD_ANO_GE,abdomen - ano - genitales
+ABSOL,absolutas
+ABSOL2,absolutas
+ABSOL3,absolutas
+ABVD,actividades basicas vida diaria (abvd)
+ACOLL_GEN,general
+ACTU_FIVID,proceso actual
+ACT_ADUT,actividades
+ACT_GEN,actividades
+ACT_PERI,actividades
+ACT_TCA,actividades
+ACT_TEA,actividades
+ADH_TER,adherencia terapeutica
+ADH_TERA,educacion terapeutica sobre adherencia/habitos saludables
+AFECT,afectiva
+AIVD,actividades instrumentales vida diaria (aivd)
+ALER_FIVID,alergias
+ALIMENTACI,alimentacion
+ALTRES_IJ,otros aspectos relevantes
+ALTRES_LES,lesiones r/c patologias o tratamientos
+ALTRES_PA,otros aspectos relevantes
+ALT_ANT,otros antecedentes
+ALT_T,otros datos de interes
+ANTEC_PRE,antecedentes patologicos
+ANTE_FIVID,antecedentes
+ANT_CRON_F,cronicidad
+ASIG_SEG,segmentacion de paciente
+AUDITC,audit c
+A_AILL_P1,aislamiento parametro 1
+A_FTB,formacion de la administracion del tratamiento biologico
+A_I_NP,consulta no programada
+A_I_VTI,verificacion tratamiento inhalado
+A_TAB,visita de administracion biologica
+A_TRACT,tratamiento
+A_VAT,administracion
+A_VO,otras verificaciones y observaciones
+A_VP,verificacio d'aspectes de la seva patologia
+A_VTI,Verificacio tractament inhalat
+BCLCIT,inicio tratamiento
+BCLCLL,llamada telefonica
+BCLCOB,accion y observaciones
+BCLCPE,inicio programa educativo
+BCLCPI,primera visita enfermeria
+BCLCPIIN,N.D.
+BCLCSI,seguimiento
+BCLC_CARI,caracteristicas iniciales
+BCLC_CLIN,hacer clic sobre el icono verde para guardar los valores
+BCLC_LAB,hacer clic sobre el icono verde para guardar los valores
+BIA,bioelectrical impedance analisis (bia)
+BILIRRUBIN,bilirrubina tc media
+CALIDAD_GE,salud general y calidad de vida
+CALID_VIDA,salud general y calidad de vida
+CAND_HD,candidato hosptial de dia
+CAN_EST_ME,estado mental escala canadiense
+CAN_FUN_MO,funciones motoras escala canadiense
+CAN_HD,candidato hosptial de dia
+CAN_HDIJ,candidato hospital de dia
+CAN_RES_MO,respuesta motora escala canadiense
+CARACT_ESP,aspectos del paciente a conocer para adecuar cuidados: obesidad morbida
+CARAC_POST,caracteristicas generales del viaje
+CARAC_PRE,caracteristicas pre-viaje
+CAR_ESP_PA,aspectos del paciente a conocer para adecuar cuidados: obesidad morbida
+CAR_ES_PIJ,aspectos del paciente a conocer para adecuar cuidados: obesidad morbida
+CAR_FIVIDA,valoracion cardiovascular
+CATETERISM,cateterismo intermitente
+CAT_PERICA,cateter pericardiaco
+CAT_URET,cateter ureteral
+CA_MCP_PER,cables de marcapas epicardic
+CC_HD,escalas hospital de dia
+CC_HDG,escalas hospital de dia
+CC_RNS,curso clinico - rns
+CC_TCA,escalas hospital de dia
+CC_TEA,escalas hospital de dia
+CDB_PAR_7,parametro 7
+CDB_SOL,solicitud
+CDB_VAR_1,variante
+CDR,cdr estandar
+CERVICO_FA,cervicofacial
+CIRC_RESP,circulatorio y respiratorio
+CIR_PRE,cirugias previas
+CISTOCATH,sonda de cistostomia (cistocath)
+CLI_URE,valoracion clinica uremica
+CMACIN_IQ,cirugia
+CMACIN_NA,tratamiento de cancer temprano
+CMACOM_IQ,cirugia
+CMACOM_NA,tratamiento neoadyuvante
+CMA_CIN,inclusion en comite de tumores
+CMA_CINAP,valoracion anatomopatologica
+CMA_CINVAL,valoracion clinica-diagnostica
+CMA_COM,comite de tumores
+CMA_COMAP,valoracion anatomopatologica
+CMA_COMVAL,valoracion clinica-diagnostica
+CMA_COM_IN,inclusion
+CMA_COM_RE,revision
+CMA_GSE_AF,antecedentes familiares
+CMA_GSE_CO,inclusion en comite de tumores
+CMA_GSE_OB,observaciones
+CMA_GSE_TO,tratamiento om
+CMA_GSE_TR,radioterapia
+CMA_GSE_VA,valoracion
+CMA_IPM_AV,1a visita avv
+CMA_IPM_CI,1a visita: circuito pre / post iq
+CMA_IPM_CO,inclusion en comite de tumores
+CMA_IPM_EX,estudio externo
+CMA_IPM_IM,visita imprevista
+CMA_IPM_IQ,visita post iq
+CMA_IPM_SA,visita seguimiento avv
+CMA_IPM_SC,seguimiento cura
+CMA_IPM_VO,valoracion volante de derivacion
+CMA_IPO_AL,alergias
+CMA_IPO_AM,antecedentes medicos
+CMA_IPO_AS,antecedentes sociales y familiares
+CMA_IPO_CC,curas cutaneas
+CMA_IPO_DI,antecedentes oncologicos - diagnostico
+CMA_IPO_DN,estilo de vida: dieta y nutricion
+CMA_IPO_DO,valoracion del dolor
+CMA_IPO_EF,estilo de vida: ejercicio fisico
+CMA_IPO_ET,educacion terapeutica
+CMA_IPO_EV,escalas de valoracion
+CMA_IPO_HT,estilo de vida: habitos toxicos
+CMA_IPO_IM,visita imprevista
+CMA_IPO_IP,identificacion basica del/la paciente
+CMA_IPO_IQ,intervenciones
+CMA_IPO_MH,medicacion habitual
+CMA_IPO_PC,planificacion de curas
+CMA_IPO_PD,valoracion patron descanso
+CMA_IPO_PE,valoracion patron eliminacion fecal
+CMA_IPO_PL,plan
+CMA_IPO_PR,valoracion patron respiratorio
+CMA_IPO_PU,valoracion patron eliminacion urinaria
+CMA_IPO_RO,motivo consulta
+CMA_IPO_S1,visita seguimiento
+CMA_IPO_TR,tratamiento e iq
+CMA_IPO_VP,valoracion fisica - aspecto de la piel
+CMA_OM2_AF,situacion actual
+CMA_OM2_EF,exploracion fisica
+CMA_OM_FTT,fin de tratamiento
+CMA_OM_TTA,tratamiento actual
+COGNIT,cognitiva
+COGNITIVA,cognitiva y funcional
+COLECTOR,colector
+COMENT_NO,comentarios
+COMENT_PRE,comentarios
+COMEN_POST,comentarios
+COMFR_PRG,preguntas escala comfort
+COMORB,comorbilidad
+COMPLEMENT,intervenciones enfermerascomplementarias
+COM_IN,inclusion a comite de tumores
+COM_PROMS,proms
+COM_RE,revision en comite de tumores
+CONC_FI,conclusiones finales
+CONS_TOXI,consumo toxicos
+CONTENCIO,contencion fisica
+CONT_AMBIE,contencion ambiental
+CONT_VERBA,contencion verbal
+CON_CUA,control cuarentena
+CON_NO_PRO,consulta no programada erca
+COORD,coordinaciones
+COORD2,coordinaciones
+COORD4,coordinaciones
+COORD5,coordinaciones
+CORMO,comorbilidad
+CPD_INTR_I,actividades intraprocedimiento
+CPD_OBSE,observaciones
+CPD_POST2,2 horas post procedimiento
+CPD_POST_A,llegada unidad
+CPD_PRE,actividades al ingreso
+CPD_PRF_IN,validacion profesional
+CPD_PROF,validacion profesional
+CPD_PROF3,validacion profesional
+CP_COM_CON,conclusiones comite
+CP_COM_REV,revision en comite de tumores
+CP_CPIQ_IN,inclusion en comite de tumores
+CP_C_1A,1a visita
+CP_C_EX,exploraciones complementarias
+CP_C_PIQ,visita de control postoperatorio
+CP_C_PIQOB,observaciones
+CP_C_PLIQ,plan quirurgico
+CP_HISTONC,historia oncologica
+CP_M_P,primera visita
+CP_M_PV,visita de diagnostico
+CP_M_SEG,visita seguimiento
+CP_OM_AF,historia familiar de cancer
+CP_OM_HIS,historia previa de cancer
+CP_OM_RAN,antecedentes personales
+CP_OM_RESU,resumen
+CP_OM_RFA,factores de riesgo
+CP_ONCR_1A,antecedentes
+CP_ONCR_HI,historia oncologica actual
+CP_ONCR_P,plan de tratamiento radioterapico
+CP_ONCR_VA,visita actual
+CP_ONM_AN,antecedentes patologicos
+CP_ONM_DI,diagnostico
+CP_ONM_EF,exploracion fisica
+CP_ONM_FAC,factores de riesgo
+CP_ONM_HF,historia familiar de cancer
+CP_ONM_HIS,historia previa de cancer
+CP_ONM_OBS,observaciones
+CP_ONM_PR,los valores de analitica solo se consideran si antiguedad < 1 ano.
+CP_ONM_RES,resumen
+CP_ONR_PL,plan de tratamiento radioterapico
+CP_ONR_TTO,visita tratamiento oncologia radioterapica
+CP_ORT_O,observaciones
+CP_PV_COM,comite de tumores
+CP_PV_EXP,pruebas solicitadas
+CP_PV_H,diagnostico
+CP_PV_OBS,observaciones
+CP_P_APO,pruebas aportadas
+CP_P_OBS,observaciones
+CP_P_SOL,pruebas solicitadas
+CRANEAL,craneal
+CREENCES,necesidad de soporte psicoemocional o religioso creacion/registro dva testigo jehova/otras creencias religiosas
+CREEN_PA,necesidad de soporte psicoemocional o religioso creacion/registro dva testigo jehova/otras creencias religiosas
+CREEN_PIJ,necesidad de soporte psicoemocional o religioso creacion/registro dva testigo jehova/otras creencias religiosas
+CRIBA_POST,formulario cribaje
+CRIB_MNA,preguntas escala mna cribaje
+CRONICITAT,cronicidad
+CRONI_CUR,antecedentes
+CRON_PA,antecedentes
+CRON_PIJ,antecedentes
+CRON_UCI,antecedentes
+CRON_URPA,cronicidad
+CSI_PARAM,inventario de sensibilizacion central: parte a
+CSI_PART_B,?has estado diagnosticado por un medico de algunas de las siguientes enfermedades?
+CUESTIO_NO,cuestiones de riesgo de viaje
+CUEST_POST,cuestiones de riesgo de viaje
+CUIDADOR,datos del cuidador
+CUIDA_CRIT,datos del cuidador
+CUID_CE,datos del cuidador
+CUID_FIVID,datos del cuidador
+CUID_PA,datos del cuidador
+CUID_PIJ,datos del cuidador
+CUR_ALERG,alergias
+C_COMENT,observaciones
+C_DIAG,diagnostico
+C_ENFVPRE,enfermedad vascular previa
+C_FACUL,facultativos
+C_FRVASC,factores de riesgo cardiovascular
+C_FTS_LEST,localizacion y estadio
+C_FTS_NET,net
+C_FTS_SIST,tratamiento sistemico
+C_MA_BIOP,biopsias durante el curso de la enfermedad
+C_MA_EMOL,estudios moleculares durante el curso de la enfermedad
+C_MA_MPV_D,diagnostico y origen
+C_MA_MPV_F,antecedentes familiares
+C_MA_MPV_G,antecedentes ginecologicos
+C_MA_MPV_P,antecedentes personales
+C_MA_RAD_C,conclusiones
+C_MA_RAD_D,diagnostico y pruebas externas
+C_MA_RAD_E,estudios adicionales
+C_MA_RAD_P,mamografia - ecografia - rmn
+C_NH_APN1,net 1
+C_NH_BA,balance articular derecho
+C_NH_CDR,consulta de diagnostico rapido
+C_NH_COM,sospecha 1
+C_NH_CPA,discusion del caso
+C_NH_CRA,sospecha 1
+C_NH_ID,imagen - diagnostico
+C_NH_IPA,valoracion ipa
+C_NH_IS,imagen - seguimiento
+C_NH_LA,antecedentes
+C_NH_LAD,articulacion
+C_NH_LC,clinica
+C_NH_LEF,exploracion fisica
+C_NH_LF,fonacion
+C_NH_LOG,olfato y gusto
+C_NH_LT,tratamientos adyuvantes
+C_NH_MSN1,net 1
+C_NH_MSN2,net 2
+C_NH_S1,sospecha 1
+C_PLAN,plan
+C_PTT_NETI,informacion de net
+C_PTT_RESN,historico de nets
+C_SEG,seguimiento
+C_TTOACT,tratamiento actual
+C_VIS,visita
+DAT_ALT,datos de alta
+DAT_ALT2,datos de alta
+DAT_ALT3,datos alta
+DAT_ALT4,datos alta
+DAT_ANTR,datos antropometricos
+DAT_ING,datos de ingreso
+DAT_ING3,datos de ingreso
+DAT_INGR,datos de ingreso
+DA_ING_HDA,datos de ingreso
+DEFI_FIVID,deficits
+DEFI_IJ,deficits
+DEFI_PA,deficits
+DEF_FIVIDA,deficits
+DEF_SENS,deficits
+DEF_SE_PA,deficits sensoriales
+DEF_SE_PIJ,deficits sensoriales
+DEF_UCI,deficits
+DEF_URPA,deficits
+DENGUE_PRE,dengue
+DES_CIR,historia de descompensacion de la cirrosis
+DES_CIRS,descompensacion de la cirrosis desde la ultima visita
+DETAB_ACT,situacion actual tabaquismo
+DETAB_ACT2,situacion actual tabaquismo
+DETAB_ANTE,antecedentes de consumo toxicos
+DETAB_ASIS,programa asistencial
+DETAB_COM,comentarios
+DETAB_COM2,comentarios
+DETAB_DATO,datos sociodemograficos
+DETAB_DISP,dispositivo de seguimiento
+DETAB_ESC,escalas
+DETAB_ESC2,escalas
+DETAB_EST2,estrategia
+DETAB_ESTR,estrategia
+DETAB_PRU2,pruebas
+DETAB_PRUE,pruebas realizadas
+DIAL_PERIT,cateter dialisis peritoneal
+DIA_NO_TUN,cateter hd/aferesis venoso no tunelizado (cvnt)
+DIS_PROMS,proms
+DIVA_PREG,preguntas escala a-diva
+DOLOR,dolor
+DOL_ESP_IJ,valoracion esp. dolor y disconfort
+DOL_ESP_PA,valoracion esp. dolor y disconfort
+DOL_FIVIDA,dolor y disconfort
+DOL_UCI,dolor y disconfort
+DOL_URPA,dolor y disconfort
+DREN_AX,axilar
+DREN_ING,inguinal
+DVA_FIVID,documento de voluntades anticipadas
+EAT_SLEEP,escala eat
+ECMO,asistencias ventriculares
+EDSS,escala edss
+ED_TE_DIAB,seguridad: diabetes
+ED_TE_FENT,seguridad: parche fentanilo
+ED_TE_QUIM,seguridad: inmunosupresores
+EICH_ACT,actividad fisica
+EICH_ANTEC,antecedentes
+EICH_HADS,escala hads
+EICH_NUTR,derivacion nutricionista
+EICH_OBS,observaciones
+EICH_PF_RE,pruebas funcionales respiratorias
+EICH_RC,registros clinicos
+EICH_TRACT,tratamiento
+EI_WE_NEN,escala de inteligencia de wechsler para ninos wisc-v
+EKN_K_ABC,bateria de evaluacion de kaufman para ninos k-abc
+EMBA_PRE,embarazo
+EMB_ALTRES,vendajes
+EM_ANT,antecedentes
+EM_AT,otros tratamientos
+EM_ATT,administracion tratamiento
+EM_B,brote actual
+EM_CON,observaciones
+EM_DMT_I,decision dmt
+EM_DT,diagnostico y tratamiento
+EM_EDSS,escala edss
+EM_EDT,educacion terapeutica
+EM_ES,visita acogida
+EM_FAM,visita fampridrina
+EM_HEM,historia de la em
+EM_I_C,cognicion
+EM_I_CO,valoriacion cognitiva
+EM_M_C,valoracion cognitiva
+EM_NFL,nfls
+EM_OBS,observaciones
+EM_OBS_EQ,observaciones
+EM_OBS_I,observaciones
+EM_OCTA,oct actual
+EM_OCTE,evolucion oct
+EM_OCTP,oct previo
+EM_PCA,puebas complementarias
+EM_PCRM,puebas complementarias - rm
+EM_PCS,pruebas complementarias
+EM_PROMS,proms
+EM_PROMS_I,proms
+EM_PV,primera visita
+EM_RMS,resonancia magnetica
+EM_S,visita seguimiento
+EM_SDMT,puntuacion sdmt
+EM_SI,visita seguimiento
+EM_SI_ESC,escalas
+EM_VOCT,visita oct
+ENFER,valoracion enfermeria
+ENT_INF,entrevista enfermeria
+EP_HOS_SOL,datos del episodio hospitalario que crea la solicitud
+ESCAL_GLOB,valoracion global
+ESCLS,escalas hospital de dia
+ESD,escala de signos de depresion
+ESP_CAR_PA,valoracion esp. cardiovascular
+ESP_RE_PA,valoracion esp. aparato respiratorio
+ESTIL_VIDA,estilo de vida
+ESTOMA,estoma
+EST_CARD,electrocateter
+EST_CL_I,estado clinico inicial
+EST_ENTER,dispositivos estomas entericos
+EST_GAS,dispositivo estomas gastricos
+EST_TRAQ_O,estoma traqueotomia/traqueostomia
+EVOLCN,evolucion
+EVOLCN2,evolucion
+EVOLCN3,evolucion
+EXACTO,escala exacto
+EXA_FIS,examen fisico
+EXNP_IJ,exploracion neuropsicologica ij
+EXPL_FG,exploracion fisica
+EXP_DIA,explicar forma deambulacion
+EXP_FI_NE,exploracion fisica neonatologia
+EXT_ANT,antidotos
+E_AC_VN,tipo acceso venoso
+E_AG_DIAG,datos del diagnostico
+E_AG_MAG,criterios magic
+E_AG_TRAT,datos del tratamiento
+E_COMEN,notificaciones
+E_COM_PUL,complicaciones pulmonares
+E_CRO_GLO,gravedad global - score organos
+E_CRO_SINT,signos y sintomas de eich cronica
+E_DAD_PRE,datos pre-tph
+E_EX,extravasacion
+E_FAC_CIC,factores de riesgo que pueden influir en la cicatrizacion
+E_HISTHEM,historia hematologica
+E_IM_TPH,inmunidad post-tph
+E_IND_TPH,indicacion tph
+E_MED,medidas iniciales aplicadas
+E_ME_APL,con respecto a las medidas aplicadas
+E_OFTAL,oftalmologia
+E_OT,otros
+E_OTR,otros
+E_OTR_ANOM,otras anomalias
+E_OTR_DAD,otros datos
+E_PREG_AG,grado de afeccion por organos
+E_PR_CAN,procedimiento de canalizacion
+E_PR_INF,procedimiento de infusion
+E_RCARDIO,riesgo cardiovascular
+E_RES,resultado
+E_RI_FAC,factores de riesgo respecto al acceso venoso
+E_SEC_EXT,secuencia extravasacion
+E_SERO,serologias
+E_TRAC,tratamiento
+E_TRAT,tratamiento
+E_TTO,tratamiento eich cronica y respuesta al tratamiento
+E_UD,unidad
+E_VISITAC,visita actual
+FACUL_REF,N.D.
+FAVI,fistula arteriovenosa interna
+FEOS,escala no traducida ni validada al castellano o catalan. se muestra la version en ingles.
+FER_OBST,heridas obstetricas
+FER_QUIR,heridas quirurgicas
+FER_TRAUMA,heridas traumaticas
+FIA_CPT3,conner's continuous performance test cpt3
+FIA_CTMT,comprehensive tmt
+FIA_KCPR2,kiddie-conner's continuous performance test k-cpt-ii
+FIA_STROOP,stroop
+FIA_T5D,test de los cinco digitos
+FIA_TLOND,torre de londres
+FIA_WCST,wisconsin card sorting test wcst
+FINNEG_PR,preguntas escala finnegan
+FIX_EXTERN,fijadores externos
+FLEXI_SEAL,sonda de control fecal
+FRAG,fragilidad
+FRAGIL_ABV,funcional - abvds
+FRAGIL_AIV,funcional - aivds
+FRAGIL_COG,cognitivo
+FRAGIL_EMO,emocional
+FRAGIL_MAL,enfermedades
+FRAGIL_NUT,nutricional
+FRAGIL_SIM,sintomas graves
+FRAGIL_SIN,sindromes geriatricos
+FRAGIL_SOC,social
+FUNC,funcional
+GAS_FIVIDA,valoracion gastrointestinal
+GEN_FIVIDA,valoracion genitourinaria
+GINE_FIVID,valoracion ginecologica
+GUIX,vendajes de yeso
+HAB_T,habitos toxicos
+HAB_TOX,habitos toxicos
+HAB_TOXICS,adicciones
+HAB_TOXURP,habitos toxicos
+HAB_TOX_CE,adicciones
+HAB_TOX_CU,habitos toxicos
+HAB_TOX_IJ,adicciones
+HAB_TOX_PA,adicciones
+HAB_TO_PIJ,habitos toxicos
+HDOM_RES,resultado
+HDOM_VAL,valoracion
+HEP_CRO,hepatopatia cronica
+HEP_INC_PV,N.D.
+HICKMAN,cateter tunelizado (hickman / via aferesis)
+HIST_MED,historial medico
+HIST_NEF,historia nefrologica
+HN_AP_S1,sospecha 1
+HN_COM_IC,informacion del caso al enviarlo al comite
+HOS_ALERG,alergias
+HOS_ANTECE,antecedentes
+HOS_ASPREL,otros aspectos relevantes
+HOS_DEFICI,deficits
+HOS_DVA,documento de voluntades anticipadas
+HOS_DVA_PA,documento de voluntades anticipadas
+HP_COM,comorbilidades
+HP_DIAG,diagnostico
+HP_EA,efectos adversos
+HP_H,habitos
+HP_OBS,observaciones
+HP_OBS_I_P,observaciones
+HP_OBS_T,observaciones
+HP_PVI,primera visita
+HP_RDIAG,respecto al reciente diagnostico
+HP_SDG,datos sociodemograficos
+HP_SIMP,sintomas y signos
+HP_SIMP_S,sintomas y signos
+HP_T,tratamiento
+HP_TI,datos clinicos
+HP_TV,visita
+ICHG_R,mediciones radiologicas
+ICHG_S,rodilla derecha
+ICHG_SE,rodilla izquierda
+ICHM_C,control postquirurgico telefonico ft
+ICHM_O,observaciones
+ICHM_R,evaluacion radiologica en seguimiento
+ICHM_T,taller educativo
+ICH_DM,dolor en movimiento
+ICH_DR,dolor en reposo
+IDMAE_AN,oct y variables clinicas
+IDMAE_AO,antecedentes oculares
+IDMAE_AV,optometria
+IDMAE_CI,cirugia
+IDMAE_DP,datos del paciente
+IDMAE_EO,especificar ojo
+IDMAE_OB,observaciones
+IDMAE_PR,pros
+IDMAE_ST,stop tratamiento
+IDMAE_TA,tratamiento actual
+IDMAS_AN,oct y variables clinicas
+IDMAS_AO,antecedentes oculares
+IDMAS_AV,optometria
+IDMAS_CI,cirugia
+IDMAS_EA,efectos adversos
+IDMAS_EO,especificar ojo
+IDMAS_OB,observaciones
+IDMAS_PR,pros
+IDMAS_ST,stop tratamiento
+IDMAS_TA,tratamiento actual
+IDMAT_EO,especificar ojo
+IDMAT_OB,observaciones
+IDMAT_TA,tratamiento actual
+ID_FIVIDA,identificacion positiva del paciente
+ID_MAL_PA,identificacion positiva del paciente
+ID_MAL_PIJ,identificacion positiva del paciente
+ID_POS_MA2,nombre
+ID_POS_MAL,nombre
+ID_POS_UCI,nombre
+ID_POS_URP,nombre
+IMB_PPT,inmovilizaciones ppt
+IMPELLA,impella
+IMS_D,diagnostico
+IMS_TT,tratamiento
+INCL_G,inclusion
+IND_CA_UCI,indicadores de calidad intra-uci
+IND_DIS_OR,indicador disfuncion organica
+IND_GRA,indicador de gravedad
+IND_TRA,indicacion tratamiento
+IND_TRAINC,N.D.
+INF_ALTA,infeccion al alta
+INS_CAP_CO,inspeccion general
+INTERV_COM,intervenciones complementarias
+INTRODUC,introductor
+INT_REA,intervencion realizada
+INT_REA2,intervencion realizada
+INT_REA3,intervencion realizada
+INT_REC,intervenciones / recomendaciones
+INUT,inut renal
+IN_COM_CH,indice de comorbilidad de charlson
+IPM_APERS,habitos toxicos
+IPM_EE_COM,inclusion en comite de tumores
+IPM_VALANT,valoracion antropometrica
+IPM_VALEM,valoracion soporte emocional
+IPM_VALEX,valoracion ejercicio fisico
+IPM_VALNUT,valoracion nutricional
+IPM_VALPRE,valoracion estado general pre-iq
+IPM_VALSOC,valoracion de riesgo social
+IPOCC_PLAN,plan
+IPO_ACTF,evaluacion mantenimiento actividad fisica
+IPO_AOD,antecedentes oncologicos - diagnostico
+IPO_CC_AM,antecedentes medicos relevantes
+IPO_CC_AO,antecedentes oncologicos - diagnostico
+IPO_CC_AOT,antecedentes oncologicos - tratamiento
+IPO_CC_HTX,habitos toxicos
+IPO_CC_PLA,plan de curas de enfermeria
+IPO_CC_VAL,valoracion e intervencion
+IPO_ENDO,control de terapias endovenosas (quimioterapia / inmunoterapia)
+IPO_ET_AO,antecedentes oncologicos - diagnostico
+IPO_ET_AOT,antecedentes oncologicos - tratamiento
+IPO_ET_EF,exploracion fisica
+IPO_ET_PLA,intervencion y plan
+IPO_ET_SO,subjetivo - objetivo
+IPO_ET_VAL,valoracion
+IPO_HD_EC,los valores de analitica solo se consideran si antiguedad < 1 ano.
+IPO_IMP_AD,antecedentes oncologicos - diagnostico
+IPO_IMP_AO,valoracion
+IPO_IMP_AT,antecedentes oncologicos - tratamiento
+IPO_PLAN,intervencion y plan
+IPO_RO_AM,antecedentes medicos
+IPO_RO_AOT,antecedentes oncologicos - tratamiento
+IPO_RO_AR,necesidades de activacion de recursos
+IPO_RO_IIP,intervencion ipa
+IPO_RO_OBS,observaciones
+IPO_RO_PC,planificacion de curas
+IPO_RO_SO,subjetivo - objetivo
+IPO_S_AM,antecedentes medicos importantes
+IPO_S_AOT,antecedentes oncologicos - tratamiento
+IPO_S_HTOX,habitos toxicos
+IPO_VALGEN,valoracion general
+ITUR_CC,curso clinico
+ITUR_CC2,curso clinico
+ITUR_EVALU,evaluacion (profilaxis/vacuna)
+ITUR_FRIE,factores de riesgo
+ITUR_HIS2,historia
+ITUR_HIST,historia
+ITUR_PROF,profilaxis
+I_ACT_PRO,activacion y coordinacion proceso codigo 3
+I_ADH_TTO,adherencia al tratamiento
+I_ADM_UC,admision ucies
+I_AGS_INFE,infectologia
+I_ALTA,destino al alta
+I_AR_VI,validacion cierre registro asistencial
+I_AR_VM,validacion cierre registro asistencial
+I_A_A,analiticas y pruebas
+I_A_DC,exploracion fisica
+I_A_DC_S,datos clinicos
+I_A_EF,eficacia
+I_A_EF_E,eficacia erea
+I_A_FP,funcion pulmonar
+I_A_HC,historia clinica
+I_A_HC_S,historia clinica
+I_A_OB,observaciones
+I_A_OCS,clique el icono i para acceder a la calculadora online de la dosis acumulada
+I_A_OCSP,ocs polipos
+I_A_OP,otras pruebas complementarias
+I_A_PI,pruebas de imagen
+I_A_PROMS,proms
+I_A_T,tratamiento
+I_A_TAI,tai12
+I_BAL_ART,balance articular
+I_BA_SEG,balance articular
+I_C3_EXPF,exploracion fisica
+I_C3_GIN,ginecologia / cirugia
+I_CAR_DIA,caracteristicas diagnostico
+I_CAR_INI,caracteristicas iniciales
+I_CC_SS,cuerpos de seguridad
+I_CD_SM,caracteristicas diagnostico
+I_CHARN,clasificacion de charnley modificada
+I_CHA_SEG,clasificacion de charnley modificada
+I_CI,descargar el ci haciendo clic en el icono de informacion
+I_CIR_P,cirugia propuesta
+I_CITAG,proxima visita
+I_CLIN_ART,clinimetria
+I_COMP,complicaciones
+I_COMP_G,complicaciones
+I_COMP_M,complicaciones
+I_COM_GEN,complicaciones generales
+I_COM_GG,complicaciones generales
+I_COM_PG,complicaciones protesis
+I_COM_PRO,complicaciones protesis
+I_DBE_CC,curso clinico
+I_DBE_CCS,curso clinico
+I_DBE_OBSS,observaciones
+I_DB_AEA,eventos agudos
+I_DB_AL,factores sociales y de estilo de vida
+I_DB_ANT,antecedentes familiares
+I_DB_CC,curso clinico
+I_DB_CCS,curso clinico
+I_DB_CGS,se toma el valor obtenido desde el dispositivo para el dia de hoy
+I_DB_CMPS,complicaciones micro y macrovasculares
+I_DB_COM,comorbilidades
+I_DB_COMP,complicaciones micro y macrovasculares
+I_DB_COMS,comorbilidades
+I_DB_EA,acontecidos en los ultimos 6 meses
+I_DB_EAS,eventos agudos
+I_DB_EOB,observaciones
+I_DB_ET,estres
+I_DB_EXPFS,exploracion fisica
+I_DB_EXPLF,exploracion fisica
+I_DB_FD,factores demograficos
+I_DB_FDEMS,factores demograficos
+I_DB_FDM,factores demograficos
+I_DB_FDS,factores demograficos
+I_DB_FS,factores sociales y de estilo de vida
+I_DB_FSS,factores sociales y de estilo de vida
+I_DB_FT,factores de tratamiento
+I_DB_ID,diabetis
+I_DB_IDI,diagnostico
+I_DB_LAB,se toma el ultimo valor de los ultimos 12 meses
+I_DB_LABS,se toma el ultimo valor de los ultimos 12 meses
+I_DB_MP,proms
+I_DB_MT,modificacion tratamiento
+I_DB_OBNS,observaciones
+I_DB_OBS,observaciones
+I_DB_OBSS,observaciones
+I_DB_OPS,proms
+I_DB_PAN,antecedentes
+I_DB_PD,perfil diagnostico
+I_DB_PDS,perfil diagnostico
+I_DB_PMC,motivo de consulta
+I_DB_PROM,proms
+I_DB_TE,tratamiento
+I_DB_TTAS,N.D.
+I_DB_TTOA,tratamiento
+I_DB_TTS,tratamiento
+I_DB_TV,tipo visita seguimiento
+I_DB_TVE,tipo visita
+I_DEIE_DC,datos cuidadores
+I_DEIE_DP,datos del paciente
+I_DEIE_OB,observaciones
+I_DEIE_VI,visita
+I_DEIL_OBS,observaciones
+I_DEIL_VI,visita imprevista
+I_DEIP_DC,datos cuidadores
+I_DEIP_DP,datos del paciente
+I_DEIP_OB,observaciones
+I_DES_AGR,descripcion de la agresion
+I_DE_ANA,anamnesis
+I_DE_DIA,diagnostico
+I_DE_DIS,diagnostico
+I_DE_DN,visita neuropsicologia
+I_DE_EME,escalas
+I_DE_EXP,exploracion
+I_DE_FD,factores demograficos
+I_DE_FS,factores sociales y de estilo de vida
+I_DE_GEN,genetica
+I_DE_HCA,historia de clinica asociada
+I_DE_LAB,laboratorio
+I_DE_NEI,neuroimagen
+I_DE_OBS,observaciones
+I_DE_PA,proceso asistencial
+I_DE_PLA,plan
+I_DE_PLS,plan
+I_DE_SI,sintomas
+I_DE_TC,contexto
+I_DE_TDI,diagnostico social
+I_DE_TF,familia
+I_DE_TOBS,observaciones
+I_DE_TPL,plan
+I_DE_TPS,problematicas sociales
+I_DE_TRE,recursos
+I_DE_TRS,recursos
+I_DE_TTI,tipos de intervencion
+I_DE_TTO,tratamiento
+I_DE_TUV,ultima visita
+I_DE_TVI,vivienda
+I_DM_I,indicadores agrsx
+I_DM_P,indicadores de intoxicacion
+I_DOC_ALT,documentacion entregada al alta. descargar haciendo clic en el icono de informacion
+I_DUM_ENF,enfermeria - indicadores de agrsx
+I_DUM_PSI,psiquiatria - indicadores de intoxicacion
+I_DUM_T,resultado asfd
+I_ENF_ACT,enfermedad actual
+I_ENF_MOT,motivo de consulta
+I_EST_CI,estado clinico inicial
+I_EVAMS,dolor en movimiento
+I_EVARS,dolor en reposo
+I_EVMG,dolor movimiento
+I_EVRG,dolor en reposo
+I_EXPL_FIS,exploracion fisica
+I_EXPL_INF,exploracion enfermeria
+I_EXPL_MET,exploracion medica
+I_EXPL_NEU,exploracio inicial
+I_EX_FIS,exploracion fisica
+I_EX_FIS_G,exploracion fisica
+I_EX_FIS_S,exploracion fisica
+I_EX_F_SG,exploracion fisica
+I_FACT_DEM,factores demograficos
+I_FORENSE,forense
+I_HADD,ichom - escala hads depresion
+I_HADS,ichom - escala hads ansiedad
+I_IM,pruebas imagen
+I_IM_G,pruebas imagen
+I_INCL,visita inclusion
+I_INCL_G,visita inclusion
+I_INFE_OBS,observaciones
+I_INF_OBS,observaciones
+I_INT_INF,intervenciones enfermeria
+I_INT_Q,intervencion quirurgica
+I_INT_Q_G,intervencion quirurgica
+I_KSS,kss
+I_KSS_A,alineamiento
+I_KSS_MA,movilidad articular
+I_KSS_SI,a responder por el paciente
+I_LAB_ART,laboratorio
+I_MEDR,mediciones radiologicas
+I_MERC,capacidad para caminar
+I_MERD,dolor
+I_MERL_AU,merle d'aubigne postel modificado por charnley
+I_MER_SEG,merle d'aubigne postel modificado
+I_MR_SEG,mediciones radiologicas
+I_MS_OBS,observaciones
+I_MS_T,registro telefonico
+I_MS_TO,observaciones
+I_OBS_FIN,observaciones
+I_OBS_G,observaciones
+I_OBS_IM,observaciones
+I_OBS_INC,observaciones
+I_OBS_MAL,observaciones
+I_OBS_MET,observaciones
+I_OBS_SE,observaciones
+I_OBS_SG,observaciones
+I_OBS_SG2,observaciones
+I_OBS_SM,observaciones
+I_PROMM,proms
+I_PROMS,proms i escalas del paciente
+I_PSI_ANT,antecedentes
+I_PSI_CON,consumo de toxicos
+I_PSI_DIA,diagnostico y derivacion para seguimiento
+I_PSI_ESA,estado emocional y psicopatologico actual
+I_PSI_ESP,estado emocional posagresion
+I_PSI_OBS,observaciones
+I_RVD,rvd
+I_SAT_SEG,satisfaccion
+I_SEG,visita seguimiento
+I_SEG_G,visita seguimiento
+I_SEG_MAL,seguimiento
+I_SIG_VIT,signos vitales
+I_SUS_SUB,sospecha agresion sexual facilitada por drogas
+I_TOXIC_P,consumo de toxicos peri-episodio actual (6h previas a agresion)
+I_TTO_ART,tratamiento
+I_VAL_ART,valoracion
+I_VAL_GIN,registro de datos
+I_VAL_INF,validacion cierre registro asistencial
+I_VAL_INFE,registro de datos
+I_VAL_PS,registro de datos
+I_VAL_TS,registro de datos
+I_VISITA,visita
+I_VIS_SM,visita seguimiento
+KSS_ES,inestabilidad
+LACTANCIA,lactancia
+LC_PROMS,proms
+LEN_ITPA,itpa
+LEN_PEAB,test de vocabulario en imagenes peabody
+LES_DEPEND,otras lesiones r/c dependencia
+LES_INF,lesiones miembro inferior/vasculares
+LINIA_MI20,cateter periferico de linea media 20cm
+LINIA_MITJ,cateter periferico de linea media 10cm
+LOCOM,locomotor
+LUMBAR,lumbar
+L_CONC,conclusion
+L_DIAG,diagnostico y tratamiento
+L_INCL,inclusion
+L_REV,diagnostico y tratamiento
+MA_MPV_ADD,estudios adicionales
+MA_MPV_APM,antecedentes oncologicos
+MA_MPV_APP,valoracion ap
+MA_MPV_NAD,tratamiento de cancer temprano
+MA_MPV_VCD,valoracion clinica-diagnostica
+MEDICA_PRE,medicaciones
+MEDR_G,mediciones radiologicas
+MEM_RAVLT,ravlt
+MEM_REYOS,figura de rey-osterrieth
+MEM_TAVECI,memoria y aprendizaje verbal taveci
+MEM_WMS_3,wechsler memory scale-iii (wms-iii)
+MEM_WMS_R,wechsler memory scale-r (wms-r)
+MENTA,mental
+MENT_CUEST,valoracion salud mental
+MENT_FIVID,valoracion salud mental y adicciones
+MIN_NU_ASS,mini nutritional assesment (mna)
+MITGES_PNE,medias neumaticas
+MI_N_ASS_S,mini nutritional assesment short form (mna-sf)
+MM_CONCE,mini mental concentracion
+MM_DIBUIX,mini mental dibujo
+MM_FIXACIO,mini mental fijacion
+MM_LLENGUA,mini mental lenguaje
+MM_MEMORIA,mini mental memoria
+MM_OR_ESP,mini mental orientacion espacial
+MM_OR_TEMP,mini mental orientacion temporal
+MOCA_AB,abstraccion
+MOCA_AE,anos de estudios
+MOCA_AT,atencion
+MOCA_ID,identificacion
+MOCA_LEN,lenguaje
+MOCA_OR,orientacion
+MOCA_RD,recuerdo diferido
+MOCA_VE,visuoespacial / ejecutiva
+MOTIVO_NO,motivo de consulta
+MOTIV_POST,motivo de consulta
+MPV_METAST,metastasis
+MPV_OBS,impresion diagnostica
+MPV_PROF,profesional que rellena el formulario
+MUSCUL_ESQ,extremidades superiores-inferiores
+MUS_FIVIDA,valoracion musculoesqueletica
+M_DIAG,diagnostico
+M_EXNEU,exploracion neurologica
+M_EXPL,exploraciones complementarias
+M_FACRI,factores de riesgo
+M_NEUROI,neuroimagen
+M_OBSERV,observaciones
+M_PLAN,plan
+M_SINT,sintomas
+M_VIS,visita
+NAFRES,lesiones por presion
+NASOGAST,nasogastrica/orogastrica
+NASOJEJU,nasoyeyunal/oroyeyunal
+NEO_DOLOR,dolor y disconfort
+NEO_GASTRO,valoracion gastrointestinal
+NEO_GENITO,valoracion genitourinaria
+NEO_IDENT,identificacion positiva del paciente
+NEO_NEUROL,valoracion neurologica
+NEO_PELL,valoracion piel y mucosas
+NEO_PROCE,aspectos/patologias/situaciones que condicionan al paciente en el momento actual
+NEO_RESPI,valoracion aparato respiratorio
+NEO_VASCU,valoracion cardiovascular
+NERV_PERIF,cateter de nervi periferic
+NEURO,neuro
+NEURO_EC,preguntas escala canadiense
+NEUR_IJ,valoracion neurologica
+NEUR_PA,valoracion neurologica
+NEU_ESP_IJ,valoracion esp. neurologica
+NEU_ESP_PA,valoracion esp. neurologica
+NEU_FIVIDA,valoracion neurologica
+NH_APS_ESP,especimen
+NH_APS_EST,estadio
+NH_APS_FAC,factores pronosticos en relacion al tumor
+NH_APS_GAN,ganglios linfaticos locorregionales - izquierdo
+NH_APS_GD,ganglios linfaticos locorregionales - derecho
+NH_APS_GT,ganglios linfaticos locorregionales - totales
+NH_APS_IT1,inflamacion en relacion al tumor
+NH_APS_MCS,margenes de reseccion para carcinoma in situ
+NH_APS_MET,metastasis a distancia
+NH_APS_MTI,margenes de reseccion para tumor invasivo
+NH_APS_OB,observaciones
+NH_APS_OBS,otros hallazgos y estudios complementarios
+NH_APS_TU2,tumor
+NH_APS_TUM,tumor
+NH_AP_O,observaciones
+NH_AP_S3,sospecha 3
+NH_CDRN1,sospecha 1
+NH_CDR_O,observaciones
+NH_COM,inclusion a comite de tumores
+NH_COM_O,observaciones
+NH_D_EF,examen fisico
+NH_D_FEES,fees
+NH_D_I,intervenciones
+NH_D_OBS,observaciones
+NH_D_OP,otras pruebas
+NH_D_PREV,datos previsita
+NH_D_VIS,visita
+NH_ENOLD,gramos enol al dia
+NH_FRT_EST,localizacion y estadio
+NH_FRT_NE2,informacion de net
+NH_FRT_NET,informacion de nets
+NH_FTRT,fin tratamiento radioterapia
+NH_FTRT2,fin tratamiento radioterapia
+NH_FTRT_O1,observaciones
+NH_FTS_O1,observaciones
+NH_ID_O,observaciones
+NH_ID_S3,sospecha 3
+NH_IPA_O,observaciones
+NH_IS_O,observaciones
+NH_I_N1,net 1
+NH_I_S1,sospecha 1
+NH_LO_DP,datos personales
+NH_L_OBS,observaciones
+NH_MS_INC,inclusion al comite de tumores
+NH_MS_OBS,observaciones
+NH_NSACTF,actividad fisica
+NH_NSALN,alimentacion/nutricion
+NH_NSANTR,antropometria
+NH_NSH,hidratacion
+NH_NSHC,historia clinica actual
+NH_NSOBS,observaciones
+NH_NSRN,requerimientos nutricionales
+NH_NSS,sintomatologia
+NH_N_ACTF,actividad fisica
+NH_N_ALN,alimentacion/nutricion
+NH_N_ANA,analitica
+NH_N_ANT,antecedentes
+NH_N_ANTR,antropometria
+NH_N_H,hidratacion
+NH_N_HC,historia clinica actual
+NH_N_OBS,observaciones
+NH_N_RN,requerimientos nutricionales
+NH_N_S,sintomatologia
+NH_PTT_C,cirugia
+NH_PTT_C2,cirugia
+NH_PTT_CO,revision en comite
+NH_PTT_OBS,observaciones
+NH_PTT_R,radioterapia
+NH_PTT_R2,radioterapia
+NH_PTT_S,sistemico
+NH_PTT_S2,sistemico
+NH_PTT_V,visita post tratamiento
+NH_PTT_V2,visita post tratamiento
+NH_RHB,visita rehabilitacion
+NH_RHB_OBS,observaciones
+NH_RT_EST2,localizacion y estadio
+NH_R_S2,sospecha 2
+NH_S2,sospecha 2
+NH_S2_AP,sospecha 2
+NH_S3,sospecha 3
+NH_VAL_GT,ganglios linfaticos locorregionales - totales
+NH_VTT_E2,estadio
+NH_VTT_EST,estadio
+NH_VTT_FP2,factores pronosticos en relacion al tumor
+NH_VTT_FPR,factores pronosticos en relacion al tumor
+NH_VTT_MIN,margenes de reseccion para tumor invasivo
+NH_VTT_MIS,margenes de reseccion para carcinoma in situ
+NIV_ENDO,nivel endometriosis
+NNT_DR_AB,abdominal neo
+NNT_DR_TO,torax neo
+NNT_EN_NA,nasogastrica neo
+NNT_FE_AL,otros tipos de lesiones neo
+NNT_ORO,tubo orotraqueal neo
+NNT_OS_PE,estoma perdidas entericas neo
+NNT_VA_CP,cateter central de insercion periferica neo
+NNT_VA_PE,cateter periferico neo
+NNT_VE_SV,sonda vesical neo
+NUTR,nutricional
+N_COMENT,observaciones
+N_DIAG,diagnostico
+N_FACUL,facultativos
+N_PLAN,plan
+N_SEG,seguimiento
+N_VIS,visita
+OBSERVAC,observaciones
+OBS_ALERGI,alergias
+OBS_CA,observaciones
+OBS_C_EST,observaciones
+OBS_DOLOR,valoracion dolor
+OBS_EDUCAC,educacion sanitaria obstetrica/pediatrica
+OBS_FI_VID,observaciones
+OBS_GA,observaciones
+OBS_HEM_AM,observaciones
+OBS_IDENTI,identificacion positiva del paciente
+OBS_MALURP,observaciones
+OBS_MAL_CR,observaciones
+OBS_MENT,observaciones
+OBS_MU,observaciones
+OBS_NE,observaciones
+OBS_NUT,observaciones
+OBS_PE,observaciones
+OBS_PROCES,proceso actual
+OBS_RE,observaciones
+OBS_SN,observaciones
+OBS_UR,observaciones
+OBS_VALORA,valoracion obstetrica
+OCI,ocio y entretenimiento
+OCI_PA,ocio y entretenimiento
+OCI_PIJ,ocio y entretenimiento
+OHSE_COM,N.D.
+OHTELF_TRU,N.D.
+OM_1A_COM,comite de tumores
+OM_REV_COM,comite de tumores
+ORO_TRAQ,tubo orotraqueal
+ORO_TRAQ_A,tubo orotraqueal aspiracion subglotica
+ORTESI,ortesis
+OR_1A_COM,comite de tumores
+OR_1A_OBS,observaciones
+OR_TTO_COM,comite de tumores
+OSB_TRAS,observaciones
+OST_DIU,estoma urinario
+OST_ENT,estoma perdidas entericas
+OST_GAS,estoma perdidas gastricas
+OTR_OBS,otras observaciones
+OTR_VAL,otros valores
+PAIS_POST,paises del viaje
+PALCOM,palcom
+PALS_ANV,aos no verbal
+PALS_AV,aos verbal
+PALS_COS,comprension de ordenes seriadas
+PALS_CP,comprension de palabras
+PALS_DD,describir un dibujo
+PALS_DE,denominacion
+PALS_E,escritura
+PALS_FU,pals_fu
+PALS_LE,lenguaje espontaneo
+PALS_RF,repeticion de frases
+PALS_RPM,repeticion de palabras multisilabicas
+PARAVERTEB,cateter paravertebral
+PAR_PSICO,impacto psicologico
+PA_ALERG,alergias
+PDP_PAR1,dpca parametro 1
+PDP_PAR2,vantive
+PDP_PAR3,fresenius
+PELL_FIVID,valoracion piel y mucosas
+PELVIC,pelvico
+PEL_ESP_IJ,valoracion esp. piel
+PEL_ESP_PA,valoracion esp. piel
+PG_MINICOG,preguntas escala mini-cog
+PIJ_ALERG,alergias
+PLA_ACC,plan de accion
+PLA_SEGUI1,N.D.
+POSSRENAL,pos - s renal
+PRC_ACT,proceso actual
+PRC_ACT_CE,proceso actual
+PRC_AC_PA,proceso actual
+PRC_AC_PIJ,proceso actual
+PRC_ANTE,patologias/situaciones previas: enfermedades
+PREALT_FIR,firma
+PREG_AGA,preguntas escala aga
+PREG_ALDRE,preguntas escala aldrete (modificada)
+PREG_ALTA,preguntas
+PREG_AL_PA,preguntas escala de recuperacion puesto anestesica de aldrete
+PREG_AUTO,preguntas escala europea de autocuidado en insuficiencia cardiaca
+PREG_BARTH,preguntas escala barthel al ingreso
+PREG_BAR_1,preguntas escala barthel preingreso
+PREG_BAR_2,preguntas escala barthel durante el ingreso
+PREG_BAR_3,preguntas escala barthel al alta
+PREG_BAR_4,preguntas escala barthel al ingreso
+PREG_BAR_5,preguntas escala barthel
+PREG_BRADE,preguntas escala braden
+PREG_BROMA,preguntas escala bromage
+PREG_CAIGU,preguntas riesgo de caidas
+PREG_CFS,preguntas escala cfs
+PREG_CHARL,preguntas escala charlson
+PREG_DOWN,preguntas escala downton
+PREG_EASI,preguntas indice easi
+PREG_EASI2,medico - estas preguntas son para que las conteste solo usted
+PREG_EAT,preguntas escala eat-10
+PREG_ECOG,preguntas escala ecog
+PREG_EFT,preguntas escala eft
+PREG_EMC,datos
+PREG_EPDS,preguntas test epds
+PREG_ESAS,preguntas escala esas
+PREG_EVA,valor escala eva
+PREG_EVC,grado dolor escala evc
+PREG_EVN,grado dolor escala evn
+PREG_FLEBI,preguntas valoracion grado flebitis
+PREG_FORM,preguntas formulario
+PREG_FRAIL,preguntas escala frail
+PREG_G8,preguntas escala g8
+PREG_GLAS,preguntas escala glasgow
+PREG_GLIM,preguntas escala glim
+PREG_GOLDM,preguntas adaptacion escala goldman
+PREG_GUIJ,preguntas escala gijon
+PREG_HAD_A,preguntas escala goldberg ansiedad
+PREG_HAD_D,preguntas escala goldberg depresion
+PREG_HEATH,preguntas escala fagestrom simplificada
+PREG_INFEC,preguntas interconsulta
+PREG_ISCA,preguntas escala isca
+PREG_LET,preguntas aet
+PREG_MNAR,preguntas cribaje mna
+PREG_MORIS,preguntas escala morisky-green
+PREG_MUCOS,preguntes escala de la mucositis
+PREG_MUST,preguntas escala must
+PREG_NIHSS,preguntas escala nihss
+PREG_NSRAS,preguntas escala nsras
+PREG_PAINA,preguntas escala painad
+PREG_PAUTA,pauta de tratamiento
+PREG_PFEIF,preguntas escala pfeiffer
+PREG_PHQ2,preguntas escala phq-2
+PREG_PIPP,preguntas escala pipp
+PREG_PIQC,preguntas piqc
+PREG_PPS,preguntas escala pps
+PREG_PRUIJ,preguntas escala prurito
+PREG_PVS,preguntas escala pvs
+PREG_RASS,preguntas escala rass
+PREG_REGIT,formulario de deteccion de nodulos tiroideos de alto riesgo
+PREG_RESVE,preguntas escala resvech
+PREG_RHC_D,datos basales
+PREG_RHC_F,visita final
+PREG_RHC_H,durante los ultimos 5 anos
+PREG_RHC_I,visita inicial
+PREG_RVD_1,historia de conducta violenta de la pareja o expareja
+PREG_RVD_2,amenazas y/o abusos graves contra la mujer
+PREG_RVD_3,circunstancias agravantes
+PREG_RVD_4,factores de vulnerabilidad de la mujer
+PREG_RVD_5,percepcion de la situacion de riesgo por parte de la mujer
+PREG_RVD_6,otros factores clave de riesgo
+PREG_SOC,preguntas escala soporte social
+PREG_SOFA,preguntas escala sofa
+PREG_SPPB,preguntas escala sppb
+PREG_SUICI,preguntas riesgo de suicidio
+PREG_TSO,preguntas escala tso
+PREG_UACC,preguntas
+PREG_UCLA,preguntas escala soledad de ucla
+PREG_WB,valor escala eva
+PREG_WH,preguntas escala west haven
+PREG_YESAV,preguntas yesavage abreviada
+PREG_ZARIT,preguntas escala zarit
+PREING_HD,diagnosticos
+PREI_HD,diagnosticos
+PRESG_ESCI,preguntas escala escid
+PRE_ANE,informe valoracion pre-anestesia
+PRE_APACHE,preguntas escala apache ii
+PRE_A_GOME,preguntas
+PRE_BLIVER,preguntas score bliver
+PRE_CAR_T,la puntuacion total es de 0a10 puntos.a continuacion detallamos como evaluar cada uno de los apartados de la escala ice:
+PRE_DELIRI,preguntas escala diagnostica del delirio - cam
+PRE_DOL,preguntas dolor
+PRE_D_GOME,preguntas
+PRE_ECI_A,a. marco sociofamiliar
+PRE_ECI_B,b. situacion clinica
+PRE_ECI_C,c. trabajo social hospitalario
+PRE_FAT_SU,preguntas fatiga/sueno
+PRE_FRQ,preguntas puntuacion frecuencia
+PRE_HD,diagnosticos
+PRE_HONOS,preguntas escala honos
+PRE_HONOSC,preguntas escala honosca
+PRE_IMP,preguntas puntuacion impacto
+PRE_LAWT_H,preguntas escala lawton y brody - hombre
+PRE_LAWT_M,preguntas escala lawton y brody
+PRE_MADRS,preguntas escala madrs
+PRE_MEN_AB,preguntas menstruacion abundante
+PRE_NU_DES,preguntas escala delirio nu-desc
+PRE_PRO_IN,preguntas problemas intestinales
+PRE_SEPSIS,preguntas formulario
+PRE_WHOLEY,durante el ultimo mes:
+PRE_YMRS,preguntas escala ymrs
+PRG_HADS_A,preguntas escala hads ansiedad
+PRG_HADS_D,preguntas escala hads depresion
+PROCES_FI,proceso actual/motivo de ingreso
+PROTO_POST,protocolos: son estudios de investigacion
+PR_ACT_RE,proceso actual
+PR_AC_UR,proceso actual/motivo de ingreso
+PSICO_SOC,necesidades psicosociales y espirituales
+PSIQ,valoracion psiquiatria
+PSIQL,valoracion psicologia
+PUE_BA_RSG,curso clinico - puerperio bajo riesgo
+PVES_OBS,observaciones
+P_CC_CCR,curso clinico enfermera - cribado ccr
+P_CC_CCRM,curso clinico medico - cribado ccr
+P_CC_OBS,seguimiento
+P_CC_SAVI,curso clinico medico - savi
+P_ENT_PERS,entorno personal
+P_EVA_AUTA,escala visual analogica de autoeficacia percibida para el abandono del tabaco
+P_EVA_MOTA,escala visual analogica de motivacion para el abandono del tabaco
+P_EVENTO_I,preguntas escala eventos int
+P_EVENTO_U,preguntas escala eventos uci
+P_FAGERSTR,escala de fagerstrom
+P_GL_NI_NI,escala de dependencia psicologica a la nicotina de glover-nilsson
+P_MINN_TAB,sindrome de abstinencia
+P_NTOP_INF,informacion general basica y antecedentes personales
+P_NTOP_PRO,procedimiento ile
+P_NTOP_PRU,pruebas medicas
+P_NTOP_TRA,tramites ile/exitus
+P_PAT_DEGE,criterios ponderados (peso %)
+P_RHC_BORG,tabla escala de borg
+P_RHC_PUT,resumen de la sesion rhc
+P_RHC_TRAM,tabla tiempo segun los tramos
+P_RICH_TAB,escala de motivacion para el abandono del tabaco de richmond
+P_RIESGO_E,preguntas escala riesgo deterioro enfermeria
+P_RIESGO_M,preguntas escala riesgo deterioro medico
+P_SIVIC_IR,preguntas servicio vigilancia - infeccion respiratoria aguda
+P_TIPUS_IR,preguntes tipus de pacient ira
+QUIMI_PRE,quimioprofilaxis
+RC,registros clinicos
+RELT,relativas
+RELT2,relativas
+RELT3,relativas
+RESER_SUB,reservorio subcutaneo
+RESP_FI,valoracion respiratoria
+RES_MECV-V,resultado escala mecv-v
+RIS_FIVIDA,riesgos
+RNS_CRIBAD,cribados neonatales
+RNS_NIRSE,nirsevimab
+RNS_OBSERV,observaciones
+RQ_APEN,apendicitis aguda
+RQ_PVES,patologia vesicular
+RQ_PVES_AS,pruebas diagnosticas realizadas
+RQ_PVES_TT,tratamiento
+SARCO,sarcopenia
+SEGUI_POST,formulario seguimiento
+SEG_ENF,seguimiento enfermeria err
+SEG_MED,seguimiento medicina err
+SEG_PAC_AL,necesidad de seguimiento del paciente en el alta hospitalaria
+SENSOR_PIC,sensor de la pic
+SE_PROMS,seguimiento
+SIGN_VITAL,signos vitales
+SILVER_PRE,preguntas escala silverman
+SIND_GER,sindromes geriatricos
+SINTO_ENDO,describa los sintomas que experimenta y su intensidad si aplica
+SIT_DL,situacion en domicilio/laboral
+SMAQ,cuestionario de adherencia al tratamiento (smaq)
+SOCIA,social
+SOND_REC,sonda rectal
+SOND_REC_G,sonda rectal globo
+SON_FIVIDA,valoracion sueno y descanso
+SON_VESIC,sonda vesical
+SWAN-GANZ,swan-ganz
+S_AILL_P1,seguimiento parametro 1
+S_NERV,s. nervioso
+TAM_MEL,memoria de evocacion libre
+TAM_MEP,memoria de evocacion con pistas
+TAM_MI,memoria inmediata
+TAM_MOT,memoria de orientacion temporal
+TAM_MRS,memoria remota semantica
+TAP_NASAL,taponamiento nasal
+TAP_VAGIN,taponamiento vaginal
+TEA_ALIMEN,alimentacion e hidratacion
+TEA_HIGIEN,higiene y eliminacion
+TEA_MANEIG,manejo conductual
+TEA_MATER,material de soporte
+TEA_MEDICA,toma de medicacion
+TEA_SENS,sensibilidades
+TEA_SENSIB,sensibilidades/manejo conductual
+TEA_VIDA,habitos vida diaria
+TER_REN,toma de decisiones sobre terapias renales
+TEST_MNA,test evaluacion mna
+TIPO_POST,tipo episodio
+TIP_TRA,tratamiento
+TOM_DIC,toma de decisiones sobre terapias renales
+TORAX,torax
+TOX_FIVIDA,habitos toxicos
+TRACCIONS,tracciones
+TRACTAMENT,tratamiento
+TRACT_ACT,tratamiento actual
+TRAQUEO,canula de traqueostomia (laringectomia total)
+TRAQUEOT,canula de traqueotomia
+TRA_AC_PA,tratamiento actual
+TRA_AC_PIJ,tratamiento actual
+TRA_SOC,valoracion trabajo social
+TRC_CMA,registro llamada pacientes cma
+TRUC_DADES,registro datos
+TR_ACT_CE,tratamiento actual
+TR_ACT_FI,tratamiento actual
+TS_DIAGSOC,diagnosticos sociales
+TS_ECISACH,escala complejidad de intervencion social con adultos en contexto hospitalario
+TS_FAM,situacion familiar
+TS_INTERV,tipo de intervencion
+TS_PROBSOC,tipo de problematicas sociales
+TS_REC_PRE,recursos activos/prestaciones
+TS_SITLAB,situacion laboral
+TS_SOL,datos de la solicitud
+TS_VIVEN,datos de la vivienda
+TUM_HEP,tumor hepatico
+TUM_PRE,tumores diferentes a hcc/icc
+UAD_AISLA2,valoracion necesidad aislamiento
+UAD_AISLA3,valoracion necesidad aislamiento
+UAD_AISLA4,valoracion necesidad aislamiento
+UAD_AISLA5,valoracion necesidad aislamiento
+UAD_AISLA6,valoracion necesidad aislamiento
+UAD_AISLA7,valoracion necesidad aislamiento
+UAD_AISLAM,valoracion necesidad aislamiento
+UAD_CAR_T,datos car-t
+UAD_CUIDA,cuidador
+UAD_DATOS,datos antropologicos
+UAD_DD_TPH,datos tph
+UAD_DIREC,direccion durante proceso
+UAD_ESCALA,escalas valoracion
+UAD_EVA_SE,evaluacion del seguimiento
+UAD_HIS_HE,historia hematologica
+UAD_INCL,inclusion uad
+UAD_INCLUS,datos inclusion a programa uad
+UAD_OTROS,otras intervenciones
+UAD_PROGRA,datos programa leucemia aguda
+UAD_SEGUI,datos seguimiento
+UAD_SOLIC1,solicitud intervencion uad
+UAD_SOLIC2,solicitud intervencion uad
+UAD_SOLIC3,solicitud intervencion uad
+UAD_VAL_C2,valoracion variables clinicas
+UAD_VAL_C3,valoracion variables clinicas
+UAD_VAL_CL,valoracion variables clinicas
+UAD_VAL_I,valoracion general
+UAD_VAL_I2,valoracion general
+UAD_VAL_I3,valoracion general
+UAD_VAL_IN,valoracion enfermera
+UAD_VAL_LI,valoracion limitacion (si mejora retorno a circuito convencional)
+UAD_VA_IN2,valoracion enfermera
+UAD_VA_IN3,valoracion enfermera
+UAD_VIS_A1,visita analitica pre io (1a visita)
+UAD_VIS_AD,visita administracion io - variables clinicas previa administrac. de tratamiento
+UAD_VIS_D2,visita administracion io - variables clinicas post-administracion de tratamiento
+UAD_VIS_IN,visita inclusion
+VACU_RECO,vacunas recomendadas
+VAL_ADU,valoraciones
+VAL_CARUCI,valoracion cardiovascular
+VAL_CARURP,valoracion cardiovascular
+VAL_CAR_PA,valoracion cardiovascular
+VAL_CAR_R2,valoracion cardio-respiratoria
+VAL_CAR_R3,valoracion cardio-respiratoria
+VAL_CAR_RE,valoracion cardio-respiratoria
+VAL_CA_PIJ,valoracion cardiovascular
+VAL_CUR_CA,valoracion cardiovascular
+VAL_CUR_DO,dolor y disconfort
+VAL_CUR_MU,valoracion musculoesqueletica
+VAL_CUR_PE,valoracion piel y mucosas
+VAL_CUR_RE,valoracion aparato respiratorio
+VAL_CUR_SN,valoracion sueno y descanso
+VAL_CU_GAS,valoracion gastrointestinal
+VAL_DO_DI2,valoracion del dolor y el disconfort
+VAL_DO_DI3,valoracion del dolor y el disconfort
+VAL_DO_DI4,valoracion del dolor y el disconfort
+VAL_DO_DI5,valoracion del dolor y el disconfort
+VAL_DO_DI6,valoracion del dolor y el disconfort
+VAL_DO_DIS,valoracion del dolor y el disconfort
+VAL_DO_PA,dolor y disconfort
+VAL_DO_PIJ,dolor y disconfort
+VAL_ESP_CA,valoracion esp. cardiovascular
+VAL_ESP_GA,valoracion esp. gastrointestinal
+VAL_ESP_MU,valoracion esp. musculoesqueletica
+VAL_ESP_NE,valoracion esp. neurologica
+VAL_ESP_PE,valoracion esp. piel
+VAL_ESP_RE,valoracion esp. aparato respiratorio
+VAL_ESP_SN,valoracion esp. sueno y descanso
+VAL_ESP_UR,valoracion esp. genitourinaria
+VAL_ES_DOL,valoracion esp. dolor y disconfort
+VAL_ES_PIJ,valoracion salud mental especifica tea
+VAL_ES_TEA,valoracion salud mental especifica tea
+VAL_FRAG,valoracion fragilidad
+VAL_FRAGL,valoracion de fragilidad
+VAL_GAST,valoracion gastrointestinal
+VAL_GAST2,valoracion gastrointestinal
+VAL_GAST3,valoracion gastrointestinal
+VAL_GASUCI,valoracion gastrointestinal
+VAL_GASURP,valoracion gastrointestinal
+VAL_GA_PA,valoracion gastrointestinal
+VAL_GA_PIJ,valoracion gastrointestinal
+VAL_GENPIJ,valoracion genitourinaria
+VAL_GENRIS,riesgos
+VAL_GENSPA,valoracion esp. genitourinaria
+VAL_GENT,valoracion genitourinaria
+VAL_GENT2,valoracion genitourinaria
+VAL_GENT3,valoracion genitourinaria
+VAL_GENURP,valoracion genitourinaria
+VAL_GEN_CA,valoracion cardiovascular
+VAL_GEN_CU,valoracion genitourinaria
+VAL_GEN_DO,dolor y disconfort
+VAL_GEN_GA,valoracion gastrointestinal
+VAL_GEN_MU,valoracion musculoesqueletica
+VAL_GEN_NE,valoracion neurologica
+VAL_GEN_PA,valoracion genitourinaria
+VAL_GEN_PE,valoracion piel y mucosas
+VAL_GEN_RE,valoracion aparato respiratorio
+VAL_GEN_RI,riesgos
+VAL_GEN_SN,sueno y descanso
+VAL_GEN_UC,valoracion genitourinaria
+VAL_GEN_UR,valoracion genitourinaria
+VAL_GEN_VI,accesos venosos
+VAL_GESPIJ,valoracion esp. genitourinaria
+VAL_GE_PA,valoracion esp. gastrointestinal
+VAL_GE_PIJ,valoracion esp. gastrointestinal
+VAL_GIN_CE,valoracion ginecologica
+VAL_GIN_HO,valoracion ginecologica
+VAL_GIN_IJ,valoracion ginecologica
+VAL_GIN_PA,valoracion ginecologica
+VAL_HOS,valoracion hospitalaria
+VAL_HOSP,riesgos
+VAL_HOS_PA,riesgos
+VAL_HO_PIJ,riesgos
+VAL_IF_VUV,valoraciones
+VAL_INI,valoracion inicial err
+VAL_MUSUCI,valoracion musculoesqueletica
+VAL_MUSURP,valoracion musculoesqueletica
+VAL_MUS_PA,valoracion musculoesqueletica
+VAL_MU_ES,valoracion musculo-esqueletica
+VAL_MU_ES2,valoracion musculoesqueletica
+VAL_MU_ES3,valoracion musculoesqueletica
+VAL_MU_PIJ,valoracion musculoesqueletica
+VAL_NERUCI,valoracion neurologica
+VAL_NERURP,valoracion neurologica
+VAL_NEUR,valoracion neurologica
+VAL_NEURT,valoracion neurologica
+VAL_NEURT2,valoracion neurologica
+VAL_PELLUC,valoracion piel y mucosas
+VAL_PELURP,valoracion piel y mucosas
+VAL_PE_MO2,valoracion de la piel y de las mucosas
+VAL_PE_MO3,valoracion de la piel y de las mucosas
+VAL_PE_MO4,valoracion de la piel y de las mucosas
+VAL_PE_MO5,valoracion de la piel y de las mucosas
+VAL_PE_MO6,valoracion de la piel y de las mucosas
+VAL_PE_MOC,valoracion de la piel y de las mucosas
+VAL_PE_PA,valoracion piel y mucosas
+VAL_PE_PIJ,valoracion piel y mucosas
+VAL_PRE_IO,cuestionario toxicidades
+VAL_REUCI,valoracion aparato respiratorio
+VAL_REURPA,valoracion aparato respiratorio
+VAL_RE_PA,valoracion aparato respiratorio
+VAL_RE_PIJ,valoracion aparato respiratorio
+VAL_SARC,valoracion sarcopenia
+VAL_SA_MEN,valoracion salud mental
+VAL_SEDAC,valor de la sedacion de escala ramsay
+VAL_SM_PA,valoracion salud mental
+VAL_SM_PIJ,valoracion salud mental
+VAL_SNEPIJ,valoracion esp. sueno y descanso
+VAL_SNE_PA,valoracion esp. sueno y descanso
+VAL_SN_PA,valoracion sueno y descanso
+VAL_SN_PIJ,valoracion sueno y descanso
+VAL_SOC,valoracion social
+VAL_SONUCI,valoracion sueno y descanso
+VA_HDOM_MN,valoracion para hdom m-n
+VERIFICAR,verificacion con paciente
+VIA_ART,cateter arterial
+VIA_CENT,cateter central de insercion central
+VIA_CENT_P,cateter central periferico
+VIA_DIAL,cateter hd/aferesis venoso tunelizado (cvt)
+VIA_EPID,cateter epidural
+VIA_PERIF,cateter periferico
+VIA_SUB,cateter subcutaneo
+VIDA,impacto funcional - estilo de vida
+VIS_IN,visita indicacion
+VIS_IND,visitas individuales
+VIS_IND2,visitas individuales
+VIS_IND3,visitas individuales
+VIS_IND4,visitas individuales
+VIS_IND5,visitas individuales
+VIS_PQ,1a visita ipa artroplastia rodilla y cadera
