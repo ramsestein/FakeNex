@@ -8,8 +8,8 @@ Inputs: TRINO_HOST / TRINO_PORT / TRINO_SCHEME and FAKENEX_USER from the kernel 
 three to 127.0.0.1, the public port (Caddy, default 8080) and http, so notebook queries take the same path as external clients:
 Caddy -> SQL shim (UNNEST rewrite + cohort growth) -> Trino. The fallback port 8081 used when TRINO_PORT is missing is Trino
 itself, which would skip the shim. FAKENEX_USER is the X-Trino-User of every query: launch.py sets it to the configured value or
-to a random "alumno-xxxxxxxx" per container start; without it each kernel picks its own random name. Trino shows and lets cancel
-the queries of the same user name, so the notebooks never use the shared name "alumno".
+to a random "user-xxxxxxxx" per container start; without it each kernel picks its own random name. Trino shows and lets cancel
+the queries of the same user name, so the notebooks never use the shared name "user".
 
 Outputs: q(sql) -> pandas.DataFrame, and (when jupysql is importable) the %sql / %%sql magics bound to the same Trino and user.
 pandas and trino are imported unconditionally (both are installed in the image); only the magic setup is guarded.
@@ -28,7 +28,7 @@ TRINO_SCHEME = os.environ.get("TRINO_SCHEME", "http")
 # Athena-style names: queries can use datascope_gestor_prod.<table> or the bare table name.
 CATALOG, SCHEMA = "awsdatacatalog", "datascope_gestor_prod"
 # X-Trino-User of q() and %sql (no password: the name only separates your queries from other people's).
-USER = os.environ.get("FAKENEX_USER") or "alumno-" + secrets.token_hex(4)
+USER = os.environ.get("FAKENEX_USER") or "user-" + secrets.token_hex(4)
 
 # Notebook display: show up to 200 rows / 50 columns and 200 characters per cell (long report text is still cut there).
 pd.set_option("display.max_rows", 200)
@@ -71,5 +71,5 @@ try:  # optional: %sql / %%sql magics
     # (percent-encoded, so any FAKENEX_USER value is a valid URL user part).
     ip.run_line_magic("sql", "trino://%s@%s:%d/%s/%s" % (urllib.parse.quote(USER, safe=""), TRINO_HOST, TRINO_PORT, CATALOG, SCHEMA))
 except Exception as exc:  # the q() helper above does not depend on this
-    # One line in the first cell output (Spanish, for the students); "%%sql" renders as "%sql" after the % formatting.
-    print("aviso: la magia %%sql no está disponible (%s); usa q(\"SELECT ...\")" % type(exc).__name__)
+    # One line in the first cell output; "%%sql" renders as "%sql" after the % formatting.
+    print("note: the %%sql magic is not available (%s); use q(\"SELECT ...\")" % type(exc).__name__)

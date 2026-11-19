@@ -77,7 +77,7 @@ Still too big? Resolve the cohort first and re-inject it as an explicit `episode
 
 ### Text-search discipline
 
-- **Clinicians write the acronym, in three languages.** For intraductal papillary mucinous neoplasm, `NMPI` (ca) and `TPMI` (es) reach ~429 patients each, `TMPI` 96, and English `IPMN` only 13 — the English term alone finds under 2% of cases. Cover Catalan, Spanish, English and the acronym.
+- **Clinicians write the acronym, in three languages.** For intraductal papillary mucinous neoplasm, `NMPI` (ca) and `TPMI` (es) are by far the most frequent forms, `TMPI` much rarer, and English `IPMN` almost absent — the English term alone finds only a small fraction of cases. Cover Catalan, Spanish, English and the acronym.
 - **Watch the Catalan stem**: ALT/AST are `alanin` / `aspartat`, so `'%alanina%'` misses them. `empelt` is *any* graft — it also returns hernia mesh, bone, skin and aortic root grafts.
 - **Descriptions carry a trailing newline** and are often multilingual pipe-separated (`'gastroscopia | fibrogastroscopia | ...'`), so a bare `GROUP BY` splits one concept into several. Wrap with `trim(replace(col, chr(10), ' '))`.
 - **An ICD prefix with no end anchor captures everything below it**: `'^Z94\.8'` also matches `Z94.83` (pancreas). Enumerate what you mean: `'^Z94\.8[14]'`.
@@ -440,7 +440,7 @@ Contains the reasons for admission and discharge per episode.
 
 Contains the administered pharmaceuticals (drugs) for each episode. The `treatment_ref` field serves as a foreign key that links the `prescriptions`, `administrations` and `perfusions` tables.
 
-> ⚠️ **Row volume here reflects loading, not care.** Verified 2026-09: 2021-2024 run at 7.7-8.4M rows/year, but **2025 holds only 2.88M and decays month by month** — 546,289 in January, 261,913 in April, 143,176 in September, 5,460 in December — and 2026 is empty (2,817). Daily volume within 2025 is uneven too, falling to a few percent of normal for stretches, on dates unrelated to anything clinical. Nor is a steady count evidence of recording: scheduled doses of an existing plan keep being emitted with nobody at the keyboard. **Check the unfiltered daily and yearly row count before reading any series from this table**, and never report 'no drug on day X' from a day inside a hole. *(review by 2026-12-01)*
+> ⚠️ **Row volume here reflects loading, not care.** Verified 2026-09: earlier full years have a stable volume, but **2025 holds roughly a third of it and decays month by month**, down to almost nothing in December, and 2026 is practically empty. Daily volume within 2025 is uneven too, falling to a few percent of normal for stretches, on dates unrelated to anything clinical. Nor is a steady count evidence of recording: scheduled doses of an existing plan keep being emitted with nobody at the keyboard. **Check the unfiltered daily and yearly row count before reading any series from this table**, and never report 'no drug on day X' from a day inside a hole. *(review by 2026-12-01)*
 
 | Column | Type | Key | Description |
 |---|---|---|---|
@@ -514,7 +514,7 @@ Contains the antibiograms for each episode.
 
 Contains the care levels for each episode. Care level refers to the intensity of healthcare needs that a patient requires. Only EM, HAH and all HOSP (HOSP, HOSP_RN and HOSP_IQ) episode types have care levels.
 
-> ⚠️ **Incompletely populated — do not build admission cohorts from this table.** Verified 2026-09: 2025-Q1 holds 17,188 episodes against ~57,000-59,000 in every neighbouring quarter, and the shortfall hits every `care_level_type_ref` at once; `movements` shows 58,154 for the same quarter. Select episodes and units from `movements`, and use `care_levels` only for the care-level label once the episode is chosen. *(review by 2026-12-01)*
+> ⚠️ **Incompletely populated — do not build admission cohorts from this table.** Verified 2026-09: 2025-Q1 holds less than a third of the episodes of every neighbouring quarter, and the shortfall hits every `care_level_type_ref` at once; `movements` shows a normal volume for the same quarter. Select episodes and units from `movements`, and use `care_levels` only for the care-level label once the episode is chosen. *(review by 2026-12-01)*
 
 | Column | Type | Key | Description |
 |---|---|---|---|
@@ -544,7 +544,7 @@ Free-text clinical reports (discharge summaries, consultation notes, etc.). Each
 
 > ⚠️ `creation_date` is a **`varchar`**, not a timestamp (it was `TIMESTAMP` before the 2026-08 snapshot). Its format is exactly `YYYY-MM-DD` — **date only, no time of day** — verified uniform across all rows. Consequences: (1) `date_trunc('month', creation_date)` and comparisons against a timestamp literal are type errors, not silent wrong results; cast first with `date(creation_date)`, which parses this format directly. (2) Month grouping is simply `substr(creation_date, 1, 7)` (`YYYY-MM`), which sorts and compares correctly as text. (3) Reports **cannot be ordered within a day** and no intra-day duration can be computed from this column — if the question needs time of day, say so instead of approximating. *(review by 2026-11-01)*
 
-> ⚠️ Some `type` values only exist from recent years — verified 2026-09, `IR_ENDS_DI` (digestive endoscopy) has 757 reports, all in 2025 — so a historical series on a report type silently begins when the type does, not when the care did. Check `count(*) GROUP BY substr(creation_date, 1, 4)` for the type before using it as a baseline. *(review by 2026-12-01)*
+> ⚠️ Some `type` values only exist from recent years — verified 2026-09, `IR_ENDS_DI` (digestive endoscopy) only has reports from 2025 — so a historical series on a report type silently begins when the type does, not when the care did. Check `count(*) GROUP BY substr(creation_date, 1, 4)` for the type before using it as a baseline. *(review by 2026-12-01)*
 
 | Column | Type | Key | Description |
 |---|---|---|---|
@@ -681,7 +681,7 @@ Lookup table that maps each SAP laboratory parameter (`lab_sap_ref`) to its LOIN
 
 Dynamic forms collect clinical data in a structured manner. All of this data is recorded in the `dynamic_forms` table, where each dynamic form and its characteristics appear as many times as the form was saved in SAP. This is reflected in the `form_date` variable, which stores the date or dates when the form was saved.
 
-> ⚠️ Weight and height are `question_ref` `PES` / `TALLA`, and the value is in **`value_num`** — `value_text` parses in no row. Not the only source: weight is also in `rc` (`rc_sap_ref = 'PESO'`, kg, `result_num`, 784k rows), and reading only one of the two left coverage at 77% instead of 97%. Apply a 30-300 kg plausibility filter — `PES = 0.0` exists, and a zero weight turns a normalised dose into infinity with no warning. *(review by 2027-03-01)*
+> ⚠️ Weight and height are `question_ref` `PES` / `TALLA`, and the value is in **`value_num`** — `value_text` parses in no row. Not the only source: weight is also in `rc` (`rc_sap_ref = 'PESO'`, kg, `result_num`), and reading only one of the two leaves a substantial part of the patients without a weight. Apply a 30-300 kg plausibility filter — `PES = 0.0` exists, and a zero weight turns a normalised dose into infinity with no warning. *(review by 2027-03-01)*
 
 | Column | Type | Key | Description |
 |---|---|---|---|
@@ -792,7 +792,7 @@ VU:Vista URPA / Vista urgencias
 
 Contains all hospital episodes for each patient. An episode represents a medical event: an admission, an emergency assessment, outpatient visits, etc.
 
-> ⚠️ **The most recent months are incomplete, and the cut-off differs by table.** Verified 2026-09: `movements` runs at ~58,000-60,000 episodes/quarter through 2025-Q3, then **2025-Q4 falls to ~36,400 (~62%) and 2026-Q1 to ~500** — empty, not quiet. The last `labs` extraction is 2025-12-31 and the last `rc` record 2026-01-27, so a window complete for one table can be empty for another. Confirm the cut-off with `max(...)` on every table the question needs before agreeing a period, and say plainly when the requested window is not extractable. *(review by 2026-12-01)*
+> ⚠️ **The most recent months are incomplete, and the cut-off differs by table.** Verified 2026-09: `movements` runs at a stable volume through 2025-Q3, then **2025-Q4 falls to about two thirds of it and 2026-Q1 to almost nothing** — empty, not quiet. The last `labs` extraction is 2025-12-31 and the last `rc` record 2026-01-27, so a window complete for one table can be empty for another. Confirm the cut-off with `max(...)` on every table the question needs before agreeing a period, and say plainly when the requested window is not extractable. *(review by 2026-12-01)*
 
 | Column | Type | Key | Description |
 |---|---|---|---|
@@ -867,13 +867,13 @@ Contains information about all health problems related to a patient. Health prob
 
 ### lab_microbiologia
 
-Complements `micro` with the **individual determinations** run on a microbiology sample and their free-text results (serology, PCR, urine dipstick and sediment, stains, antigens...). It is not a duplicate of `micro`: `micro` records cultures and the microorganisms isolated from them, while this table records *what was measured and what came out*, always as text — e.g. sample "Orina", method "Orina de micció espontània", determination "Eritròcits orina", result "200 eri/µL" or "Negatiu". Coverage 2007-11 to 2025-12, ~3.6M rows over ~300k patients, in line with `micro`. Granularity is roughly one row per (patient, episode, extraction, sample type, determination), but ~90k of those combinations carry 2 or more rows, so deduplicate before counting.
+Complements `micro` with the **individual determinations** run on a microbiology sample and their free-text results (serology, PCR, urine dipstick and sediment, stains, antigens...). It is not a duplicate of `micro`: `micro` records cultures and the microorganisms isolated from them, while this table records *what was measured and what came out*, always as text — e.g. sample "Orina", method "Orina de micció espontània", determination "Eritròcits orina", result "200 eri/µL" or "Negatiu". Coverage 2007-11 to 2025-12, in line with `micro`. Granularity is roughly one row per (patient, episode, extraction, sample type, determination), but some of those combinations carry 2 or more rows, so deduplicate before counting.
 
-> ⚠️ **Accented text is stored double-encoded** (`ò` is stored as `Ã²`, and some rows are triple-encoded as `ÃÂ²`). Searching with the correct accent returns ZERO rows: `micro_descr LIKE '%Eritròcits%'` matches 0 of 3.6M rows, while `LIKE '%EritrÃ²cits%'` matches 310,498. Affects `method_descr` (1.73M rows), `micro_descr` (1.35M) and `result` (576k); `mue_descr` is clean. **Never write an accented character in a filter on this table.** Put a wildcard where the accent would be — `LIKE '%Eritr%cits%'` matches every variant (310,784) — or use `regexp_like(col, 'Eritr.{1,4}cits')`. The same defect exists in `micro.method_descr` and `micro.result_text`, so the rule carries over there. *(review by 2026-11-01)*
+> ⚠️ **Accented text is stored double-encoded** (`ò` is stored as `Ã²`, and some rows are triple-encoded as `ÃÂ²`). Searching with the correct accent returns ZERO rows: `micro_descr LIKE '%Eritròcits%'` matches no row, while `LIKE '%EritrÃ²cits%'` does. Affects `method_descr`, `micro_descr` and `result`; `mue_descr` is clean. **Never write an accented character in a filter on this table.** Put a wildcard where the accent would be — `LIKE '%Eritr%cits%'` matches every variant — or use `regexp_like(col, 'Eritr.{1,4}cits')`. The same defect exists in `micro.method_descr` and `micro.result_text`, so the rule carries over there. *(review by 2026-11-01)*
 
-> ⚠️ There is **no shared identifier with `micro`** — no sample_ref, no antibiogram_ref. Matching on (`patient_ref`, `episode_ref`, `extrac_date`) covers only 2.06M of the 3.65M rows (56%), so any such join silently drops nearly half the data. Treat this table as standalone: join it to episodes, care_levels or demographics via `patient_ref` + `episode_ref` like any other clinical-event table, and do NOT try to attach it row-by-row to `micro`. If a question genuinely needs both, run them as two separate cohorts and say plainly that the correspondence is partial. *(review by 2027-02-01)*
+> ⚠️ There is **no shared identifier with `micro`** — no sample_ref, no antibiogram_ref. Matching on (`patient_ref`, `episode_ref`, `extrac_date`) covers only about half of the rows, so any such join silently drops nearly half the data. Treat this table as standalone: join it to episodes, care_levels or demographics via `patient_ref` + `episode_ref` like any other clinical-event table, and do NOT try to attach it row-by-row to `micro`. If a question genuinely needs both, run them as two separate cohorts and say plainly that the correspondence is partial. *(review by 2027-02-01)*
 
-> ⚠️ `result` is free text mixing languages, cases and formats: `Negatiu` (1.13M) and `NEGATIVO` (407k) coexist, as do `Positiu` and `POSITIVO`; numbers arrive with units glued on (`200 eri/µL`, `15 cel/µl`, mixed unit casing); and some values are whole sentences. Two traps: (1) always cover Catalan AND Spanish AND both cases — `lower()` plus the wildcard rule from the encoding caveat; (2) `No procedeix`, `Prova no realitzada`, `No hi ha informació`, `Indetectable` (795k) and the 111k NULLs are **not negative results** — they mean the test was not done, not reportable, or below the detection limit. Never fold them into a "negative" bucket without saying so. To get a number out, extract it first with `regexp_extract(result, '^[0-9]+')` and cast; do not compare the raw string. *(review by 2027-02-01)*
+> ⚠️ `result` is free text mixing languages, cases and formats: `Negatiu` and `NEGATIVO` coexist, as do `Positiu` and `POSITIVO`; numbers arrive with units glued on (`200 eri/µL`, `15 cel/µl`, mixed unit casing); and some values are whole sentences. Two traps: (1) always cover Catalan AND Spanish AND both cases — `lower()` plus the wildcard rule from the encoding caveat; (2) `No procedeix`, `Prova no realitzada`, `No hi ha informació`, `Indetectable` and the NULLs are **not negative results** — they mean the test was not done, not reportable, or below the detection limit. Never fold them into a "negative" bucket without saying so. To get a number out, extract it first with `regexp_extract(result, '^[0-9]+')` and cast; do not compare the raw string. *(review by 2027-02-01)*
 
 > ⚠️ This is the **only** source of herpes simplex PCR (HSV-1/HSV-2); `labs` has IgG only, so a viral work-up built on `labs` alone wrongly concludes HSV was never tested. Sample origin decides what a positive means and is often unrecorded: `mue_descr = 'Genèric'` does **not** mean blood — it holds BAL, CSF, urine and swabs. Treat unknown origin as excluded, never assumed. *(review by 2027-03-01)*
 
@@ -1178,7 +1178,7 @@ Contains the prescribed medical products (pharmaceuticals and medical devices) f
 
 Contains all procedures per episode.
 
-> ⚠️ **ICD coding of tests and procedures is very incomplete — `provisions` is the real source.** For any test, imaging study or endoscopic procedure check `provisions` (`prov_ref` + `prov_descr`) first and compare volumes; for upper endoscopy this table holds roughly a tenth of the activity. And **never filter on `catalog`**: verified 2026-09 its values are `'09'` (3.43M rows), `'10'` (815k) and `'9'` (1,066) — a `varchar`, inconsistently zero-padded, not the `1`/`12` numbering `diagnostics` uses. Filter on `code` or `descr`. *(review by 2027-03-01)*
+> ⚠️ **ICD coding of tests and procedures is very incomplete — `provisions` is the real source.** For any test, imaging study or endoscopic procedure check `provisions` (`prov_ref` + `prov_descr`) first and compare volumes; for upper endoscopy this table holds roughly a tenth of the activity. And **never filter on `catalog`**: verified 2026-09 its values are `'09'`, `'10'` and `'9'` — a `varchar`, inconsistently zero-padded, not the `1`/`12` numbering `diagnostics` uses. Filter on `code` or `descr`. *(review by 2027-03-01)*
 
 | Column | Type | Key | Description |
 |---|---|---|---|
@@ -1212,7 +1212,7 @@ Contains all procedures per episode.
 
 Provisions are healthcare benefits. They are usually categorized into three levels: each level 1 class contains its own level 2 classes, and each level 2 class contains its own level 3 classes. However, this structure is not mandatory, so some provisions may not have any levels at all. In any case, each provision always has a code (`prov_ref`) that identifies it.
 
-> ⚠️ `accession_number` is **not unique**: verified 2026-09, 2025 holds 5,228,227 rows for 5,015,978 distinct values (~4% duplicated). De-duplicate with `row_number() OVER (PARTITION BY accession_number ORDER BY start_date)` before counting. *(review by 2027-03-01)*
+> ⚠️ `accession_number` is **not unique**: verified 2026-09, a few percent of the values are duplicated. De-duplicate with `row_number() OVER (PARTITION BY accession_number ORDER BY start_date)` before counting. *(review by 2027-03-01)*
 
 > ⚠️ `prov_descr` carries a **trailing newline** and is often multilingual pipe-separated, so a bare `GROUP BY` splits one provision into several — wrap with `trim(replace(prov_descr, chr(10), ' '))`. There is also **no structured operator** here: `surgery_team.employee` exists only for procedures routed through `surgery`. *(review by 2027-03-01)*
 
@@ -1257,7 +1257,7 @@ Contains the clinical records (vital signs, nursing measurements, bedside observ
 
 > ⚠️ Categorical results are **coded with no dictionary** (`ENC_HEP_5`, `TCSR_MOD_2`, `ESTADO_CONCIENC_1`…) and nothing in the warehouse translates them — the `dic_*` tables that did are gone and `dynamic_forms` does not cover them. Ask the data team for the `Valores_variables_RC*.csv` dictionary (`VPPID;VWERT;VWERTTXT`, `latin-1`, `;`-separated). It is today's menu while the data spans years, so where it and the data disagree, the data wins. Never guess a label from the suffix. *(review by 2027-03-01)*
 
-> ⚠️ **The severity scores in the catalogue are effectively empty**: verified 2026-09 hospital-wide, `APACHE_II` 71 rows, `SOFA` 68, `CHILD_PUGH` 1, against 13.6M for `PULSIOX`. Rebuild them from components; never query them as a variable. Units traps: `FIO2`, `VMI_FIO2` and `PULSIOX` are **percent, not fraction**, and monitor rows carry artefacts (arterial pressure of 1 mmHg, SpO2 of 4%) — filter for plausibility before any daily min/max, or one artefact fabricates an organ failure that never happened. *(review by 2027-03-01)*
+> ⚠️ **The severity scores in the catalogue are effectively empty**: verified 2026-09 hospital-wide, `APACHE_II`, `SOFA` and `CHILD_PUGH` have a negligible number of rows compared with any routine vital sign such as `PULSIOX`. Rebuild them from components; never query them as a variable. Units traps: `FIO2`, `VMI_FIO2` and `PULSIOX` are **percent, not fraction**, and monitor rows carry artefacts (arterial pressure of 1 mmHg, SpO2 of 4%) — filter for plausibility before any daily min/max, or one artefact fabricates an organ failure that never happened. *(review by 2027-03-01)*
 
 | Column | Type | Key | Description |
 |---|---|---|---|

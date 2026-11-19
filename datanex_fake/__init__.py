@@ -4,7 +4,7 @@ FakeNex is a 100 % synthetic replica of DataNex (Hospital Clínic data warehouse
 package builds the tabular part:
 
 * ``schema``       parses table/column definitions from ``context_2026-09-09.txt`` (the schema source of truth).
-* ``dictionaries`` reads the real DataNex dictionary exports under ``dicc/`` (laboratory vocabulary, ``dic_lab_loinc``).
+* ``dictionaries`` reads the bundled vocabulary under ``vocab/`` (laboratory parameters for ``dic_lab_loinc``, rc observations).
 * ``catalogs``     clinical catalogues (units, specialties, chronic conditions, labs, vitals, drugs, microbiology...).
 * ``modules``      Synthea-style disease modules (incidence, length of stay, coding, drugs, labs per acute condition).
 * ``sim``          ``Config``, ``Patient`` and ``SimBase``: patients, event sampling, the event loop, outpatient visits.

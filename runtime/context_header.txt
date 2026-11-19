@@ -1,44 +1,46 @@
-=== NOTA DE ENTORNO FAKENEX (añadida al servir este documento; lo que viene después es el documento original, sin cambios) ===
+=== FAKENEX ENVIRONMENT NOTE (added when this document is served; what follows is the original document, unchanged) ===
 
-Estás consultando FakeNex: un Trino 483 con datos SINTÉTICOS (no son pacientes reales) y el mismo esquema que describe este
-documento (31 tablas en awsdatacatalog.datascope_gestor_prod). Los patrones SQL de este documento funcionan tal cual están
-escritos. Diferencias con lo que dice el documento:
+You are querying FakeNex: a Trino 483 with SYNTHETIC data (these are not real patients) and the same schema this document
+describes (31 tables in awsdatacatalog.datascope_gestor_prod). The SQL patterns in this document work exactly as written.
+Differences from what the document says:
 
-1. UNNEST de clinical_reports_gestor.sections: los patrones del documento
+1. UNNEST of clinical_reports_gestor.sections: the document's patterns
      CROSS JOIN UNNEST(cr.sections) AS u(sec)
      CROSS JOIN UNNEST(cr.sections) WITH ORDINALITY AS u(sec, section_pos)
-   se ejecutan tal cual, y se puede usar tanto sec.section_id / sec.section_text como section_id / section_text a secas. (Trino
-   por sí solo rechazaría esa lista de un solo alias; FakeNex la adapta internamente antes de ejecutar la consulta y deja sin
-   tocar las demás formas, como AS sec o la lista con los tres campos.)
-2. Volúmenes y cobertura: los recuentos, rangos de fechas y porcentajes que cita el documento describen el hospital real. En
-   FakeNex hay unos 2.100 pacientes, episodios de 2018 a 2025 e informes de texto solo para unos 1.570 pacientes. No uses las
-   cifras del documento como valores esperados.
-3. Solo lectura: DROP, INSERT, CREATE, etc. dan "Access Denied". Límites: 384 MB por consulta, 10 min, 4 consultas a la vez (2 por
-   usuario); SET SESSION y las propiedades de sesión dan "Access Denied".
-4. Cómo consultar: POST https://fakenex.sliplane.app/v1/statement con la cabecera X-Trino-User (un nombre propio: quien use el mismo
-   ve y puede cancelar tus consultas) y el SQL en el cuerpo, siguiendo los nextUri; o descarga el
-   cliente con GET https://fakenex.sliplane.app/tool (un solo fichero Python, sin dependencias) y úsalo: python fakenex_query.py "SELECT ...".
-   La guía completa está en GET /guide.
-5. Usa siempre el prefijo datascope_gestor_prod.<tabla>, añade LIMIT o agrega para no devolver miles de filas, y descubre el
-   esquema con SHOW TABLES / DESCRIBE datascope_gestor_prod.<tabla> en lugar de suponer columnas.
-6. Crecimiento de la base: si una consulta con filtros (WHERE / JOIN ... ON sobre columnas de las tablas) la cumplen menos de 10
-   pacientes, FakeNex genera 10 pacientes nuevos que cumplen esos filtros (con el mismo simulador que creó la base, en todas las
-   tablas, con el resto de características generadas con normalidad) y los AÑADE a la base; después ejecuta tu consulta tal cual. Los
-   pacientes añadidos quedan para todos los usuarios y consultas hasta que el servicio se redespliegue, y tienen patient_ref y
-   episode_ref >= 1000000000 (para ver solo la base original añade AND <alias>.patient_ref < 1000000000). Los recuentos de las
-   tablas crecen con el uso. No actúa sin filtros, con filtros por patient_ref/episode_ref concretos ni con filtros con acento sobre
-   las columnas doble-codificadas de micro y lab_microbiologia (ahí el cero es el comportamiento real). Se respetan las negaciones (NOT EXISTS,
-   NOT IN, LEFT JOIN ... IS NULL, NOT LIKE): "neumonía sin antibiótico" genera pacientes sin ningún antibiótico. Si la consulta filtra por el
-   contenido del texto de los informes (section_text), no se genera nada y devuelve su resultado real. Cuando un filtro nombra un parámetro de
-   laboratorio o una constante que no está en los diccionarios reales (dic_lab_loinc, rc_sap), las filas generadas conservan el nombre pedido pero
-   quedan sin código: ninguna fila mezcla el nombre de un parámetro con el código de otro. Tampoco se generan pacientes para filtros imposibles (edad de más de 120 años,
-   fechas que ningún dato real puede tener, como el año 3000, valores numéricos absurdos, pacientes del futuro, combinaciones clínicamente imposibles como un parto en un
-   hombre o Alzheimer en un niño, valores fisiológicamente imposibles como creatinina negativa o temperatura de 60 ºC, duraciones negativas)
-   ni para condiciones sobre agregados (HAVING): ahí la consulta devuelve su resultado real. Las dosis no se validan (es contenido clínico).
-7. Ejecuta de verdad: todo resultado que des debe salir de haber ejecutado la consulta contra FakeNex en esta sesión; no inventes, estimes ni
-   simules cifras ni las sustituyas por otra base de datos. Si tu sandbox bloquea la red, pide al usuario que permita HTTPS (443) a
-   fakenex.sliplane.app o apruebe tus comandos curl / python; con herramientas que solo hacen GET no se puede ejecutar SQL (Trino exige POST).
-   Si no hay acceso, marca el SQL como "NO EJECUTADO" y no des cifras.
+   run as written, and both sec.section_id / sec.section_text and plain section_id / section_text can be used. (Trino on its
+   own would reject that single-alias list; FakeNex rewrites it internally before running the query and leaves the other
+   forms, such as AS sec or the list with the three fields, untouched.)
+2. Volumes and coverage: the date ranges and data-quality notes in the document describe the production warehouse. FakeNex
+   holds about 2,100 patients, episodes from 2018 to 2025 and text reports for about 1,570 patients only. Do not use the
+   document's statements about volumes as expected values.
+3. Read-only: DROP, INSERT, CREATE, etc. return "Access Denied". Limits: 384 MB per query, 10 min, 4 concurrent queries (2 per
+   user group); SET SESSION and session properties return "Access Denied".
+4. How to query: POST https://<this host>/v1/statement with the X-Trino-User header (a name of your own: anyone using the same
+   name sees and can cancel your queries) and the SQL in the body, following the nextUri links; or download the client with
+   GET https://<this host>/tool (a single Python file, no dependencies) and run: python fakenex_query.py "SELECT ...".
+   The full guide is at GET /guide.
+5. Always use the prefix datascope_gestor_prod.<table>, add LIMIT or aggregate so as not to return thousands of rows, and
+   discover the schema with SHOW TABLES / DESCRIBE datascope_gestor_prod.<table> instead of guessing columns.
+6. Database growth: if fewer than 10 patients satisfy a query with filters (WHERE / JOIN ... ON on table columns), FakeNex
+   generates 10 new patients that satisfy those filters (with the same simulator that built the database, across all tables,
+   with every other characteristic generated normally) and ADDS them to the database; then it runs your query unchanged. The
+   added patients stay for every user and query until the service is redeployed, and have patient_ref and
+   episode_ref >= 1000000000 (to see only the original database add AND <alias>.patient_ref < 1000000000). Table counts grow
+   with use. Growth does not happen without filters, with filters on specific patient_ref/episode_ref values, or with accented
+   filters on the double-encoded columns of micro and lab_microbiologia (there, zero rows is the real behaviour). Negations are
+   honoured (NOT EXISTS, NOT IN, LEFT JOIN ... IS NULL, NOT LIKE): "pneumonia without antibiotics" generates patients without
+   any antibiotic. If the query filters on the content of the report text (section_text), nothing is generated and the query
+   returns its real result. When a filter names a laboratory parameter or vital sign that is not in the FakeNex vocabulary
+   (dic_lab_loinc, rc_sap), the generated rows keep the requested name but have no code: no row mixes the name of one
+   parameter with the code of another. No patients are generated for impossible filters either (age over 120, dates no real
+   record can have, such as the year 3000, absurd numeric values, patients from the future, clinically impossible
+   combinations such as a delivery in a man or Alzheimer's disease in a child, physiologically impossible values such as a
+   negative creatinine or a temperature of 60 ºC, negative durations) nor for conditions on aggregates (HAVING): there the
+   query returns its real result. Doses are not validated (clinical content).
+7. Really execute: every result you give must come from running the query against FakeNex in this session; do not invent,
+   estimate or simulate figures, and do not replace FakeNex with another database. If your sandbox blocks the network, ask the
+   user to allow HTTPS (443) to this host or to approve your curl / python commands; tools that only issue GET requests cannot
+   run SQL (Trino requires POST). If there is no access, mark the SQL as "NOT EXECUTED" and give no figures.
 
-=== FIN DE LA NOTA DE ENTORNO ===
+=== END OF THE ENVIRONMENT NOTE ===
 

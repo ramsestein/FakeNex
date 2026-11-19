@@ -20,7 +20,7 @@ care-level groups of the current episode (dicts with "start", "end", "cl"; see i
 EM/HOSP*/HAH episodes; ``loc`` / ``med`` the ou_loc_ref / ou_med_ref written on the row; ``sev`` / ``sev_fn`` the
 dimensionless severity (0 = patient baseline, 1 = module peak) or its trajectory (inpatient.sev_factory).
 
-Documented quirks reproduced here (README "Rarezas documentadas", switched off with --no-quirks / --no-mojibake):
+Documented quirks reproduced here (README "Documented quirks", switched off with --no-quirks / --no-mojibake):
 trailing newline in prov_descr, ``_inferido`` level_1_ref, duplicated accession numbers, monitor artefacts (TAS = 1,
 SpO2 = 4), PES = 0.0, noradrenaline as 'N.D.' without ATC since 2022-11-23 (bag and ampoule prescriptions and the bag
 administrations alike), perfusion bag filed under the diluent ATC, surgery with NULL start/end and mov_ref = 0,
@@ -32,6 +32,7 @@ import datetime as dt
 
 from . import catalogs as C
 from .sim import D, H, M
+from .terminology import sctid
 
 # from this date on (quirks on) noradrenaline arrives with drug_descr 'N.D.' and atc_ref / atc_descr NULL on every row
 # that names the drug (both prescriptions rows and the bag administrations), so neither an ATC filter (C01CA03) nor a
@@ -292,7 +293,7 @@ class ClinicalMixin:
 
         Quirk (quirks on): noradrenaline started on or after NORAD_QUIRK_DATE is 'N.D.' with atc_ref and atc_descr NULL
         on every row that names the drug: the bag prescription, the ampoule prescription and the bag administrations
-        (README / SKILL "noradrenalina como 'N.D.' sin ATC desde 2022-11-23"). From that date the treatment is found
+        (README / SKILL "noradrenaline as 'N.D.' without ATC from 2022-11-23"). From that date the treatment is found
         neither by ATC C01CA03 nor by a text search for "NORADRENALINA"; drug_ref, the dose columns and the perfusions
         rows (joined by treatment_ref) are left as they are. Before the date the ampoule row carries C01CA03 and the
         texts name the drug, so the usual ATC + text search finds every treatment.
@@ -648,7 +649,7 @@ class ClinicalMixin:
         path: the module's ``path`` tuple (location key for snomed_loc, location name, morphology name). t_surg:
         case_date (incision or endoscopy time). n_samples: samples A, B... (always 1 from the callers). Case number
         "Byy-nnnnnn" from the increasing self.case_counter. Each sample gets a location (diag_type L) and a
-        morphology (M) SNOMED code, as the context file describes, validated 2-9 days later (08-17 h) by one
+        morphology (M) simulated SNOMED code, as the context file describes, validated 2-9 days later (08-17 h) by one
         pathologist.
         """
         loc_name, morph_name = path[1], path[2]
@@ -666,11 +667,15 @@ class ClinicalMixin:
 
     @staticmethod
     def snomed_loc(key):
-        """SNOMED code written as diag_code of the location (L) row for a location key (123037004 when unknown)."""
-        return {"appendix": 66754008, "gallbladder": 28231008, "colon": 71854001, "stomach": 69695003}.get(key, 123037004)
+        """Simulated SNOMED CT code (terminology.sctid, items 301-305) of the location (L) row for a location key.
+
+        Unknown keys get item 305 (unspecified location)."""
+        return {"appendix": sctid(301), "gallbladder": sctid(302), "colon": sctid(303), "stomach": sctid(304)}.get(key, sctid(305))
 
     @staticmethod
     def snomed_morph(name):
-        """SNOMED code written as diag_code of the morphology (M) row for a morphology name (400177003 when unknown)."""
-        return {"Apendicitis aguda": 85189001, "Colecistitis crónica litiásica": 82403002, "Adenocarcinoma": 35917007,
-                "Gastritis crónica": 8493009}.get(name, 400177003)
+        """Simulated SNOMED CT code (terminology.sctid, items 401-405) of the morphology (M) row for a morphology name.
+
+        Unknown names get item 405 (unspecified morphology)."""
+        return {"Apendicitis aguda": sctid(401), "Colecistitis crónica litiásica": sctid(402), "Adenocarcinoma": sctid(403),
+                "Gastritis crónica": sctid(404)}.get(name, sctid(405))

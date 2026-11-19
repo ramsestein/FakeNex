@@ -76,7 +76,7 @@ class TrinoConfigTests(unittest.TestCase):
                     return re.sub(r"\$\{(\w+)\}", lambda v: variables[v.group(1)], s["group"])
             self.fail("no selector for %r" % user)
 
-        for user, group in (("alumno-1a2b3c4d", "global.u_d"), ("fnx-check-7", "global.u_7"), ("practice", "global.u_e"),
+        for user, group in (("user-1a2b3c4d", "global.u_d"), ("fnx-check-7", "global.u_7"), ("practice", "global.u_e"),
                             ("fakenex-internal", "global.u_l"), ("Ana", "global.u_a"), ("ANA", "global.u_A"), ("x-", "global.u_"),
                             ("josé", "global.u_")):
             self.assertEqual(group_of(user), group, user)

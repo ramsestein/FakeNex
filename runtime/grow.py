@@ -164,7 +164,7 @@ PATCH_ROWS = 3  # per table instance of a SERIES table: rows patched, or blank r
 SERIES = {"labs", "rc", "administrations", "perfusions", "movements", "encounters", "provisions", "dynamic_forms", "special_records",
           "micro", "lab_microbiologia", "antibiograms"}
 TEXT_TABLE = "clinical_reports_gestor"  # nested text table: never scored nor forced row by row, filled by Grower.reports
-NO_WRITE = {"dic_lab_loinc"}  # the real DataNex dictionary: never forced and never appended to
+NO_WRITE = {"dic_lab_loinc"}  # the dictionary table: never forced and never appended to
 NULL_EPISODE = {"rc"}  # documented: rc.episode_ref is always NULL
 PATIENT_LEVEL = {"demographics", "exitus", "health_issues"}  # rows of these tables are not tied to the main episode in Grower.force
 # When a drug name / ATC is forced without a seed row, the columns that describe the previous drug are cleared so the row never shows the
@@ -179,7 +179,7 @@ PRINCIPAL = {"diagnostics", "procedures"}  # tables whose class 'P' row (one per
 # as the simulator codes them (inpatient.hospital_coding / ed_episode, sim.process_am); any other type -> secondary inpatient code.
 BLANK_CODING = {"AM": ("A", "-", 13), "EM": ("E", "-", 12)}
 # A forced laboratory / vital name or code cannot keep the code, units (or panel) of a different parameter: the row is completed
-# from the DataNex vocabulary (dic_lab_loinc for labs, dicc/rc/rc_sap.csv for rc) and, when the name is not in it, the row keeps
+# from the vocabulary (dic_lab_loinc for labs, rc_sap for rc; datanex_fake.dictionaries) and, when the name is not in it, the row keeps
 # no code at all. Same idea as SIBLINGS for drugs.
 # table -> (code column, name column, panel column or None)
 MEASURE_SYNC = {"labs": ("lab_sap_ref", "lab_descr", "lab_group_ref"), "rc": ("rc_sap_ref", "rc_descr", None)}
@@ -652,8 +652,8 @@ _MEASURE_VOCAB = {}  # table -> (by_ref, by_descr), filled once per process by m
 def measure_vocab(table):
     """``(by_ref, by_descr)`` for ``labs`` / ``rc``: ref -> (descr, units, group), norm(descr) -> (ref, units, group).
 
-    The vocabulary is the exported DataNex dictionary; the parameters the simulator models keep the units the warehouse
-    reports (``catalogs``), and the rest of the dictionary is used as exported, without a panel.
+    The vocabulary is datanex_fake.dictionaries (the bundled vocabulary, or a full export when DATANEX_DICC points to one); the
+    parameters the simulator models keep the units the warehouse reports (``catalogs``), and the rest is used as read, without a panel.
 
     Sources: datanex_fake.dictionaries rows of "dic_lab_loinc_descr" (labs) or "rc_sap" (rc), then the catalog entries
     (catalogs.LABS / catalogs.VITALS: (ref, descr, units, ...); for labs the last element is the panel) override them by ref. When two

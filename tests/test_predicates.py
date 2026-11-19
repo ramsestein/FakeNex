@@ -1,4 +1,4 @@
-"""Regression tests for runtime/predicates.py (review of November 2026, docs/REVISION_2026-11.md).
+"""Regression tests for runtime/predicates.py (internal review of November 2026).
 
 Every test names the finding it covers (C1, C2, ... or the "Bajas" bullet). The schema is the real one, read from the context file,
 so the column types are those of the warehouse (creation_date is varchar, sex is integer, result_num is double...).

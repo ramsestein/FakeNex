@@ -1,4 +1,4 @@
-# GitHub Actions workflow. It only tests: deployment to Sliplane is manual (README, "Despliegues manuales") and nothing here
+# GitHub Actions workflow. It only tests: deployment to Sliplane is manual (README, "Manual deployments") and nothing here
 # pushes an image or contacts the production service.
 name: ci
 # Every push to any branch and every pull request.
@@ -7,7 +7,7 @@ on:
   pull_request:
 
 jobs:
-  # Job 1: the unit tests of the generator, validator, dictionaries, shim, cohort growth, launcher and client.
+  # Job 1: the unit tests of the generator, validator, vocabulary, shim, cohort growth, launcher and client.
   tests:
     runs-on: ubuntu-latest
     steps:
@@ -61,7 +61,7 @@ jobs:
             test -s "/tmp/$p.txt" || { echo "/$p is empty"; exit 1; }
           done
           # /context must start with the environment note from runtime/context_header.txt.
-          head -1 /tmp/context.txt | grep -q "NOTA DE ENTORNO FAKENEX"
+          head -1 /tmp/context.txt | grep -q "FAKENEX ENVIRONMENT NOTE"
           # The client downloaded from /tool must run as-is against the container; its output (the episode count) is printed
           # but not compared with an expected value.
           python /tmp/tool.txt "SELECT count(*) FROM datascope_gestor_prod.episodes" --url http://localhost:8080

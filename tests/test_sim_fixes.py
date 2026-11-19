@@ -1,4 +1,4 @@
-"""Regression tests for the tabular-generator fixes of the November 2026 review (docs/REVISION_2026-11.md).
+"""Regression tests for the tabular-generator fixes of the internal review of November 2026.
 
 Each test names the finding it pins: G1-G3 and the "Bajas y medias-bajas (generador)" bullets for sim.py, catalogs.py,
 cli.py, dictionaries.py, writer.py and schema.py. They use fixed seeds, so the statistical ones are deterministic.
@@ -16,7 +16,7 @@ from types import SimpleNamespace
 
 from datanex_fake import catalogs as C
 from datanex_fake import cli
-from datanex_fake import dictionaries as DICT
+from datanex_fake import terminology as T
 from datanex_fake import sim as S
 from datanex_fake.generator import Sim
 from datanex_fake.schema import base_type, parse_schema, tabular_schema
@@ -283,14 +283,23 @@ class EventTests(unittest.TestCase):
 
 
 class CatalogueTests(unittest.TestCase):
-    def test_snomed_codes_distinct_and_real(self):
-        real = {int(r["snomed_ref"].replace(",", "")) for r in DICT.rows("health_issues_snomed")}
+    def test_snomed_codes_distinct_and_simulated(self):
+        """SNOMED CT is not redistributed: every code is a synthetic SCTID in the FakeNex namespace (terminology.py)."""
+        from datanex_fake.clinical import ClinicalMixin as emitter
+        path_codes = [emitter.snomed_loc(k) for k in ("appendix", "gallbladder", "colon", "stomach", "?")]
+        path_codes += [emitter.snomed_morph(n) for n in ("Apendicitis aguda", "Colecistitis crónica litiásica",
+                                                          "Adenocarcinoma", "Gastritis crónica", "?")]
         codes = [v[0] for v in C.CHRONIC.values()] + [v[0] for v in S.ACUTE_SNOMED.values()]
         self.assertEqual(len(codes), len(set(codes)))
-        self.assertEqual(set(codes) - real, set())
+        self.assertEqual(len(path_codes), len(set(path_codes)))
+        for code in codes + path_codes:
+            self.assertTrue(T.is_fakenex_sctid(code), code)
+        self.assertTrue(T.is_valid_sctid(38341003))  # the shape check accepts a real SCTID ...
+        self.assertFalse(T.is_fakenex_sctid(38341003))  # ... which is not a FakeNex code
+        self.assertFalse(T.is_valid_sctid(38341004))  # wrong check digit
 
     def test_perfusion_bag_atc_matches_its_diluent(self):
-        atc = {r["atc_ref"]: r["atc_descr"] for r in DICT.rows("prescriptions_atc")}
+        atc = {"B05BA91": "Suero glucosado", "B05BB91": "Sodio cloruro, solucion parenteral"}
         for key, (_ref, descr, bag_atc, bag_atc_descr, *_rest) in C.PERFUSIONS.items():
             self.assertEqual(atc.get(bag_atc), bag_atc_descr, key)
             want = "B05BA91" if "SG5%" in descr else "B05BB91" if "+ SF" in descr else None

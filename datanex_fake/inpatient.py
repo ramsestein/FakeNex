@@ -149,7 +149,7 @@ class InpatientMixin:
 
     @staticmethod
     def sev_factory(t_ref, total_days, sev0, died):
-        """Build the severity trajectory ``sev_fn(t)`` of one admission (README "Gravedad dinámica").
+        """Build the severity trajectory ``sev_fn(t)`` of one admission (README "What is simulated").
 
         t_ref: datetime origin of the trajectory (process_acute passes the ED arrival / admission time t0).
         total_days: float, days from t_ref to the end of the stay (floored at 0.5 to avoid dividing by ~0).
@@ -971,7 +971,7 @@ class InpatientMixin:
 
     # ------------------------------------------------------------- newborn
     def newborn(self, h_end, t_birth, cesarean):
-        """Create the newborn of a delivery as a new patient with a HOSP_RN episode (README "partos").
+        """Create the newborn of a delivery as a new patient with a HOSP_RN episode (README "What is simulated").
 
         h_end: end of the mother's stay. t_birth: birth time, drawn by process_acute (10-35 min after the caesarean
         incision, or 3-9 h after a vaginal-delivery admission, the time of the delivery procedure). cesarean: whether

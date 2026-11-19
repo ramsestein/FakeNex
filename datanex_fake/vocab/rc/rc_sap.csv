@@ -1,0 +1,11 @@
+rc_sap_ref,rc_descr
+TAS,tensión arterial sistólica
+TAD,tensión arterial diastólica
+FC,frecuencia cardíaca
+TEMP,temperatura
+PULSIOX,saturacion de oxigeno por pulsioximetria
+FR,frecuencia respiratoria
+FIO2,fraccion inspiratoria de oxigeno en respiracion espontanea
+PESO,peso
+ESTADO_CONCIENC,estado de consciencia del enfermo
+ABDOMEN_DIST,distension abdominal

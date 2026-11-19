@@ -59,8 +59,8 @@ class LaunchTests(unittest.TestCase):
         a, b = launch.jupyter_env("8080", env, {}), launch.jupyter_env("8080", env, {})
         self.assertNotIn("JUPYTER_PASSWORD", a)
         self.assertEqual((a["TRINO_HOST"], a["TRINO_PORT"], a["TRINO_SCHEME"]), ("127.0.0.1", "8080", "http"))
-        self.assertRegex(a["FAKENEX_USER"], r"^alumno-[0-9a-f]{8}$")
-        self.assertNotEqual(a["FAKENEX_USER"], b["FAKENEX_USER"])  # one name per container start, never the shared "alumno"
+        self.assertRegex(a["FAKENEX_USER"], r"^user-[0-9a-f]{8}$")
+        self.assertNotEqual(a["FAKENEX_USER"], b["FAKENEX_USER"])  # one name per container start, never the shared "user"
         self.assertEqual(launch.jupyter_env("8080", dict(env, FAKENEX_USER="ana"), {})["FAKENEX_USER"], "ana")
         self.assertEqual(launch.jupyter_env("8080", env, {"FAKENEX_USER": "eva"})["FAKENEX_USER"], "eva")
 

@@ -1,0 +1,30 @@
+lab_sap_ref,lab_descr,units,loinc_code
+LAB110,Urea,mg/dL,3091-6
+LAB2467,Creatinina sangre,mg/dL,2160-0
+LABNASV,"Sodio, sangre",mmol/L,39791-9
+LABRPAK,"Potasio, sangre",mmol/L,32713-0
+LAB2422,Glucosa,mg/dL,2345-7
+LAB2405,ALAT Alanin aminotransferasa,U/L,1742-6
+LAB2404,ASA aspartat aminotransferasa,U/L,1920-8
+LAB2407,Bilirrubina adulto total,mg/dL,1975-2
+LAB1782,Albumina,g/L,1751-7
+LAB2575,PCR,mg/dL,1988-5
+LAB3040,Procalcitonina serum,ng/mL,33959-8
+LABRPALAC,"Lactato, sangre",mg/dL,30242-2
+LABHBST,Hemoglobina sangre,g/dl,30313-1
+LAB1300,Leucocitos recuento,10^9/L,6690-2
+LAB1301,Plaquetas recuento,10^9/L,777-3
+LAB1100,Tiempo de protombina segundos,seg,5902-2
+LAB1101,Tiempo de tromboplastina parcial,seg,14979-9
+LAB1102,Fibrinogeno,g/L,3255-7
+LAB1173,INR,N.D.,6301-6
+LABDDCC,Dimero D cuantitativo,ng/mL,48065-7
+LABTROPSU,Troponina alta sensibilidad,ng/L,89579-7
+LABNTBNPU,NT-proBNP plasma,pg/mL,83107-3
+LABHG3,Hemoglobina glicada IFCC,mmol/mol,
+LAB3070,pH arterial,N.D.,2744-1
+LAB3071,pCO2 sangre arterial,mmHg,2019-8
+LAB3072,pO2 sangre arterial,mmHg,2703-7
+LAB3073,"Bicarbonato actual, sangre arter",mmol/L,1960-4
+LAB1111,Grup ABO,N.D.,883-9
+LAB1112,Rh (D),N.D.,10331-7

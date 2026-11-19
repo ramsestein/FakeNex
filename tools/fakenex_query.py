@@ -2,10 +2,10 @@
 """Read-only SQL client for FakeNex (Trino HTTP API). Standard library only: copy this single file anywhere.
 
   python fakenex_query.py "SELECT count(*) FROM datascope_gestor_prod.episodes"
-  python fakenex_query.py -f consulta.sql --format csv
+  python fakenex_query.py -f query.sql --format csv
   echo "SHOW TABLES" | python fakenex_query.py -
 
-Environment: FAKENEX_URL (default https://fakenex.sliplane.app), FAKENEX_USER (default: a new random "alumno-xxxxxxxx" on every
+Environment: FAKENEX_URL (default https://fakenex.sliplane.app), FAKENEX_USER (default: a new random "user-xxxxxxxx" on every
 run, so other people cannot see or cancel your queries; set it to keep one name across runs).
 The server enforces read-only access; this client only sends the query and prints the result.
 Run every query for real: never invent or simulate results. If the network is blocked (sandbox), ask the user for access to fakenex.sliplane.app:443.
@@ -25,7 +25,7 @@ problems also exit with status 1, and connection problems (plus HTTP 403/407/451
 HTML page from a proxy) add NETWORK_HINT, which tells an LLM agent to ask for network access instead of inventing results. A
 timeout while waiting for an answer the server already accepted is reported without that hint (the server is reachable and the
 query may still be running there). Ctrl-C exits with status 130.
-Where it sits: the Dockerfile serves a verbatim copy of this file at GET /tool; docs/CONECTAR.md and docs/SKILL.md describe its use;
+Where it sits: the Dockerfile serves a verbatim copy of this file at GET /tool; docs/CONNECT.md and docs/SKILL.md describe its use;
 tests/test_fakenex_query.py covers rendering, the protocol loop and the error messages; the image CI job runs the downloaded copy once.
 """
 import argparse
@@ -60,17 +60,16 @@ NETWORK_HINT = (
     "\nThis is almost always a sandbox / network restriction, NOT a FakeNex failure.\n"
     "DO NOT invent, estimate or simulate results, and do not replace FakeNex with another database.\n"
     "Ask the user to allow HTTPS (port 443) to fakenex.sliplane.app, or to approve this command / run it outside the sandbox, then retry.\n"
-    "If that is impossible, report the query as 'NOT EXECUTED: no access to FakeNex' and give no figures.\n"
-    "(Es casi seguro un bloqueo de red del sandbox, no un fallo de FakeNex: pide permiso al usuario para fakenex.sliplane.app:443 y NO inventes resultados.)"
+    "If that is impossible, report the query as 'NOT EXECUTED: no access to FakeNex' and give no figures."
 )
 
 
 def default_user():
-    """FAKENEX_USER when it is set and not empty, else a new random name "alumno-" + 8 hex digits.
+    """FAKENEX_USER when it is set and not empty, else a new random name "user-" + 8 hex digits.
 
     Trino lets every user list and cancel the queries sent under the same name (there is no password), so a name shared by
     everybody would expose each other's SQL; a random name per run keeps them apart."""
-    return os.environ.get("FAKENEX_USER") or "alumno-" + secrets.token_hex(4)
+    return os.environ.get("FAKENEX_USER") or "user-" + secrets.token_hex(4)
 
 
 def _call(req, timeout):
@@ -250,7 +249,7 @@ def main(argv=None):
     ap.add_argument("--width", type=int, default=120, help="max characters per cell in table format (0 = no limit)")
     # Flags win over the environment variables, which win over the built-in defaults.
     ap.add_argument("--url", default=os.environ.get("FAKENEX_URL", DEFAULT_URL))
-    ap.add_argument("--user", default=None, help="X-Trino-User (default: FAKENEX_USER, else a random alumno-xxxxxxxx per run)")
+    ap.add_argument("--user", default=None, help="X-Trino-User (default: FAKENEX_USER, else a random user-xxxxxxxx per run)")
     a = ap.parse_args(argv)
     user = a.user or default_user()
     if a.file:

@@ -1,10 +1,11 @@
 """Clinical catalogues for the synthetic warehouse.
 
-Laboratory parameters are **not** invented: their SAP reference, description and LOINC code are
-read from the DataNex dictionary ``dic_lab_loinc`` (see ``dictionaries.py``), so the synthetic
-``labs`` rows and the real ``dic_lab_loinc`` table speak the same vocabulary. The remaining codes
-(ICD-10, ICD-10-PCS, ATC, SNOMED, DRG and the local ou_*/MIC*/Q*/prov_ref values) are plausible
-but NOT validated against official catalogues yet.
+Laboratory parameters take their SAP reference, description and LOINC code from the bundled vocabulary
+``datanex_fake/vocab/dic_lab_loinc`` (see ``dictionaries.py``), so the synthetic ``labs`` rows and the ``dic_lab_loinc``
+table speak the same vocabulary. SNOMED CT identifiers are SIMULATED (``terminology.py``): SCTID-shaped synthetic codes,
+not SNOMED CT concepts. The remaining codes (ICD-10, ICD-10-PCS, ATC, DRG and the local ou_*/MIC*/Q*/prov_ref values) are
+a small illustrative set, plausible but NOT validated against the official catalogues, which are not distributed here
+(see THIRD_PARTY_NOTICES.md).
 
 Role in the pipeline: pure data, no logic beyond building ``LABS`` / ``CATEGORICAL_LABS`` at import. Read by
 ``sim.py`` (patients, outpatient visits), ``clinical.py`` and ``inpatient.py`` (row emitters), ``validate.py`` (the lab
@@ -16,10 +17,11 @@ Invariants:
   the interface.
 * Dict insertion order is relied on: ``sim.make_patient`` draws CHRONIC in this order (the conditions boosted by
   ``sim.CHRONIC_BOOST``, CKD and HF, after all the others) and the order of draws is part of the seeded output.
-* Importing this module reads ``dicc/dic_lab_loinc/dic_lab_loinc_descr.csv`` (``dictionaries.lab``) and raises
-  ``KeyError`` if a laboratory code below is not in it, or ``RuntimeError`` if the dictionaries are missing.
+* Importing this module reads ``vocab/dic_lab_loinc/dic_lab_loinc_descr.csv`` (``dictionaries.lab``) and raises
+  ``KeyError`` if a laboratory code below is not in it.
 """
 from . import dictionaries as D
+from .terminology import sctid
 
 # ---------------------------------------------------------------- organisational units
 # key -> (ou_med_ref, ou_med_descr, ward ou_loc_ref, ward ou_loc_descr)
@@ -57,7 +59,8 @@ OUTPATIENT_LOC = {"MIN": "MINCE", "CAR": "CARCE", "NML": "NMLCE", "NEU": "NEUCE"
 
 # ---------------------------------------------------------------- chronic conditions
 # key: (snomed, snomed_descr, icd10, icd_descr, base_age, prevalence at 80y, sex_bias_male, spec)
-#   snomed / snomed_descr: health_issues.snomed_ref / snomed_descr of the open problem-list row.
+#   snomed / snomed_descr: health_issues.snomed_ref / snomed_descr of the open problem-list row. The code is a SIMULATED
+#             SNOMED CT identifier (terminology.sctid, items 101-113), not a SNOMED CT concept.
 #   icd10 / icd_descr: the diagnostics code used when the condition is coded (class A outpatient, S secondary inpatient).
 #   base_age: minimum age (years at cfg.start) for the condition to be drawn; also the earliest onset age of its
 #             health_issues start date (sim.emit_patient).
@@ -68,36 +71,35 @@ OUTPATIENT_LOC = {"MIN": "MINCE", "CAR": "CARCE", "NML": "NMLCE", "NEU": "NEUCE"
 # The order matters (see module docstring). make_patient draws CKD and HF after every other condition, so their boosts
 # (sim.CHRONIC_BOOST: CKD x1.6 with DM2 or HTN, HF x1.8 with HTN or CAD) see all of their triggers. OBES is also added
 # outside this draw when the adult BMI is >= 30, and a drawn OBES gets a BMI >= 30 (sim.set_body). CANCER's prevalence is
-# further multiplied by 0.6 in make_patient. The SNOMED codes are distinct from those of sim.ACUTE_SNOMED: CVA ("Ictus
-# previo", ICD-10 Z86.73 personal history) is 275526006, the real health_issues dictionary's "antecedente de accidente
-# cerebrovascular", while the acute stroke problem uses 230690007.
+# further multiplied by 0.6 in make_patient. The SNOMED codes are distinct from those of sim.ACUTE_SNOMED (items 201-207): CVA
+# ("Ictus previo", ICD-10 Z86.73 personal history) is item 111, while the acute stroke problem uses item 207.
 CHRONIC = {
-    "HTN": (38341003, "Hipertensión arterial", "I10", "Hipertensión esencial", 35, 0.65, 1.0, "MIN"),
-    "DM2": (44054006, "Diabetes mellitus tipo 2", "E11.9", "Diabetes mellitus tipo 2 sin complicaciones", 40, 0.28, 1.1, "END"),
-    "DLP": (55822004, "Hiperlipidemia", "E78.5", "Hiperlipidemia no especificada", 35, 0.45, 1.0, "MIN"),
-    "AF": (49436004, "Fibrilación auricular", "I48.91", "Fibrilación auricular no especificada", 55, 0.14, 1.2, "CAR"),
-    "HF": (84114007, "Insuficiencia cardiaca", "I50.9", "Insuficiencia cardiaca no especificada", 55, 0.12, 1.0, "CAR"),
-    "CAD": (53741008, "Cardiopatía isquémica", "I25.10", "Enfermedad arterial coronaria", 50, 0.15, 1.8, "CAR"),
-    "COPD": (13645005, "EPOC", "J44.9", "EPOC no especificada", 50, 0.18, 1.6, "NML"),
-    "CKD": (709044004, "Enfermedad renal crónica", "N18.3", "Enfermedad renal crónica estadio 3", 50, 0.18, 1.0, "NEF"),
-    "HYPOT": (40930008, "Hipotiroidismo", "E03.9", "Hipotiroidismo no especificado", 30, 0.10, 0.4, "END"),
-    "DEPR": (35489007, "Trastorno depresivo", "F32.9", "Trastorno depresivo mayor", 25, 0.12, 0.5, "MIN"),
-    "CVA": (275526006, "Ictus previo", "Z86.73", "Antecedente personal de ictus", 55, 0.08, 1.1, "NEU"),
-    "OBES": (414916001, "Obesidad", "E66.9", "Obesidad no especificada", 30, 0.25, 0.9, "END"),
-    "CANCER": (363346000, "Neoplasia maligna", "C80.1", "Neoplasia maligna no especificada", 45, 0.14, 1.2, "ONC"),
+    "HTN": (sctid(101), "Hipertensión arterial", "I10", "Hipertensión esencial", 35, 0.65, 1.0, "MIN"),
+    "DM2": (sctid(102), "Diabetes mellitus tipo 2", "E11.9", "Diabetes mellitus tipo 2 sin complicaciones", 40, 0.28, 1.1, "END"),
+    "DLP": (sctid(103), "Hiperlipidemia", "E78.5", "Hiperlipidemia no especificada", 35, 0.45, 1.0, "MIN"),
+    "AF": (sctid(104), "Fibrilación auricular", "I48.91", "Fibrilación auricular no especificada", 55, 0.14, 1.2, "CAR"),
+    "HF": (sctid(105), "Insuficiencia cardiaca", "I50.9", "Insuficiencia cardiaca no especificada", 55, 0.12, 1.0, "CAR"),
+    "CAD": (sctid(106), "Cardiopatía isquémica", "I25.10", "Enfermedad arterial coronaria", 50, 0.15, 1.8, "CAR"),
+    "COPD": (sctid(107), "EPOC", "J44.9", "EPOC no especificada", 50, 0.18, 1.6, "NML"),
+    "CKD": (sctid(108), "Enfermedad renal crónica", "N18.3", "Enfermedad renal crónica estadio 3", 50, 0.18, 1.0, "NEF"),
+    "HYPOT": (sctid(109), "Hipotiroidismo", "E03.9", "Hipotiroidismo no especificado", 30, 0.10, 0.4, "END"),
+    "DEPR": (sctid(110), "Trastorno depresivo", "F32.9", "Trastorno depresivo mayor", 25, 0.12, 0.5, "MIN"),
+    "CVA": (sctid(111), "Ictus previo", "Z86.73", "Antecedente personal de ictus", 55, 0.08, 1.1, "NEU"),
+    "OBES": (sctid(112), "Obesidad", "E66.9", "Obesidad no especificada", 30, 0.25, 0.9, "END"),
+    "CANCER": (sctid(113), "Neoplasia maligna", "C80.1", "Neoplasia maligna no especificada", 45, 0.14, 1.2, "ONC"),
 }
 
 # ---------------------------------------------------------------- laboratory
 # key: (lab_sap_ref, reported units, mean, sd, lo_clip, hi_clip, decimals, group)
 # `reported units` is what the LIS prints (and what `labs.units` carries); the canonical unit and
-# the LOINC code always come from the DataNex dictionary, so they cannot drift from dic_lab_loinc.
+# the LOINC code always come from the laboratory vocabulary, so they cannot drift from dic_lab_loinc.
 #   mean, sd: a healthy adult's baseline, drawn once per patient as N(mean, sd) clipped to [lo_clip, hi_clip]
 #             (sim.set_baselines, which then shifts some of them by condition and sex). clinical.emit_lab_set adds
 #             N(0, 0.3 x sd) to every result.
 #   lo_clip, hi_clip: every emitted result is clipped to this range; validate.py uses it as the plausible range.
 #   decimals: rounding of labs.result_num. group: labs.lab_group_ref.
 # The reported unit differs from the dictionary's canonical unit only for crp (mg/L vs mg/dL) and lact (mmol/L vs mg/dL);
-# README "Unidad informada vs unidad canónica" explains why, and tests/test_dictionaries.py pins exactly those two.
+# README "Reported vs canonical unit" explains why, and tests/test_dictionaries.py pins exactly those two.
 _LAB_MODEL = {
     "urea": ("LAB110", "mg/dL", 34, 9, 10, 400, 0, "G_BIOQ"),
     "crea": ("LAB2467", "mg/dL", 0.85, 0.2, 0.3, 15, 2, "G_BIOQ"),
@@ -236,9 +238,9 @@ DRUGS = {
 # quirks on, a noradrenaline perfusion started on or after 2022-11-23 (clinical.NORAD_QUIRK_DATE) has drug_descr 'N.D.'
 # and NULL atc_ref / atc_descr on all of those rows (bag prescription, ampoule prescription and bag administrations), so
 # neither ATC C01CA03 nor a text search finds it; only drug_ref and the perfusions rows identify it (clinical.perfuse).
-# The diluent ATC matches the bag text, with the codes and descriptions of the real DataNex ATC dictionary
-# (dicc/prescriptions/prescriptions_atc.csv): the noradrenaline bag in SG5% (5 % glucose, the context file's example
-# description) is B05BA91 "Suero glucosado", the insulin bag in SF (saline) B05BB91 "Sodio cloruro, solucion parenteral".
+# The diluent ATC matches the bag text: the noradrenaline bag in SG5% (5 % glucose, the context file's example
+# description) is B05BA91 "Suero glucosado", the insulin bag in SF (saline) B05BB91 "Sodio cloruro, solucion parenteral"
+# (national ATC extension codes as they appear in the warehouse).
 PERFUSIONS = {
     "noradrenalina": ("MED000201", "NORADRENALINA 20 MG + SG5% / 250 ML", "B05BA91", "Suero glucosado",
                       "NORADRENALINA 10 MG/10 ML AMPOLLA", "C01CA03", 20.0, 250.0, (0.05, 0.6)),

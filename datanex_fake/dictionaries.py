@@ -1,18 +1,23 @@
-"""The real DataNex dictionaries (``dicc/``).
+"""The DataNex code -> description vocabularies the generator speaks (``datanex_fake/vocab/``).
 
-Each CSV under ``dicc/`` is a code -> description lookup exported from DataNex. The synthetic
-warehouse has to speak the same vocabulary as production: the ``dic_lab_loinc`` table holds the rows of the
-exported dictionary (same rows, same order, cells normalised as described below) and every laboratory result
-is generated from it, so codes, descriptions and LOINC codes cannot drift from the real ones.
+The repository ships only the minimal, synthetic-safe vocabulary the simulator needs: the laboratory parameters it models
+(``vocab/dic_lab_loinc/dic_lab_loinc_descr.csv``: local SAP reference, description, canonical unit and LOINC code) and the
+vital-sign / nursing observations it writes (``vocab/rc/rc_sap.csv``). Every laboratory result is generated from that file,
+and the ``dic_lab_loinc`` table is emitted from it, so ``labs`` and ``dic_lab_loinc`` cannot drift apart.
 
-Layout: ``dicc/<section>/<section>_<entity>.csv``; the lookup key is the file stem, so
-``dicc/prescriptions/prescriptions_drug.csv`` is ``"prescriptions_drug"``.
+The full dictionary exports of the hospital warehouse are NOT distributed. A user with access to them can point the
+generator to a copy with the ``DATANEX_DICC`` environment variable (same layout); the ``dic_lab_loinc`` table and the
+measure vocabulary of the cohort growth then use that copy instead.
+
+Layout: ``<root>/<section>/<section>_<entity>.csv``; the lookup key is the file stem, so
+``vocab/rc/rc_sap.csv`` is ``"rc_sap"``.
 
 The cells are normalised, not copied byte for byte: every cell goes through ``_clean``, which collapses each run of
 whitespace (spaces, tabs, line breaks, non-breaking spaces) to one space, strips the ends and drops a trailing backslash
-(export noise). In ``dic_lab_loinc_descr.csv`` this changes 57 cells; for example a LOINC cell holding two codes
-separated by a line break ("13926-1\\n56540-8") becomes "13926-1 56540-8", and "GLU  1" becomes "GLU 1". Every consumer
-(catalogs, the ``dic_lab_loinc`` table, runtime/grow.py, the tests) sees the same normalised text.
+(export noise of the real dictionaries). Every consumer (catalogs, the ``dic_lab_loinc`` table, runtime/grow.py, the tests)
+sees the same normalised text.
+
+LOINC codes are used under the LOINC licence (see THIRD_PARTY_NOTICES.md).
 
 Consumers: ``catalogs`` (``lab`` at import, for every modelled laboratory code), ``sim.SimBase.finish`` (the
 ``dic_lab_loinc`` table), ``runtime/grow.py`` (``rows`` of ``dic_lab_loinc_descr`` and ``rc_sap`` as the measure
@@ -25,24 +30,20 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-ENV_VAR = "DATANEX_DICC"  # environment variable that points to another copy of the dictionaries
+ENV_VAR = "DATANEX_DICC"  # environment variable that points to a full (non-distributed) copy of the dictionaries
 _WS = re.compile(r"\s+")  # Unicode whitespace, so it also matches tabs, line breaks and U+00A0 (no-break space)
 
 
 def dicc_dir():
-    """Directory holding the exported dictionaries (overridable with ``DATANEX_DICC``).
+    """Directory holding the vocabularies: ``DATANEX_DICC`` if set, else the bundled ``datanex_fake/vocab``.
 
-    Order: the environment variable (taken as is, not checked for existence), else ``<repo>/dicc`` next to the package.
-    Raises RuntimeError when neither applies. Evaluated on each call, but ``_index`` and ``_read`` cache what they find,
-    so changing the variable after the first lookup has no effect in the same process.
+    The environment variable is taken as is (not checked for existence). Evaluated on each call, but ``_index`` and ``_read``
+    cache what they find, so changing the variable after the first lookup has no effect in the same process.
     """
     env = os.environ.get(ENV_VAR)
     if env:
         return Path(env)
-    local = Path(__file__).resolve().parent.parent / "dicc"
-    if local.is_dir():
-        return local
-    raise RuntimeError("DataNex dictionaries not found (expected %s, or set %s)" % (local, ENV_VAR))
+    return Path(__file__).resolve().parent / "vocab"
 
 
 def _clean(value):
@@ -81,7 +82,7 @@ _KEY_PATH = {}
 
 
 def _index():
-    """Fill ``_KEY_PATH`` from ``dicc/*/*.csv`` on first use (sorted, so a repeated stem would keep the last path)."""
+    """Fill ``_KEY_PATH`` from ``<dicc_dir()>/*/*.csv`` on first use (sorted, so a repeated stem would keep the last path)."""
     if not _KEY_PATH:
         root = Path(dicc_dir())
         for path in sorted(root.glob("*/*.csv")):
@@ -98,7 +99,7 @@ def rows(key):
     """All rows of a dictionary as a new list of new dicts (header -> whitespace-normalised cell), in file order.
 
     The file is parsed once per process (``_read``); each call returns fresh copies, so a caller may modify what it gets
-    without affecting other callers. Raises KeyError naming the known keys when ``key`` is not a file stem under ``dicc/``.
+    without affecting other callers. Raises KeyError naming the known keys when ``key`` is not a file stem under ``dicc_dir()``.
     """
     _index()
     if key not in _KEY_PATH:
@@ -110,7 +111,7 @@ def rows(key):
 def _lab_index():
     """lab_sap_ref -> row of dic_lab_loinc_descr. A reference listed twice (two LOINC codes) keeps its FIRST row.
 
-    Same rule as tests/test_dictionaries.py, which indexes the file with ``setdefault``. Built once per process.
+    Built once per process (the full export lists a few references twice).
     """
     index = {}
     for row in rows("dic_lab_loinc_descr"):

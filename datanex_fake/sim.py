@@ -59,6 +59,7 @@ from statistics import NormalDist
 import numpy as np
 
 from . import catalogs as C
+from .terminology import sctid
 from . import dictionaries as DICT
 from .modules import MODULES
 
@@ -108,19 +109,20 @@ for _n, _surg, _los, _p, _drg in (("birth_vaginal", None, (2.4, 0.8), ("O80", "P
 # acute module -> catalogs.CHRONIC key added to the patient after a survived stay (inpatient.after_stay -> add_chronic).
 # This dict is the only source of that mapping (the module dicts of modules.py carry no such field).
 NEW_CHRONIC = {"heart_failure": "HF", "ami": "CAD", "stroke": "CVA", "colorectal_ca": "CANCER", "copd_exac": "COPD", "af": "AF"}
-# acute module -> (SNOMED CT code, description) of the time-limited health_issues row that inpatient.acute_problem writes
+# acute module -> (simulated SNOMED CT code: terminology.sctid items 201-207, description) of the time-limited health_issues
+# row that inpatient.acute_problem writes
 # for an admitted stay of that module (an ED visit without admission writes none; modules not listed write none), after
 # the in-hospital death and after_stay are known. start = midnight of the admission day, end_motive "03". The end is
 # midnight 20-60 days after discharge, or midnight of the day of death when the patient dies before that (in hospital,
 # after discharge, or in a later stay: inpatient.close_acute_problems re-closes the patient's earlier rows); a closure
 # after the end of the simulated window is not known at extraction, so end_date stays NULL. load_date follows end_date
 # (or the discharge for an open row). Every code differs from the chronic-condition codes of catalogs.CHRONIC, so a
-# snomed_ref has a single snomed_descr in health_issues: the acute stroke is 230690007 "Accidente cerebrovascular", the
-# history of stroke (CHRONIC["CVA"], added after a survived stroke) 275526006, as in the real health_issues dictionary.
-ACUTE_SNOMED = {"pneumonia": (233604007, "Neumonía"), "urosepsis": (68566005, "Infección del tracto urinario"),
-                "covid": (840539006, "COVID-19"), "hip_fracture": (5913000, "Fractura de cuello de fémur"),
-                "appendicitis": (74400008, "Apendicitis"), "ami": (22298006, "Infarto de miocardio"),
-                "stroke": (230690007, "Accidente cerebrovascular")}
+# snomed_ref has a single snomed_descr in health_issues: the acute stroke "Accidente cerebrovascular" (item 207) differs from
+# the history of stroke (CHRONIC["CVA"], item 111, added after a survived stroke).
+ACUTE_SNOMED = {"pneumonia": (sctid(201), "Neumonía"), "urosepsis": (sctid(202), "Infección del tracto urinario"),
+                "covid": (sctid(203), "COVID-19"), "hip_fracture": (sctid(204), "Fractura de cuello de fémur"),
+                "appendicitis": (sctid(205), "Apendicitis"), "ami": (sctid(206), "Infarto de miocardio"),
+                "stroke": (sctid(207), "Accidente cerebrovascular")}
 # (natio_ref ISO 3166 alpha-3, natio_descr, relative weight) for demographics; the weights add up to 0.97 and are used
 # as relative weights by random.choices (no "other" bucket).
 NATIONS = [("ESP", "España", 0.86), ("MAR", "Marruecos", 0.03), ("ROU", "Rumanía", 0.015), ("COL", "Colombia", 0.015),
@@ -319,7 +321,7 @@ class SimBase:
         0x9D) are kept as the code point of the same number. Only one round of encoding: the triple-encoded variants the
         context mentions ('ÃÂ²') are not produced. None, pure-ASCII text and runs with ``cfg.mojibake`` off are returned
         unchanged. Applied by clinical.py to micro.method_descr / result_text and lab_microbiologia.method_descr /
-        micro_descr / result (README "Rarezas documentadas").
+        micro_descr / result (README "Documented quirks").
         """
         if s is None or not self.cfg.mojibake or s.isascii():
             return s
@@ -762,19 +764,20 @@ class SimBase:
 
         exitus: one row per initial patient whose death is on or before ``self.end`` (date only, load_date = load_cap).
         Deaths after the period are censored. Newborns are not in ``self.patients`` and never die in the simulation.
-        dic_lab_loinc: the exported DataNex dictionary (``dicc/dic_lab_loinc/dic_lab_loinc_descr.csv``, cells
-        whitespace-normalised by dictionaries._clean), in file order, without exact repeats of the 4 columns.
+        dic_lab_loinc: the laboratory vocabulary (``dictionaries.rows("dic_lab_loinc_descr")``: the bundled
+        ``datanex_fake/vocab`` file, or a full export when ``DATANEX_DICC`` points to one), in file order, without exact
+        repeats of the 4 columns.
         """
         for p in self.patients:
             if p.death and p.death <= self.end:
                 self.add("exitus", patient_ref=p.pid, exitus_date=p.death.date(), load_date=self.load_cap)
-        # the dictionary table ships the real DataNex content, not a subset of the parameters used
-        # (5,115 data rows in the export, 5,114 after dropping the verbatim repeat; some lab_sap_ref values legitimately
-        # appear twice with different LOINC codes, which is why validate.py keys this table on (lab_sap_ref, loinc_code))
+        # With the bundled vocabulary this is exactly the modelled parameters. A full export (DATANEX_DICC) repeats one row
+        # verbatim and lists some lab_sap_ref values twice with different LOINC codes, which is why validate.py keys this
+        # table on (lab_sap_ref, loinc_code).
         seen = set()
         for row in DICT.rows("dic_lab_loinc_descr"):
             key = (row["lab_sap_ref"], row["lab_descr"], row["units"], row["loinc_code"])
-            if key in seen:  # the export repeats one row verbatim (LABWILSF), which would break the key
+            if key in seen:  # a verbatim repeat would break the key
                 continue
             seen.add(key)
             self.add("dic_lab_loinc", lab_sap_ref=row["lab_sap_ref"], lab_descr=row["lab_descr"],

@@ -121,20 +121,20 @@ def jupyter_decision(debug, password):
 
 
 # HTML served at "/" when Jupyter is off (Caddy "respond" inside a backtick-quoted token, so it must not contain a backtick;
-# tests/test_launch.py checks that). Spanish, static: it always states that Jupyter is off because it is only used in that case.
+# tests/test_launch.py checks that). Static: it always states that Jupyter is off because it is only used in that case.
 LANDING = ("<!doctype html><meta charset=utf-8><title>FakeNex</title>"
            "<body style='font-family:sans-serif;max-width:42em;margin:3em auto;line-height:1.5'>"
-           "<h1>FakeNex</h1><p>Trino con el dialecto de Athena sobre datos cl&iacute;nicos <b>sint&eacute;ticos</b> (solo lectura).</p>"
-           "<ul><li>API: <code>POST /v1/statement</code> (cat&aacute;logo <code>awsdatacatalog</code>, esquema <code>datascope_gestor_prod</code>)</li>"
-           "<li>Host <code>fakenex.sliplane.app</code>, puerto 443, https, cualquier usuario, sin contrase&ntilde;a</li>"
-           "<li>Para un LLM: <a href='/guide'>/guide</a> (c&oacute;mo conectarse), <a href='/tool'>/tool</a> (cliente de Python) "
-           "y <a href='/context'>/context</a> (diccionario de datos)</li></ul>"
-           "<p>El Jupyter integrado est&aacute; desactivado en este despliegue (requiere <code>DEBUG=true</code> y una contrase&ntilde;a fuerte).</p>")
+           "<h1>FakeNex</h1><p>Trino with the Athena SQL dialect over <b>synthetic</b> clinical data (read-only).</p>"
+           "<ul><li>API: <code>POST /v1/statement</code> (catalog <code>awsdatacatalog</code>, schema <code>datascope_gestor_prod</code>)</li>"
+           "<li>This host, https, any user name, no password</li>"
+           "<li>For an LLM: <a href='/guide'>/guide</a> (how to connect), <a href='/tool'>/tool</a> (Python client) "
+           "and <a href='/context'>/context</a> (data dictionary)</li></ul>"
+           "<p>The built-in Jupyter is disabled in this deployment (it requires <code>DEBUG=true</code> and a strong password).</p>")
 
 # Directory filled by the Dockerfile (stage "gen") and copied into the runtime image owned by root.
 PUBLIC_DIR = "/opt/public"
 # route -> file served from PUBLIC_DIR (all are plain text copies made at image build time)
-# tool.txt = tools/fakenex_query.py, context.txt = runtime/context_header.txt + context_2026-09-09.txt, guide.txt = docs/CONECTAR.md.
+# tool.txt = tools/fakenex_query.py, context.txt = runtime/context_header.txt + context_2026-09-09.txt, guide.txt = docs/CONNECT.md.
 # They are served to anyone, without authentication; removing an entry here removes its route.
 PUBLIC_ROUTES = {"/tool": "tool.txt", "/context": "context.txt", "/guide": "guide.txt"}
 
@@ -240,7 +240,7 @@ def jupyter_env(public_port, environ=None, dotenv=None):
 
     TRINO_HOST/TRINO_PORT/TRINO_SCHEME point at Caddy's public port (127.0.0.1:<public_port>, http), so notebook queries go through
     the SQL shim like external ones. FAKENEX_USER (the X-Trino-User of q() and %sql) is the configured setting, or else a random
-    "alumno-" + 8 hex digits chosen once per container start: Trino lets every user list and cancel the queries sent under the
+    "user-" + 8 hex digits chosen once per container start: Trino lets every user list and cancel the queries sent under the
     same name, so the kernels must not share a fixed name with the outside clients. `environ` / `dotenv` replace os.environ and
     the .env lookup (tests).
     """
@@ -249,7 +249,7 @@ def jupyter_env(public_port, environ=None, dotenv=None):
     # process (PID 1), whose own environment still contains it when it was set as an environment variable.
     env = {k: v for k, v in environ.items() if k != "JUPYTER_PASSWORD"}  # kernels must not see the password
     env.update(TRINO_HOST="127.0.0.1", TRINO_PORT=str(public_port), TRINO_SCHEME="http",
-               FAKENEX_USER=setting("FAKENEX_USER", environ, dotenv) or "alumno-" + secrets.token_hex(4))
+               FAKENEX_USER=setting("FAKENEX_USER", environ, dotenv) or "user-" + secrets.token_hex(4))
     return env
 
 

@@ -1,4 +1,4 @@
-"""The laboratory vocabulary must be the real DataNex dictionary, not an invented one."""
+"""The laboratory vocabulary is the bundled one (datanex_fake/vocab) and labs / dic_lab_loinc agree with it."""
 import collections
 import unittest
 
@@ -13,7 +13,7 @@ def _sim():
 
 
 class LaboratoryDictionaryTests(unittest.TestCase):
-    """`dic_lab_loinc` and the `labs` events have to agree with the exported dictionary."""
+    """`dic_lab_loinc` and the `labs` events have to agree with the bundled vocabulary."""
 
     @classmethod
     def setUpClass(cls):
@@ -31,7 +31,7 @@ class LaboratoryDictionaryTests(unittest.TestCase):
             self.assertEqual(descr, self.by_ref[ref]["lab_descr"], "%s: description drifted from dic_lab_loinc" % key)
             self.assertEqual(loinc, self.by_ref[ref]["loinc_code"], "%s: LOINC drifted from dic_lab_loinc" % key)
 
-    def test_dic_lab_loinc_table_is_the_exported_dictionary(self):
+    def test_dic_lab_loinc_table_is_the_vocabulary(self):
         generated = {(r["lab_sap_ref"], r["lab_descr"], r["units"], r["loinc_code"]) for r in self.sim.t["dic_lab_loinc"]}
         exported = {(r["lab_sap_ref"], r["lab_descr"], r["units"], r["loinc_code"]) for r in self.dict_rows}
         self.assertEqual(generated, exported)
@@ -42,8 +42,8 @@ class LaboratoryDictionaryTests(unittest.TestCase):
 
     def test_only_the_documented_units_differ_from_the_canonical_ones(self):
         """The reports print the LIS unit, the dictionary carries the canonical one. Everywhere else
-        they are the same; the two exceptions are parameters the dictionary only lists in another
-        unit (CRP is mg/dL there, lactate mg/dL there), and converting them would contradict the
+        they are the same; the two exceptions are parameters whose canonical unit is another one
+        (CRP is mg/dL there, lactate mg/dL there), and converting them would contradict the
         already versioned text."""
         differs = {}
         for key, (ref, descr, units, _loinc, *_rest) in C.LABS.items():
@@ -69,13 +69,33 @@ class LaboratoryDictionaryTests(unittest.TestCase):
                 self.assertEqual(v, " ".join(v.split()))
                 self.assertFalse(v.endswith("\\"))
 
+    def test_bundled_vocabulary_is_exactly_what_the_generator_uses(self):
+        """Nothing beyond the modelled parameters is distributed: every bundled lab row is used by the catalogues."""
+        used = {v[0] for v in C.LABS.values()} | {r[0] for r in C.CATEGORICAL_LABS}
+        self.assertEqual({r["lab_sap_ref"] for r in self.dict_rows}, used)
+        rc = {r["rc_sap_ref"] for r in D.rows("rc_sap")}
+        self.assertEqual(rc, {v[0] for v in C.VITALS.values()} | {"PESO", "ESTADO_CONCIENC", "ABDOMEN_DIST"})
+
     def test_lab_lookup_keeps_the_first_row_of_a_repeated_code(self):
-        """dictionaries.lab and this test file index a repeated lab_sap_ref the same way (first row)."""
-        repeated = [ref for ref, n in collections.Counter(r["lab_sap_ref"] for r in self.dict_rows).items() if n > 1]
-        self.assertTrue(repeated)
-        for ref in repeated:
-            first = self.by_ref[ref]
-            self.assertEqual(D.lab(ref), (first["lab_descr"], first["units"], first["loinc_code"]))
+        """dictionaries.lab indexes a repeated lab_sap_ref (as in a full export) by its first row."""
+        import os
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "dic_lab_loinc").mkdir()
+            (Path(tmp) / "dic_lab_loinc" / "dic_lab_loinc_descr.csv").write_text(
+                "lab_sap_ref,lab_descr,units,loinc_code\nLABX,First,mg/dL,1-1\nLABX,Second,mg/dL,2-2\n", encoding="utf-8")
+            old = os.environ.get(D.ENV_VAR)
+            os.environ[D.ENV_VAR] = tmp
+            D._KEY_PATH.clear(); D._read.cache_clear(); D._lab_index.cache_clear()
+            try:
+                self.assertEqual(D.lab("LABX"), ("First", "mg/dL", "1-1"))
+            finally:
+                if old is None:
+                    del os.environ[D.ENV_VAR]
+                else:
+                    os.environ[D.ENV_VAR] = old
+                D._KEY_PATH.clear(); D._read.cache_clear(); D._lab_index.cache_clear()
 
 
 if __name__ == "__main__":

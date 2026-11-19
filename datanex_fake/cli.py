@@ -1,4 +1,4 @@
-"""Command line of the tabular generator: ``python -m datanex_fake [options]`` (see README "Uso").
+"""Command line of the tabular generator: ``python -m datanex_fake [options]`` (see README "Usage").
 
 Steps: check the arguments -> parse the schema from the context file -> build a ``sim.Config`` -> ``generator.generate``
 -> ``writer.write_all`` (CSV per table + manifest.json in ``--out``) -> print the row counts -> unless
@@ -24,7 +24,7 @@ from .sim import Config
 from .validate import validate_dir
 from .writer import write_all
 
-REPO_ROOT = Path(__file__).resolve().parent.parent  # the checkout: context_2026-09-09.txt and dicc/ live here
+REPO_ROOT = Path(__file__).resolve().parent.parent  # the checkout: context_2026-09-09.txt lives here
 EVENT_MARGIN_DAYS = 45  # sim.SimBase.sample_events / run start no event in the last 45 days of the period
 
 

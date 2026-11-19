@@ -1,5 +1,5 @@
-"""Regression tests for the text-pipeline fixes of the November 2026 review (docs/REVISION_2026-11.md: P1-P4, T1-T8,
-"Bajas (texto)" and the text/ items of "Codigo muerto").
+"""Regression tests for the text-pipeline fixes of the internal review of November 2026 (P1-P4, T1-T8,
+the low-severity text items and the dead code of text/).
 
 Everything here is offline: the pipeline only runs with the mock backend or with in-process fake backends, the Phase 1
 tables are a tiny hand-written fixture (so the tests do not depend on the simulator) and the seed documents are

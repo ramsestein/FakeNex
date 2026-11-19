@@ -48,8 +48,8 @@ class StartupTests(unittest.TestCase):
     def test_default_user_is_private_to_the_kernel(self):
         a, calls = load()
         b, _ = load()
-        self.assertRegex(a.USER, r"^alumno-[0-9a-f]{8}$")
-        self.assertNotEqual(a.USER, b.USER)  # never the shared name "alumno"
+        self.assertRegex(a.USER, r"^user-[0-9a-f]{8}$")
+        self.assertNotEqual(a.USER, b.USER)  # never the shared name "user"
         df = a.q("SELECT 1")
         self.assertEqual(list(df.columns), ["x"])
         self.assertEqual(calls[0]["user"], a.USER)

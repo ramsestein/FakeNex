@@ -16,9 +16,8 @@ WORKDIR /app
 # Generator dependencies (numpy, pandas, pyarrow, sqlglot; exact versions). Installed first so the layer is cached across code changes.
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-# The generator package, the real DataNex dictionaries it reads, the schema source of truth and the versioned clinical text.
+# The generator package (with its bundled vocabulary), the schema source of truth and the versioned clinical text.
 COPY datanex_fake datanex_fake
-COPY dicc dicc
 COPY context_2026-09-09.txt .
 COPY data/text data/text
 # Simulate 2000 initial patients with seed 42 and write one CSV per tabular table. The CLI also runs datanex_fake/validate.py
@@ -30,11 +29,11 @@ RUN python -m datanex_fake.trino_export --context context_2026-09-09.txt --data 
 # plain-text files served publicly by the proxy: /tool (query client), /context (data dictionary + environment note), /guide
 COPY runtime/context_header.txt runtime/context_header.txt
 COPY tools/fakenex_query.py tools/fakenex_query.py
-COPY docs/CONECTAR.md docs/CONECTAR.md
-# /context = environment note + the context file unchanged; /tool = the client verbatim; /guide = docs/CONECTAR.md verbatim
+COPY docs/CONNECT.md docs/CONNECT.md
+# /context = environment note + the context file unchanged; /tool = the client verbatim; /guide = docs/CONNECT.md verbatim
 # (whatever that file contains is published without authentication, Jupyter section included).
 RUN mkdir -p /gen/public && cat runtime/context_header.txt context_2026-09-09.txt > /gen/public/context.txt \
-    && cp tools/fakenex_query.py /gen/public/tool.txt && cp docs/CONECTAR.md /gen/public/guide.txt
+    && cp tools/fakenex_query.py /gen/public/tool.txt && cp docs/CONNECT.md /gen/public/guide.txt
 
 # ---------------------------------------------------------------- 2. slim Trino + metastore (official image used only as a jar source)
 FROM trinodb/trino:483 AS build
@@ -111,10 +110,9 @@ COPY runtime/sqlshim.py /opt/sqlshim.py
 COPY runtime/predicates.py /opt/predicates.py
 COPY runtime/cohort.py /opt/cohort.py
 COPY runtime/grow.py /opt/grow.py
-# The simulator and its dictionaries, imported by runtime/grow.py to generate the added patients (the whole package is copied,
-# including datanex_fake/text, which is not used at runtime).
+# The simulator and its bundled vocabulary, imported by runtime/grow.py to generate the added patients (the whole package is
+# copied, including datanex_fake/text, which is not used at runtime).
 COPY datanex_fake /opt/datanex_fake
-COPY dicc /opt/dicc
 # IPython startup file: every notebook kernel gets q("SELECT ...") and the %sql magic preconfigured.
 COPY --chown=65532:65532 jupyter/startup.py /home/app/.ipython/profile_default/startup/00-datanex.py
 # Example notebooks, copied into /home/app/work by launch.py when Jupyter starts (existing files are not overwritten).

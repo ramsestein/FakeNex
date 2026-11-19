@@ -154,7 +154,7 @@ class ProxyTests(unittest.TestCase):
     def post(self, sql, headers=None):
         _Upstream.seen.clear()
         req = urllib.request.Request(self.base + "/v1/statement", sql.encode("utf-8"),
-                                     dict({"X-Trino-User": "alumno", "X-Forwarded-Proto": "https", "Content-Type": "text/plain"}, **(headers or {})))
+                                     dict({"X-Trino-User": "user1", "X-Forwarded-Proto": "https", "Content-Type": "text/plain"}, **(headers or {})))
         resp = urllib.request.urlopen(req, timeout=10)
         return resp, resp.read()
 
@@ -164,7 +164,7 @@ class ProxyTests(unittest.TestCase):
         self.assertEqual(path, "/v1/statement")
         self.assertIn(b"transform(cr.sections", sent)
         self.assertTrue(sent.decode("utf-8").endswith("-- ñ"))
-        self.assertEqual(headers["X-Trino-User"], "alumno")
+        self.assertEqual(headers["X-Trino-User"], "user1")
         self.assertEqual(headers["X-Forwarded-Proto"], "https")
         self.assertEqual(int(headers["Content-Length"]), len(sent))
         self.assertEqual(resp.headers["X-Custom"], "kept")
@@ -182,7 +182,7 @@ class ProxyTests(unittest.TestCase):
         c = http.client.HTTPConnection("127.0.0.1", self.srv.server_address[1], timeout=10)
         c.putrequest("POST", "/v1/statement")
         c.putheader("Transfer-Encoding", "chunked")
-        c.putheader("X-Trino-User", "alumno")
+        c.putheader("X-Trino-User", "user1")
         c.endheaders()
         for part in (sql[:30], sql[30:]):
             c.send(("%x\r\n" % len(part)).encode() + part.encode() + b"\r\n")

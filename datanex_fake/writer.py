@@ -1,7 +1,7 @@
 """Schema-driven CSV writer: column order, names and formats come from the context file.
 
 Pipeline position: after ``generator.generate`` (the in-memory rows in ``sim.t``) and before ``validate.validate_dir``
-and ``trino_export`` (which turns these CSVs into Parquet + the Hive metastore). Output contract (README "Uso"): one
+and ``trino_export`` (which turns these CSVs into Parquet + the Hive metastore). Output contract (README "Usage"): one
 ``<table>.csv`` per tabular table, UTF-8, header = schema column names in schema order, NULL = empty cell, timestamps
 ``YYYY-MM-DD HH:MM:SS`` (sub-second parts dropped), dates ``YYYY-MM-DD``; plus ``manifest.json``.
 The csv module's default dialect is used: comma separator, minimal quoting (cells with commas, quotes or line breaks are

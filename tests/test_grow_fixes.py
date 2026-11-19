@@ -1,4 +1,4 @@
-"""Regression tests for the review of November 2026 (docs/REVISION_2026-11.md): cohort growth (runtime/grow.py, runtime/cohort.py).
+"""Regression tests for the internal review of November 2026: cohort growth (runtime/grow.py, runtime/cohort.py).
 
 Each test names the finding it covers (C4, C5, C16...). Every test that grows works on its own copy of a small exported warehouse,
 so the tests are independent of each other and of tests/test_grow.py.

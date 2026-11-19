@@ -235,13 +235,13 @@ class UserTests(unittest.TestCase):
 
     def test_default_user_is_unique_per_run(self):
         a, b = self.users(["SELECT 1"], {}), self.users(["SELECT 1"], {})
-        self.assertRegex(a, r"^alumno-[0-9a-f]{8}$")
+        self.assertRegex(a, r"^user-[0-9a-f]{8}$")
         self.assertNotEqual(a, b)  # other people's queries are not visible to a shared default name any more
 
     def test_user_can_be_chosen(self):
         self.assertEqual(self.users(["SELECT 1"], {"FAKENEX_USER": "ana"}), "ana")
         self.assertEqual(self.users(["SELECT 1", "--user", "bob"], {"FAKENEX_USER": "ana"}), "bob")
-        self.assertTrue(re.match(r"alumno-", self.users(["SELECT 1"], {"FAKENEX_USER": ""})))
+        self.assertTrue(re.match(r"user-", self.users(["SELECT 1"], {"FAKENEX_USER": ""})))
 
 
 if __name__ == "__main__":
