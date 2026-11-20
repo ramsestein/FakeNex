@@ -1,7 +1,8 @@
 """Command line of the tabular generator: ``python -m datanex_fake [options]`` (see README "Usage").
 
-Steps: check the arguments -> parse the schema from the context file -> build a ``sim.Config`` -> ``generator.generate``
--> ``writer.write_all`` (CSV per table + manifest.json in ``--out``) -> print the row counts -> unless
+Steps: check the arguments -> parse the spec from the context file (``spec.parse_spec``) -> build a ``sim.Config`` ->
+``generator.generate`` (and, when the document is not exactly the simulator's DataNex model or ``--engine generic``,
+``compose.compose`` with the document's Synthetic rules) -> ``writer.write_all`` (CSV per table + manifest.json in ``--out``) -> print the row counts -> unless
 ``--skip-validate``, run ``validate.validate_dir`` on the written files and print its report. The Dockerfile runs this
 with ``--patients 2000 --seed 42`` at image build time; tests call the library functions directly instead.
 Exit code: 0 on success, 1 when the validator reports errors; an exception propagates (traceback, exit code 1); invalid
@@ -18,9 +19,11 @@ import sys
 import time
 from pathlib import Path
 
+from .compose import check_generic, compose, needs_simulator, spec_is_native, spec_schema, SimTables
 from .generator import generate
 from .schema import tabular_schema
 from .sim import Config
+from .spec import parse_spec
 from .validate import validate_dir
 from .writer import write_all
 
@@ -92,6 +95,9 @@ def main(argv=None):
                          "values saturate (default: %(default)s)")
     ap.add_argument("--no-mojibake", action="store_true", help="store accents correctly in micro/lab_microbiologia")
     ap.add_argument("--no-quirks", action="store_true", help="disable documented data-quality quirks")
+    ap.add_argument("--engine", choices=("auto", "generic"), default="auto",
+                    help="auto: the clinical simulator fills the tables and columns it knows and the document's "
+                         "Synthetic rules fill the rest; generic: every table comes from the rules (default: %(default)s)")
     ap.add_argument("--skip-validate", action="store_true")
     a = ap.parse_args(argv)
     if a.start > a.end:
@@ -103,17 +109,30 @@ def main(argv=None):
         print("warning: the period %s..%s is %d days long; no event starts in the last %d days, so it will have no "
               "episodes" % (a.start, a.end, (a.end - a.start).days + 1, EVENT_MARGIN_DAYS), file=sys.stderr)
 
-    schema = tabular_schema(context)  # read first, so a malformed context fails before the (slow) simulation
+    spec = parse_spec(context)  # read first, so a malformed context fails before the (slow) simulation
+    native = a.engine == "auto" and spec_is_native(spec)
     cfg = Config(n_patients=a.patients, start=a.start, end=a.end, seed=a.seed,
                  rate_scale=a.rate_scale, mojibake=not a.no_mojibake, quirks=not a.no_quirks)
     t0 = time.time()  # wall-clock timing for the message only; it does not reach any output file
-    sim = generate(cfg)
+    if native:  # the document describes exactly the simulator's DataNex tables: release 1.0.0 path, same bytes
+        schema = tabular_schema(context)
+        sim = generate(cfg)
+    else:
+        schema = spec_schema(spec)
+        base = generate(cfg) if needs_simulator(spec, a.engine) else None
+        tables = compose(spec, base.t if base else None, a.seed, a.patients, engine=a.engine)
+        sim = SimTables(tables, cfg, base.mod_count if base else {})
+        print("engine %s: %s" % (a.engine, "simulator + rules" if base else "rules only"))
     counts = write_all(sim, schema, a.out)
     print("generated %d tables in %.1fs -> %s" % (len(counts), time.time() - t0, Path(a.out).resolve()))
     for t, n in counts.items():
         print("  %-28s %9d" % (t, n))
     if a.skip_validate:
         return 0
+    if not native:  # another schema: structural checks (types, keys, references) instead of the DataNex validator
+        report = check_generic(a.out, spec)
+        print(report.render())
+        return 1 if report.errors else 0
     report = validate_dir(a.out, schema, cfg)  # re-reads the CSVs just written
     print(report.render())
     return 1 if report.errors else 0

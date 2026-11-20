@@ -24,6 +24,7 @@ exits, Trino keeps serving. The shim thread is not monitored.
 tests/test_launch.py covers the password gate, the settings lookup, the generated Caddyfile / Jupyter config and the kernels'
 environment.
 """
+import json
 import os
 import re
 import secrets
@@ -136,6 +137,18 @@ PUBLIC_DIR = "/opt/public"
 # route -> file served from PUBLIC_DIR (all are plain text copies made at image build time)
 # tool.txt = tools/fakenex_query.py, context.txt = runtime/context_header.txt + context_2026-09-09.txt, guide.txt = docs/CONNECT.md.
 # They are served to anyone, without authentication; removing an entry here removes its route.
+SPEC_FILE = "/data/spec.json"
+
+
+def warehouse_is_native(path=SPEC_FILE):
+    """True unless ``path`` exists and says ``{"native": false}`` (images built before spec.json existed are DataNex)."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return bool(json.load(fh).get("native", True))
+    except (OSError, ValueError, AttributeError):
+        return True
+
+
 PUBLIC_ROUTES = {"/tool": "tool.txt", "/context": "context.txt", "/guide": "guide.txt"}
 
 
@@ -296,7 +309,11 @@ def main():
     hook = None
     # Cohort completion (growth of the base for queries that select fewer than 10 patients, cohort.MIN_RESULTS) is on unless
     # FAKENEX_COMPLETE is set to something outside TRUE_VALUES (for example "false"). Any import or construction error leaves it off.
-    if str(setting("FAKENEX_COMPLETE") or "true").strip().lower() in TRUE_VALUES:
+    # It is also off when the image was built from a context document that is not the DataNex model (/data/spec.json,
+    # written by datanex_fake.trino_export): the growth simulates DataNex patients only.
+    if not warehouse_is_native():
+        print("[launch] cohort completion: OFF (the warehouse is not the DataNex model)", flush=True)
+    elif str(setting("FAKENEX_COMPLETE") or "true").strip().lower() in TRUE_VALUES:
         try:
             import cohort  # needs sqlglot; without it queries simply run as written
 

@@ -88,6 +88,9 @@ output is versioned in `data/text/`; the build only checks that it still matches
 ```
 cli.main(argv)
   ├─ argument checks                                   # ISO dates, start ≤ end, non-negative, --context (exit code 2)
+  ├─ spec.parse_spec(context) + compose.spec_is_native # is the document exactly the simulator's DataNex model?
+  │     no  → generate (if any table needs it) → compose.compose (Synthetic rules) → write_all → compose.check_generic
+  │     yes ↓ (release 1.0.0 path, byte-identical output)
   ├─ schema.tabular_schema(context_2026-09-09.txt)     # 30 tabular tables, columns and types
   ├─ generator.generate(Config)                        # Sim(InpatientMixin, ClinicalMixin, SimBase).run()
   │     ├─ make_patient / emit_patient                 # demographics, health_issues
@@ -222,6 +225,24 @@ interface**, and the insertion order of the dicts affects seeded generation.
 - Constants: `NEW_CHRONIC` (new chronic condition after discharge; the only source of that relation), `ACUTE_SNOMED`,
   `NATIONS`, `ED_HOUR_W` (ED hourly profile), `COVID_WAVES`, `COVID_WINDOW` (from 2020-03-01 to the last instant of 2022-06-30,
   both days included), `CHRONIC_BOOST`, `AGE_BANDS`, `GROWTH_AGES`/`GROWTH_HEIGHT`/`GROWTH_BMI`, `ADULT_BMI`, `MIN_BIRTH_GAP`.
+
+**`spec.py`, `rules.py`, `compose.py`, `sim_model.py`, `describe.py`** — the context document as generation spec
+(user guide: [CONTEXT_SPEC.md](CONTEXT_SPEC.md)).
+- `spec.parse_spec(path)` reads, per table, the same columns as `parse_schema` plus the `Synthetic` cell of each column
+  (a `|` inside parentheses or escaped as `\|` does not split the cell), the `**Synthetic table:**` directive and the
+  *Example rows*. `schema.parse_schema` only reads the first three cells, so the fifth column changes nothing for it.
+- `rules.py` parses rules (`parse_rule`) and directives (`parse_directive`); errors are `RuleError` naming the rule.
+- `sim_model.SIM_COLUMNS` freezes the 30 tables and their columns as the simulator writes them (a test checks it
+  against the shipped document). `compose.spec_is_native(spec)` is true when the document's tabular tables are exactly
+  these, with no rename and no rule other than `sim` / `sim or <rule>`; only then do the validator, the versioned text
+  (`trino_export`) and the cohort completion (`/data/spec.json`, read by `launch.py`) run.
+- `compose.compose(spec, sim.t, seed, n_patients, engine)`: simulator tables first (unchanged rows when nothing is
+  renamed or added, else a column mapping plus rules for the new columns), then rule tables, parents before children.
+  The rules draw from their own generator `Random(f"{seed}:rules")`, so they never alter the simulator's stream.
+  `check_generic` checks types, single-column primary keys and `ref` / `parent` values.
+- `describe.propose` drafts directives and rules from CSV extracts (percentile ranges, `enum` only with values seen
+  `--min-count` times, no free text copied); `write_rules` writes them into the document.
+  `tools/refresh_examples.py` replaces the *Example rows* with rows of FakeNex output (maintainers only).
 
 ### 3.3 Disease modules (`modules.py`)
 
@@ -1001,6 +1022,10 @@ If a change alters the output, `data/expected_row_counts.json` (the counts of `-
 `check_text_refs`, which also compares sex, nation and date of each report. Changing a code value that is not drawn (for
 example a SNOMED identifier) changes only the tables that carry it: the PhysioNet release changed `health_issues` and
 `pathology_diagnostic` and left the other 28 CSVs byte-identical, so the versioned text stayed valid.
+
+**Adding a column or table to the simulator.** Update `sim_model.SIM_COLUMNS` together with the emitter and the context
+document (column row with a `sim or <rule>` rule), or `spec_is_native` turns false and the default build stops using the
+DataNex path. `tests/test_compose.py` fails until the three agree.
 
 **Comments.** To check that a change only touches comments and docstrings, compare the AST without docstrings with that of
 `HEAD` and regenerate a small set (e.g. 400 patients) to check that the 30 CSVs are byte-identical. In the `.properties` files

@@ -17,8 +17,12 @@ It has three parts:
 Typical uses: practising Athena SQL on realistic clinical structures and data-quality traps, testing text-to-SQL assistants and
 agents without access to real data, teaching, and developing tools that will later run against the real warehouse.
 
-Columns, types and formats are read from `context_2026-09-09.txt` on every run (the schema is not copied into the code), so
-regenerating the context document and re-running is enough to follow schema changes.
+The context document `context_2026-09-09.txt` is the single specification: tables, columns and types are read from it on
+every run, and its `Synthetic` column, `**Synthetic table:**` lines and example rows say how each value is synthesised. To
+generate **another database**, rewrite the document's `## Tables` chapter and run the generator on it
+(`--context my_hospital.md`); `python -m datanex_fake.describe` drafts the rules from CSV extracts of your database. With the
+shipped DataNex document the output is that of the clinical simulator, unchanged. See
+[docs/CONTEXT_SPEC.md](docs/CONTEXT_SPEC.md).
 
 > Approach similar to Synthea, but in Python and emitting the DataNex model directly: patient timelines are simulated with
 > disease modules (`datanex_fake/modules.py`) instead of producing FHIR/CSV in another model that would need transforming.
@@ -38,7 +42,9 @@ Useful options: `--start/--end` (default 2018-01-01 → 2025-12-31; the simulato
 period, so episodes reach mid-November 2025), `--rate-scale` (multiplies the annual probability of the acute modules,
 COVID-19, elective surgery and deliveries; it does not touch outpatient visits, chronic prevalence or background mortality,
 and stops being proportional when the probability reaches its caps: see `--help`), `--no-mojibake`, `--no-quirks`,
-`--skip-validate`. Same seed ⇒ same files (verified across processes and `PYTHONHASHSEED` values).
+`--skip-validate`, `--context` (another specification document) and `--engine auto|generic` (`generic` builds every table
+from the document's rules, without the clinical simulator). Same seed ⇒ same files (verified across processes and
+`PYTHONHASHSEED` values).
 
 Output: one CSV per table (UTF-8, header = schema names, `NULL` = empty cell, timestamps `YYYY-MM-DD HH:MM:SS`, dates
 `YYYY-MM-DD`) + `manifest.json` (seed, rows per table, cases per module).
@@ -115,7 +121,8 @@ are **not** distributed, nor is any list of record identifiers (see [THIRD_PARTY
 
 ## Structure
 
-`schema.py` (parser) · `catalogs.py` (units, laboratory, drugs, microbiology…) · `dictionaries.py` (reader of `dicc/`) ·
+`schema.py` (parser) · `spec.py`, `rules.py`, `compose.py`, `sim_model.py` (the document as generation spec) · `describe.py`
+(rule drafter) · `catalogs.py` (units, laboratory, drugs, microbiology…) · `dictionaries.py` (reader of `dicc/`) ·
 `terminology.py` (simulated SNOMED CT identifiers) · `modules.py` (diseases) · `sim.py` (patients, events, outpatient) ·
 `inpatient.py` (ED → admission → surgery → coding) · `clinical.py` (row emitters) · `writer.py` · `validate.py` · `cli.py` ·
 `tests/`.
@@ -323,7 +330,7 @@ Trino after the rewrite; `trino_check` includes them as mandatory checks.
 
 - **Included**: code, the DataNex dictionaries (`dicc/`, without third-party terminologies), `context_2026-09-09.txt` (the schema documentation of
   DataNex, already public in the hospital's documentation wiki; the production volumes it quoted have been removed from this
-  copy), `data/text/` (synthetic text + audit: prompts with synthetic facts, hashes and sha256 ids of the seeds, never their
+  copy; it now also carries the generation rules and synthetic example rows taken from FakeNex output), `data/text/` (synthetic text + audit: prompts with synthetic facts, hashes and sha256 ids of the seeds, never their
   text), `data/style_profile.json` (aggregate statistics only) and `data/expected_row_counts.json`.
 - **Excluded** (`.gitignore`/`.dockerignore`): `.env` (API keys), `docs_seed/` (seed documents of the text phase), `out*/`.
 - **Not distributed**: SNOMED CT descriptions, the ATC index, the SNOMED and ACR catalogues of `diagnostics_code`, the list of

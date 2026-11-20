@@ -65,6 +65,8 @@ RUN cd /opt/trino/plugin/hive && rm -f *filesystem-gcs* *filesystem-azure* *file
 # The Parquet warehouse at the path the DDL's external_location values point to (file:///data/warehouse/datascope_gestor_prod/...).
 COPY --from=gen /gen/trino/warehouse /data/warehouse
 COPY --from=gen /gen/trino/ddl.sql /tmp/ddl.sql
+# Whether the warehouse is the DataNex model (read by runtime/launch.py to switch the cohort completion off otherwise).
+COPY --from=gen /gen/trino/spec.json /data/spec.json
 # Start a temporary Trino without access control, run the DDL and stop: produces the file metastore in /data/metastore.
 RUN bash /tmp/build-metastore.sh
 

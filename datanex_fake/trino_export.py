@@ -31,13 +31,14 @@ import json
 import re
 import shutil
 import sys
+from collections import OrderedDict
 from pathlib import Path
 
 import pyarrow as pa
 import pyarrow.csv as pacsv
 import pyarrow.parquet as pq
 
-from .schema import parse_schema
+from .schema import TEXT_TABLES, parse_schema
 
 # Names of the production warehouse (Athena): catalog awsdatacatalog, schema datascope_gestor_prod. trino_check imports SCHEMA_NAME.
 SCHEMA_NAME = "datascope_gestor_prod"
@@ -222,8 +223,16 @@ def export(context, data_dir, text_dir, out_dir):
     trino_check do that).
     """
     schema = parse_schema(context)
-    check_text_refs(data_dir, Path(text_dir) / "clinical_reports_gestor.jsonl")
+    from .compose import spec_is_native  # late import: compose pulls in the rule engine only when exporting
+    from .spec import parse_spec
+    native = spec_is_native(parse_spec(context))
+    if native:
+        check_text_refs(data_dir, Path(text_dir) / "clinical_reports_gestor.jsonl")
+    else:  # another schema (see docs/CONTEXT_SPEC.md): the versioned DataNex reports do not belong to it
+        schema = OrderedDict((t, c) for t, c in schema.items() if t not in TEXT_TABLES)
+        print("non-DataNex document: free-text tables skipped, cohort completion will be off", file=sys.stderr)
     out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
     wh = out / "warehouse" / SCHEMA_NAME
     if wh.exists():
         shutil.rmtree(wh)
@@ -242,6 +251,8 @@ def export(context, data_dir, text_dir, out_dir):
         ddl.append(ddl_for(table, cols))
     (out / "ddl.sql").write_text("\n".join(ddl), encoding="utf-8", newline="\n")
     (out / "row_counts.json").write_text(json.dumps(counts, indent=2), encoding="utf-8")
+    # spec.json tells the runtime (runtime/launch.py) whether the warehouse is the DataNex model the cohort growth knows.
+    (out / "spec.json").write_text(json.dumps({"native": native}), encoding="utf-8")
     return counts
 
 
