@@ -134,8 +134,16 @@ How each piece works and how they chain together (generator, validation, image, 
 
 ```bash
 python -m datanex_fake.text --limit 20 --out out_text            # DeepSeek (deepseek-flash), key from .env
+python -m datanex_fake.text --backend openai --base-url http://localhost:11434/v1 --model llama3.1 --limit 20 --out out_text
 python -m datanex_fake.text --backend mock --limit 5 --out x     # no network
 ```
+
+The versioned reports were written with DeepSeek, but any model behind an OpenAI-compatible chat-completions API can be used
+with `--backend openai --base-url <api root> --model <name>`: OpenAI, a cloud gateway, or a local server (vLLM, Ollama,
+llama.cpp, LM Studio), which keeps the prompts inside the institution. The key is read from `LLM_API_KEY` (or the variable
+named by `--api-key-env`, in the environment or `.env`); local servers usually need none. `--no-json-mode` drops
+`response_format` for servers that reject it. Any backend gets exactly the same audited prompts and the same audit of the
+replies; only DeepSeek output has been reviewed for this release.
 
 It generates reports of types `IA_ALTA` (discharge), `IQ` (surgical), `IR_IMAGE` (imaging), `IA_VAL_INI` (initial
 assessment), `IA_INTR` (consultation) and `NOTA_CLIN` (clinical course) from the episodes in `out/`, with the `section_id`

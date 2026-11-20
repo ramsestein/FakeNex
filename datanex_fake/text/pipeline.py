@@ -57,10 +57,12 @@ from pathlib import Path
 
 from . import audit, prompts
 from .facts import Facts
-from .llm import DeepSeek, Mock
+from .llm import DeepSeek, Mock, OpenAICompatible
 from .style import K_MIN, SeedIndex, build_profile, load_profile, profile_hash
 
 # Full hex SHA-256 of the UTF-8 bytes of a str (prompt_sha256, response_sha256); None for anything else (a null reply).
+DEEPSEEK_MODEL = "deepseek-flash"  # default --model of the DeepSeek backend (the one used for the versioned reports)
+
 sha = lambda s: hashlib.sha256(s.encode("utf-8")).hexdigest() if isinstance(s, str) else None
 
 # Every documentary type (prompts.SECTIONS order), valid for --types in both planning modes.
@@ -142,8 +144,14 @@ def normalise_sections(obj, keys):
 
 
 def make_backend(a):
-    """The backend of ``a.backend``; DeepSeek loads the API key here, before any job is planned."""
-    return Mock() if a.backend == "mock" else DeepSeek(a.model, a.env)
+    """The backend of ``a.backend``; network backends load their API key here, before any job is planned."""
+    if a.backend == "mock":
+        return Mock()
+    if a.backend == "openai":
+        return OpenAICompatible(a.model, getattr(a, "base_url", None), a.env,
+                                key_env=getattr(a, "api_key_env", None) or "LLM_API_KEY",
+                                json_mode=not getattr(a, "no_json_mode", False))
+    return DeepSeek(a.model or DEEPSEEK_MODEL, a.env)
 
 
 def _add_usage(total, usage):
@@ -476,8 +484,13 @@ def main(argv=None):
       --patients N          number of patients to include in per-patient mode (default 100).
       --max-course N        maximum NOTA_CLIN per patient in per-patient mode (default 1).
       --allow-short         per-patient mode: also include patients with fewer than N possible documents.
-      --backend B           deepseek (network; default) or mock (offline).
-      --model M             DeepSeek model name (default "deepseek-flash"); not used by the mock.
+      --backend B           deepseek (network; default), openai (any OpenAI-compatible chat-completions server, cloud
+                            or local) or mock (offline).
+      --model M             model name; DeepSeek default "deepseek-flash", required with openai; not used by the mock.
+      --base-url URL        openai backend: API root (".../v1"); "/chat/completions" is appended.
+      --api-key-env NAME    openai backend: variable holding the key (default LLM_API_KEY), looked up in the
+                            environment and then in --env; without it the request carries no Authorization header.
+      --no-json-mode        openai backend: do not send response_format.
       --style-profile FILE  use the aggregate style profile in FILE (a profile, or a run_manifest.json whose
                             "style_profile" is used) instead of building one from --seeds; style.load_profile re-checks
                             it against today's rules (allowlist, k threshold, rounding).  The seed-based audit still
@@ -513,8 +526,17 @@ def main(argv=None):
     ap.add_argument("--patients", type=int, default=100, help="patients to cover with --per-patient")
     ap.add_argument("--max-course", type=int, default=1, help="max NOTA_CLIN (clinical course) per patient")
     ap.add_argument("--allow-short", action="store_true", help="include patients with fewer than --per-patient possible docs")
-    ap.add_argument("--backend", choices=["deepseek", "mock"], default="deepseek")
-    ap.add_argument("--model", default="deepseek-flash")
+    ap.add_argument("--backend", choices=["deepseek", "openai", "mock"], default="deepseek",
+                    help="deepseek (default), openai (any OpenAI-compatible server: OpenAI, a gateway, or a local "
+                         "vLLM / Ollama / llama.cpp / LM Studio) or mock (offline)")
+    ap.add_argument("--model", default=None, help="model name (deepseek default: %s; required with openai)" % DEEPSEEK_MODEL)
+    ap.add_argument("--base-url", default=None,
+                    help="openai backend: API root, e.g. https://api.openai.com/v1 or http://localhost:11434/v1")
+    ap.add_argument("--api-key-env", default="LLM_API_KEY",
+                    help="openai backend: variable with the API key, read from the environment or --env (optional for "
+                         "local servers)")
+    ap.add_argument("--no-json-mode", action="store_true",
+                    help="openai backend: do not send response_format (for servers that reject it)")
     ap.add_argument("--env", default=".env")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--seed", type=int, default=1)

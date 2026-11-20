@@ -810,7 +810,8 @@ of `CALL` are checked against a running Trino by `trino_check` in the image CI.
 ## 7. Phase 2: text reports (`datanex_fake/text/`)
 
 It generates the `clinical_reports_gestor` table (free-text clinical reports, in Spanish) from the synthetic episodes of phase
-1, with an LLM (DeepSeek by default; `--backend mock` works without network). The resulting text is versioned in `data/text/`
+1, with an LLM (DeepSeek by default; `--backend openai` uses any OpenAI-compatible server, cloud or local; `--backend mock`
+works without network). The resulting text is versioned in `data/text/`
 and the image build checks that it still matches the regenerated tables (`check_text_refs`).
 
 ### 7.1 End-to-end flow
@@ -837,7 +838,8 @@ and the image build checks that it still matches the regenerated tables (`check_
    a plan: with `--resume` an already accepted one is not repeated and a new one never reuses the id of a kept report.
 5. **Prompt** (`prompts.py`): fixed system message + user message with the type description, the expected sections, the style
    sentence and the fact sheet in JSON. `audit_prompt` checks it **before sending it**.
-6. **Privacy boundary**: the only data that leave the machine is that prompt, sent to DeepSeek (`llm.py`).
+6. **Privacy boundary**: the only data that leave the machine is that prompt, sent to the LLM backend (`llm.py`; none
+   leave the institution with a local OpenAI-compatible server).
 7. **Response**: the JSON is parsed (a non-text response, such as a null `content`, counts as unparsable and is retried),
    normalised to the expected sections (up to 3 calls) and `audit_report` checks it **before saving it**.
 8. **Writing** (`pipeline.py`, in the main thread and in job order): what is accepted goes to
@@ -913,8 +915,11 @@ and the image build checks that it still matches the regenerated tables (`check_
   length rules (today `8e89626eabca4134`); a comments-only change does not alter it. The markers `"Hechos (JSON):"`, the lines
   `"- CLAVE: descripción"` and `ABBR_MARKER` are used by the audit and the mock.
 
-**`llm.py`** — backends.
-- `DeepSeek`: the package's only network access. `POST api.deepseek.com/chat/completions` with
+**`llm.py`** — backends. `_ChatCompletions` holds the shared request and retry logic; the package's only network access.
+- `OpenAICompatible` (`--backend openai --base-url ... --model ...`): any OpenAI-style `/chat/completions` server (OpenAI, a
+  gateway, vLLM, Ollama, llama.cpp, LM Studio). Key from `--api-key-env` (default `LLM_API_KEY`), optional: without it no
+  `Authorization` header is sent. `--no-json-mode` omits `response_format`. Same temperature, token limit and retries.
+- `DeepSeek`: the backend of the versioned reports; its request is unchanged from 1.0.0. `POST api.deepseek.com/chat/completions` with
   `response_format=json_object`, temperature 0.7, `max_tokens` 3000, no reasoning; up to 7 attempts with a 2 to 60 s wait on
   429/5xx or network errors; 180 s timeout. The key is read from the environment variable or from `.env` when the backend is
   built. `deterministic = False`.

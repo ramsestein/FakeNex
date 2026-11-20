@@ -7,6 +7,7 @@ synthetic strings written to temporary folders.
 """
 import csv
 import json
+import os
 import shutil
 import tempfile
 import unittest
@@ -515,3 +516,67 @@ class PipelineTests(Fixture):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OpenAICompatibleBackendTests(unittest.TestCase):
+    """--backend openai: any OpenAI-compatible server (cloud or local); DeepSeek's request is unchanged."""
+
+    def _capture(self):
+        import io
+        import json as _json
+        import urllib.request
+        sent = []
+
+        def fake(req, timeout=0):
+            sent.append((req.full_url, dict(req.header_items()), _json.loads(req.data)))
+            return io.BytesIO(_json.dumps({"choices": [{"message": {"content": "{}"}}], "usage": {}}).encode())
+        orig = urllib.request.urlopen
+        urllib.request.urlopen = fake
+        self.addCleanup(setattr, urllib.request, "urlopen", orig)
+        return sent
+
+    def test_local_server_without_key(self):
+        from datanex_fake.text.llm import OpenAICompatible
+        sent = self._capture()
+        with tempfile.TemporaryDirectory() as d:
+            be = OpenAICompatible("llama3.1", "http://localhost:11434/v1/", env_path=str(Path(d) / "none.env"),
+                                  key_env="FAKENEX_TEST_NO_SUCH_KEY")
+        be.complete([{"role": "user", "content": "x"}])
+        url, headers, payload = sent[0]
+        self.assertEqual(url, "http://localhost:11434/v1/chat/completions")
+        self.assertNotIn("Authorization", headers)
+        self.assertEqual(payload["model"], "llama3.1")
+        self.assertEqual(payload["response_format"], {"type": "json_object"})
+        self.assertNotIn("thinking", payload)
+        self.assertEqual(be.name, "openai")
+
+    def test_key_and_json_mode_off(self):
+        from datanex_fake.text.llm import OpenAICompatible
+        sent = self._capture()
+        os.environ["FAKENEX_TEST_KEY"] = "secret"
+        self.addCleanup(os.environ.pop, "FAKENEX_TEST_KEY", None)
+        be = OpenAICompatible("gpt-x", "https://example.org/v1/chat/completions", key_env="FAKENEX_TEST_KEY",
+                              json_mode=False)
+        be.complete([{"role": "user", "content": "x"}])
+        url, headers, payload = sent[0]
+        self.assertEqual(url, "https://example.org/v1/chat/completions")
+        self.assertEqual(headers["Authorization"], "Bearer secret")
+        self.assertNotIn("response_format", payload)
+
+    def test_deepseek_request_unchanged(self):
+        from datanex_fake.text.llm import DeepSeek
+        sent = self._capture()
+        os.environ["DEEPSEEK_API_KEY"] = "k"
+        self.addCleanup(os.environ.pop, "DEEPSEEK_API_KEY", None)
+        DeepSeek().complete([{"role": "user", "content": "x"}])
+        url, _, payload = sent[0]
+        self.assertEqual(url, "https://api.deepseek.com/chat/completions")
+        self.assertEqual(list(payload), ["model", "messages", "temperature", "max_tokens", "response_format", "thinking"])
+        self.assertEqual(payload["model"], "deepseek-flash")
+
+    def test_openai_needs_model_and_url(self):
+        from datanex_fake.text.llm import OpenAICompatible
+        with self.assertRaises(ValueError):
+            OpenAICompatible(None, "http://localhost:8000/v1")
+        with self.assertRaises(ValueError):
+            OpenAICompatible("m", None)
