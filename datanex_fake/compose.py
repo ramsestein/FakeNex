@@ -282,10 +282,15 @@ def _fill_row(plans, ctx, base, parent_row, parent_name, n, uniques):
     return row
 
 
-def compose(spec, sim_tables, seed, n_patients, engine="auto"):
+PARENT = "\x00parent"  # key of the parent row in rows built with track=True (never written: the writers pick schema columns)
+
+
+def compose(spec, sim_tables, seed, n_patients, engine="auto", track=False):
     """Return OrderedDict table -> rows for every tabular table of ``spec`` (document order).
 
-    ``sim_tables``: the simulator's ``sim.t`` (or None when ``needs_simulator`` is False).
+    ``sim_tables``: the simulator's ``sim.t`` (or None when ``needs_simulator`` is False). ``track``: rows of
+    ``rows=per(...)`` tables keep a reference to their parent row under ``PARENT`` (used by the online growth,
+    ``datanex_fake.gengrow``).
     """
     if engine not in ("auto", "generic"):
         raise ComposeError("engine must be 'auto' or 'generic'")
@@ -352,7 +357,10 @@ def compose(spec, sim_tables, seed, n_patients, engine="auto"):
                     if d.p < 1.0 and ctx.rng.random() >= d.p:
                         continue
                     for _ in range(ctx.rng.randint(d.lo, d.hi)):
-                        out.append(_fill_row(plans, ctx, {}, prow, d.parent, len(out), uniques))
+                        row = _fill_row(plans, ctx, {}, prow, d.parent, len(out), uniques)
+                        if track:
+                            row[PARENT] = prow
+                        out.append(row)
             ctx.tables[name] = out
     return OrderedDict((n, ctx.tables[n]) for n in tabular)
 

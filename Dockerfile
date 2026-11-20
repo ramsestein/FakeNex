@@ -113,10 +113,14 @@ COPY runtime/sqlshim.py /opt/sqlshim.py
 COPY runtime/predicates.py /opt/predicates.py
 COPY runtime/cohort.py /opt/cohort.py
 COPY runtime/grow.py /opt/grow.py
+COPY runtime/gengrow.py /opt/gengrow.py
 # The simulator and its dictionaries, imported by runtime/grow.py to generate the added patients (the whole package is copied,
 # including datanex_fake/text, which is not used at runtime).
 COPY datanex_fake /opt/datanex_fake
 COPY dicc /opt/dicc
+# The context document the warehouse was built from: the rule-based growth (runtime/gengrow.py) reads it when it is not
+# the DataNex model.
+COPY context_2026-09-09.txt /opt/context.txt
 # IPython startup file: every notebook kernel gets q("SELECT ...") and the %sql magic preconfigured.
 COPY --chown=65532:65532 jupyter/startup.py /home/app/.ipython/profile_default/startup/00-datanex.py
 # Example notebooks, copied into /home/app/work by launch.py when Jupyter starts (existing files are not overwritten).

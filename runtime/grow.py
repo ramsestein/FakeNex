@@ -284,28 +284,32 @@ def parquet_files(d):
     return sorted(f for f in Path(d).glob("*.parquet") if not f.name.startswith((".", "_")))
 
 
-def batches(warehouse):
-    """{batch number: path} of the committed batches: one `demographics/grow_NNNN.parquet` per batch (written last by Grower.write)."""
+COMMIT_TABLE = "demographics"  # the table whose grow_NNNN.parquet commits a batch (another root table for non-DataNex documents)
+
+
+def batches(warehouse, commit=COMMIT_TABLE):
+    """{batch number: path} of the committed batches: one `<commit>/grow_NNNN.parquet` per batch (written last), by default
+    `demographics/grow_NNNN.parquet` (Grower.write); datanex_fake.gengrow commits with its own root table."""
     out = {}
-    for f in (Path(warehouse) / "demographics").glob("grow_*.parquet"):
+    for f in (Path(warehouse) / commit).glob("grow_*.parquet"):
         m = _GROW_FILE.fullmatch(f.name)
         if m:
             out[int(m.group(1))] = f
     return out
 
 
-def next_batch(warehouse):
+def next_batch(warehouse, commit=COMMIT_TABLE):
     """Number of the next batch: one more than the highest committed batch number (0 for the first growth).
 
     Derived from disk on every call, so it needs no persisted counter and survives restarts. Hidden `.tmp_grow_*` files do not count,
     and neither does a batch whose demographics file is missing (never committed): its number is used again, after `cleanup` removed
     its files. A gap left by a removed batch is never reused, so a new batch can never overwrite a committed one.
     """
-    b = batches(warehouse)
+    b = batches(warehouse, commit)
     return max(b) + 1 if b else 0
 
 
-def cleanup(warehouse, log=None):
+def cleanup(warehouse, log=None, commit=COMMIT_TABLE):
     """Removes what an interrupted growth may have left: hidden `.tmp_grow_*` files and the `grow_NNNN.parquet` files of batches that
     were never committed (no demographics/grow_NNNN.parquet). Returns the paths removed; a missing warehouse is not an error.
 
@@ -315,7 +319,7 @@ def cleanup(warehouse, log=None):
     wh = Path(warehouse)
     if not wh.is_dir():
         return []
-    committed = set(batches(wh))
+    committed = set(batches(wh, commit))
     removed = []
     for d in wh.iterdir():
         if not d.is_dir():
@@ -332,14 +336,14 @@ def cleanup(warehouse, log=None):
     return removed
 
 
-def check_quota(warehouse, now=None):
+def check_quota(warehouse, now=None, commit=COMMIT_TABLE):
     """Raises GrowLimit when a new batch is not allowed; returns the batch number it would get otherwise.
 
     Limits, in this order: MAX_GROWTHS_TOTAL committed batches; MAX_GROWTHS_PER_HOUR batches whose demographics file was written in
     the last hour (file modification time; `now` is a time.time() value, default the clock); MAX_BATCHES (the next batch number must
     keep its ids and keys inside int32). The messages are written for the user who sent the query.
     """
-    b = batches(warehouse)
+    b = batches(warehouse, commit)
     now = time.time() if now is None else now
     if len(b) >= MAX_GROWTHS_TOTAL:
         raise GrowLimit("growth limit: the warehouse already holds %d generated batches (limit %d); no more patients are generated "

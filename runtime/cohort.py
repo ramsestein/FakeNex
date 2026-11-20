@@ -163,6 +163,21 @@ def has_text_filter(tree):
     return any(c.name.lower() in derived for cond in conds for c in cond.find_all(exp.Column))
 
 
+def has_negation(tree):
+    """True when the statement excludes rows through another table: NOT EXISTS, NOT IN (subquery) or EXCEPT. Used only for
+    warehouses grown by gengrow, whose negations predicates.extract cannot tie to the root key (DataNex correlates on
+    patient_ref / episode_ref), so they would be silently ignored."""
+    if tree.find(exp.Except):
+        return True
+    for node in tree.find_all(exp.Not):
+        inner = node.this
+        while isinstance(inner, exp.Paren):
+            inner = inner.this
+        if isinstance(inner, exp.Exists) or (isinstance(inner, exp.In) and inner.args.get("query") is not None):
+            return True
+    return False
+
+
 class CohortError(Exception):
     """An internal Trino query failed, did not answer in time, or the time budget ran out; caught by Augmenter.augment like any
     other exception."""
@@ -302,7 +317,7 @@ def _projection(sel):
     return items
 
 
-def _probe_select(tree, columns, keep=None):
+def _probe_select(tree, columns, keep=None, key="patient_ref"):
     """`SELECT [<keep items> AS fnx_c0, ...,] <patient> AS fnx_p FROM <the select's FROM/JOIN/WHERE>`, or None when no source exposes
     patient_ref.
 
@@ -319,8 +334,8 @@ def _probe_select(tree, columns, keep=None):
     t = tree.copy()
     scope = build_scope(t)
     nullable = _nullable(t)
-    is_table = lambda src: isinstance(src, exp.Table) and src.name in columns and "patient_ref" in columns[src.name]
-    is_derived = lambda src: not isinstance(src, exp.Table) and "patient_ref" in [s.lower() for s in src.expression.named_selects]
+    is_table = lambda src: isinstance(src, exp.Table) and src.name in columns and key in columns[src.name]
+    is_derived = lambda src: not isinstance(src, exp.Table) and key in [s.lower() for s in src.expression.named_selects]
     alias = None
     for preserved in (True, False):  # a source the joins keep whole first; a NULL-extended one only when nothing else has patients
         for test in (is_table, is_derived):
@@ -332,7 +347,7 @@ def _probe_select(tree, columns, keep=None):
     if alias is None:
         return None
     items = [exp.alias_(e.unalias().copy(), "fnx_c%d" % i) for i, e in enumerate(keep or [])]
-    t.set("expressions", items + [exp.alias_(exp.column("patient_ref", table=alias or None), "fnx_p")])
+    t.set("expressions", items + [exp.alias_(exp.column(key, table=alias or None), "fnx_p")])
     for k in ("group", "having", "order", "limit", "offset", "distinct", "qualify", "windows"):
         t.set(k, None)
     return t.sql(dialect="trino")
@@ -351,7 +366,7 @@ def _leaves(node, kind):
     return [node]
 
 
-def build_probe(tree, columns):
+def build_probe(tree, columns, key="patient_ref"):
     """`SELECT count(DISTINCT patient) FROM (<the query's FROM/JOIN/WHERE>)`; for INTERSECT / UNION of selects, the same over the
     combined branches. None when no source exposes patient_ref.
 
@@ -364,14 +379,14 @@ def build_probe(tree, columns):
     three times per growth.
     """
     if isinstance(tree, exp.Select):
-        sel = _probe_select(tree, columns)
+        sel = _probe_select(tree, columns, key=key)
         return None if sel is None else "SELECT count(DISTINCT fnx_p) FROM (%s) AS fnx_probe" % sel
     if isinstance(tree, (exp.Intersect, exp.Union)) and not tree.args.get("with"):
         leaves = [leaf.this if isinstance(leaf, exp.Subquery) else leaf for leaf in _leaves(tree, type(tree))]
         keep = [(_projection(leaf) if isinstance(leaf, exp.Select) else None) for leaf in leaves]
         if any(k is None for k in keep) or len({len(k) for k in keep}) != 1:
             keep = [None] * len(leaves)
-        sels = [_probe_select(leaf, columns, k) for leaf, k in zip(leaves, keep)]
+        sels = [_probe_select(leaf, columns, k, key=key) for leaf, k in zip(leaves, keep)]
         if not sels or any(s is None for s in sels):
             return None
         joiner = " INTERSECT " if isinstance(tree, exp.Intersect) else " UNION "
@@ -407,14 +422,20 @@ class Augmenter:
     lock.
     """
 
-    def __init__(self, upstream, enabled=True, budget=BUDGET, now=None, log=print, warehouse=None):
+    def __init__(self, upstream, enabled=True, budget=BUDGET, now=None, log=print, warehouse=None, generic=None):
         self.upstream, self.enabled, self.budget, self.now, self.log = upstream, enabled, budget, now, log
         self.warehouse = warehouse or WAREHOUSE
+        # generic: a gengrow.GenericGrower for a warehouse built from another context document (its root key replaces
+        # patient_ref, its identifiers replace patient_ref / episode_ref, and it makes the batches instead of grow.grow)
+        self.generic = generic
+        self.key = generic.root_key if generic else "patient_ref"
+        self.identity = generic.identity_columns if generic else P.IDENTITY_COLUMNS
+        commit = generic.root if generic else grow.COMMIT_TABLE
         self._schema = None  # (columns, ctypes) once loaded; filled without the lock (two threads may both load it, same result)
         self._unsatisfied = {}  # canon -> reason; read and written only under _lock
         self._lock = threading.Lock()  # one growth at a time: concurrent identical queries must not add the patients twice
         try:  # leftovers of a growth interrupted by a crash or a kill (hidden files, a batch without its demographics file)
-            removed = grow.cleanup(self.warehouse, log)
+            removed = grow.cleanup(self.warehouse, log, commit=commit)
             if removed:
                 log("[cohort] removed %d files left by an interrupted growth" % len(removed))
         except OSError as exc:
@@ -459,6 +480,8 @@ class Augmenter:
         if has_text_filter(tree):
             # owner's decision: generated reports are random, so a filter on their content would never be met
             return Result(sql, 0, "filter on report text: not generated")
+        if self.generic is not None and has_negation(tree):
+            return Result(sql, 0, "negated filters: not generated for this database")
         import datetime as dt
         now = self.now or dt.datetime.now().replace(microsecond=0)
         try:
@@ -470,11 +493,11 @@ class Augmenter:
             return Result(sql, 0, "no filters")
         every = list(preds) + [p for alt in alts for br in alt for p in br]  # common filters plus every OR branch
         # "any" is the marker of a negated scope without filters (NOT IN (SELECT patient_ref FROM exitus)), not an id filter
-        if any(p.column in P.IDENTITY_COLUMNS and p.op != "any" for p in every):
+        if any(p.column in self.identity and p.op != "any" for p in every):
             return Result(sql, 0, "filter by patient/episode id")
         if hits_encoding_trap(every):
             return Result(sql, 0, "accent filter on a double-encoded column: empty result preserved")
-        probe = build_probe(tree, columns)
+        probe = build_probe(tree, columns, key=self.key)
         if probe is None:
             return Result(sql, 0, "no patient source")
         _, rows = client.query(probe)
@@ -499,7 +522,12 @@ class Augmenter:
                 return Result(sql, 0, "filters already tried without reaching %d patients (%s)" % (MIN_RESULTS, self._unsatisfied[canon]))
             seed = int(hashlib.sha256(canon.encode()).hexdigest()[:12], 16)  # first 12 hex digits = 48 bits
             try:
-                summary = grow.grow(client, columns, ctypes, preds, alts, NEW_CASES, seed, self.warehouse, self.log, deadline=deadline)
+                if self.generic is not None:
+                    summary = self.generic.grow(client, ctypes, preds, alts, NEW_CASES, seed, self.warehouse, self.log,
+                                                deadline=deadline)
+                else:
+                    summary = grow.grow(client, columns, ctypes, preds, alts, NEW_CASES, seed, self.warehouse, self.log,
+                                        deadline=deadline)
             except grow.GrowLimit as exc:  # nothing written; temporary (hourly) or until redeploy (total): not remembered
                 self.log("[cohort] cohort=%d < %d: %s" % (count, MIN_RESULTS, exc))
                 return Result(sql, 0, "growth limit reached", notice=str(exc))

@@ -40,7 +40,7 @@ When the document describes exactly the DataNex model (the 30 tables, same colum
 other than `sim`), `auto` runs the release 1.0.0 path unchanged: the files are byte-identical to those of FakeNex 1.0.0
 and the DataNex validator, the versioned clinical text and the query-driven cohort completion are used. With any other
 document, the output is checked structurally (types, unique primary keys, `ref` and `parent` values that exist), the
-free-text table is not exported to Trino, and the cohort completion of the running service is switched off.
+free-text table is not exported to Trino, and the cohort completion of the running service uses the rules (section 7).
 
 The shipped DataNex document writes every rule as `sim or <rule>`: with `auto` the simulator fills the column, with
 `generic` the rule does. So `python -m datanex_fake --engine generic` builds a full DataNex-shaped database from the
@@ -131,3 +131,22 @@ clinical coherence: with the generic engine a laboratory code and its descriptio
 not tied to a drug, and frequencies do not depend on age or sex. That coherence is what the clinical simulator adds for
 the DataNex tables, and why FakeNex is a simulator and not just a table filler. The free-text table
 (`clinical_reports_gestor`) is never generated from rules.
+
+## 7. Online completion with your document
+
+The running service completes small cohorts for any document, not only DataNex. When a query selects fewer than 10
+entities of the **root table** (the table with `rows=patients`, or else the first table without a parent that has a
+one-column primary key), the proxy generates 10 new ones that satisfy the query's filters and appends them to the
+warehouse before the query runs (`runtime/gengrow.py`):
+
+- the document's rules build a small batch (every table on the path from the root to a filtered table gives each parent at
+  least one child row), and the filtered columns of one row per table are set to values that satisfy the filters, keeping
+  rows on the same parent chain so that joins on the shared keys still match;
+- identifiers are moved out of the base data's range (`>= 1,000,000,000`, text keys get `~g<batch>`), and references to
+  tables outside the root's subtree (dictionaries) are re-drawn from values already in the warehouse;
+- the batch is written atomically, with the same limits as the DataNex growth (30 per hour, 500 in total).
+
+Your root key must appear in the tables your queries read (copy it into child tables with `parent(...)`), because the
+proxy counts entities by it. Not generated: negations (`NOT EXISTS`, `NOT IN (subquery)`, `EXCEPT`), date spans, filters on
+identifiers or on tables outside the root's subtree. The new rows are only as coherent as your rules. As for DataNex,
+`FAKENEX_COMPLETE=false` turns the completion off, and excluding root keys `>= 1000000000` gives back the base data.

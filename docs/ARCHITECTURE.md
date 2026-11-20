@@ -235,7 +235,8 @@ interface**, and the insertion order of the dicts affects seeded generation.
 - `sim_model.SIM_COLUMNS` freezes the 30 tables and their columns as the simulator writes them (a test checks it
   against the shipped document). `compose.spec_is_native(spec)` is true when the document's tabular tables are exactly
   these, with no rename and no rule other than `sim` / `sim or <rule>`; only then do the validator, the versioned text
-  (`trino_export`) and the cohort completion (`/data/spec.json`, read by `launch.py`) run.
+  (`trino_export`) and the clinical cohort completion run; another document gets the rule-based completion
+  (`runtime/gengrow.py`, chosen by `launch.py` from `/data/spec.json`).
 - `compose.compose(spec, sim.t, seed, n_patients, engine)`: simulator tables first (unchanged rows when nothing is
   renamed or added, else a column mapping plus rules for the new columns), then rule tables, parents before children.
   The rules draw from their own generator `Random(f"{seed}:rules")`, so they never alter the simulator's stream.

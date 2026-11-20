@@ -276,6 +276,10 @@ filters** (in all tables, with the patient generator) and then runs the query **
 `runtime/sqlshim.py` (only `POST /v1/statement`, after the `UNNEST` rewrite). The database grows while the service lives; on
 redeployment it is rebuilt from the image. Users still cannot write: only the system itself writes.
 
+With an image built from another context document, the same proxy completes cohorts of that database's root table with the
+document's rules instead of the clinical simulator (`runtime/gengrow.py`; see
+[docs/CONTEXT_SPEC.md](docs/CONTEXT_SPEC.md), section 7).
+
 1. **Analysis** (with `sqlglot`, Trino dialect): the filters of `WHERE` and `JOIN ... ON` of each scope (query, CTEs,
    subqueries) are extracted and attached to the base tables: `=`, `<>`, `IN`, `NOT IN`, `LIKE`, `regexp_like`, `<`/`>`,
    `BETWEEN`, `IS [NOT] NULL`, with wrappers (`lower`, `upper`, `trim`, `coalesce`, `cast`, `year()`, `date()`,

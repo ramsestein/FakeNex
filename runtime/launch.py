@@ -138,6 +138,7 @@ PUBLIC_DIR = "/opt/public"
 # tool.txt = tools/fakenex_query.py, context.txt = runtime/context_header.txt + context_2026-09-09.txt, guide.txt = docs/CONNECT.md.
 # They are served to anyone, without authentication; removing an entry here removes its route.
 SPEC_FILE = "/data/spec.json"
+CONTEXT_FILE = "/opt/context.txt"  # the context document the image was built from (Dockerfile), read by gengrow
 
 
 def warehouse_is_native(path=SPEC_FILE):
@@ -309,16 +310,23 @@ def main():
     hook = None
     # Cohort completion (growth of the base for queries that select fewer than 10 patients, cohort.MIN_RESULTS) is on unless
     # FAKENEX_COMPLETE is set to something outside TRUE_VALUES (for example "false"). Any import or construction error leaves it off.
-    # It is also off when the image was built from a context document that is not the DataNex model (/data/spec.json,
-    # written by datanex_fake.trino_export): the growth simulates DataNex patients only.
-    if not warehouse_is_native():
-        print("[launch] cohort completion: OFF (the warehouse is not the DataNex model)", flush=True)
-    elif str(setting("FAKENEX_COMPLETE") or "true").strip().lower() in TRUE_VALUES:
+    # A warehouse built from another context document (/data/spec.json says native false, written by
+    # datanex_fake.trino_export) grows with the document's rules instead of the clinical simulator (runtime/gengrow.py,
+    # reading CONTEXT_FILE); a document without a root table (rows=patients) leaves it off.
+    if str(setting("FAKENEX_COMPLETE") or "true").strip().lower() in TRUE_VALUES:
         try:
             import cohort  # needs sqlglot; without it queries simply run as written
 
+            generic = None
+            if not warehouse_is_native():
+                import gengrow
+
+                generic = gengrow.GenericGrower(CONTEXT_FILE)
+                if not generic.usable:
+                    raise RuntimeError("no root table")
+                print("[launch] cohort completion: rule-based (root table %s)" % generic.root, flush=True)
             # The Augmenter runs its probe and lookup queries directly against Trino (not through Caddy/the shim).
-            hook = cohort.Augmenter(("127.0.0.1", TRINO_PORT))
+            hook = cohort.Augmenter(("127.0.0.1", TRINO_PORT), generic=generic)
         except Exception as exc:
             print("[launch] cohort completion unavailable (%s)" % type(exc).__name__, flush=True)
     print("[launch] cohort completion: %s" % ("ON" if hook else "OFF"), flush=True)
