@@ -5,7 +5,7 @@ document (Claude Doc):
 
 | File | Language | Source | Frozen |
 | --- | --- | --- | --- |
-| `description_physionet_en.md` | English (submission version) | Tab "Tab 1", revision 24 | 2026-11-20 |
+| `description_physionet_en.md` | English (submission version) | Tab "Tab 1", revision 29 | 2026-11-20 |
 | `descripcion_physionet_es.md` | Spanish (reference version) | Tab "Español", revision 475 | 2026-11-20 |
 
 The English version follows the sections of the PhysioNet software submission form, in order: Abstract, Background,
@@ -26,7 +26,7 @@ cd docs/physionet && sha256sum -c SHA256SUMS
 Reference hashes of the descriptions (SHA-256):
 
 ```
-b33b1afcb0cca2b99a66fb5e7c71b01859b1b24a9cf466f3f18ea150bdc52cba  description_physionet_en.md
+f917bc31f415eab91eca664dfb23a1aee6ca1a7bc4815737bfc4add39ad3bcf9  description_physionet_en.md
 f7772405d8c9313cf241bf1de6b9f72b1aadead667762866bc6df641d63ba921  descripcion_physionet_es.md
 ```
 
