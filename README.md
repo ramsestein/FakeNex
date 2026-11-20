@@ -145,6 +145,10 @@ named by `--api-key-env`, in the environment or `.env`); local servers usually n
 `response_format` for servers that reject it. Any backend gets exactly the same audited prompts and the same audit of the
 replies; only DeepSeek output has been reviewed for this release.
 
+For a database described by another context document, free-text columns use the rule `llm` and are filled by
+`python -m datanex_fake.text.generic` from the facts of each row's root entity in the generated tables (see
+[docs/CONTEXT_SPEC.md](docs/CONTEXT_SPEC.md), section 8).
+
 It generates reports of types `IA_ALTA` (discharge), `IQ` (surgical), `IR_IMAGE` (imaging), `IA_VAL_INI` (initial
 assessment), `IA_INTR` (consultation) and `NOTA_CLIN` (clinical course) from the episodes in `out/`, with the `section_id`
 values of the context dictionary. Output: `clinical_reports_gestor.jsonl` (schema fields, with nested `demographic_data` and

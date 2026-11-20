@@ -28,6 +28,8 @@ Terms (``a..b`` is an inclusive range):
 ``const(x)``                always ``x``
 ``examples``                one of the column's values in the section's *Example rows* table
 ``null``                    always NULL
+``llm``                     free text written later by the text phase (``python -m datanex_fake.text.generic``) from
+                            the facts of the row's root entity; NULL until then
 ``sim or <rule>``           the simulator's value with engine ``auto``; ``<rule>`` with engine ``generic`` (and in
                             tables the simulator does not fill)
 ==========================  ======================================================================================
@@ -92,7 +94,7 @@ class Directive:
 TERM_RE = re.compile(r"^\s*([a-z_]+)\s*(?:\((.*)\))?\s*$", re.S)
 RANGE_RE = re.compile(r"^\s*(.+?)\s*\.\.\s*(.+?)\s*$")
 KNOWN = {"sim", "ref", "parent", "seq", "enum", "int", "float", "normal", "date", "timestamp", "after", "pattern",
-         "const", "examples", "null"}
+         "const", "examples", "null", "llm"}
 
 
 def _split_top(text, sep):
@@ -216,6 +218,9 @@ def _check(r):
     elif r.term == "ref":
         if len(r.args) != 1 or "." not in r.args[0]:
             raise RuleError("ref(table.column) in %r" % t)
+    elif r.term == "llm":
+        if r.args:
+            raise RuleError("llm takes no arguments (the column's Description is the instruction) in %r" % t)
     elif r.term in ("parent", "pattern", "const"):
         if len(r.args) != 1:
             raise RuleError("%s() needs one argument in %r" % (r.term, t))

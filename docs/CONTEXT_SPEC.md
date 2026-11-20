@@ -70,6 +70,7 @@ A rule is one term, optionally followed by modifiers separated by `;`: `enum(AM:
 | `parent(column)` | the value of `column` in the parent row (tables with `rows=per(...)`) |
 | `ref(table.column)` | a value of `table.column`: from the parent row when `table` is the parent, otherwise from a random row |
 | `null` | always NULL |
+| `llm` | free text written by a language model from the facts of the row's root entity (section 8); NULL until the text phase runs |
 
 Modifiers: `null=p` (probability of NULL), `min=x` / `max=x` (clip numbers), `unique` (no repeated values in the
 table; the value is redrawn up to 1,000 times, then the run stops with an error).
@@ -148,5 +149,31 @@ warehouse before the query runs (`runtime/gengrow.py`):
 
 Your root key must appear in the tables your queries read (copy it into child tables with `parent(...)`), because the
 proxy counts entities by it. Not generated: negations (`NOT EXISTS`, `NOT IN (subquery)`, `EXCEPT`), date spans, filters on
-identifiers or on tables outside the root's subtree. The new rows are only as coherent as your rules. As for DataNex,
+identifiers or on tables outside the root's subtree. The new rows are only as coherent as your rules, and their `llm`
+columns stay empty. As for DataNex,
 `FAKENEX_COMPLETE=false` turns the completion off, and excluding root keys `>= 1000000000` gives back the base data.
+
+## 8. Free-text columns (`llm`)
+
+A column with the rule `llm` (a note, a report, a comment) is left empty by the generator and filled afterwards by a
+language model:
+
+```bash
+python -m datanex_fake --context my_hospital.md --out out_mine
+python -m datanex_fake.text.generic --context my_hospital.md --data out_mine --out out_mine_text \
+    --backend openai --base-url http://localhost:11434/v1 --model llama3.1      # or deepseek, or mock (offline)
+```
+
+- **The instruction is the column's Description**, written in the language the text should be in ("Breve nota clínica en
+  español que resume la visita").
+- **The facts come from your generated tables**: the root row and every row under the root with the same root key, dated on
+  or before the text row's date (the first date or timestamp column of each table), at most 15 per table, labelled with
+  the column Descriptions. Identifiers are left out; the rows of the text row's parent (its visit, say) are marked
+  "current"; the text row's other columns (a note type, say) are given as document fields. The root key must be a column
+  of the text table.
+- **Audit**: the instruction is scanned for personal-data patterns before sending and the reply before saving; with
+  `--seeds <folder>` both are also checked for 6-grams shared with your seed documents. Rejected replies are retried (up to
+  3 calls) and otherwise the cell stays empty. `text_audit.jsonl` and `text_manifest.json` in `--out` record every row.
+  The clinical consistency checks of the DataNex reports (sex, death, temperature) are DataNex-specific and do not apply.
+- The column is filled **in place** in `<data>/<table>.csv`, so the Trino export picks it up. `--limit N` writes only N rows
+  per table.

@@ -181,7 +181,7 @@ def _value(plan, ctx, row, parent_row, parent_name, n):
     if r is not None and r.null and rng.random() < r.null:
         return None
     k, a = plan.kind, plan.arg
-    if k == "null":
+    if k in ("null", "llm"):  # llm: filled later by datanex_fake.text.generic
         return None
     if k == "const":
         v = a[0]
@@ -363,6 +363,38 @@ def compose(spec, sim_tables, seed, n_patients, engine="auto", track=False):
                         out.append(row)
             ctx.tables[name] = out
     return OrderedDict((n, ctx.tables[n]) for n in tabular)
+
+
+def directive_of(tspec):
+    """The table's effective generation directive for the rule engine (the fallback of ``sim or ...``), or None."""
+    d = R.parse_directive(tspec.directive) if tspec.directive else None
+    if d is not None and d.kind == "sim":
+        d = d.fallback
+    return d
+
+
+def root_table(spec):
+    """The table that plays the patient: the one with ``rows=patients`` and a one-column primary key, else the first
+    table without a parent that has one; None when there is none."""
+    tabular = [t for t in spec.values() if is_tabular(t)]
+    for t in tabular:
+        d = directive_of(t)
+        if d is not None and d.kind == "patients" and len(t.primary_keys) == 1:
+            return t.name
+    for t in tabular:
+        d = directive_of(t)
+        if (d is None or d.kind != "per") and len(t.primary_keys) == 1:
+            return t.name
+    return None
+
+
+def parent_of(spec):
+    """{table: parent table of its rows=per(...) directive, or None}."""
+    out = {}
+    for t in spec.values():
+        d = directive_of(t)
+        out[t.name] = d.parent if d is not None and d.kind == "per" else None
+    return out
 
 
 # ------------------------------------------------------------------------------------------- writer and checks glue

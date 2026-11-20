@@ -916,6 +916,13 @@ and the image build checks that it still matches the regenerated tables (`check_
   length rules (today `8e89626eabca4134`); a comments-only change does not alter it. The markers `"Hechos (JSON):"`, the lines
   `"- CLAVE: descripción"` and `ABBR_MARKER` are used by the audit and the mock.
 
+**`generic.py`** — the text phase for other context documents: fills the columns whose rule is `llm`, in place in the
+generated CSVs. `Plan` finds the root table and the llm columns; `Facts` builds each row's fact sheet from the rows of
+the root's subtree with the same root key, dated on or before the row (labelled with the column Descriptions, no
+identifiers); the column's Description is the instruction; `audit.scan_pii` and, with seeds, `SeedIndex.overlaps` check
+the prompt and the reply; `text_audit.jsonl` and `text_manifest.json` record the run. Same backends as the DataNex phase
+(plus its own offline `Mock`).
+
 **`llm.py`** — backends. `_ChatCompletions` holds the shared request and retry logic; the package's only network access.
 - `OpenAICompatible` (`--backend openai --base-url ... --model ...`): any OpenAI-style `/chat/completions` server (OpenAI, a
   gateway, vLLM, Ollama, llama.cpp, LM Studio). Key from `--api-key-env` (default `LLM_API_KEY`), optional: without it no
